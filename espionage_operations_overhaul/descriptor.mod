@@ -1,4 +1,4 @@
-version="1.0.0"
+version="1.1.0"
 tags={
 	"Gameplay"
 	"Balance"
@@ -7,3 +7,4 @@ tags={
 name="Espionage Operations Overhaul"
 picture="thumbnail.png"
 supported_version="v4.6.*"
+remote_file_id="3856489131"

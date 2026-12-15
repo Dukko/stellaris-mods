@@ -1,0 +1,241 @@
+# Deterministic government/ethic flavor text for Orphan & Defection event chains
+
+defined_text = {
+	name = GetEOOrphanArrivalFlavor
+	random = no
+	text = { trigger = { is_megacorp = yes } localization_key = eo_loc_orphan_arrival_megacorp }
+	text = { trigger = { is_fanatic_authoritarian = yes } localization_key = eo_loc_orphan_arrival_auth }
+	text = { trigger = { is_fanatic_egalitarian = yes } localization_key = eo_loc_orphan_arrival_egal }
+	text = { trigger = { is_fanatic_xenophobe = yes } localization_key = eo_loc_orphan_arrival_phobe }
+	text = { trigger = { is_fanatic_xenophile = yes } localization_key = eo_loc_orphan_arrival_phile }
+	text = { trigger = { is_fanatic_spiritualist = yes } localization_key = eo_loc_orphan_arrival_spir }
+	text = { trigger = { is_fanatic_materialist = yes } localization_key = eo_loc_orphan_arrival_mat }
+	text = { trigger = { is_fanatic_militarist = yes } localization_key = eo_loc_orphan_arrival_mil }
+	text = { trigger = { is_fanatic_pacifist = yes } localization_key = eo_loc_orphan_arrival_pac }
+	text = { trigger = { is_authoritarian = yes } localization_key = eo_loc_orphan_arrival_auth }
+	text = { trigger = { is_egalitarian = yes } localization_key = eo_loc_orphan_arrival_egal }
+	text = { trigger = { is_xenophobe = yes } localization_key = eo_loc_orphan_arrival_phobe }
+	text = { trigger = { is_xenophile = yes } localization_key = eo_loc_orphan_arrival_phile }
+	text = { trigger = { is_spiritualist = yes } localization_key = eo_loc_orphan_arrival_spir }
+	text = { trigger = { is_materialist = yes } localization_key = eo_loc_orphan_arrival_mat }
+	text = { trigger = { is_militarist = yes } localization_key = eo_loc_orphan_arrival_mil }
+	text = { trigger = { is_pacifist = yes } localization_key = eo_loc_orphan_arrival_pac }
+	default = eo_loc_orphan_arrival_default
+}
+
+defined_text = {
+	name = GetEOOrphanOfficialOption
+	random = no
+	text = { trigger = { is_megacorp = yes } localization_key = eo_loc_orphan_official_megacorp }
+	text = { trigger = { is_fanatic_authoritarian = yes } localization_key = eo_loc_orphan_official_auth }
+	text = { trigger = { is_fanatic_egalitarian = yes } localization_key = eo_loc_orphan_official_egal }
+	text = { trigger = { is_fanatic_xenophobe = yes } localization_key = eo_loc_orphan_official_phobe }
+	text = { trigger = { is_fanatic_xenophile = yes } localization_key = eo_loc_orphan_official_phile }
+	text = { trigger = { is_fanatic_spiritualist = yes } localization_key = eo_loc_orphan_official_spir }
+	text = { trigger = { is_fanatic_materialist = yes } localization_key = eo_loc_orphan_official_mat }
+	text = { trigger = { is_fanatic_militarist = yes } localization_key = eo_loc_orphan_official_mil }
+	text = { trigger = { is_fanatic_pacifist = yes } localization_key = eo_loc_orphan_official_pac }
+	text = { trigger = { is_authoritarian = yes } localization_key = eo_loc_orphan_official_auth }
+	text = { trigger = { is_egalitarian = yes } localization_key = eo_loc_orphan_official_egal }
+	text = { trigger = { is_xenophobe = yes } localization_key = eo_loc_orphan_official_phobe }
+	text = { trigger = { is_xenophile = yes } localization_key = eo_loc_orphan_official_phile }
+	text = { trigger = { is_spiritualist = yes } localization_key = eo_loc_orphan_official_spir }
+	text = { trigger = { is_materialist = yes } localization_key = eo_loc_orphan_official_mat }
+	text = { trigger = { is_militarist = yes } localization_key = eo_loc_orphan_official_mil }
+	text = { trigger = { is_pacifist = yes } localization_key = eo_loc_orphan_official_pac }
+	default = eo_loc_orphan_official_default
+}
+
+defined_text = {
+	name = GetEOOrphanDeclineOption
+	random = no
+	text = { trigger = { is_megacorp = yes } localization_key = eo_loc_orphan_decline_megacorp }
+	text = { trigger = { is_fanatic_authoritarian = yes } localization_key = eo_loc_orphan_decline_auth }
+	text = { trigger = { is_fanatic_egalitarian = yes } localization_key = eo_loc_orphan_decline_egal }
+	text = { trigger = { is_fanatic_xenophobe = yes } localization_key = eo_loc_orphan_decline_phobe }
+	text = { trigger = { is_fanatic_xenophile = yes } localization_key = eo_loc_orphan_decline_phile }
+	text = { trigger = { is_fanatic_spiritualist = yes } localization_key = eo_loc_orphan_decline_spir }
+	text = { trigger = { is_fanatic_materialist = yes } localization_key = eo_loc_orphan_decline_mat }
+	text = { trigger = { is_fanatic_militarist = yes } localization_key = eo_loc_orphan_decline_mil }
+	text = { trigger = { is_fanatic_pacifist = yes } localization_key = eo_loc_orphan_decline_pac }
+	text = { trigger = { is_authoritarian = yes } localization_key = eo_loc_orphan_decline_auth }
+	text = { trigger = { is_egalitarian = yes } localization_key = eo_loc_orphan_decline_egal }
+	text = { trigger = { is_xenophobe = yes } localization_key = eo_loc_orphan_decline_phobe }
+	text = { trigger = { is_xenophile = yes } localization_key = eo_loc_orphan_decline_phile }
+	text = { trigger = { is_spiritualist = yes } localization_key = eo_loc_orphan_decline_spir }
+	text = { trigger = { is_materialist = yes } localization_key = eo_loc_orphan_decline_mat }
+	text = { trigger = { is_militarist = yes } localization_key = eo_loc_orphan_decline_mil }
+	text = { trigger = { is_pacifist = yes } localization_key = eo_loc_orphan_decline_pac }
+	default = eo_loc_orphan_decline_default
+}
+
+defined_text = {
+	name = GetEOOrphanGradFlavor
+	random = no
+	text = { trigger = { is_megacorp = yes } localization_key = eo_loc_orphan_grad_megacorp }
+	text = { trigger = { is_fanatic_authoritarian = yes } localization_key = eo_loc_orphan_grad_auth }
+	text = { trigger = { is_fanatic_egalitarian = yes } localization_key = eo_loc_orphan_grad_egal }
+	text = { trigger = { is_fanatic_xenophobe = yes } localization_key = eo_loc_orphan_grad_phobe }
+	text = { trigger = { is_fanatic_xenophile = yes } localization_key = eo_loc_orphan_grad_phile }
+	text = { trigger = { is_fanatic_spiritualist = yes } localization_key = eo_loc_orphan_grad_spir }
+	text = { trigger = { is_fanatic_materialist = yes } localization_key = eo_loc_orphan_grad_mat }
+	text = { trigger = { is_fanatic_militarist = yes } localization_key = eo_loc_orphan_grad_mil }
+	text = { trigger = { is_fanatic_pacifist = yes } localization_key = eo_loc_orphan_grad_pac }
+	text = { trigger = { is_authoritarian = yes } localization_key = eo_loc_orphan_grad_auth }
+	text = { trigger = { is_egalitarian = yes } localization_key = eo_loc_orphan_grad_egal }
+	text = { trigger = { is_xenophobe = yes } localization_key = eo_loc_orphan_grad_phobe }
+	text = { trigger = { is_xenophile = yes } localization_key = eo_loc_orphan_grad_phile }
+	text = { trigger = { is_spiritualist = yes } localization_key = eo_loc_orphan_grad_spir }
+	text = { trigger = { is_materialist = yes } localization_key = eo_loc_orphan_grad_mat }
+	text = { trigger = { is_militarist = yes } localization_key = eo_loc_orphan_grad_mil }
+	text = { trigger = { is_pacifist = yes } localization_key = eo_loc_orphan_grad_pac }
+	default = eo_loc_orphan_grad_default
+}
+
+defined_text = {
+	name = GetEOOrphanGradOption
+	random = no
+	text = { trigger = { is_megacorp = yes } localization_key = eo_loc_orphan_grad_opt_megacorp }
+	text = { trigger = { is_fanatic_authoritarian = yes } localization_key = eo_loc_orphan_grad_opt_auth }
+	text = { trigger = { is_fanatic_egalitarian = yes } localization_key = eo_loc_orphan_grad_opt_egal }
+	text = { trigger = { is_fanatic_xenophobe = yes } localization_key = eo_loc_orphan_grad_opt_phobe }
+	text = { trigger = { is_fanatic_xenophile = yes } localization_key = eo_loc_orphan_grad_opt_phile }
+	text = { trigger = { is_fanatic_spiritualist = yes } localization_key = eo_loc_orphan_grad_opt_spir }
+	text = { trigger = { is_fanatic_materialist = yes } localization_key = eo_loc_orphan_grad_opt_mat }
+	text = { trigger = { is_fanatic_militarist = yes } localization_key = eo_loc_orphan_grad_opt_mil }
+	text = { trigger = { is_fanatic_pacifist = yes } localization_key = eo_loc_orphan_grad_opt_pac }
+	text = { trigger = { is_authoritarian = yes } localization_key = eo_loc_orphan_grad_opt_auth }
+	text = { trigger = { is_egalitarian = yes } localization_key = eo_loc_orphan_grad_opt_egal }
+	text = { trigger = { is_xenophobe = yes } localization_key = eo_loc_orphan_grad_opt_phobe }
+	text = { trigger = { is_xenophile = yes } localization_key = eo_loc_orphan_grad_opt_phile }
+	text = { trigger = { is_spiritualist = yes } localization_key = eo_loc_orphan_grad_opt_spir }
+	text = { trigger = { is_materialist = yes } localization_key = eo_loc_orphan_grad_opt_mat }
+	text = { trigger = { is_militarist = yes } localization_key = eo_loc_orphan_grad_opt_mil }
+	text = { trigger = { is_pacifist = yes } localization_key = eo_loc_orphan_grad_opt_pac }
+	default = eo_loc_orphan_grad_opt_default
+}
+
+defined_text = {
+	name = GetEODefectionPitchFlavor
+	random = no
+	text = { trigger = { is_hive_empire = yes } localization_key = eo_loc_defect_pitch_hive }
+	text = { trigger = { is_machine_empire = yes } localization_key = eo_loc_defect_pitch_machine }
+	text = { trigger = { is_megacorp = yes } localization_key = eo_loc_defect_pitch_megacorp }
+	text = { trigger = { is_fanatic_authoritarian = yes } localization_key = eo_loc_defect_pitch_auth }
+	text = { trigger = { is_fanatic_egalitarian = yes } localization_key = eo_loc_defect_pitch_egal }
+	text = { trigger = { is_fanatic_xenophobe = yes } localization_key = eo_loc_defect_pitch_phobe }
+	text = { trigger = { is_fanatic_xenophile = yes } localization_key = eo_loc_defect_pitch_phile }
+	text = { trigger = { is_fanatic_spiritualist = yes } localization_key = eo_loc_defect_pitch_spir }
+	text = { trigger = { is_fanatic_materialist = yes } localization_key = eo_loc_defect_pitch_mat }
+	text = { trigger = { is_fanatic_militarist = yes } localization_key = eo_loc_defect_pitch_mil }
+	text = { trigger = { is_fanatic_pacifist = yes } localization_key = eo_loc_defect_pitch_pac }
+	text = { trigger = { is_authoritarian = yes } localization_key = eo_loc_defect_pitch_auth }
+	text = { trigger = { is_egalitarian = yes } localization_key = eo_loc_defect_pitch_egal }
+	text = { trigger = { is_xenophobe = yes } localization_key = eo_loc_defect_pitch_phobe }
+	text = { trigger = { is_xenophile = yes } localization_key = eo_loc_defect_pitch_phile }
+	text = { trigger = { is_spiritualist = yes } localization_key = eo_loc_defect_pitch_spir }
+	text = { trigger = { is_materialist = yes } localization_key = eo_loc_defect_pitch_mat }
+	text = { trigger = { is_militarist = yes } localization_key = eo_loc_defect_pitch_mil }
+	text = { trigger = { is_pacifist = yes } localization_key = eo_loc_defect_pitch_pac }
+	default = eo_loc_defect_pitch_default
+}
+
+defined_text = {
+	name = GetEODefectionAcceptOption
+	random = no
+	text = { trigger = { is_hive_empire = yes } localization_key = eo_loc_defect_accept_hive }
+	text = { trigger = { is_machine_empire = yes } localization_key = eo_loc_defect_accept_machine }
+	text = { trigger = { is_megacorp = yes } localization_key = eo_loc_defect_accept_megacorp }
+	text = { trigger = { is_fanatic_authoritarian = yes } localization_key = eo_loc_defect_accept_auth }
+	text = { trigger = { is_fanatic_egalitarian = yes } localization_key = eo_loc_defect_accept_egal }
+	text = { trigger = { is_fanatic_xenophobe = yes } localization_key = eo_loc_defect_accept_phobe }
+	text = { trigger = { is_fanatic_xenophile = yes } localization_key = eo_loc_defect_accept_phile }
+	text = { trigger = { is_fanatic_spiritualist = yes } localization_key = eo_loc_defect_accept_spir }
+	text = { trigger = { is_fanatic_materialist = yes } localization_key = eo_loc_defect_accept_mat }
+	text = { trigger = { is_fanatic_militarist = yes } localization_key = eo_loc_defect_accept_mil }
+	text = { trigger = { is_fanatic_pacifist = yes } localization_key = eo_loc_defect_accept_pac }
+	text = { trigger = { is_authoritarian = yes } localization_key = eo_loc_defect_accept_auth }
+	text = { trigger = { is_egalitarian = yes } localization_key = eo_loc_defect_accept_egal }
+	text = { trigger = { is_xenophobe = yes } localization_key = eo_loc_defect_accept_phobe }
+	text = { trigger = { is_xenophile = yes } localization_key = eo_loc_defect_accept_phile }
+	text = { trigger = { is_spiritualist = yes } localization_key = eo_loc_defect_accept_spir }
+	text = { trigger = { is_materialist = yes } localization_key = eo_loc_defect_accept_mat }
+	text = { trigger = { is_militarist = yes } localization_key = eo_loc_defect_accept_mil }
+	text = { trigger = { is_pacifist = yes } localization_key = eo_loc_defect_accept_pac }
+	default = eo_loc_defect_accept_default
+}
+
+defined_text = {
+	name = GetEODefectionSuccessFlavor
+	random = no
+	text = { trigger = { is_hive_empire = yes } localization_key = eo_loc_defect_success_hive }
+	text = { trigger = { is_machine_empire = yes } localization_key = eo_loc_defect_success_machine }
+	text = { trigger = { is_megacorp = yes } localization_key = eo_loc_defect_success_megacorp }
+	text = { trigger = { is_fanatic_authoritarian = yes } localization_key = eo_loc_defect_success_auth }
+	text = { trigger = { is_fanatic_egalitarian = yes } localization_key = eo_loc_defect_success_egal }
+	text = { trigger = { is_fanatic_xenophobe = yes } localization_key = eo_loc_defect_success_phobe }
+	text = { trigger = { is_fanatic_xenophile = yes } localization_key = eo_loc_defect_success_phile }
+	text = { trigger = { is_fanatic_spiritualist = yes } localization_key = eo_loc_defect_success_spir }
+	text = { trigger = { is_fanatic_materialist = yes } localization_key = eo_loc_defect_success_mat }
+	text = { trigger = { is_fanatic_militarist = yes } localization_key = eo_loc_defect_success_mil }
+	text = { trigger = { is_fanatic_pacifist = yes } localization_key = eo_loc_defect_success_pac }
+	text = { trigger = { is_authoritarian = yes } localization_key = eo_loc_defect_success_auth }
+	text = { trigger = { is_egalitarian = yes } localization_key = eo_loc_defect_success_egal }
+	text = { trigger = { is_xenophobe = yes } localization_key = eo_loc_defect_success_phobe }
+	text = { trigger = { is_xenophile = yes } localization_key = eo_loc_defect_success_phile }
+	text = { trigger = { is_spiritualist = yes } localization_key = eo_loc_defect_success_spir }
+	text = { trigger = { is_materialist = yes } localization_key = eo_loc_defect_success_mat }
+	text = { trigger = { is_militarist = yes } localization_key = eo_loc_defect_success_mil }
+	text = { trigger = { is_pacifist = yes } localization_key = eo_loc_defect_success_pac }
+	default = eo_loc_defect_success_default
+}
+
+defined_text = {
+	name = GetEOOverlordWarOption
+	random = no
+	text = { trigger = { is_hive_empire = yes } localization_key = eo_loc_overlord_war_hive }
+	text = { trigger = { is_machine_empire = yes } localization_key = eo_loc_overlord_war_machine }
+	text = { trigger = { is_megacorp = yes } localization_key = eo_loc_overlord_war_megacorp }
+	text = { trigger = { is_fanatic_authoritarian = yes } localization_key = eo_loc_overlord_war_auth }
+	text = { trigger = { is_fanatic_egalitarian = yes } localization_key = eo_loc_overlord_war_egal }
+	text = { trigger = { is_fanatic_xenophobe = yes } localization_key = eo_loc_overlord_war_phobe }
+	text = { trigger = { is_fanatic_xenophile = yes } localization_key = eo_loc_overlord_war_phile }
+	text = { trigger = { is_fanatic_spiritualist = yes } localization_key = eo_loc_overlord_war_spir }
+	text = { trigger = { is_fanatic_materialist = yes } localization_key = eo_loc_overlord_war_mat }
+	text = { trigger = { is_fanatic_militarist = yes } localization_key = eo_loc_overlord_war_mil }
+	text = { trigger = { is_fanatic_pacifist = yes } localization_key = eo_loc_overlord_war_pac }
+	text = { trigger = { is_authoritarian = yes } localization_key = eo_loc_overlord_war_auth }
+	text = { trigger = { is_egalitarian = yes } localization_key = eo_loc_overlord_war_egal }
+	text = { trigger = { is_xenophobe = yes } localization_key = eo_loc_overlord_war_phobe }
+	text = { trigger = { is_xenophile = yes } localization_key = eo_loc_overlord_war_phile }
+	text = { trigger = { is_spiritualist = yes } localization_key = eo_loc_overlord_war_spir }
+	text = { trigger = { is_materialist = yes } localization_key = eo_loc_overlord_war_mat }
+	text = { trigger = { is_militarist = yes } localization_key = eo_loc_overlord_war_mil }
+	text = { trigger = { is_pacifist = yes } localization_key = eo_loc_overlord_war_pac }
+	default = eo_loc_overlord_war_default
+}
+
+defined_text = {
+	name = GetEOOverlordFoldOption
+	random = no
+	text = { trigger = { is_hive_empire = yes } localization_key = eo_loc_overlord_fold_hive }
+	text = { trigger = { is_machine_empire = yes } localization_key = eo_loc_overlord_fold_machine }
+	text = { trigger = { is_megacorp = yes } localization_key = eo_loc_overlord_fold_megacorp }
+	text = { trigger = { is_fanatic_authoritarian = yes } localization_key = eo_loc_overlord_fold_auth }
+	text = { trigger = { is_fanatic_egalitarian = yes } localization_key = eo_loc_overlord_fold_egal }
+	text = { trigger = { is_fanatic_xenophobe = yes } localization_key = eo_loc_overlord_fold_phobe }
+	text = { trigger = { is_fanatic_xenophile = yes } localization_key = eo_loc_overlord_fold_phile }
+	text = { trigger = { is_fanatic_spiritualist = yes } localization_key = eo_loc_overlord_fold_spir }
+	text = { trigger = { is_fanatic_materialist = yes } localization_key = eo_loc_overlord_fold_mat }
+	text = { trigger = { is_fanatic_militarist = yes } localization_key = eo_loc_overlord_fold_mil }
+	text = { trigger = { is_fanatic_pacifist = yes } localization_key = eo_loc_overlord_fold_pac }
+	text = { trigger = { is_authoritarian = yes } localization_key = eo_loc_overlord_fold_auth }
+	text = { trigger = { is_egalitarian = yes } localization_key = eo_loc_overlord_fold_egal }
+	text = { trigger = { is_xenophobe = yes } localization_key = eo_loc_overlord_fold_phobe }
+	text = { trigger = { is_xenophile = yes } localization_key = eo_loc_overlord_fold_phile }
+	text = { trigger = { is_spiritualist = yes } localization_key = eo_loc_overlord_fold_spir }
+	text = { trigger = { is_materialist = yes } localization_key = eo_loc_overlord_fold_mat }
+	text = { trigger = { is_militarist = yes } localization_key = eo_loc_overlord_fold_mil }
+	text = { trigger = { is_pacifist = yes } localization_key = eo_loc_overlord_fold_pac }
+	default = eo_loc_overlord_fold_default
+}
