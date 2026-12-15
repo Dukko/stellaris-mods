@@ -1,0 +1,159 @@
+l_english:
+
+ ########################################
+ # Civic
+ ########################################
+ civic_proprietary_research_fleet: "Proprietary Research Fleet"
+ civic_proprietary_research_fleet_desc: "This megacorporation has transformed its nomadic survey vessels into a profit-generating asset. Proprietary data collection, anomaly licensing, and research-as-a-service contracts fuel both the bottom line and the science division."
+
+ ########################################
+ # Waystation Building
+ ########################################
+ building_observation_node: "Observation Node"
+ building_observation_node_desc: "A hardened sensor array and analysis bay integrated into the Waystation superstructure. Feeds raw stellar and spatial data directly to the fleet's research division, generating a steady stream of scientific insights."
+ requires_waystation: "Requires a Waystation starbase"
+
+ ########################################
+ # Branch Office Building
+ ########################################
+ building_corp_data_nexus: "Data Nexus"
+ building_corp_data_nexus_desc: "A secure data-brokerage hub established on a host planet. It funnels local research output back to the Fleet servers, while providing the host with enhanced computational resources that accelerate their own scientific programmes."
+ corp_data_nexus_researcher_bonus_tt: "The Data Nexus earns the branch office owner [research_bonus] research of each type per active Researcher job on this planet."
+
+ ########################################
+ # Diplomatic Action
+ ########################################
+ action_offer_research_commission: "Offer Research Commission"
+ action_offer_research_commission_desc: "Propose a Research Commission contract. The target empire funds our survey operations in exchange for access to our proprietary research methodologies."
+ DIPLO_AI_ACCEPT_RESEARCH_COMMISSION: "Research boost is valuable"
+ DIPLO_AI_ACCEPT_NOT_ENOUGH_ENERGY: "Cannot afford the commission fee"
+ research_commission_already_active: "A Research Commission is already active for this empire"
+
+ ########################################
+ # Events
+ ########################################
+ # Event 2 — settled empire
+ mod_science_contract.2.name: "Research Commission: Contracted"
+ mod_science_contract.2.desc: "The roving analysts of the [nomad_contractor.GetName] have arrived in-system with a crew of surveyors and a stack of proprietary research protocols. In exchange for the 500 energy credits we have transferred, our scientists will benefit from their cutting-edge methodologies for the next decade."
+ mod_science_contract.2.a: "An excellent investment."
+
+ # Event 3 — Nomad empire
+ mod_science_contract.3.name: "Research Commission: Payment Received"
+ mod_science_contract.3.desc: "500 energy credits have cleared from [settled_client.GetName]. The crew are already enthusiastic! Nothing sharpens a scientist's eye like a freshly signed contract. Survey operations continue apace."
+ mod_science_contract.3.a: "Back to work."
+
+ ########################################
+ # Modifiers
+ ########################################
+ research_commission_boost: "Research Commission: Active"
+ research_commission_boost_desc: "Benefiting from proprietary research methodologies provided by a Nomadic Megacorp partner. All research programmes are operating at enhanced efficiency."
+
+ commission_revenue_boost: "Commission Revenue: Crew Morale"
+ commission_revenue_boost_desc: "Recent contract income has boosted fleet morale. Survey teams are operating with renewed vigor."
+
+ ########################################
+ # Opinion modifier
+ ########################################
+ opinion_research_commission: "Research Commission Partner"
+
+ ########################################
+ # Megastructure — Data Core Array
+ ########################################
+ data_core_array_0: "Data Core Array (Site)"
+ data_core_array_0_desc: "Construction has begun on a massive distributed sensor lattice, anchored to the orbital plane of a host body and fed by proprietary algorithms derived from precursor data architectures."
+ data_core_array_1: "Data Core Array"
+ data_core_array_1_desc: "A sprawling orbital research lattice powered in part by an integrated precursor artifact. It generates a continuous stream of scientific insights across all three research disciplines, feeding the fleet's insatiable appetite for knowledge."
+
+ MEGASTRUCTURE_TOOLTIP_DATA_CORE_ARRAY_REQUIREMENTS: "Unlocked by completing the §YMad Scientist Proposal§! situation. One per empire."
+
+ requires_data_core_array_unlock: "Requires the Data Core Array project to be completed first"
+ requires_not_already_built_data_core_array: "The Data Core Array has already been constructed"
+
+ ########################################
+ # Situation — Mad Scientist Proposal
+ ########################################
+ situation_mad_scientist_proposal: "Mad Scientist Proposal"
+ situation_mad_scientist_proposal_type: "Mad Scientist Proposal"
+ situation_mad_scientist_proposal_desc: "A cabal of eccentric scientists within the fleet has proposed converting a precursor artifact into the power core of a new orbital research array. The project is ambitious, expensive, and almost certainly dangerous. Which, of course, has not stopped them from drawing up blueprints anyway."
+ situation_mad_scientist_proposal_monthly_change_tooltip: "Progress is driven by your chosen approach and the expertise of your science leadership."
+
+ # Stages
+ stage_early_proposals: "Early Proposals"
+ stage_early_proposals_desc: "The scientists are still arguing over the blueprints. Progress is slow and morale is mixed."
+ stage_prototype_assembly: "Prototype Assembly"
+ stage_prototype_assembly_desc: "Hardware is being fabricated and the orbital chassis is under construction. The precursor artifact has been moved to a secure testing bay."
+ stage_final_integration: "Final Integration"
+ stage_final_integration_desc: "The artifact is being interfaced with the array core. Readings are erratic but promising. The crew is nervous. So are the scientists."
+
+ # Approaches
+ situation_msp_full_support: "Full Support"
+ situation_msp_full_support_desc: "Prioritise the project with maximum resources. Progress is fast but the energy drain is significant."
+ situation_msp_full_support_select_tt: "Accelerates monthly progress. Costs additional Energy and Unity per month."
+ situation_msp_full_support_progress_tt: "Full Support: accelerated funding"
+
+ situation_msp_careful_research: "Careful Research"
+ situation_msp_careful_research_desc: "A methodical, balanced approach. Progress is steady and risk is managed."
+
+ situation_msp_containment: "Containment Protocol"
+ situation_msp_containment_desc: "Strict safety measures slow the project, but reduce the risk of catastrophic accidents — and improve outcomes when the artifact surges."
+ situation_msp_containment_select_tt: "Slows monthly progress but prevents disaster outcomes from artifact resonance events."
+ situation_msp_containment_progress_tt: "Containment Protocol: cautious pace"
+
+ situation_msp_scientist_leader_tt: "Expert scientist in the leadership pool"
+
+ ########################################
+ # Mad Scientist Events
+ ########################################
+ # Event 10: Situation intro
+ mod_mad_scientist.10.name: "The Proposal"
+ mod_mad_scientist.10.desc: "Chief Science Officer [Root.GetRandomLeaderName] has submitted a proposal that has been circulating in the crew's lower decks for months: by integrating a precursor artifact from our relic archive into an orbital lattice chassis, we could construct a research platform of unprecedented capability without waiting for theoretical megaengineering breakthroughs.\n\nThe proposal is bold. The safety margins are... aspirational. But the science checks out. Mostly."
+ mod_mad_scientist.10.a: "Begin the project."
+ mod_mad_scientist.10.a_tt: "Starts the §YMad Scientist Proposal§! situation."
+ mod_mad_scientist.10.b: "Not yet. File it for later."
+ mod_mad_scientist.10.b_tt: "Delays the proposal by approximately 5 years."
+
+ # Event 11: Stage 2
+ mod_mad_scientist.11.name: "Prototype Assembly Begins"
+ mod_mad_scientist.11.desc: "The arguing phase is officially over. Fabrication orders have gone out, an orbital berth has been cleared, and the precursor artifact has been transported under armed escort to a shielded testing bay. The fleet is committed. There is no elegant way to back out now."
+ mod_mad_scientist.11.a: "Let us see what our scientists can do."
+
+ # Event 21: Stage 3
+ mod_mad_scientist.21.name: "The Artifact Interfaces"
+ mod_mad_scientist.21.desc: "The precursor artifact has been slotted into the array's central housing. For three hours, nothing happened. Then the power readings began to climb, steadily, rhythmically, as though the artifact recognised what it was being asked to do.\n\nThe scientists have stopped arguing. They are now, uniformly, holding their breath."
+ mod_mad_scientist.21.a: "Hold that breath. We are almost there."
+
+ # Event 15: Breakthrough
+ mod_mad_scientist.15.name: "Unexpected Resonance Alignment"
+ mod_mad_scientist.15.desc: "During a routine calibration cycle, one of the junior researchers noticed that the artifact's emission pattern was self-correcting, adapting to the array hardware without intervention. The scientists have named this phenomenon 'cooperative archaeology' and are arguing about whether that term makes any sense."
+ mod_mad_scientist.15.a: "Whatever it is, it is working. Continue."
+
+ # Event 16: Setback
+ mod_mad_scientist.16.name: "Data Anomaly: Cascade Failure"
+ mod_mad_scientist.16.desc: "A minor software update to the lattice management system introduced an undocumented interaction with the artifact's emission field. Six weeks of calibration data has been corrupted. The responsible engineer has been demoted to 'Enthusiastic Volunteer' status."
+ mod_mad_scientist.16.a: "Begin the recalibration. Again. And this time, document everything."
+
+ # Event 17: Artifact surge
+ mod_mad_scientist.17.name: "Artifact Resonance Surge"
+ mod_mad_scientist.17.desc_contained: "The artifact released a powerful resonance pulse, contained within the safety shielding, exactly as the Containment Protocol prescribed. The burst fed three weeks of calibration data directly into the lattice core. Sometimes caution is its own reward."
+ mod_mad_scientist.17.desc_uncontained: "The artifact released a powerful resonance pulse that bypassed the containment field entirely. The good news: the array absorbed it perfectly and integration jumped forward significantly. The bad news: the power grid has been running at emergency levels for six hours and the energy bill is enormous. The scientists are euphoric. The engineers are... less so. The CFO is having a heart attack."
+ mod_mad_scientist.17.a: "Document everything. We will need to understand this phenomenon if we are to replicate it."
+
+ # Event 30: Success
+ mod_mad_scientist.30.name: "The Array Lives"
+ mod_mad_scientist.30.desc: "The Data Core Array has achieved stable operation. The precursor artifact hums at its centre, feeding energy and pattern-data into the orbital lattice with a regularity that our engineers describe as 'unsettlingly purposeful.'\n\nBuild orders have been prepared. The empire's construction fleets await your orders."
+ mod_mad_scientist.30.a: "Begin construction immediately. This project is our top priority."
+
+ # Event 35: Failure
+ mod_mad_scientist.35.name: "Project Collapse"
+ mod_mad_scientist.35.desc: "The integration attempt has failed. Months of accumulated research data has been lost to a catastrophic resonance feedback loop, and two research vessels required emergency repairs after being caught in the discharge. The artifact has been returned to storage, sullen and unresponsive.\n\nWe will need to regroup before attempting this again."
+ mod_mad_scientist.35.a: "Conduct a full debrief. We will learn from this. And find the engineer responsible for that software update."
+
+ # Event 40: Abort
+ mod_mad_scientist.40.name: "Project Suspended"
+ mod_mad_scientist.40.desc: "A change in our corporate charter has rendered the Mad Scientist Proposal incompatible with our current operational framework. The project has been suspended. The scientists are displeased. They will get over it. For now, we need to focus on our core business."
+ mod_mad_scientist.40.a: "Archive the blueprints. We may want to revisit this in the future."
+
+ # Event 50: Construction complete
+ mod_mad_scientist.50.name: "Data Core Array: Online"
+ mod_mad_scientist.50.desc: "The Data Core Array has completed construction and achieved full operational status. The precursor artifact at its heart pulses with a steady, ancient rhythm, translating aeons of cosmic data into formats our researchers can actually use.\n\nThe mad scientists were right. We owe them an apology and a significant pay rise. Or at least, we should stop calling them 'mad'."
+ mod_mad_scientist.50.a: "The fleet has never been smarter. This is a new era for us all."

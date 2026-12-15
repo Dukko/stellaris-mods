@@ -1,0 +1,26 @@
+
+
+# defined_text = {
+# 	name = GetMaxMajorOrbitalsFix
+# 	value = value:max_major_orbitals_fix
+# }
+
+# defined_text = {
+# 	name = GetMaxMinorOrbitalsFix
+# 	value = value:max_minor_orbitals_fix
+# }
+
+# defined_text = {
+# 	name = GetMaxOrbitalsScienceFix
+# 	value = value:max_research_orbitals_fix
+# }
+
+# defined_text = {
+# 	name = GetMaxOrbitalsMiningFix
+# 	value = value:max_mining_orbitals_fix
+# }
+
+# defined_text = {
+# 	name = GetMaxOrbitalsEnergyFix
+# 	value = value:max_energy_orbitals_fix
+# }

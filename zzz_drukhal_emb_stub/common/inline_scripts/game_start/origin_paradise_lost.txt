@@ -1,0 +1,104 @@
+# Paradise Lost Initial Setup
+# Districts Removed:
+#	* -1 City District
+# Rural Districts set to:
+#	* 1× Generator District
+#	* 2× Mining District
+#	* 1× Agriculture District
+# Rural Districts Added:
+#	* +1 Agriculture Districts if species is Biological
+#	* +1 Mining Districts if species is Lithoid
+# Zones Replaced:
+#	* Archives replaced with Organic Sanctuary
+#	* Mixed Industry replaced with Urban
+# Blockers Added:
+#	* Robot Graveyard
+#	* Old Reactor
+# Deposits Added
+#	* Caretaker Industry
+
+if = {
+	# DRA-REBUILD: origin_paradise_lost, zone_paradise_lost_trophy,
+	# building_central_mainframe and building_lost_sanctuary are defined in
+	# NO enabled mod. Original guard: exists = owner + owner = { has_origin = origin_paradise_lost }.
+	# The previous stub revision emptied that guard AND dropped the zone =
+	# zone_paradise_lost_trophy line, leaving an add_zone with no zone that
+	# fired for EVERY empire: it removed a city district and left slot 1
+	# empty/corrupt (error.log "add_zone ... zone type ''", DEBUG tooltip
+	# "Zone Type Key: slot_city_01" + black icons in the city district UI).
+	# Gated off (always = no = never fires) until the origin mod returns.
+	# To re-enable: replace the always = no line with the original guard AND
+	# restore zone = zone_paradise_lost_trophy (+ zone on the buildings below).
+	limit = {
+		always = no
+	}
+
+	remove_district = district_city
+
+	set_variable = {
+		which = energy_districts
+		value = 1
+	}
+	set_variable = {
+		which = mining_districts
+		value = 2
+	}
+	set_variable = {
+		which = farming_districts
+		value = 1
+	}
+
+	if = {
+		limit = {
+			exists = owner
+			owner = {
+				is_lithoid = yes
+			}
+		}
+		change_variable = {
+			which = mining_districts
+			value = 1
+		}
+	}
+	else = {
+		change_variable = {
+			which = farming_districts
+			value = 1
+		}
+	}
+
+	# DRA-REBUILD: deposits below are defined in no enabled mod; commented
+	# out to stop deferred-read spam. Restore when the origin mod returns.
+	#	add_deposit = d_paradise_lost_industries
+	#	add_deposit = d_paradise_lost_robot_blocker
+	#	add_deposit = d_paradise_lost_mine_blocker
+	#	add_deposit = d_paradise_lost_reactor_blocker
+	remove_deposit = d_failing_infrastructure
+	set_carrier_flag = paradise_lost_trophy_built
+
+	# DRA-REBUILD: disabled while zone_paradise_lost_trophy is absent.
+	# Original:
+	#	add_zone = {
+	#		district = district_city
+	#		zone = zone_paradise_lost_trophy
+	#		zone_slot = 1
+	#		replace = yes
+	#	}
+
+	# DRA-REBUILD: buildings below are defined in no enabled mod; commented
+	# out to stop deferred-read spam. Original added zone =
+	# zone_paradise_lost_trophy to each. Restore with the origin mod.
+	#	add_building = {
+	#		building = building_central_mainframe
+	#	}
+	#	add_building = {
+	#		building = building_lost_sanctuary
+	#	}
+
+	add_zone = {
+		district = district_city
+		zone = zone_urban
+		zone_slot = 2
+		replace = yes
+	}
+}

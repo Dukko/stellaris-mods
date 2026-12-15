@@ -1,0 +1,114 @@
+﻿l_russian:
+# l_braz_por
+# l_french
+# l_german
+# l_japanese
+# l_korean
+# l_polish
+# l_russian
+# l_simp_chinese
+# l_spanish
+
+#  LOCATION:0 "Location"
+#  BACK:0 "Back"
+#  SYSTEM:0 "System"
+#  SYSTEMS:0 "Systems"
+#  GOTO:0 "Go To"
+#  ideal_furnace_system: "Ideal System Located"
+
+ decision_system_search: "Локатор идеальной системы"
+ decision_system_search_desc: "Утилита для поиска лучших систем для строительства определенных структур."
+ decision_locate_arc_furnace_systems: "Поиск системы $orbital_arc_furnace_4$"
+ decision_locate_arc_furnace_systems_desc: "Находит 5 лучших ваших систем, которые принесут наибольшее количество депозитов от $orbital_arc_furnace_4$."
+
+ sba_change_goto_system: "§TВыберите систему, чтобы изменить назначение кнопки §S$GOTO$§! на эту систему.§!"
+ sba_change_goto_star: "§TВыберите звезду, чтобы изменить назначение кнопки §S$GOTO$§! на эту звезду.§!"
+ sba_base_game_deposits_warning: "§PОбратите внимание, что эта утилита способна оценивать только запасы ресурсов, присутствующие в базовой игре, и предполагает, что они не модифицированы.§!"
+
+# concept_owned_systems: "Owned Systems"
+ sba_search_range_owned: "Диапазон поиска: Только собственные системы/$waystation$"
+ sba_search_range_neighbor: "Диапазон поиска: Включая соседние системы"
+ sba_search_range_all: "Диапазон поиска: Все обследованные системы"
+
+ sba_system_search.10.name: "$decision_system_search$"
+ sba_system_search.10.desc: "Вместимость $orbital_arc_furnace_4$: $sba_arc_furnace_cap$\nВместимость $dyson_swarm_3$: $sba_dyson_swarm_cap$\n\nДля чего вы хотите найти хорошее место?"
+
+# Arc Furnace Site Locator
+ sba_system_search.21.name: "Найдены участки $orbital_arc_furnace_4$"
+ sba_system_search.21.desc: "Вместимость $orbital_arc_furnace_4$: §Y[root.arc_furnace_counter]/[root.temp_arc_furnace_max]§!\n\nЭто системы, которыми мы владеем, и которые имеют наибольшую потенциальную ценность для $orbital_arc_furnace_4$.\n\nИмейте в виду, что $orbital_arc_furnace_4$ не улучшает производительность добывающих станций, построенных над звездами.\n\n$sba_change_goto_system$"
+ sba_system_search.21.a: "[event_target:sba_arc_furnace_system_0.GetName] (§Y[event_target:sba_arc_furnace_system_0.sba_arc_furnace_var]§! добываемых тел)"
+ sba_system_search.21.b: "[event_target:sba_arc_furnace_system_1.GetName] (§Y[event_target:sba_arc_furnace_system_1.sba_arc_furnace_var]§! добываемых тел)"
+ sba_system_search.21.c: "[event_target:sba_arc_furnace_system_2.GetName] (§Y[event_target:sba_arc_furnace_system_2.sba_arc_furnace_var]§! добываемых тел)"
+ sba_system_search.21.d: "[event_target:sba_arc_furnace_system_3.GetName] (§Y[event_target:sba_arc_furnace_system_3.sba_arc_furnace_var]§! добываемых тел)"
+ sba_system_search.21.e: "[event_target:sba_arc_furnace_system_4.GetName] (§Y[event_target:sba_arc_furnace_system_4.sba_arc_furnace_var]§! добываемых тел)"
+
+# Dyson Swarm Site Locator
+ sba_system_search.31.name: "Обнаружены участки $dyson_swarm_3$"
+ sba_system_search.31.desc: "Вместимость $dyson_swarm_3$: $sba_dyson_swarm_cap$\n\nЭто звезды, которыми мы владеем, и которые имеют наибольшую потенциальную ценность $dyson_swarm_3$.\n\n$sba_base_game_deposits_warning$\n\n$sba_change_goto_star$"
+
+# Habitat
+#  major_orbital: "Major Orbital"
+#  major_orbital_plural: "Major Orbitals"
+#  minor_orbital: "Minor Orbital"
+#  minor_orbital_plural: "Minor Orbitals"
+#  ORBITALS:0 "Orbitals"
+#  DISTRICTS:0 "Districts"
+#  MOD_PLANET_MAX_DISTRICTS_ADD:0 "Max Districts"
+#  GetHabitatMaxDistricts = value:max_habitat_districts_value
+
+ sba_system_search.41.name: "Участки $habitat_complex$ расположены"
+ sba_system_search.41.desc: "Это лучшие системы для потенциальных $habitat_complex_plural$.\n\n$sba_base_game_deposits_warning$\n\n$sba_change_goto_system$"
+# custom_tooltip = 
+# system_resources_tooltip, removing last \n\nline # TODO LOC
+ sba_system_orbital_tooltip: "Система §Y[solar_system.GetName]§! может поддерживать: $TABBED_NEW_LINE$$DISTRICTS$: §Y[solar_system.GetHabitatMaxAnyDistricts]§! $TABBED_NEW_LINE$  $district_hab_energy_plural$: §Y[solar_system.sba_system_district_hab_energy_max_var]§! $TABBED_NEW_LINE$  $district_hab_mining_plural$: §Y[solar_system.sba_system_district_hab_mining_max_var]§!  $TABBED_NEW_LINE$  $district_hab_science_plural$: §Y[solar_system.sba_system_district_hab_science_max_var]§!"
+
+# Nanite Harvester site locator
+ sba_system_search.51.name: "Расположены площадки $sm_nanite_harvester$"
+ sba_system_search.51.desc: "Это системы, которыми мы владеем, и которые получат наибольшее количество полезных ископаемых от $sm_nanite_harvester$.\n\nИмейте в виду, что то, какие системы являются лучшими, зависит от размера их планет, поскольку максимальный потенциал залежей нанитов удваивается каждые £planetsize£ §Y+3§! размера планеты до £planetsize£ §Y21§!, и еще раз при £planetsize£ §Y25§!. Астероиды и большинство лун никогда не достигнут минимального размера в £planetsize£ §Y12§! планет, необходимого для появления $nanite_swarmer_plural$.\n\n$sba_change_goto_system$"
+ sba_system_search.51.a: "[event_target:sba_nanite_harvester_system_0.GetName] (§Y[event_target:sba_nanite_harvester_system_0.sba_nanite_harvester_var]§! собираемых тел)"
+ sba_system_search.51.b: "[event_target:sba_nanite_harvester_system_1.GetName] (§Y[event_target:sba_nanite_harvester_system_1.sba_nanite_harvester_var]§! собираемых тел)"
+ sba_system_search.51.c: "[event_target:sba_nanite_harvester_system_2.GetName] (§Y[event_target:sba_nanite_harvester_system_2.sba_nanite_harvester_var]§! собираемых тел)"
+ sba_system_search.51.d: "[event_target:sba_nanite_harvester_system_3.GetName] (§Y[event_target:sba_nanite_harvester_system_3.sba_nanite_harvester_var]§! собираемых тел)"
+ sba_system_search.51.e: "[event_target:sba_nanite_harvester_system_4.GetName] (§Y[event_target:sba_nanite_harvester_system_4.sba_nanite_harvester_var]§! собираемых тел)"
+
+# TODO LOC (also sba_system_search.51.desc)
+ sba_system_search.52.desc: "Это лучшие системы, которые у нас есть для потенциальных $sm_nanite_harvester_plural$.\n\n$sba_change_goto_system$"
+
+# Notification menu
+# MESSAGE_MEGASTRUCTURE_BUILT_TITLE
+# MESSAGE_MEGASTRUCTURE_UPGRADED_TITLE
+ sba_system_search.11.name: "Настройки уведомлений о второстепенных мегаструктурах"
+ sba_system_search.11.desc: "Вы можете §Genable§! или §Rdisable§! уведомления, когда вы строите или модернизируете определенные мегаструктуры в середине игры, указанные ниже.\n\nЭти уведомления недоступны в основной игре, но могут быть полезны для отслеживания вашего внутреннего развития. Они не будут уведомлять вас о мегаструктурах в других империях."
+ enable_relay_built_alert: "Уведомление о построении $hyper_relay$ - §R$planet_automation_setting_disabled$§!"
+ disable_relay_built_alert: "Уведомление о построении $hyper_relay$ - §G$planet_automation_setting_enabled$§!"
+ enable_kilostructure_built_alert: "Уведомление о построении $orbital_arc_furnace_4$ или $dyson_swarm_3$ - §R$planet_automation_setting_disabled$§!"
+ disable_kilostructure_built_alert: "Уведомление о построении $orbital_arc_furnace_4$ или $dyson_swarm_3$ - §G$planet_automation_setting_enabled$§!"
+ enable_kilostructure_upgrade_alert: "Уведомление об обновлении $orbital_arc_furnace_4$ или $dyson_swarm_3$ - §R$planet_automation_setting_disabled$§!"
+ disable_kilostructure_upgrade_alert: "Уведомление об обновлении $orbital_arc_furnace_4$ или $dyson_swarm_3$ - §G$planet_automation_setting_enabled$§!"
+
+# Ice Mining Station
+# $pc_ice_asteroid$ $pc_frozen$ no plural loc
+ sba_system_search.61.name: "Найдены сайты $sm_ice_mining_station$"
+ sba_system_search.61.desc: "Это системы, которыми мы владеем, которые будут поддерживать большинство решений £decision£§Y$decision_expand_planetary_sea$§! с помощью $sm_ice_mining_station$.\n\nИмейте в виду, что при таком использовании запасы ресурсов на ледяных астероидах будут потеряны. Кроме того, Анклав Наемников блокирует использование планеты или астероида, вокруг которого он вращается, для добычи льда.\n\n$sba_change_goto_system$"
+#  sba_ice_mining_string: "[solar_system.GetName] (£decision£§Y[solar_system.SBAGetIceMiningValue]§!)"
+ sba_ice_mining_tooltip: "§Y[solar_system.GetName]§!Система содержит:$TABBED_NEW_LINE$$pc_frozen$: §Y[solar_system.SBAGetNumFrozenWorlds]§!$TABBED_NEW_LINE$$pc_ice_asteroid$: §Y[solar_system.SBAGetNumIceAsteroids]§!\n\n$ice_mining_details$"
+
+# Quantum Catapult
+ sba_system_search.71.name: "Обнаружены сайты $quantum_catapult_3$ / $dyson_gun_0$"
+#  sba_system_search.71.desc: "Это ближайшие к нашей столице системы, в которых мы можем построить $quantum_catapult_3$.\n\nИмейте в виду, что мы потеряем доступ ко всем месторождениям ресурсов, которые есть у звезды.\n\n$sba_change_goto_system$"
+ sba_system_search.71.desc: "Это системы, расположенные ближе всего к нашей столице, в которых мы можем построить $quantum_catapult_3$ или $dyson_gun_0$.\n\nИмейте в виду, что мы потеряем доступ ко всем месторождениям ресурсов, которые есть у звезды.\n\n$sba_change_goto_system$"
+
+# Branch Office
+ sba_system_search.81.name: "Найдены сайты $BRANCH_OFFICE$"
+ sba_system_search.81.desc: "Это те районы, которые, как нам известно, предлагают наилучшее соотношение цены и качества для нового $BRANCH_OFFICE$.\n\n$sba_change_goto_system$"
+
+# Pyroclastic Resonator
+# $pc_molten$ no plural loc
+ sba_system_search.91.name: "Найдены сайты $sm_pyroclastic_resonator$"
+ sba_system_search.91.desc: "Это системы, которыми мы владеем, и которые позволят получить наибольшее количество $r_energy$ при использовании звездной базы с постройкой $sm_pyroclastic_resonator$.\n\n$sba_change_goto_system$"
+#  sba_pyroclastic_resonator_string: "[solar_system.GetName] (£energy£§Y[solar_system.SBAGetPyroclasticResonatorEnergyValue]§!)"
+ sba_pyroclastic_resonator_tooltip: "§Y[solar_system.GetName]§!Система содержит:$TABBED_NEW_LINE$расплавленные: §Y[solar_system.SBAGetNumMoltenWorlds]§!"
+
+# Waystation
+ sba_system_search.111.name: "Найдены сайты $waystation$"
+ sba_system_search.111.desc: "Это лучшие из рассмотренных нами систем, которые могут стать потенциальными $waystation_plural$.\n\n$sba_base_game_deposits_warning$\n\n$sba_change_goto_system$"

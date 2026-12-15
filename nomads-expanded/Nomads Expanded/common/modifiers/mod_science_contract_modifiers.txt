@@ -1,0 +1,19 @@
+###############################################
+# Nomads Expanded - Science Contract Modifiers
+# File: common/modifiers/mod_science_contract_modifiers.txt
+###############################################
+
+# Applied to the settled (client) empire for 10 years after accepting a Research Commission
+research_commission_boost = {
+	icon = "GFX_modifier_research_commission_boost"
+	# +15% research speed across all three research types
+	all_technology_research_speed = 0.15
+}
+
+# Short-term morale/flavour bonus for the Nomad empire after receiving payment
+commission_revenue_boost = {
+	icon = "GFX_modifier_commission_revenue"
+	# Small anomaly and survey boost as flavour — the crew is motivated
+	ship_anomaly_generation_chance_mult = 0.05
+	science_ship_survey_speed           = 0.10
+}

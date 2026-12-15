@@ -1,0 +1,54 @@
+# Genesis Project Initial Setup
+#	If species is Biological
+#	* +1 Agriculture Districts
+#	Otherwise
+#	* +1 Mining Districts
+
+if = {
+	# DRA-REBUILD: origin_clones is defined in no enabled mod.
+	# Original guard: exists = owner + owner = { has_origin = origin_clones }.
+	# Gated off (always = no = never fires) to avoid deferred-read spam
+	# and to stop +1 district / clone-vat setup applying to every empire.
+	# To re-enable: replace the always = no line with the original guard.
+	limit = {
+		always = no
+	}
+
+	if = {
+		limit = {
+			owner = {
+				country_uses_food_game_start = yes
+			}
+		}
+		change_variable = {
+			which = farming_districts
+			value = 1
+		}
+	}
+
+	if = {
+		limit = {
+			owner = {
+				country_uses_food_game_start = no
+			}
+		}
+		if = {
+			limit = {
+				owner = {
+					is_nomadic =yes
+				}
+			}
+			change_variable = {
+				which = energy_districts
+				value = 1
+			}
+		}
+		else = {
+			change_variable = {
+				which = mining_districts
+				value = 1
+			}
+		}
+	}
+	add_building = building_clone_vats
+}

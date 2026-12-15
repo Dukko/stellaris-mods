@@ -1,0 +1,247 @@
+###############################################
+# Nomads Expanded - Mad Scientist Proposal Situation
+# File: common/situations/mod_mad_scientist_situations.txt
+#
+# Triggered ~20 years into the game on empires with civic_proprietary_research_fleet
+# and at least one relic (the "precursor artifact" powering the project).
+#
+# All scopes: ROOT/this = the situation.
+#   owner  → the country (Nomad empire)
+#   target → not used (country-level situation, no planet target)
+#
+# Structure:
+#   Bidirectional — success at 100, failure at 0.
+#   3 stages: Early Proposals → Prototype Assembly → Final Integration
+#   3 approaches: Full Support / Careful Research (default) / Containment Protocol
+#   Random monthly events can add or subtract progress.
+#   On complete → unlock Data Core Array megastructure.
+#   On fail     → costly setback, situation removed.
+###############################################
+
+situation_mad_scientist_proposal = {
+	picture  = GFX_evt_research_the_scanner
+	category = positive
+
+	progress_direction  = bidirectional
+	complete_category   = positive
+	fail_category       = negative
+	initial_progress    = 40   # starts just inside the first stage
+	situation_log_category = empire_developments
+
+	complete_icon_frame = GFX_situation_outcome_frame_green
+	complete_icon       = GFX_situation_outcome_artifact_researched
+	fail_icon_frame     = GFX_situation_outcome_frame_red
+	fail_icon           = GFX_situation_outcome_revolt
+
+	# Remove the situation if the civic is somehow lost mid-game
+	abort_trigger = {
+		owner = {
+			NOT = { has_valid_civic = civic_proprietary_research_fleet }
+		}
+	}
+	on_abort = {
+		owner = {
+			add_resource = { unity = -200 }
+			country_event = { id = mod_mad_scientist.40 days = 1 }
+		}
+	}
+
+	# ── On Start ─────────────────────────────────────────────────────
+	on_start = {
+		owner = {
+			# Prevent the situation from being triggered again
+			set_country_flag = mod_mad_scientist_situation_triggered
+		}
+	}
+
+	# ── Completion: Data Core Array unlocked ─────────────────────────
+	on_progress_complete = {
+		hidden_effect = {
+			owner = {
+				set_country_flag = mod_data_core_array_unlocked
+				country_event = { id = mod_mad_scientist.30 days = 1 }
+			}
+			destroy_situation = this
+		}
+	}
+
+	# ── Failure: costly setback ──────────────────────────────────────
+	on_fail = {
+		hidden_effect = {
+			owner = {
+				add_resource = {
+					physics_research     = -500
+					society_research     = -500
+					engineering_research = -500
+				}
+				country_event = { id = mod_mad_scientist.35 days = 1 }
+			}
+			destroy_situation = this
+		}
+	}
+
+	# ── Stages ───────────────────────────────────────────────────────
+	stages = {
+		# Stage 1: Early Proposals (0–30)
+		# Scientists bicker, bureaucrats stall, but the idea gains traction.
+		stage_early_proposals = {
+			icon            = GFX_situation_stage_1
+			icon_background = GFX_situation_stage_frame_yellow
+			end = 30
+
+			on_first_enter = {
+				# No action — situation intro event already covers this
+			}
+			# Tiny penalty while the project is mired in planning
+			triggered_modifier = {
+				potential = { always = yes }
+				modifier = {
+					all_technology_research_speed = -0.02
+				}
+			}
+		}
+
+		# Stage 2: Prototype Assembly (30–70)
+		# Hardware arrives, integration begins, things inevitably go wrong.
+		stage_prototype_assembly = {
+			icon            = GFX_situation_stage_2
+			icon_background = GFX_situation_stage_frame_yellow
+			end = 70
+
+			on_first_enter = {
+				owner = { country_event = { id = mod_mad_scientist.11 days = 3 } }
+			}
+		}
+
+		# Stage 3: Final Integration (70–100)
+		# The precursor artifact interfaces with the array chassis. Unstable
+		# but almost there.
+		stage_final_integration = {
+			icon            = GFX_situation_stage_3
+			icon_background = GFX_situation_stage_frame_blue
+			end = 100
+
+			on_first_enter = {
+				owner = { country_event = { id = mod_mad_scientist.21 days = 3 } }
+			}
+			# The project is almost done — minor morale boost
+			triggered_modifier = {
+				potential = { always = yes }
+				modifier = {
+					ship_anomaly_generation_chance_mult = 0.05
+				}
+			}
+		}
+	}
+
+	# ── Approaches ───────────────────────────────────────────────────
+
+	# Approach 1: Full Support
+	# Flood the project with resources. Fast but expensive.
+	approach = {
+		name            = situation_msp_full_support
+		icon            = GFX_situation_approach_invest
+		icon_background = GFX_situation_approach_bg_green
+		on_select = {
+			custom_tooltip = situation_msp_full_support_select_tt
+		}
+		resources = {
+			category = situations
+			upkeep = {
+				energy  = 10
+				unity   = 5
+			}
+		}
+		# Faster progress when fully funded
+		modifier = {
+			all_technology_research_speed = 0.05
+		}
+		ai_weight = {
+			base = 5
+			modifier = {
+				add = 5
+				owner = { resource_income_compare = { resource = energy value > 30 } }
+			}
+		}
+	}
+
+	# Approach 2: Careful Research (default)
+	# Methodical and balanced. Progress is steady.
+	approach = {
+		name    = situation_msp_careful_research
+		icon    = GFX_situation_approach_research
+		icon_background = GFX_situation_approach_bg_yellow
+		default = yes
+		resources = {
+			category = situations
+			upkeep = {
+				energy = 5
+			}
+		}
+		ai_weight = { base = 10 }
+	}
+
+	# Approach 3: Containment Protocol
+	# Scientists work under strict safety oversight. Very slow progress, but
+	# immune to catastrophic setback events.
+	approach = {
+		name            = situation_msp_containment
+		icon            = GFX_situation_approach_lock
+		icon_background = GFX_situation_approach_bg_red
+		on_select = {
+			custom_tooltip = situation_msp_containment_select_tt
+		}
+		resources = {
+			category = situations
+			upkeep = {
+				energy = 2
+			}
+		}
+		# Set a flag so random events know not to trigger disaster events
+		on_select = {
+			set_situation_flag = msp_containment_active
+		}
+		ai_weight = { base = 3 }
+	}
+
+	# ── Monthly Progress ─────────────────────────────────────────────
+	monthly_progress = {
+		base = 3   # ~33 months / ~2.75 years at base speed
+
+		modifier = {
+			add  = 3
+			desc = situation_msp_full_support_progress_tt
+			current_situation_approach = situation_msp_full_support
+		}
+		modifier = {
+			subtract = 1
+			desc     = situation_msp_containment_progress_tt
+			current_situation_approach = situation_msp_containment
+		}
+		# Extra progress if the empire has a dedicated science leader
+		modifier = {
+			add  = 1
+			desc = situation_msp_scientist_leader_tt
+			owner = {
+				any_owned_leader = {
+					leader_class = scientist
+					OR = {
+						has_trait = leader_trait_expertise_field_manipulation
+						has_trait = leader_trait_expertise_computing
+						has_trait = leader_trait_expertise_voidcraft
+					}
+				}
+			}
+		}
+	}
+
+	# ── Monthly Random Events ─────────────────────────────────────────
+	on_monthly = {
+		random_events = {
+			200 = 0                        # most months: nothing
+			40  = mod_mad_scientist.15     # minor breakthrough
+			20  = mod_mad_scientist.16     # data anomaly — small setback
+			10  = mod_mad_scientist.17     # artifact resonance surge
+		}
+	}
+}

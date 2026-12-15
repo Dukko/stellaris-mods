@@ -1,0 +1,29 @@
+###############################################
+# Nomads Expanded - Data Nexus Script Values
+# File: common/script_values/mod_data_nexus_script_values.txt
+#
+# Scope: planet (called from a branch office building's produces.mult)
+#
+# total_workforce_with_job_tag returns values in units of 100 per
+# pop-equivalent (same convention as the vanilla num_jobs_with_tag helper).
+# Dividing by 200 therefore yields:  (workforce / 100) * 0.5
+#   = number_of_employed_researchers * 0.5
+###############################################
+
+mod_data_nexus_researcher_count = {
+	# Sum the total filled workforce for every job tagged "research"
+	# (covers physicist, biologist, engineer, and any modded research jobs).
+	complex_trigger_modifier = {
+		trigger       = total_workforce_with_job_tag
+		trigger_scope = planet
+		parameters = {
+			tags = { research }
+		}
+		mode = add
+	}
+
+	# divide by 100  → raw pop count
+	# divide by 2    → × 0.5 per researcher
+	# combined:
+	divide = 200
+}

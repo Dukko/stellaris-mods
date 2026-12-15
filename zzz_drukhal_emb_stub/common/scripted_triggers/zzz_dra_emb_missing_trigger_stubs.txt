@@ -1,0 +1,35 @@
+# DRA-STUB: stubs for scripted triggers referenced by Expanded Mods Base
+# that are defined in no enabled mod. always=no keeps dependents inert.
+
+is_exp_clone = {
+	always = no  # DRA-STUB: referenced by EMB, defined nowhere
+}
+
+is_exp_memorex_comatos = {
+	always = no  # DRA-STUB: referenced by EMB, defined nowhere
+}
+
+is_exp_tree_caretaker = {
+	always = no  # DRA-STUB: referenced by EMB, defined nowhere
+}
+
+is_exp_cooperative = {
+	always = no  # DRA-STUB: referenced by EMB, defined nowhere
+}
+
+is_exp_private_auth = {
+	always = no  # DRA-STUB: referenced by EMB, defined nowhere
+}
+
+has_any_dianite_zone = {
+	always = no  # DRA-STUB: referenced by EMB, defined nowhere
+}
+
+has_any_engos_zone = {
+	always = no  # DRA-STUB: referenced by EMB, defined nowhere
+}
+
+has_any_replicator_zone = {
+	always = no  # DRA-STUB: referenced by EMB, defined nowhere
+}
+

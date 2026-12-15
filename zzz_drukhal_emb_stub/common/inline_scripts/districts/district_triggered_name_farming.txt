@@ -1,0 +1,69 @@
+# triggered district names will pick the first one that they hit.
+
+# Tankbound
+triggered_name = {
+	trigger = {
+		exists = owner
+		owner = { is_tankbound_empire = yes }
+	}
+	text = automated_farming
+}
+
+# zone_agrarian_urban
+triggered_name = {
+	trigger = {
+        num_zones = {
+			type = zone_agrarian_urban
+			value > 0
+		}
+	}
+	text = zone_agrarian_urban
+}
+
+# zone_agrarian_urban
+triggered_name = {
+	trigger = {
+		num_zones = {
+			type = zone_agrarian_anglers
+			value > 0
+		}
+	}
+	text = zone_agrarian_anglers
+}
+
+# zone_food_biology
+triggered_name = {
+	trigger = {
+		has_global_flag = expanded_pops_active
+		# DRA-REBUILD: restored the zone check (zone_food_biology exists, so
+		# the name should only apply when the zone is actually present).
+		num_zones = {
+			type = zone_food_biology
+			value > 0
+		}
+	}
+	text = zone_food_biology
+}
+
+# zone_dianite
+triggered_name = {
+	trigger = {
+		has_global_flag = expanded_megastructures_installed
+		has_any_dianite_zone = yes
+	}
+	text = zone_dianite
+}
+
+# zone_exotic_gases
+inline_script = {
+	script = districts/district_triggered_name_farming_exotic_gases
+}
+
+# zone_anglers
+inline_script = {
+	script = districts/district_triggered_name_farming_anglers
+}
+
+inline_script = {
+	script = districts/district_triggered_name_farming_default
+}

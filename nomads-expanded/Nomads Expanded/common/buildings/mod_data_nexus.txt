@@ -1,0 +1,105 @@
+###############################################
+# Nomads Expanded - Data Nexus (Branch Office)
+# File: common/buildings/mod_data_nexus.txt
+#
+# Branch office buildings scope notes:
+#   planet_modifier / triggered_planet_modifier → affects the HOST planet
+#   resources.produces                          → goes to the BRANCH OFFICE OWNER
+#   triggered_country_modifier (branch scope)   → affects the BRANCH OFFICE OWNER country
+###############################################
+
+building_corp_data_nexus = {
+	base_buildtime = @b2_time
+	planet_limit   = 1
+
+	owner_type = corporate   # branch office building
+	category   = research
+
+	# -- Potential: branch office owner must have the civic;
+	#    skip machine/hive worlds (no researchers)
+	potential = {
+		has_branch_office = yes
+		branch_office_owner = {
+			has_valid_civic = civic_proprietary_research_fleet
+		}
+		NOR = {
+			is_planet_class = pc_hive
+			is_planet_class = pc_machine
+		}
+	}
+
+	# -- Host planet: +10 Trade Value
+	planet_modifier = {
+		planet_trade_value_add = 10
+	}
+
+	# -- Host planet: +5% Research Speed for all tech categories
+	planet_modifier = {
+		all_technology_research_speed = 0.05
+	}
+
+	resources = {
+		category = planet_branch_office_buildings
+
+		cost = {
+			energy    = 500
+			influence = 10
+		}
+
+		# -- Branch office owner receives 0.5 of each research type per
+		#    employed Researcher-tagged job on the host planet.
+		#
+		#    mult = value:mod_data_nexus_researcher_count resolves to:
+		#      total_workforce_with_job_tag{ research } / 200
+		#      = num_researchers × 0.5
+		#
+		#    Three separate produces blocks are required because each uses
+		#    the same mult expression (Stellaris evaluates mult per-block).
+		produces = {
+			trigger = {
+				branch_office_owner = {
+					has_valid_civic = civic_proprietary_research_fleet
+				}
+			}
+			physics_research = 1
+			mult = value:mod_data_nexus_researcher_count
+		}
+
+		produces = {
+			trigger = {
+				branch_office_owner = {
+					has_valid_civic = civic_proprietary_research_fleet
+				}
+			}
+			society_research = 1
+			mult = value:mod_data_nexus_researcher_count
+		}
+
+		produces = {
+			trigger = {
+				branch_office_owner = {
+					has_valid_civic = civic_proprietary_research_fleet
+				}
+			}
+			engineering_research = 1
+			mult = value:mod_data_nexus_researcher_count
+		}
+
+		upkeep = {
+			energy = 2
+		}
+	}
+
+	# Tooltip explaining the per-researcher scaling to the player
+	custom_tooltip = corp_data_nexus_researcher_bonus_tt
+
+	ai_weight = {
+		weight = 100
+		modifier = {
+			factor = 2
+			branch_office_owner = {
+				has_valid_civic = civic_proprietary_research_fleet
+			}
+		}
+	}
+}

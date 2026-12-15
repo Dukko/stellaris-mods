@@ -1,0 +1,209 @@
+# DRA-STUB: stub traits referenced by EMB but defined nowhere.
+
+trait_ageless = {
+	cost = 0  # DRA-STUB: trait does not exist
+	initial = yes
+	randomized = no
+	species_potential_add = { always = no }
+	species_possible_remove = { always = no }
+	species_possible_merge_add = { always = no }
+}
+
+trait_alluring_aroma = {
+	cost = 0  # DRA-STUB: trait does not exist
+	initial = yes
+	randomized = no
+	species_potential_add = { always = no }
+	species_possible_remove = { always = no }
+	species_possible_merge_add = { always = no }
+}
+
+trait_clever = {
+	cost = 0  # DRA-STUB: trait does not exist
+	initial = yes
+	randomized = no
+	species_potential_add = { always = no }
+	species_possible_remove = { always = no }
+	species_possible_merge_add = { always = no }
+}
+
+trait_cyborg_strong = {
+	cost = 0  # DRA-STUB: trait does not exist
+	initial = yes
+	randomized = no
+	species_potential_add = { always = no }
+	species_possible_remove = { always = no }
+	species_possible_merge_add = { always = no }
+}
+
+trait_cyborg_very_strong = {
+	cost = 0  # DRA-STUB: trait does not exist
+	initial = yes
+	randomized = no
+	species_potential_add = { always = no }
+	species_possible_remove = { always = no }
+	species_possible_merge_add = { always = no }
+}
+
+trait_fungal_colony = {
+	cost = 0  # DRA-STUB: trait does not exist
+	initial = yes
+	randomized = no
+	species_potential_add = { always = no }
+	species_possible_remove = { always = no }
+	species_possible_merge_add = { always = no }
+}
+
+trait_infested_basic = {
+	cost = 0  # DRA-STUB: trait does not exist
+	initial = yes
+	randomized = no
+	species_potential_add = { always = no }
+	species_possible_remove = { always = no }
+	species_possible_merge_add = { always = no }
+}
+
+trait_lithoid_titanic_strength = {
+	cost = 0  # DRA-STUB: trait does not exist
+	initial = yes
+	randomized = no
+	species_potential_add = { always = no }
+	species_possible_remove = { always = no }
+	species_possible_merge_add = { always = no }
+}
+
+trait_messanger_strong = {
+	cost = 0  # DRA-STUB: trait does not exist
+	initial = yes
+	randomized = no
+	species_potential_add = { always = no }
+	species_possible_remove = { always = no }
+	species_possible_merge_add = { always = no }
+}
+
+trait_mutational_immortality = {
+	cost = 0  # DRA-STUB: trait does not exist
+	initial = yes
+	randomized = no
+	species_potential_add = { always = no }
+	species_possible_remove = { always = no }
+	species_possible_merge_add = { always = no }
+}
+
+trait_neurochemical_modulation = {
+	cost = 0  # DRA-STUB: trait does not exist
+	initial = yes
+	randomized = no
+	species_potential_add = { always = no }
+	species_possible_remove = { always = no }
+	species_possible_merge_add = { always = no }
+}
+
+trait_obedient = {
+	cost = 0  # DRA-STUB: trait does not exist
+	initial = yes
+	randomized = no
+	species_potential_add = { always = no }
+	species_possible_remove = { always = no }
+	species_possible_merge_add = { always = no }
+}
+
+trait_organic_fourschildren = {
+	cost = 0  # DRA-STUB: trait does not exist
+	initial = yes
+	randomized = no
+	species_potential_add = { always = no }
+	species_possible_remove = { always = no }
+	species_possible_merge_add = { always = no }
+}
+
+trait_organic_fourschildren_2 = {
+	cost = 0  # DRA-STUB: trait does not exist
+	initial = yes
+	randomized = no
+	species_potential_add = { always = no }
+	species_possible_remove = { always = no }
+	species_possible_merge_add = { always = no }
+}
+
+trait_pc_desertislands_preference = {
+	cost = 0  # DRA-STUB: trait does not exist
+	initial = yes
+	randomized = no
+	species_potential_add = { always = no }
+	species_possible_remove = { always = no }
+	species_possible_merge_add = { always = no }
+}
+
+trait_pc_reef_preference = {
+	cost = 0  # DRA-STUB: trait does not exist
+	initial = yes
+	randomized = no
+	species_potential_add = { always = no }
+	species_possible_remove = { always = no }
+	species_possible_merge_add = { always = no }
+}
+
+trait_pc_subarctic_preference = {
+	cost = 0  # DRA-STUB: trait does not exist
+	initial = yes
+	randomized = no
+	species_potential_add = { always = no }
+	species_possible_remove = { always = no }
+	species_possible_merge_add = { always = no }
+}
+
+trait_poisonous = {
+	cost = 0  # DRA-STUB: trait does not exist
+	initial = yes
+	randomized = no
+	species_potential_add = { always = no }
+	species_possible_remove = { always = no }
+	species_possible_merge_add = { always = no }
+}
+
+trait_resilient_genome = {
+	cost = 0  # DRA-STUB: trait does not exist
+	initial = yes
+	randomized = no
+	species_potential_add = { always = no }
+	species_possible_remove = { always = no }
+	species_possible_merge_add = { always = no }
+}
+
+trait_skittish = {
+	cost = 0  # DRA-STUB: trait does not exist
+	initial = yes
+	randomized = no
+	species_potential_add = { always = no }
+	species_possible_remove = { always = no }
+	species_possible_merge_add = { always = no }
+}
+
+trait_syncretic_equal = {
+	cost = 0  # DRA-STUB: trait does not exist
+	initial = yes
+	randomized = no
+	species_potential_add = { always = no }
+	species_possible_remove = { always = no }
+	species_possible_merge_add = { always = no }
+}
+
+trait_titanic_strength = {
+	cost = 0  # DRA-STUB: trait does not exist
+	initial = yes
+	randomized = no
+	species_potential_add = { always = no }
+	species_possible_remove = { always = no }
+	species_possible_merge_add = { always = no }
+}
+
+trait_tree_caretaker = {
+	cost = 0  # DRA-STUB: trait does not exist
+	initial = yes
+	randomized = no
+	species_potential_add = { always = no }
+	species_possible_remove = { always = no }
+	species_possible_merge_add = { always = no }
+}
+

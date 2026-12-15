@@ -1,0 +1,15 @@
+###############################################
+# Nomads Expanded - On Actions Hook
+# File: common/on_actions/mod_on_actions.txt
+#
+# Hooks into on_yearly_pulse_country to check whether the mad-scientist
+# situation should be triggered for qualifying Nomad empires.
+###############################################
+
+# on_yearly_pulse_country fires with this = country, once per year.
+# Adding events here appends to the vanilla list — it does NOT replace it.
+on_yearly_pulse_country = {
+	events = {
+		mod_mad_scientist.1   # Yearly gate check: trigger situation at year 20
+	}
+}

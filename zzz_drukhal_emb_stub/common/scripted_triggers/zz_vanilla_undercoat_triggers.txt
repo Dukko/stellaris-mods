@@ -1,0 +1,659 @@
+# This = species or pop group, COLONY = the colony scope from here
+species_can_grow_on_colony = {
+	is_sapient = yes
+	species = {
+		is_robotic = no
+		NOT = {
+			has_species_flag = nivlac_no_procreation
+		}
+	}
+	NOR = {
+		AND = {
+			has_global_flag = expanded_events_active
+			is_exp_memorex_comatos = yes
+		}
+		AND = {
+			has_global_flag = expanded_megastructures_installed
+			is_exp_clone = yes
+			root = {
+				owner = {
+					OR = {
+						has_country_flag = clone_infertility_5
+						AND = {
+       always = yes  # DRA-STUB: emptied NOT
+							years_passed > 200
+						}
+					}
+				}
+			}
+		}
+	}
+	if = {
+		limit = {
+			is_exp_tree_caretaker = yes
+		}
+		root = {
+			OR = {
+				has_deposit = d_tree_of_life_colony
+				has_deposit = d_tree_of_life_home
+			}
+		}
+	}
+	citizenship_allows_species_growth = {
+		COLONY = $COLONY$
+	}
+	can_necrophage_species_grow = {
+		COLONY = $COLONY$
+	}
+}
+
+# This = species or pop group, COLONY = the colony scope from here
+can_use_bonus_pop_growth = {
+	species_can_grow_on_colony = {
+		COLONY = $COLONY$
+	}
+	if = {
+		limit = { is_exp_tree_caretaker = yes }
+		root.owner = {  }
+		root = {
+			OR = {
+				has_deposit = d_tree_of_life_home
+				has_deposit = d_tree_of_life_colony
+			}
+		}
+	}
+	if = {
+		limit = {
+			has_infertile_clone_soldier_trait = yes
+		}
+		$COLONY$ = {
+			check_variable = {
+				which = clone_pops_missing_per_vat
+				value > 0
+			}
+		}
+	}
+}
+
+can_colony_receive_auto_migration = {
+	NOR = {
+		planet_devastation >= 10
+		has_modifier = planet_culture_shock
+		is_doomsday_planet = yes
+		is_planet_class = pc_cosmogenesis_world
+	}
+}
+
+buildings_stop_pop = {
+	exists = owner
+	planet_devastation < 1
+	free_housing < -400
+	free_district_slots = 0
+}
+
+has_reduced_pop_origin = {
+	OR = {
+		has_origin = origin_broken_shackles
+		has_origin = origin_payback
+		has_origin = origin_fear_of_the_dark
+		has_origin = origin_wilderness
+		has_origin = origin_cosmic_dawn
+	}
+}
+
+can_be_leader = {
+	OR = {
+		has_citizenship_rights = yes
+		has_citizenship_type = { type = citizenship_shroud_touched country = root }
+	}
+	# Rule out Traits for servitude & lack of free will
+	can_think = yes
+	NOR = {
+		has_trait = trait_syncretic_proles
+		has_trait = trait_tree_caretaker
+		has_trait = trait_infested_basic
+		is_exp_tree_caretaker = yes
+		has_trait = trait_presapient_docile_livestock
+	}
+	OR = {
+		is_robot_pop_group = no
+		root = {
+			OR = {
+				has_technology = tech_synthetic_leaders
+				is_machine_empire = yes
+				is_mechanical_empire = yes
+				is_individual_machine = yes
+				has_country_flag = synthetic_fertility_no_bodies_left
+			}
+		}
+	}
+	OR = {
+		is_same_species = root
+		root = {
+			NAND = {
+				has_origin = origin_necrophage
+				has_trait = trait_necrophage
+			}
+		}
+	}
+}
+
+has_subspecies_civic_or_origin = {
+	owner = {
+		OR = {
+			has_valid_civic = civic_machine_assimilator
+			has_valid_civic = civic_machine_servitor
+			has_valid_civic = civic_hive_bodysnatcher
+			has_origin = origin_syncretic_evolution
+			has_origin = origin_necrophage
+			has_origin = origin_forever_cruise
+			is_guided_sapience_empire = yes
+			# Mod Added
+		}
+	}
+}
+
+is_special_colony_type = {
+	OR = {
+		has_modifier = penal_colony
+		has_modifier = resort_colony
+		has_modifier = slave_colony
+	}
+}
+
+has_any_research_society_zone = {
+	OR = {
+		has_zone = {
+			zone = zone_research_society
+		}
+		has_zone = {
+			zone = zone_research_society_arcology
+		}
+		has_zone = {
+			zone = zone_research_society_ring_world
+		}
+		has_zone = {
+			zone = zone_research_society_nexus
+		}
+		has_zone = {
+			zone = zone_research_society_hive
+		}
+		has_zone = {
+			zone = zone_ark_farm_society
+		}
+		AND = {
+			has_global_flag = expanded_pops_active
+			always = no  # DRA-STUB: emptied, was has_zone
+		}
+		AND = {
+			has_global_flag = ecology_pops_patch_flag
+			always = no  # DRA-STUB: emptied, was has_zone
+		}
+	}
+}
+
+has_any_agriculture_zone = {
+	OR = {
+		has_any_normal_agriculture_zone = yes
+		has_any_exotic_gases_zone = yes
+		has_zone = {
+			zone = zone_anglers
+		}
+		has_zone = {
+			zone = zone_agrarian_urban
+		}
+		has_zone = {
+			zone = zone_agrarian_anglers
+		}
+		has_zone = {
+			zone = zone_habitat_hydroponics
+		}
+		AND = {
+			has_global_flag = expanded_pops_active
+			always = no  # DRA-STUB: emptied, was has_zone
+		}
+		AND = {
+			has_global_flag = expanded_pops_active
+			always = no  # DRA-STUB: emptied, was has_zone
+		}
+		AND = {
+			has_global_flag = ecology_pops_patch_flag
+			always = no  # DRA-STUB: emptied, was has_zone
+		}
+		AND = {
+			has_global_flag = ecology_pops_patch_flag
+			always = no  # DRA-STUB: emptied, was has_zone
+		}
+		AND = {
+			has_global_flag = ecology_pops_patch_flag
+			always = no  # DRA-STUB: emptied, was has_zone
+		}
+		AND = {
+			has_global_flag = expanded_megastructures_installed
+			always = no  # DRA-STUB: emptied, was has_zone
+		}
+	}
+}
+
+has_any_normal_agriculture_zone = {
+	OR = {
+		has_zone = {
+			zone = zone_food
+		}
+		has_zone = {
+			zone = zone_food_wilderness
+		}
+		has_zone = {
+			zone = zone_food_ring_world
+		}
+		has_zone = {
+			zone = zone_food_hive
+		}
+		has_zone = {
+			zone = zone_ark_food
+		}
+		AND = {
+			has_global_flag = ecology_pops_patch_flag
+		}
+	}
+}
+
+has_any_generator_zone = {
+	OR = {
+		has_any_normal_generator_zone = yes
+		has_volatile_motes_zone = yes
+		has_zone = {
+			zone = zone_habitat_hydroponics
+		}
+		has_zone = {
+			zone = zone_ark_engine_bypass
+		}
+		has_zone = {
+			zone = zone_ark_shield_overloader
+		}
+		has_zone = {
+			zone = zone_ark_reactor_physics
+		}
+		AND = {
+			has_global_flag = expanded_megastructures_installed
+			has_any_replicator_zone = yes
+		}
+		AND = {
+			has_global_flag = expanded_megastructures_installed
+			has_any_engos_zone = yes
+		}
+		AND = {
+			has_global_flag = expanded_pops_active
+			always = no  # DRA-STUB: emptied, was has_zone
+		}
+		AND = {
+			has_global_flag = expanded_pops_active
+			always = no  # DRA-STUB: emptied, was has_zone
+		}
+		AND = {
+			has_global_flag = ecology_pops_patch_flag
+			always = no  # DRA-STUB: emptied, was has_zone
+		}
+		AND = {
+			has_global_flag = ecology_pops_patch_flag
+			always = no  # DRA-STUB: emptied, was has_zone
+		}
+	}
+}
+
+has_any_normal_generator_zone = {
+	OR = {
+		has_zone = {
+			zone = zone_energy
+		}
+		has_zone = {
+			zone = zone_energy_wilderness
+		}
+		has_zone = {
+			zone = zone_energy_ring_world
+		}
+		has_zone = {
+			zone = zone_energy_nexus
+		}
+		has_zone = {
+			zone = zone_energy_hive
+		}
+		AND = {
+			has_global_flag = ecology_pops_patch_flag
+		}
+	}
+}
+
+has_any_mining_zone = {
+	OR = {
+		has_any_normal_mining_zone = yes
+		has_any_rare_crystals_zone = yes
+		has_any_betharian_zone = yes
+		has_zone = {
+			zone = zone_subterranean_urban
+		}
+		has_zone = {
+			zone = zone_ark_harvest
+		}
+		AND = {
+			has_global_flag = expanded_pops_active
+			always = no  # DRA-STUB: emptied, was has_zone
+		}
+		AND = {
+			has_global_flag = expanded_pops_active
+			always = no  # DRA-STUB: emptied, was has_zone
+		}
+		AND = {
+			has_global_flag = ecology_pops_patch_flag
+			always = no  # DRA-STUB: emptied, was has_zone
+		}
+	}
+}
+
+has_any_normal_mining_zone = {
+	OR = {
+		has_zone = {
+			zone = zone_minerals
+		}
+		has_zone = {
+			zone = zone_minerals_wilderness
+		}
+		has_zone = {
+			zone = zone_minerals_nexus
+		}
+		has_zone = {
+			zone = zone_minerals_hive
+		}
+		AND = {
+			has_global_flag = ecology_pops_patch_flag
+		}
+		AND = {
+			has_global_flag = expanded_pops_active
+		}
+	}
+}
+
+has_any_factory_zone = {
+	hidden_trigger = { exists = owner }
+	owner = {
+		country_uses_consumer_goods = yes
+	}
+	OR = {
+		has_any_normal_factory_zone = yes
+		has_zone = {
+			zone = zone_factory_arcology
+		}
+		has_zone = {
+			zone = zone_factory_ring_world
+		}
+		has_zone = {
+			zone = zone_factory_nexus
+		}
+		has_zone = {
+			zone = zone_factory_hive
+		}
+		AND = {
+			has_global_flag = expanded_pops_active
+			always = no  # DRA-STUB: emptied, was has_zone
+		}
+	}
+}
+
+has_any_foundry_zone = {
+	OR = {
+		has_any_normal_foundry_zone = yes
+		has_zone = {
+			zone = zone_foundry_arcology
+		}
+		has_zone = {
+			zone = zone_foundry_ring_world
+		}
+		has_zone = {
+			zone = zone_foundry_nexus
+		}
+		has_zone = {
+			zone = zone_foundry_hive
+		}
+		has_zone = {
+			zone = zone_ark_shipwright
+		}
+		AND = {
+			has_global_flag = expanded_pops_active
+			always = no  # DRA-STUB: emptied, was has_zone
+		}
+	}
+}
+
+has_mixed_industrial_zone = {
+	OR = {
+		has_any_normal_mixed_zone = yes
+		has_zone = {
+			zone = zone_industrial_arcology
+		}
+		has_zone = {
+			zone = zone_industrial_ring_world
+		}
+		has_zone = {
+			zone = zone_industrial_nexus
+		}
+		has_zone = {
+			zone = zone_industrial_hive
+		}
+		has_zone = {
+			zone = zone_ark_forever_cruise_city_mixed
+		}
+		AND = {
+			has_global_flag = expanded_pops_active
+			always = no  # DRA-STUB: emptied, was has_zone
+		}
+	}
+}
+
+has_any_normal_mixed_zone = {
+	OR = {
+		num_zones = {
+			type = zone_industrial
+			value > 0
+		}
+		has_zone = {
+			zone = zone_ark_industrial
+		}
+		has_zone = {
+			zone = zone_ark_foundry
+		}
+		AND = {
+			has_global_flag = expanded_pops_active
+		}
+	}
+}
+
+has_any_normal_foundry_zone = {
+	OR = {
+		num_zones = {
+			type = zone_foundry
+			value > 0
+		}
+		has_zone = {
+			zone = zone_ark_military_eco
+		}
+		AND = {
+			has_global_flag = expanded_pops_active
+		}
+	}
+}
+
+has_any_normal_factory_zone = {
+	OR = {
+		num_zones = {
+			type = zone_factory
+			value > 0
+		}
+		AND = {
+			has_global_flag = expanded_pops_active
+		}
+	}
+}
+
+has_any_normal_industrial_zone = {
+	OR = {
+		has_any_normal_mixed_zone = yes
+		has_any_normal_foundry_zone = yes
+		has_any_normal_factory_zone = yes
+	}
+}
+
+has_any_unity_zone = {
+	OR = {
+		has_zone = {
+			zone = zone_unity
+		}
+		has_zone = {
+			zone = zone_unity_spiritualist
+		}
+		has_zone = {
+			zone = zone_unity_bio_trophy
+		}
+		has_zone = {
+			zone = zone_unity_arcology
+		}
+		has_zone = {
+			zone = zone_unity_spiritualist_arcology
+		}
+		has_zone = {
+			zone = zone_unity_bio_trophy_arcology
+		}
+		has_zone = {
+			zone = zone_unity_ring_world
+		}
+		has_zone = {
+			zone = zone_unity_spiritualist_ring_world
+		}
+		has_zone = {
+			zone = zone_unity_bio_trophy_ring_world
+		}
+		has_zone = {
+			zone = zone_unity_nexus
+		}
+		has_zone = {
+			zone = zone_unity_spiritualist_nexus
+		}
+		has_zone = {
+			zone = zone_unity_bio_trophy_nexus
+		}
+		has_zone = {
+			zone = zone_unity_hive
+		}
+		has_zone = {
+			zone = zone_research_unity
+		}
+		has_zone = {
+			zone = zone_research_unity_wilderness
+		}
+		has_zone = {
+			zone = zone_habitat_research_unity
+		}
+		has_zone = {
+			zone = zone_ark_sacred_path_pilgrims
+		}
+		AND = {
+			has_global_flag = expanded_events_active
+			always = no  # DRA-STUB: emptied, was has_zone
+		}
+	}
+}
+
+has_volatile_motes_deposit = {
+	if = {
+		limit = {
+			planet_is_habitat_equivalent = yes
+		}
+		solar_system = {
+			any_system_planet = {
+				has_deposit_for = shipclass_mining_station
+				has_resource = { type = volatile_motes amount > 0 }
+			}
+		}
+	}
+	else = {
+		OR = {
+			has_deposit = d_dust_caverns
+			has_deposit = d_dust_desert
+			has_deposit = d_industrial_sector
+			has_deposit = d_explosive_atmosphere
+			has_deposit = d_particle_storm_3_motes
+			# modded
+			has_deposit = d_nanosands
+		}
+	}
+}
+
+has_exotic_gases_deposit = {
+	if = {
+		limit = {
+			planet_is_habitat_equivalent = yes
+		}
+		solar_system = {
+			any_system_planet = {
+				has_deposit_for = shipclass_mining_station
+				has_resource = { type = exotic_gases amount > 0 }
+			}
+		}
+	}
+	else = {
+		OR = {
+			has_deposit = d_bubbling_swamp
+			has_deposit = d_fuming_bog
+			has_deposit = d_industrial_sector
+			has_deposit = d_exotic_mountain
+			has_deposit = d_bogplants
+			has_deposit = d_toxic_god_envenomed_seas_upgraded
+			# modded
+		}
+	}
+}
+
+has_rare_crystals_deposit = {
+	if = {
+		limit = {
+			planet_is_habitat_equivalent = yes
+		}
+		solar_system = {
+			any_system_planet = {
+				has_deposit_for = shipclass_mining_station
+				has_resource = { type = rare_crystals amount > 0 }
+			}
+		}
+	}
+	else = {
+		OR = {
+			has_deposit = d_crystalline_caverns
+			has_deposit = d_crystal_forest
+			has_deposit = d_crystal_reef
+			has_deposit = d_industrial_sector
+			has_deposit = d_crystaline_growths
+			has_deposit = d_crystal_kraken_body
+			has_deposit = d_crystal_kraken_body_bombed
+			has_deposit = d_crystalline_glacier
+			has_deposit = d_celestial_storm_1_mines
+			has_deposit = d_celestial_storm_3_crystal
+			# modded
+		}
+	}
+}
+
+can_have_habitable_deposits = {
+	OR = {
+		is_nuked_world = yes
+		is_desert_world = yes
+		is_tropical_world = yes
+		is_arid_world = yes
+		is_continental_world = yes
+		is_ocean_world = yes
+		is_tundra_world = yes
+		is_arctic_world = yes
+		is_alpine_world = yes
+		is_savannah_world = yes
+		is_gaia_world = yes
+		is_relic_world = yes
+	}
+}

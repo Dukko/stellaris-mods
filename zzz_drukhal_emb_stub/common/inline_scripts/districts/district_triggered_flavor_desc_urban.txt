@@ -1,0 +1,78 @@
+# triggered district names will pick the first one that they hit.
+
+triggered_flavor_desc = {
+	trigger = {
+		has_any_research_unity_zone = yes
+		OR = {
+			has_any_normal_mixed_zone = yes
+			AND = {
+				has_global_flag = expanded_pops_active
+			}
+		}
+		exists = owner
+		owner = {
+			num_owned_planets = 1
+		}
+	}
+	text = city_space_age_industry_1_desc
+}
+
+triggered_flavor_desc = {
+	trigger = {
+		num_zones = {
+			type = zone_payback_enlightenment
+			value > 0
+		}
+		num_zones = {
+			type = zone_industrial
+			value > 0
+		}
+		exists = owner
+		owner = {
+			num_owned_planets = 1
+		}
+	}
+	text = city_enlightment_complex_1_desc
+}
+
+triggered_flavor_desc = {
+	trigger = {
+		AND = {
+			has_global_flag = expanded_events_active
+		}
+		OR = {
+			num_districts = {
+				type = district_city
+				value > 0
+			}
+			has_any_normal_mixed_zone = yes
+			has_any_normal_factory_zone = yes
+		}
+		exists = owner
+		owner = {
+			num_owned_planets = 1
+		}
+	}
+	text = city_organic_sancturary_1_desc
+}
+
+# DRA-REBUILD: district_triggered_flavor_desc_urban_spiritualist disabled for
+# the same reason (missing zones zone_factory_trade, zone_foundry_fortress,
+# zone_crime_fortress, zone_trade_fortress, zone_education, zone_park).
+# Restore when the zone provider mod returns.
+#inline_script = {
+#	script = districts/district_triggered_flavor_desc_urban_spiritualist
+#}
+
+inline_script = {
+	script = districts/district_triggered_flavor_desc_urban_default
+}
+
+triggered_flavor_desc = {
+	trigger = {
+		exists = owner
+		is_capital = no
+		has_upgraded_capital = no
+	}
+	text = city_colony_1_desc
+}

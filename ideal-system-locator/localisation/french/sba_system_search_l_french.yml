@@ -1,0 +1,113 @@
+﻿l_french:
+# l_braz_por
+# l_french
+# l_german
+# l_japanese
+# l_korean
+# l_polish
+# l_russian
+# l_simp_chinese
+# l_spanish
+
+#  LOCATION:0 "Location"
+#  BACK:0 "Back"
+#  SYSTEM:0 "System"
+#  SYSTEMS:0 "Systems"
+#  GOTO:0 "Go To"
+#  ideal_furnace_system: "Ideal System Located"
+
+ decision_system_search: "Localisateur de système idéal"
+ decision_system_search_desc: "Utilitaire pour localiser les meilleurs systèmes pour construire certaines structures."
+ decision_locate_arc_furnace_systems: "Localisateur de système $orbital_arc_furnace_4$"
+ decision_locate_arc_furnace_systems_desc: "Trouve les 5 meilleurs systèmes que vous possédez et qui obtiendront le plus de dépôts d'un $orbital_arc_furnace_4$."
+
+ sba_change_goto_system: "§TSélectionnez un système pour changer la destination du bouton §S$GOTO$§! vers ce système.§!"
+ sba_change_goto_star: "§TSélectionnez une étoile pour changer la destination du bouton §S$GOTO$§! vers cette étoile.§!"
+ sba_base_game_deposits_warning: "§PNotez que cet utilitaire est uniquement capable d'évaluer les dépôts de ressources présents dans le jeu de base et suppose qu'ils ne sont pas modifiés.§!"
+
+# concept_owned_systems: "Owned Systems"
+ sba_search_range_owned: "Zone de recherche : Systèmes détenus/de $waystation$ uniquement"
+ sba_search_range_neighbor: "Zone de recherche : Inclure les systèmes voisins"
+ sba_search_range_all: "Zone de recherche : Tous les systèmes étudiés"
+
+ sba_system_search.10.name: "$decision_system_search$"
+ sba_system_search.10.desc: "Capacité du $orbital_arc_furnace_4$: $sba_arc_furnace_cap$\nCapacité du $dyson_swarm_3$: $sba_dyson_swarm_cap$\n\nPour quoi voulez-vous trouver un bon emplacement?"
+
+# Arc Furnace Site Locator
+ sba_system_search.21.name: "Sites $orbital_arc_furnace_4$ localisés"
+ sba_system_search.21.desc: "Capacité du $orbital_arc_furnace_4$: §Y[root.arc_furnace_counter]/[root.temp_arc_furnace_max]§!\n\nCe sont les systèmes que nous possédons avec la valeur potentielle la plus élevée pour un $orbital_arc_furnace_4$.\n\nGardez à l’esprit qu’un $orbital_arc_furnace_4$ n’améliore pas le rendement des stations minières construites sur les étoiles.\n\n$sba_change_goto_system$"
+ sba_system_search.21.a: "[event_target:sba_arc_furnace_system_0.GetName] (§Y[event_target:sba_arc_furnace_system_0.sba_arc_furnace_var]§! corps exploitables)"
+ sba_system_search.21.b: "[event_target:sba_arc_furnace_system_1.GetName] (§Y[event_target:sba_arc_furnace_system_1.sba_arc_furnace_var]§! corps exploitables)"
+ sba_system_search.21.c: "[event_target:sba_arc_furnace_system_2.GetName] (§Y[event_target:sba_arc_furnace_system_2.sba_arc_furnace_var]§! corps exploitables)"
+ sba_system_search.21.d: "[event_target:sba_arc_furnace_system_3.GetName] (§Y[event_target:sba_arc_furnace_system_3.sba_arc_furnace_var]§! corps exploitables)"
+ sba_system_search.21.e: "[event_target:sba_arc_furnace_system_4.GetName] (§Y[event_target:sba_arc_furnace_system_4.sba_arc_furnace_var]§! corps exploitables)"
+
+# Dyson Swarm Site Locator
+ sba_system_search.31.name: "Sites $dyson_swarm_3$ localisés"
+ sba_system_search.31.desc: "Capacité $dyson_swarm_3$: $sba_dyson_swarm_cap$\n\nCe sont les étoiles que nous possédons et qui ont le plus de valeur potentielle pour un $dyson_swarm_3$.\n\n$sba_base_game_deposits_warning$\n\n$sba_change_goto_star$"
+
+# Habitat
+#  major_orbital: "Major Orbital"
+#  major_orbital_plural: "Major Orbitals"
+#  minor_orbital: "Minor Orbital"
+#  minor_orbital_plural: "Minor Orbitals"
+#  ORBITALS:0 "Orbitals"
+#  DISTRICTS:0 "Districts"
+#  MOD_PLANET_MAX_DISTRICTS_ADD:0 "Max Districts"
+#  GetHabitatMaxDistricts = value:max_habitat_districts_value
+
+ sba_system_search.41.name: "Sites du $habitat_complex$ situés"
+ sba_system_search.41.desc: "Ce sont les meilleurs systèmes pour d'éventuels $habitat_complex_plural$.\n\n$sba_base_game_deposits_warning$\n\n$sba_change_goto_system$"
+# custom_tooltip = 
+# system_resources_tooltip, removing last \n\nline # TODO LOC
+ sba_system_orbital_tooltip: "Le système de §Y[solar_system.GetName]§! permet de disposer de : $TABBED_NEW_LINE$$DISTRICTS$: §Y[solar_system.GetHabitatMaxAnyDistricts]§! $TABBED_NEW_LINE$  $district_hab_energy_plural$: §Y[solar_system.sba_system_district_hab_energy_max_var]§! $TABBED_NEW_LINE$  $district_hab_mining_plural$: §Y[solar_system.sba_system_district_hab_mining_max_var]§!  $TABBED_NEW_LINE$  $district_hab_science_plural$: §Y[solar_system.sba_system_district_hab_science_max_var]§!"
+
+# Nanite Harvester site locator
+ sba_system_search.51.name: "Sites de $sm_nanite_harvester$ localisés"
+ sba_system_search.51.desc: "Ce sont les systèmes que nous possédons et qui obtiendront le plus de dépôts d'un $sm_nanite_harvester$.\n\nGardez à l'esprit que les systèmes qui sont les meilleurs dépendent de la taille de leurs planètes, puisque le potentiel maximum d'un gisement de nanite double à chaque £planetsize£ §Y+3§! aille de la planète jusqu'à £planetsize£ §Y21§!, et encore une fois à £planetsize£ §Y25§!. Les astéroïdes et la plupart des lunes n'atteindront jamais la £planetsize£ §Y12§! taille de la planète requise pour engendrer des $nanite_swarmer_plural$.\n\n$sba_change_goto_system$"
+ sba_system_search.51.a: "[event_target:sba_nanite_harvester_system_0.GetName] (§Y[event_target:sba_nanite_harvester_system_0.sba_nanite_harvester_var]§! corps récoltables)"
+ sba_system_search.51.b: "[event_target:sba_nanite_harvester_system_1.GetName] (§Y[event_target:sba_nanite_harvester_system_1.sba_nanite_harvester_var]§! corps récoltables)"
+ sba_system_search.51.c: "[event_target:sba_nanite_harvester_system_2.GetName] (§Y[event_target:sba_nanite_harvester_system_2.sba_nanite_harvester_var]§! corps récoltables)"
+ sba_system_search.51.d: "[event_target:sba_nanite_harvester_system_3.GetName] (§Y[event_target:sba_nanite_harvester_system_3.sba_nanite_harvester_var]§! corps récoltables)"
+ sba_system_search.51.e: "[event_target:sba_nanite_harvester_system_4.GetName] (§Y[event_target:sba_nanite_harvester_system_4.sba_nanite_harvester_var]§! corps récoltables)"
+
+# TODO LOC (also sba_system_search.51.desc)
+ sba_system_search.52.desc: "Ce sont les meilleurs systèmes que nous possédons pour les potentiels $sm_nanite_harvester_plural$.\n\n$sba_change_goto_system$"
+
+# Notification menu
+# MESSAGE_MEGASTRUCTURE_BUILT_TITLE
+# MESSAGE_MEGASTRUCTURE_UPGRADED_TITLE
+ sba_system_search.11.name: "Paramètres mineurs de notification des mégastructures"
+ sba_system_search.11.desc: "Vous pouvez §Genable§! ou §Rdisable§! notifications lorsque vous construisez ou mettez à niveau certaines mégastructures de milieu de partie ci-dessous.\n\nCes notifications ne sont pas disponibles dans le jeu de base, mais peuvent être utiles pour suivre votre évolution interne. Ils ne vous informeront pas des mégastructures des autres empires."
+ enable_relay_built_alert: "Notification construite $hyper_relay$ - §R$planet_automation_setting_disabled$§!"
+ disable_relay_built_alert: "Notification construite $hyper_relay$ - §G$planet_automation_setting_enabled$§!"
+ enable_kilostructure_built_alert: "Notification construite $orbital_arc_furnace_4$ ou $dyson_swarm_3$ - §R$planet_automation_setting_disabled$§!"
+ disable_kilostructure_built_alert: "Notification construite $orbital_arc_furnace_4$ ou $dyson_swarm_3$ - §G$planet_automation_setting_enabled$§!"
+ enable_kilostructure_upgrade_alert: "Notification de mise à niveau $orbital_arc_furnace_4$ ou $dyson_swarm_3$ - §R$planet_automation_setting_disabled$§!"
+ disable_kilostructure_upgrade_alert: "Notification de mise à niveau $orbital_arc_furnace_4$ ou $dyson_swarm_3$ - §G$planet_automation_setting_enabled$§!"
+
+# Ice Mining Station
+# $pc_ice_asteroid$ $pc_frozen$ no plural loc
+ sba_system_search.61.name: "$sm_ice_mining_station$ Sites localisés"
+ sba_system_search.61.desc: "Ce sont les systèmes que nous possédons et qui prendront en charge le plus de £decision£§Y$decision_expand_planetary_sea$§! décisions avec une $sm_ice_mining_station$.\n\nGardez à l’esprit que les dépôts de ressources sur les astéroïdes de glace seront perdus lorsqu’ils seront consommés de cette façon. De plus, une enclave mercenaire empêche la planète ou l'astéroïde sur lequel elle orbite d'être utilisée pour l'extraction de glace.\n\n$sba_change_goto_system$"
+#  sba_ice_mining_string: "[solar_system.GetName] (£decision£§Y[solar_system.SBAGetIceMiningValue]§!)"
+ sba_ice_mining_tooltip: "Le système §Y[solar_system.GetName]§! contient :$TABBED_NEW_LINE$$pc_frozen$: §Y[solar_system.SBAGetNumFrozenWorlds]§!$TABBED_NEW_LINE$$pc_ice_asteroid$: §Y[solar_system.SBAGetNumIceAsteroids]§!\n\n$ice_mining_details$"
+
+# Quantum Catapult
+ sba_system_search.71.name: "$quantum_catapult_3$ / $dyson_gun_0$ Sites localisés"
+ sba_system_search.71.desc: "Ce sont les systèmes les plus proches de notre capitale dans lesquels nous pouvons construire une $quantum_catapult_3$ ou un $dyson_gun_0$.\n\nGardez à l’esprit que nous perdrons l’accès à tous les dépôts de ressources dont dispose la star.\n\n$sba_change_goto_system$"
+
+# Branch Office
+ sba_system_search.81.name: "$BRANCH_OFFICE$ Sites localisés"
+ sba_system_search.81.desc: "Voici les colonies que nous connaissons qui offrent le meilleur rapport qualité-prix pour une nouvelle $BRANCH_OFFICE$.\n\n$sba_change_goto_system$"
+
+# Pyroclastic Resonator
+# $pc_molten$ no plural loc
+ sba_system_search.91.name: "$sm_pyroclastic_resonator$ Sites localisés"
+ sba_system_search.91.desc: "Voici les systèmes que nous possédons et qui produiront le plus de $r_energy$ grâce au bâtiment de base stellaire $sm_pyroclastic_resonator$.\n\n$sba_change_goto_system$"
+#  sba_pyroclastic_resonator_string: "[solar_system.GetName] (£energy£§Y[solar_system.SBAGetPyroclasticResonatorEnergyValue]§!)"
+ sba_pyroclastic_resonator_tooltip: "Le système §Y[solar_system.GetName]§! contient :$TABBED_NEW_LINE$mondes en fusion: §Y[solar_system.SBAGetNumMoltenWorlds]§!"
+
+# Waystation
+ sba_system_search.111.name: "$waystation$ Sites localisés"
+ sba_system_search.111.desc: "Voici les meilleurs systèmes que nous avons étudiés pour identifier d'éventuelles $waystation_plural$.\n\n$sba_base_game_deposits_warning$\n\n$sba_change_goto_system$"

@@ -1,0 +1,12 @@
+namespace = hl_master
+
+# Hyperlane Master: suppress automatic version-mismatch changelog popup
+country_event = {
+	id = hl_master.302
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		always = no
+	}
+}

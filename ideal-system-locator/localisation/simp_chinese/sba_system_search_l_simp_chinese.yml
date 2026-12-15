@@ -1,0 +1,112 @@
+﻿l_simp_chinese:
+# l_braz_por
+# l_french
+# l_german
+# l_japanese
+# l_korean
+# l_polish
+# l_russian
+# l_simp_chinese
+# l_spanish
+
+#  LOCATION:0 "Location"
+#  BACK:0 "Back"
+#  SYSTEM:0 "System"
+#  SYSTEMS:0 "Systems"
+#  GOTO:0 "Go To"
+#  ideal_furnace_system: "Ideal System Located"
+
+ decision_system_search: "理想系统定位器"
+ decision_system_search_desc: "用于查找构建某些结构的最佳系统的实用程序。"
+ decision_locate_arc_furnace_systems: "$orbital_arc_furnace_4$系统定位器"
+ decision_locate_arc_furnace_systems_desc: "找出你所拥有的能从 $orbital_arc_furnace_4$ 获得最多存款的前 5 个系统。"
+
+ sba_change_goto_system: "§T选择一个系统，将§S$GOTO$§!按钮的目的地更改为该系统。§!"
+ sba_change_goto_star: "§T选择一颗星星，将§S$GOTO$§!按钮的目的地更改为该星星。§!"
+ sba_base_game_deposits_warning: "§P请注意，该实用程序只能评估基础游戏中存在的资源存款，并假设它们未经修改。§!"
+
+# concept_owned_systems: "Owned Systems"
+ sba_search_range_owned: "搜索范围：仅限已拥有/$waystation$ 系统"
+ sba_search_range_neighbor: "搜索范围：包括邻近系统"
+ sba_search_range_all: "搜索范围：所有已调查系统"
+
+ sba_system_search.10.name: "$decision_system_search$"
+ sba_system_search.10.desc: "$orbital_arc_furnace_4$容量: $sba_arc_furnace_cap$\n$dyson_swarm_3$容量: $sba_dyson_swarm_cap$\n\n你想找个好地点做什么？"
+
+# Arc Furnace Site Locator
+ sba_system_search.21.name: "$orbital_arc_furnace_4$电弧炉’地点"
+ sba_system_search.21.desc: "$orbital_arc_furnace_4$容量: §Y[root.arc_furnace_counter]/[root.temp_arc_furnace_max]§!\n\n这些是我们拥有的对$orbital_arc_furnace_4$最具潜在价值的系统。\n\n请记住，$orbital_arc_furnace_4$不会提高在恒星上建造的采矿站的产量。\n\n$sba_change_goto_system$"
+ sba_system_search.21.a: "[event_target:sba_arc_furnace_system_0.GetName] (§Y[event_target:sba_arc_furnace_system_0.sba_arc_furnace_var]§! minable bodies)"
+ sba_system_search.21.b: "[event_target:sba_arc_furnace_system_1.GetName] (§Y[event_target:sba_arc_furnace_system_1.sba_arc_furnace_var]§! minable bodies)"
+ sba_system_search.21.c: "[event_target:sba_arc_furnace_system_2.GetName] (§Y[event_target:sba_arc_furnace_system_2.sba_arc_furnace_var]§! minable bodies)"
+ sba_system_search.21.d: "[event_target:sba_arc_furnace_system_3.GetName] (§Y[event_target:sba_arc_furnace_system_3.sba_arc_furnace_var]§! minable bodies)"
+ sba_system_search.21.e: "[event_target:sba_arc_furnace_system_4.GetName] (§Y[event_target:sba_arc_furnace_system_4.sba_arc_furnace_var]§! minable bodies)"
+
+# Dyson Swarm Site Locator
+ sba_system_search.31.name: "$dyson_swarm_3$戴森群’站点"
+ sba_system_search.31.desc: "$dyson_swarm_3$容量: $sba_dyson_swarm_cap$\n\n这些是我们拥有的对$dyson_swarm_3$最具潜在价值的恒星。\n\n$sba_base_game_deposits_warning$\n\n$sba_change_goto_star$"
+
+# Habitat
+#  major_orbital: "Major Orbital"
+#  major_orbital_plural: "Major Orbitals"
+#  minor_orbital: "Minor Orbital"
+#  minor_orbital_plural: "Minor Orbitals"
+#  ORBITALS:0 "Orbitals"
+#  DISTRICTS:0 "Districts"
+#  MOD_PLANET_MAX_DISTRICTS_ADD:0 "Max Districts"
+#  GetHabitatMaxDistricts = value:max_habitat_districts_value
+
+ sba_system_search.41.name: "$habitat_complex$遗址"
+ sba_system_search.41.desc: "这些是潜在$habitat_complex_plural$的最佳系统。\n\n$sba_base_game_deposits_warning$\n\n$sba_change_goto_system$"
+# custom_tooltip = 
+# system_resources_tooltip, removing last \n\nline # TODO LOC
+ sba_system_orbital_tooltip: "§Y[solar_system.GetName]§!恒星系可以支持： $TABBED_NEW_LINE$$DISTRICTS$: §Y[solar_system.GetHabitatMaxAnyDistricts]§! $TABBED_NEW_LINE$  $district_hab_energy_plural$: §Y[solar_system.sba_system_district_hab_energy_max_var]§! $TABBED_NEW_LINE$  $district_hab_mining_plural$: §Y[solar_system.sba_system_district_hab_mining_max_var]§!  $TABBED_NEW_LINE$  $district_hab_science_plural$: §Y[solar_system.sba_system_district_hab_science_max_var]§!"
+
+# Nanite Harvester site locator
+ sba_system_search.51.name: "$sm_nanite_harvester$站点位于"
+ sba_system_search.51.desc: "这些是我们拥有的系统，将从$sm_nanite_harvester$中获得最多的存款。\n\n请记住，哪个系统是最好的取决于其行星的大小，因为纳米矿床的最大潜力每£planetsize£ §Y+3§!行星大小就会翻一番，直到£planetsize£ §Y21§!，并且在£planetsize£ §Y25§!时再次增加。小行星和大多数卫星永远不会达到产生$nanite_swarmer_plural$所需的最小£planetsize£ §Y12§!颗行星大小。\n\n$sba_change_goto_system$"
+ sba_system_search.51.a: "[event_target:sba_nanite_harvester_system_0.GetName] (§Y[event_target:sba_nanite_harvester_system_0.sba_nanite_harvester_var]§!个可开采的行星天体)"
+ sba_system_search.51.b: "[event_target:sba_nanite_harvester_system_1.GetName] (§Y[event_target:sba_nanite_harvester_system_1.sba_nanite_harvester_var]§!个可开采的行星天体)"
+ sba_system_search.51.c: "[event_target:sba_nanite_harvester_system_2.GetName] (§Y[event_target:sba_nanite_harvester_system_2.sba_nanite_harvester_var]§!个可开采的行星天体)"
+ sba_system_search.51.d: "[event_target:sba_nanite_harvester_system_3.GetName] (§Y[event_target:sba_nanite_harvester_system_3.sba_nanite_harvester_var]§!个可开采的行星天体)"
+ sba_system_search.51.e: "[event_target:sba_nanite_harvester_system_4.GetName] (§Y[event_target:sba_nanite_harvester_system_4.sba_nanite_harvester_var]§!个可开采的行星天体)"
+
+ sba_system_search.52.desc: "这些是我们为潜在的$sm_nanite_harvester_plural$拥有的最好的系统。\n\n$sba_change_goto_system$"
+
+# Notification menu
+# MESSAGE_MEGASTRUCTURE_BUILT_TITLE
+# MESSAGE_MEGASTRUCTURE_UPGRADED_TITLE
+ sba_system_search.11.name: "次要巨型结构通知设置"
+ sba_system_search.11.desc: "当您建造或升级以下某些中期巨型结构时，您可以§Genable§! 或 §Rdisable§! 通知。\n\n这些通知在基础游戏中不可用，但可能有助于跟踪您的内部开发。它们不会通知您有关其他帝国的巨型结构。"
+ enable_relay_built_alert: "$hyper_relay$ 建造通知 - §R$planet_automation_setting_disabled$§!"
+ disable_relay_built_alert: "$hyper_relay$ 建造通知 - §G$planet_automation_setting_enabled$§!"
+ enable_kilostructure_built_alert: "$orbital_arc_furnace_4$ 或 $dyson_swarm_3$ 建造通知 - §R$planet_automation_setting_disabled$§!"
+ disable_kilostructure_built_alert: "$orbital_arc_furnace_4$ 或 $dyson_swarm_3$ 建造通知 - §G$planet_automation_setting_enabled$§!"
+ enable_kilostructure_upgrade_alert: "$orbital_arc_furnace_4$ 或 $dyson_swarm_3$ 已升级通知 - §R$planet_automation_setting_disabled$§!"
+ disable_kilostructure_upgrade_alert: "$orbital_arc_furnace_4$ 或 $dyson_swarm_3$ 已升级通知 - §G$planet_automation_setting_enabled$§!"
+
+# Ice Mining Station
+# $pc_ice_asteroid$ $pc_frozen$ no plural loc
+ sba_system_search.61.name: "$sm_ice_mining_station$站点已定位"
+ sba_system_search.61.desc: "这些是我们拥有的系统，它们将通过 $sm_ice_mining_station$ 支持大多数 £decision£§Y$decision_expand_planetary_sea$§! 决策。\n\n请记住，冰小行星上的资源沉积物以这种方式消耗时将会丢失。此外，雇佣兵飞地会阻止其绕行的行星或小行星用于冰矿开采。\n\n$sba_change_goto_system$"
+#  sba_ice_mining_string: "[solar_system.GetName] (£decision£§Y[solar_system.SBAGetIceMiningValue]§!)"
+ sba_ice_mining_tooltip: "§Y[solar_system.GetName]§!系统包含：$TABBED_NEW_LINE$$pc_frozen$: §Y[solar_system.SBAGetNumFrozenWorlds]§!$TABBED_NEW_LINE$$pc_ice_asteroid$: §Y[solar_system.SBAGetNumIceAsteroids]§!\n\n$ice_mining_details$"
+
+# Quantum Catapult
+ sba_system_search.71.name: "$quantum_catapult_3$/$dyson_gun_0$站点已定位"
+ sba_system_search.71.desc: "这些是距离我们首都最近的星系，我们可以在其中建造$quantum_catapult_3$或$dyson_gun_0$。\n\n请记住，我们将无法访问该恒星拥有的任何资源矿藏。\n\n$sba_change_goto_system$"
+
+# Branch Office
+ sba_system_search.81.name: "$BRANCH_OFFICE$站点已定位"
+ sba_system_search.81.desc: "这些是我们所知的最适合设立新$BRANCH_OFFICE$的殖民地。\n\n$sba_change_goto_system$"
+
+# Pyroclastic Resonator
+# $pc_molten$ no plural loc
+ sba_system_search.91.name: "$sm_pyroclastic_resonator$站点已定位"
+ sba_system_search.91.desc: "这些是我们拥有的系统，如果建造了$sm_pyroclastic_resonator$空间站建筑，它们将产生最多的$r_energy$.\n\n$sba_change_goto_system$"
+#  sba_pyroclastic_resonator_string: "[solar_system.GetName] (£energy£§Y[solar_system.SBAGetPyroclasticResonatorEnergyValue]§!)"
+ sba_pyroclastic_resonator_tooltip: "§Y[solar_system.GetName]§!系统包含：$TABBED_NEW_LINE$熔融星球：§Y[solar_system.SBAGetNumMoltenWorlds]§!"
+
+# Waystation
+ sba_system_search.111.name: "$waystation$站点已定位"
+ sba_system_search.111.desc: "这些是我们调查过的最佳潜在$waystation_plural$系统。\n\n$sba_base_game_deposits_warning$\n\n$sba_change_goto_system$"

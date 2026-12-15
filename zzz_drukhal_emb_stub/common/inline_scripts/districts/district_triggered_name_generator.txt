@@ -1,0 +1,67 @@
+# triggered district names will pick the first one that they hit.
+
+# Tankbound
+triggered_name = {
+	trigger = {
+		exists = owner
+		owner = { is_tankbound_empire = yes }
+	}
+	text = automated_generator
+}
+
+# DRA-REBUILD: zone_generator_urban is defined in no enabled mod, so its
+# block is removed (it previously matched every generator district on the
+# bare expanded_pops_active flag and logged a missing-localization error).
+# Restore the block below when the zone provider mod returns.
+# zone_generator_urban
+#triggered_name = {
+#	trigger = {
+#		has_global_flag = expanded_pops_active
+#		num_zones = {
+#			type = zone_generator_urban
+#			value > 0
+#		}
+#	}
+#	text = zone_generator_urban
+#}
+
+# zone_energy_physics
+triggered_name = {
+	trigger = {
+		has_global_flag = expanded_pops_active
+		num_zones = {
+			type = zone_energy_physics
+			value > 0
+		}
+	}
+	text = zone_energy_physics
+}
+
+
+# zone_replicator
+triggered_name = {
+	trigger = {
+		has_global_flag = expanded_megastructures_installed
+		has_any_replicator_zone = yes
+	}
+	text = zone_replicator
+}
+
+# zone_engos
+triggered_name = {
+	trigger = {
+		has_global_flag = expanded_megastructures_installed
+		has_any_engos_zone = yes
+	}
+	text = zone_engos
+}
+
+# zone_volatile_motes
+inline_script = {
+	script = districts/district_triggered_name_generator_volatile_motes
+}
+
+
+inline_script = {
+	script = districts/district_triggered_name_generator_default
+}

@@ -1,0 +1,3456 @@
+
+namespace = sba_system_search
+
+### Pictures
+	# picture = GFX_evt_black_hole
+	# picture = GFX_evt_communication_event # Row of satellite dishes
+	# picture = GFX_evt_crystal_asteroid_sky
+	# picture = GFX_evt_crystal_mining
+	# picture = GFX_evt_decryption
+	# picture = GFX_evt_dyson_swarm
+	# picture = GFX_evt_engineering_research # ship schematic
+	# picture = GFX_evt_intelligence_report # data drive on desk
+	# picture = GFX_evt_megastructure_construction
+	# picture = GFX_evt_mining_operations # planetary mining facility
+	# picture = GFX_evt_mining_station # station in asteroid field
+	# picture = GFX_evt_molten # molten planet surface
+	# picture = GFX_evt_physics_research # lab viewing black hole
+	# picture = GFX_evt_quantum_catapult
+	# picture = GFX_evt_quantum_catapult_build
+	# picture = GFX_evt_satellite_in_orbit
+	# picture = GFX_evt_shattered_planet
+	# picture = GFX_evt_society_research # people in vats
+	# picture = GFX_evt_star_chart
+	# picture = GFX_evt_star_pulsar
+###
+	# show_sound = event_administrative_work
+	# show_sound = event_laboratory_sound
+	# show_sound = event_mystic_reveal
+	# show_sound = event_sensor_ping
+	# show_sound = event_ship_bridge
+###
+
+country_event = { # System search menu
+	id = sba_system_search.10
+	title = "sba_system_search.10.name"
+	desc = "sba_system_search.10.desc"
+	picture = GFX_evt_star_chart
+	show_sound = event_administrative_work
+	location = FROM
+	
+	is_triggered_only = yes
+
+	immediate = {
+		# Variables for description
+		set_variable = {
+			which = temp_arc_furnace_max
+			value = value:arc_furnace_limit
+		}
+		set_variable = { # dyson_swarm_counter
+			which = temp_dyson_swarm_max
+			value = value:dyson_swarm_limit
+		}
+	}
+
+	# Settings
+	# Systems: Owned / Surveyed / Medium+ intel
+	# Range
+
+	option = { # Kilostructure notifications
+		name = sba_system_search.11.name
+		country_event = {
+			id = sba_system_search.11
+		}
+	}
+
+	# 
+
+	option = { # Waystation
+		name = waystation_megastructure
+		trigger = {
+			is_nomadic = yes
+		}
+		country_event = {
+			id = sba_system_search.111
+		}
+	}
+	option = { # Branch Office
+		name = BRANCH_OFFICE
+		trigger = {
+			is_megacorp = yes
+		}
+		country_event = {
+			id = sba_system_search.81
+		}
+	}
+	option = { # Arc Furnace
+		name = orbital_arc_furnace_4
+		allow = {
+			OR = {
+				has_machine_age_dlc = yes
+				has_overlord_dlc = yes
+				has_technology = "tech_orbital_arc_furnace"
+				has_tech_option = "tech_orbital_arc_furnace" # So you can plan while researching it
+				has_global_flag = gigastructures_enabled # Requested: For use with other Gigastructure structures with similar requirements
+			}
+		}
+		country_event = {
+			id = sba_system_search.21
+		}
+	}
+	option = { # Dyson Swarm
+		name = dyson_swarm_3
+		allow = {
+			OR = {
+				has_machine_age_dlc = yes
+				has_overlord_dlc = yes
+				has_technology = "tech_dyson_swarm"
+				has_tech_option = "tech_dyson_swarm" # So you can plan while researching it
+			}
+		}
+		country_event = {
+			id = sba_system_search.31
+		}
+	}
+	option = { # Habitat
+		name = habitat_central_complex
+		# allow = {
+		# 	is_nomadic = no
+		# 	# always = no # TODO: Update for 4.0 habitat rework
+		# 	# OR = { # Now base game
+		# 	# 	has_utopia = yes
+		# 	# 	has_technology = "tech_habitat_1"
+		# 	# 	has_tech_option = "tech_habitat_1" # So you can plan while researching it
+		# 	# }
+		# }
+		country_event = {
+			id = sba_system_search.41
+		}
+	}
+	option = { # Nanite Harvesters
+		name = sm_nanite_harvester
+		trigger = {
+			# Synthetic Age AP requirements
+			# OR = { # Now base game
+			# 	has_synthetic_dawn = yes
+			# 	has_machine_age_dlc = yes
+			# }
+			OR = {
+				has_authority = auth_machine_intelligence
+				is_individual_machine = yes
+			}
+			is_natural_design_empire = no
+			#
+			NOR = {
+				has_tradition = tr_modularity_adopt
+				has_tradition = tr_virtuality_adopt
+			}
+		}
+		# allow = {
+		# 	has_tradition = tr_nanotech_adopt
+		# }
+		country_event = {
+			id = sba_system_search.51
+		}
+	}
+	option = { # Nanite Harvesters (cheaty version)
+		name = sm_nanite_harvester
+		trigger = {
+			has_country_flag = sba_nanite_harvester_system_search_cheat_enabled
+			# Synthetic Age AP requirements
+			# OR = { # Now base game
+			# 	has_synthetic_dawn = yes
+			# 	has_machine_age_dlc = yes
+			# }
+			OR = {
+				has_authority = auth_machine_intelligence
+				is_individual_machine = yes
+			}
+			is_natural_design_empire = no
+			#
+			NOR = {
+				has_tradition = tr_modularity_adopt
+				has_tradition = tr_virtuality_adopt
+			}
+		}
+		# allow = {
+		# 	has_tradition = tr_nanotech_adopt
+		# }
+		country_event = {
+			id = sba_system_search.52
+		}
+	}
+	option = { # Ice Mining Station
+		name = sm_ice_mining_station
+		trigger = {
+			# has_aquatics = yes
+			OR = {
+				has_ascension_perk = ap_hydrocentric
+				has_trait = trait_aquatic
+				has_trait = trait_robot_aquatic
+			}
+		}
+		# allow = {
+		# 	OR = {
+		# 		has_ascension_perk = ap_hydrocentric
+		# 		AND = { # Prereqs for Hydrocentric AP
+		# 			OR = {
+		# 				has_trait = trait_aquatic
+		# 				has_trait = trait_robot_aquatic
+		# 			}
+		# 			has_technology = tech_terrestrial_sculpting
+		# 		}
+		# 	}
+		# }
+		country_event = {
+			id = sba_system_search.61
+		}
+	}
+	option = { # Quantum Catapult / Stellar Cannon
+		name = sba_quantum_catapult_stellar_cannon
+		allow = {
+			OR = {
+				has_overlord_dlc = yes
+				has_nomads_dlc = yes
+				has_technology = "tech_quantum_catapult"
+				has_tech_option = "tech_quantum_catapult" # So you can plan while researching it
+				astral_rifts_completed >= 2 # Unlock threshold for action_quantum_catapult_insight, which grants tech option - so you can check if you own somewhere to build one before taking the action
+			}
+		}
+		country_event = {
+			id = sba_system_search.71
+		}
+	}
+	option = { # Pyroclastic Resonator
+		name = sm_pyroclastic_resonator
+		trigger = {
+			is_nomadic = no
+		}
+		allow = {
+			OR = {
+				has_shroud_dlc = yes
+				has_technology = "tech_pyroclastic_resonation"
+				has_tech_option = "tech_pyroclastic_resonation"
+			}
+		}
+		country_event = {
+			id = sba_system_search.91
+		}
+	}
+	# option = { # Unexplored Wormhole
+	# 	name = NATURAL_WORMHOLE_GALACTIC
+	# 	country_event = {
+	# 		id = sba_system_search.101
+	# 	}
+	# }
+	# colonies missing orbital rings, sorted by num pops
+	# Habitats?
+		# Most major orbitals
+		# Most minor orbitals
+		# Most total orbitals
+		# Most reactor districts
+		# Most astro-mining bays
+		# Most research districts
+		# Most SR miner jobs
+	# regular megastructures
+		# Pulsar for quantum catapult
+		# black hole for matter decompressor
+	option = {
+		name = DONE
+		default_hide_option = yes
+	}
+}
+country_event = { # Kilostructure notifications
+	id = sba_system_search.11
+	title = "sba_system_search.11.name"
+	desc = "sba_system_search.11.desc"
+	picture = GFX_evt_star_chart
+	show_sound = event_administrative_work
+	location = FROM
+	
+	is_triggered_only = yes
+
+	immediate = {}
+
+	option = { # Enable Hyper Relay built notification
+		name = enable_relay_built_alert
+		trigger = {
+			NOT = { has_country_flag = sba_relay_built_alert_enabled }
+		}
+		set_country_flag = sba_relay_built_alert_enabled
+		country_event = {
+			id = sba_system_search.11
+		}
+		# custom_tooltip = harvester_tooltip
+	}
+	option = { # Disable Arc Furnace / Dyson Swarm built notification
+		name = disable_relay_built_alert
+		trigger = {
+			has_country_flag = sba_relay_built_alert_enabled
+		}
+		remove_country_flag = sba_relay_built_alert_enabled
+		country_event = {
+			id = sba_system_search.11
+		}
+	}
+
+	option = { # Enable Arc Furnace / Dyson Swarm built notification
+		name = enable_kilostructure_built_alert
+		trigger = {
+			NOT = { has_country_flag = sba_kilostructure_built_alert_enabled }
+		}
+		set_country_flag = sba_kilostructure_built_alert_enabled
+		country_event = {
+			id = sba_system_search.11
+		}
+		# custom_tooltip = harvester_tooltip
+	}
+	option = { # Disable Arc Furnace / Dyson Swarm built notification
+		name = disable_kilostructure_built_alert
+		trigger = {
+			has_country_flag = sba_kilostructure_built_alert_enabled
+		}
+		remove_country_flag = sba_kilostructure_built_alert_enabled
+		country_event = {
+			id = sba_system_search.11
+		}
+	}
+
+	option = { # Enable Arc Furnace / Dyson Swarm upgraded notification
+		name = enable_kilostructure_upgrade_alert
+		trigger = {
+			NOT = { has_country_flag = sba_kilostructure_upgrade_alert_enabled }
+		}
+		set_country_flag = sba_kilostructure_upgrade_alert_enabled
+		country_event = {
+			id = sba_system_search.11
+		}
+		# custom_tooltip = harvester_tooltip
+	}
+	option = { # Disable Arc Furnace / Dyson Swarm built notification
+		name = disable_kilostructure_upgrade_alert
+		trigger = {
+			has_country_flag = sba_kilostructure_upgrade_alert_enabled
+		}
+		remove_country_flag = sba_kilostructure_upgrade_alert_enabled
+		country_event = {
+			id = sba_system_search.11
+		}
+	}
+
+	option = { # BACK
+		name = BACK
+		hidden_effect = {
+			country_event = {
+				id = sba_system_search.10
+			}
+		}
+	}
+	option = { # DONE
+		name = DONE
+		default_hide_option = yes
+	}
+}
+
+## Arc Furnace ##
+
+country_event = { # Locate top 5 arc furnace systems
+	id = sba_system_search.20
+	hide_window = yes
+	title = "sba_system_search.21.name"
+	# desc = "sba_system_search.21.desc"
+	# picture = GFX_evt_arc_crucible
+	# show_sound = event_mystic_reveal
+	location = FROM
+	
+	is_triggered_only = yes
+
+	immediate = {
+		set_variable = {
+			which = sba_num_arc_furnace_systems
+			value = 0
+		}
+		set_variable = {
+			which = temp_arc_furnace_max
+			value = value:arc_furnace_limit
+		}
+		every_system_within_border = {
+			set_variable = {
+				which = sba_arc_furnace_var
+				value = 0
+			}
+			if = {
+				limit = {
+					has_no_non_gate_megastructure = yes
+					any_system_planet = {
+						is_planet_class = pc_molten
+						NOR = {
+							has_planet_flag = megastructure
+							has_planet_flag = has_megastructure
+						}
+					}
+				}
+				export_trigger_value_to_variable = {
+					trigger = count_system_planet
+					parameters = {
+						limit = {
+							NOT = { has_deposit_for = shipclass_research_station }
+							is_star = no
+							is_astral_scar = no
+							colonizable_planet = no
+						}
+					}
+					variable = sba_arc_furnace_var
+				}
+				prev = {
+					change_variable = {
+						which = sba_num_arc_furnace_systems
+						value = 1
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					which = sba_num_arc_furnace_systems
+					value > 0
+				}
+			}
+			ordered_system_within_border = {
+				position = 0
+				order_by = sba_arc_furnace_var
+				save_event_target_as = sba_arc_furnace_system_0
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					which = sba_num_arc_furnace_systems
+					value > 1
+				}
+			}
+			ordered_system_within_border = {
+				position = 1
+				order_by = sba_arc_furnace_var
+				save_event_target_as = sba_arc_furnace_system_1
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					which = sba_num_arc_furnace_systems
+					value > 2
+				}
+			}
+			ordered_system_within_border = {
+				position = 2
+				order_by = sba_arc_furnace_var
+				save_event_target_as = sba_arc_furnace_system_2
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					which = sba_num_arc_furnace_systems
+					value > 3
+				}
+			}
+			ordered_system_within_border = {
+				position = 3
+				order_by = sba_arc_furnace_var
+				save_event_target_as = sba_arc_furnace_system_3
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					which = sba_num_arc_furnace_systems
+					value > 4
+				}
+			}
+			ordered_system_within_border = {
+				position = 4
+				order_by = sba_arc_furnace_var
+				save_event_target_as = sba_arc_furnace_system_4
+			}
+		}
+
+		if = {
+			limit = {
+				exists = event_target:sba_arc_furnace_system_0
+			}
+			country_event = {
+				id = sba_system_search.21
+				scopes = { from = event_target:sba_arc_furnace_system_0 }
+			}
+		}
+		else = {
+			country_event = {
+				id = sba_system_search.21
+			}
+		}
+	}
+
+	# option = {
+	# 	name = sba_system_search.1.a
+	# 	# is_dialog_only = yes
+	# 	# response_text = sba_system_search.1.desc
+	# 	trigger = {
+	# 		exists = event_target:sba_arc_furnace_system_0
+	# 	}
+	# 	hidden_effect = {
+	# 		country_event = {
+	# 			id = sba_system_search.1
+	# 			scopes = { from = event_target:sba_arc_furnace_system_0 }
+	# 		}
+	# 	}
+	# 	# event_target:sba_arc_furnace_system_0 = {
+	# 		# random_system_planet = {
+	# 		# 	limit = {
+	# 		# 		is_planet_class = pc_molten
+	# 		# 		NOR = {
+	# 		# 			has_planet_flag = megastructure
+	# 		# 			has_planet_flag = has_megastructure
+	# 		# 		}
+	# 		# 	}
+	# 	# create_point_of_interest = {
+	# 	# 	id = potential_arc_furnace_system_poi.0
+	# 	# 	name = potential_arc_furnace_system_poi_0
+	# 	# 	desc = potential_arc_furnace_system_poi_0_desc
+	# 	# 	event_chain = potential_arc_furnace_systems
+	# 	# 	location = event_target:sba_arc_furnace_system_0
+	# 	# }
+	# 		# }
+	# 	# }
+	# }
+	# option = {
+	# 	name = sba_system_search.1.b
+	# 	trigger = {
+	# 		exists = event_target:sba_arc_furnace_system_1
+	# 	}
+	# 	hidden_effect = {
+	# 		country_event = {
+	# 			id = sba_system_search.1
+	# 			scopes = { from = event_target:sba_arc_furnace_system_1 }
+	# 		}
+	# 	}
+	# }
+	# option = {
+	# 	name = sba_system_search.1.c
+	# 	trigger = {
+	# 		exists = event_target:sba_arc_furnace_system_2
+	# 	}
+	# 	hidden_effect = {
+	# 		country_event = {
+	# 			id = sba_system_search.1
+	# 			scopes = { from = event_target:sba_arc_furnace_system_2 }
+	# 		}
+	# 	}
+	# }
+	# option = {
+	# 	name = sba_system_search.1.d
+	# 	trigger = {
+	# 		exists = event_target:sba_arc_furnace_system_3
+	# 	}
+	# 	hidden_effect = {
+	# 		country_event = {
+	# 			id = sba_system_search.1
+	# 			scopes = { from = event_target:sba_arc_furnace_system_3 }
+	# 		}
+	# 	}
+	# }
+	# option = {
+	# 	name = sba_system_search.1.e
+	# 	trigger = {
+	# 		exists = event_target:sba_arc_furnace_system_4
+	# 	}
+	# 	hidden_effect = {
+	# 		country_event = {
+	# 			id = sba_system_search.1
+	# 			scopes = { from = event_target:sba_arc_furnace_system_4 }
+	# 		}
+	# 	}
+	# }
+	# option = {
+	# 	name = OK
+	# 	default_hide_option = yes
+	# }
+
+	
+	# create_point_of_interest - Creates a point of interest for the scoped country at a specific location, associated with an event chain
+	# create_point_of_interest = { id = <key> name = <string> desc = <string> event_chain = <key> location = <target> }
+	# Supported Scopes: planet country ship pop
+
+	# remove_point_of_interest - Removes a specific point of interest from the scoped country's situation log
+	# remove_point_of_interest = <key>
+	# Supported Scopes: country
+}
+country_event = { # Arc Furnace system selector dialogue
+	id = sba_system_search.21
+	title = "sba_system_search.21.name"
+	desc = "sba_system_search.21.desc"
+	picture = GFX_evt_star_chart # GFX_evt_arc_crucible
+	show_sound = event_sensor_ping
+	location = FROM
+	
+	is_triggered_only = yes
+
+	immediate = {
+		# set_variable = {
+		# 	which = sba_num_arc_furnace_systems
+		# 	value = 0
+		# }
+		set_variable = {
+			which = temp_arc_furnace_max
+			value = value:arc_furnace_limit
+		}
+		every_system = { # every_system_within_border = {
+			remove_star_flag = sba_arc_furnace_search_flag@root
+			set_variable = {
+				which = sba_arc_furnace_var
+				value = 0
+			}
+			if = {
+				limit = {
+					sba_is_valid_arc_furnace_system = yes
+					any_system_planet = {
+						sba_is_valid_arc_furnace_planet = yes
+					}
+				}
+				export_trigger_value_to_variable = {
+					trigger = count_system_planet
+					parameters = {
+						limit = {
+							NOT = { has_deposit_for = shipclass_research_station }
+							is_star = no
+							is_astral_scar = no
+							colonizable_planet = no
+						}
+					}
+					variable = sba_arc_furnace_var
+				}
+				# prev = {
+				# 	change_variable = {
+				# 		which = sba_num_arc_furnace_systems
+				# 		value = 1
+				# 	}
+				# }
+			}
+		}
+		sba_arc_furnace_site_ordered_effect = { POSITION = 0 }
+		sba_arc_furnace_site_ordered_effect = { POSITION = 1 }
+		sba_arc_furnace_site_ordered_effect = { POSITION = 2 }
+		sba_arc_furnace_site_ordered_effect = { POSITION = 3 }
+		sba_arc_furnace_site_ordered_effect = { POSITION = 4 }
+		# # if = {
+		# # 	limit = {
+		# # 		check_variable = {
+		# # 			which = sba_num_arc_furnace_systems
+		# # 			value > 0
+		# # 		}
+		# # 	}
+		# 	ordered_system_within_border = {
+		# 		position = 0
+		# 		order_by = sba_arc_furnace_var
+		# 		save_event_target_as = sba_arc_furnace_system_0
+		# 		limit = {
+		# 			is_variable_set = sba_arc_furnace_var
+		# 			check_variable = {
+		# 				which = sba_arc_furnace_var
+		# 				value > 0
+		# 			}
+		# 		}
+		# 	}
+		# # }
+		# # if = {
+		# # 	limit = {
+		# # 		# check_variable = {
+		# # 		# 	which = sba_num_arc_furnace_systems
+		# # 		# 	value > 1
+		# # 		# }
+		# # 		# exists = event_target:sba_arc_furnace_system_0
+		# # 		count_system_within_border = {
+		# # 			count > 1
+		# # 			limit = {
+		# # 				is_variable_set = sba_arc_furnace_var
+		# # 				check_variable = {
+		# # 					which = sba_arc_furnace_var
+		# # 					value > 0
+		# # 				}
+		# # 			}
+		# # 		}
+		# # 	}
+		# 	ordered_system_within_border = {
+		# 		position = 0
+		# 		order_by = sba_arc_furnace_var
+		# 		save_event_target_as = sba_arc_furnace_system_1
+		# 		limit = {
+		# 			# is_variable_set = sba_arc_furnace_var
+		# 			check_variable = {
+		# 				which = sba_arc_furnace_var
+		# 				value > 0
+		# 			}
+		# 			NOT = {
+		# 				is_same_value = event_target:sba_arc_furnace_system_0
+		# 			}
+		# 		}
+		# 	}
+		# # }
+		# # if = {
+		# # 	limit = {
+		# # 		# check_variable = {
+		# # 		# 	which = sba_num_arc_furnace_systems
+		# # 		# 	value > 2
+		# # 		# }
+		# # 		# exists = event_target:sba_arc_furnace_system_1
+		# # 		count_system_within_border = {
+		# # 			count > 2
+		# # 			limit = {
+		# # 				is_variable_set = sba_arc_furnace_var
+		# # 				check_variable = {
+		# # 					which = sba_arc_furnace_var
+		# # 					value > 0
+		# # 				}
+		# # 			}
+		# # 		}
+		# # 	}
+		# 	ordered_system_within_border = {
+		# 		position = 0
+		# 		order_by = sba_arc_furnace_var
+		# 		save_event_target_as = sba_arc_furnace_system_2
+		# 		limit = {
+		# 			# is_variable_set = sba_arc_furnace_var
+		# 			check_variable = {
+		# 				which = sba_arc_furnace_var
+		# 				value > 0
+		# 			}
+		# 			NOR = {
+		# 				is_same_value = event_target:sba_arc_furnace_system_0
+		# 				is_same_value = event_target:sba_arc_furnace_system_1
+		# 			}
+		# 		}
+		# 	}
+		# # }
+		# # if = {
+		# # 	limit = {
+		# # 		# check_variable = {
+		# # 		# 	which = sba_num_arc_furnace_systems
+		# # 		# 	value > 3
+		# # 		# }
+		# # 		# exists = event_target:sba_arc_furnace_system_2
+		# # 		count_system_within_border = {
+		# # 			count > 1
+		# # 			limit = {
+		# # 				is_variable_set = sba_arc_furnace_var
+		# # 				check_variable = {
+		# # 					which = sba_arc_furnace_var
+		# # 					value > 3
+		# # 				}
+		# # 			}
+		# # 		}
+		# # 	}
+		# 	ordered_system_within_border = {
+		# 		position = 0
+		# 		order_by = sba_arc_furnace_var
+		# 		save_event_target_as = sba_arc_furnace_system_3
+		# 		limit = {
+		# 			# is_variable_set = sba_arc_furnace_var
+		# 			check_variable = {
+		# 				which = sba_arc_furnace_var
+		# 				value > 0
+		# 			}
+		# 			NOR = {
+		# 				is_same_value = event_target:sba_arc_furnace_system_0
+		# 				is_same_value = event_target:sba_arc_furnace_system_1
+		# 				is_same_value = event_target:sba_arc_furnace_system_2
+		# 			}
+		# 		}
+		# 	}
+		# # }
+		# # if = {
+		# # 	limit = {
+		# # 		# check_variable = {
+		# # 		# 	which = sba_num_arc_furnace_systems
+		# # 		# 	value > 4
+		# # 		# }
+		# # 		# exists = event_target:sba_arc_furnace_system_3
+		# # 		count_system_within_border = {
+		# # 			count > 1
+		# # 			limit = {
+		# # 				is_variable_set = sba_arc_furnace_var
+		# # 				check_variable = {
+		# # 					which = sba_arc_furnace_var
+		# # 					value > 4
+		# # 				}
+		# # 			}
+		# # 		}
+		# # 	}
+		# 	ordered_system_within_border = {
+		# 		position = 0
+		# 		order_by = sba_arc_furnace_var
+		# 		save_event_target_as = sba_arc_furnace_system_4
+		# 		limit = {
+		# 			# is_variable_set = sba_arc_furnace_var
+		# 			check_variable = {
+		# 				which = sba_arc_furnace_var
+		# 				value > 0
+		# 			}
+		# 			NOR = {
+		# 				is_same_value = event_target:sba_arc_furnace_system_0
+		# 				is_same_value = event_target:sba_arc_furnace_system_1
+		# 				is_same_value = event_target:sba_arc_furnace_system_2
+		# 				is_same_value = event_target:sba_arc_furnace_system_3
+		# 			}
+		# 		}
+		# 	}
+		# # }
+	}
+	option = { # Search owned -> search neighbors
+		name = sba_search_range_owned
+		trigger = {
+			NOR = {
+				has_country_flag = sba_search_neighbor_systems_flag
+				has_country_flag = sba_search_all_systems_flag
+			}
+		}
+		set_country_flag = sba_search_neighbor_systems_flag
+		country_event = {
+			id = sba_system_search.21
+		}
+	}
+	option = { # Search neighbors -> Search all
+		name = sba_search_range_neighbor
+		trigger = {
+			has_country_flag = sba_search_neighbor_systems_flag
+		}
+		remove_country_flag = sba_search_neighbor_systems_flag
+		set_country_flag = sba_search_all_systems_flag
+		country_event = {
+			id = sba_system_search.21
+		}
+	}
+	option = { # Search all -> Search owned
+		name = sba_search_range_all
+		trigger = {
+			has_country_flag = sba_search_all_systems_flag
+		}
+		remove_country_flag = sba_search_all_systems_flag
+		country_event = {
+			id = sba_system_search.21
+		}
+	}
+
+	option = {
+		name = sba_system_search.21.a
+		trigger = {
+			exists = event_target:sba_arc_furnace_system_0
+			event_target:sba_arc_furnace_system_0 = { # Event targets aren't cleared when the search is rerun, but the flag is
+				has_star_flag = sba_arc_furnace_search_flag@root
+			}
+		}
+		hidden_effect = {
+			country_event = {
+				id = sba_system_search.21
+				scopes = { from = event_target:sba_arc_furnace_system_0 }
+			}
+		}
+	}
+	option = {
+		name = sba_system_search.21.b
+		trigger = {
+			exists = event_target:sba_arc_furnace_system_1
+			event_target:sba_arc_furnace_system_1 = { # Event targets aren't cleared when the search is rerun, but the flag is
+				has_star_flag = sba_arc_furnace_search_flag@root
+			}
+		}
+		hidden_effect = {
+			country_event = {
+				id = sba_system_search.21
+				scopes = { from = event_target:sba_arc_furnace_system_1 }
+			}
+		}
+	}
+	option = {
+		name = sba_system_search.21.c
+		trigger = {
+			exists = event_target:sba_arc_furnace_system_2
+			event_target:sba_arc_furnace_system_2 = { # Event targets aren't cleared when the search is rerun, but the flag is
+				has_star_flag = sba_arc_furnace_search_flag@root
+			}
+		}
+		hidden_effect = {
+			country_event = {
+				id = sba_system_search.21
+				scopes = { from = event_target:sba_arc_furnace_system_2 }
+			}
+		}
+	}
+	option = {
+		name = sba_system_search.21.d
+		trigger = {
+			exists = event_target:sba_arc_furnace_system_3
+			event_target:sba_arc_furnace_system_3 = { # Event targets aren't cleared when the search is rerun, but the flag is
+				has_star_flag = sba_arc_furnace_search_flag@root
+			}
+		}
+		hidden_effect = {
+			country_event = {
+				id = sba_system_search.21
+				scopes = { from = event_target:sba_arc_furnace_system_3 }
+			}
+		}
+	}
+	option = {
+		name = sba_system_search.21.e
+		trigger = {
+			exists = event_target:sba_arc_furnace_system_4
+			event_target:sba_arc_furnace_system_4 = { # Event targets aren't cleared when the search is rerun, but the flag is
+				has_star_flag = sba_arc_furnace_search_flag@root
+			}
+		}
+		hidden_effect = {
+			country_event = {
+				id = sba_system_search.21
+				scopes = { from = event_target:sba_arc_furnace_system_4 }
+			}
+		}
+	}
+	option = {
+		name = BACK
+		hidden_effect = {
+			country_event = {
+				id = sba_system_search.10
+			}
+		}
+	}
+	option = {
+		name = DONE
+		default_hide_option = yes
+	}
+}
+
+## Dyson Swarm ##
+
+country_event = { # Dyson Swarm system selector dialogue
+	id = sba_system_search.31
+	title = "sba_system_search.31.name"
+	desc = "sba_system_search.31.desc"
+	picture = GFX_evt_star_chart
+	show_sound = event_sensor_ping
+	location = FROM
+	
+	is_triggered_only = yes
+
+	immediate = {
+		# from = { save_event_target_as = sba_goto_location }
+		# set_variable = {
+		# 	which = sba_num_dyson_swarm_energy_stars
+		# 	value = 0
+		# }
+		set_variable = { # dyson_swarm_counter
+			which = temp_dyson_swarm_max
+			value = value:dyson_swarm_limit
+		}
+		every_galaxy_planet = {
+			limit = {
+				has_planet_flag = sba_dyson_swarm_search_flag@root
+			}
+			remove_planet_flag = sba_dyson_swarm_search_flag@root
+		}
+		sba_dyson_swarm_site_search_effect = yes
+		# Energy
+		sba_dyson_swarm_site_ordered_effect = { POSITION = 0 RESOURCE = energy }
+		sba_dyson_swarm_site_ordered_effect = { POSITION = 1 RESOURCE = energy }
+		sba_dyson_swarm_site_ordered_effect = { POSITION = 2 RESOURCE = energy }
+		# Other mining
+		sba_dyson_swarm_site_ordered_effect = { POSITION = 0 RESOURCE = minerals }
+		# sba_dyson_swarm_site_ordered_effect = { POSITION = 0 RESOURCE = food }
+		sba_dyson_swarm_site_ordered_effect = { POSITION = 0 RESOURCE = trade }
+		# sba_dyson_swarm_site_ordered_effect = { POSITION = 0 RESOURCE = consumer_goods }
+		sba_dyson_swarm_site_ordered_effect = { POSITION = 0 RESOURCE = alloys }
+		sba_dyson_swarm_site_ordered_effect = { POSITION = 0 RESOURCE = volatile_motes }
+		sba_dyson_swarm_site_ordered_effect = { POSITION = 0 RESOURCE = exotic_gases }
+		sba_dyson_swarm_site_ordered_effect = { POSITION = 0 RESOURCE = rare_crystals }
+		# Research dyson swarms
+		sba_dyson_swarm_site_ordered_effect = { POSITION = 0 RESOURCE = society }
+		sba_dyson_swarm_site_ordered_effect = {
+			POSITION = 0
+			RESOURCE = engineering
+			EXCLUDE0 = sba_dyson_swarm_society_star_0
+		}
+		sba_dyson_swarm_site_ordered_effect = {
+			POSITION = 0
+			RESOURCE = physics
+			EXCLUDE0 = sba_dyson_swarm_society_star_0
+			EXCLUDE1 = sba_dyson_swarm_engineering_star_0
+		}
+		sba_dyson_swarm_site_ordered_effect = {
+			POSITION = 0
+			RESOURCE = research
+			EXCLUDE0 = sba_dyson_swarm_society_star_0
+			EXCLUDE1 = sba_dyson_swarm_engineering_star_0
+			EXCLUDE2 = sba_dyson_swarm_physics_star_0
+		}
+		sba_dyson_swarm_site_ordered_effect = { POSITION = 0 RESOURCE = unity }
+		sba_dyson_swarm_site_ordered_effect = { POSITION = 0 RESOURCE = zro }
+		sba_dyson_swarm_site_ordered_effect = { POSITION = 0 RESOURCE = dark_matter }
+		sba_dyson_swarm_site_ordered_effect = { POSITION = 0 RESOURCE = nanites }
+		sba_dyson_swarm_site_ordered_effect = { POSITION = 0 RESOURCE = minor_artifacts }
+		sba_dyson_swarm_site_ordered_effect = { POSITION = 0 RESOURCE = astral_threads }
+	}
+
+	option = { # Search owned -> search neighbors
+		name = sba_search_range_owned
+		trigger = {
+			NOR = {
+				has_country_flag = sba_search_neighbor_systems_flag
+				has_country_flag = sba_search_all_systems_flag
+			}
+		}
+		set_country_flag = sba_search_neighbor_systems_flag
+		country_event = {
+			id = sba_system_search.31
+		}
+	}
+	option = { # Search neighbors -> Search all
+		name = sba_search_range_neighbor
+		trigger = {
+			has_country_flag = sba_search_neighbor_systems_flag
+		}
+		remove_country_flag = sba_search_neighbor_systems_flag
+		set_country_flag = sba_search_all_systems_flag
+		country_event = {
+			id = sba_system_search.31
+		}
+	}
+	option = { # Search all -> Search owned
+		name = sba_search_range_all
+		trigger = {
+			has_country_flag = sba_search_all_systems_flag
+		}
+		remove_country_flag = sba_search_all_systems_flag
+		country_event = {
+			id = sba_system_search.31
+		}
+	}
+
+	# Energy
+	option = {
+		name = sba_system_search.31.energy0
+		trigger = {
+			exists = event_target:sba_dyson_swarm_energy_star_0
+			event_target:sba_dyson_swarm_energy_star_0 = {
+				has_planet_flag = sba_dyson_swarm_search_flag@root
+			}
+		}
+		# is_dialog_only = yes
+		# event_target:sba_dyson_swarm_energy_star_0 = { save_event_target_as = sba_goto_location }
+		hidden_effect = {
+			country_event = {
+				id = sba_system_search.31
+				scopes = { from = event_target:sba_dyson_swarm_energy_star_0 }
+			}
+		}
+	}
+	option = {
+		name = sba_system_search.31.energy1
+		trigger = {
+			exists = event_target:sba_dyson_swarm_energy_star_1
+			event_target:sba_dyson_swarm_energy_star_1 = {
+				has_planet_flag = sba_dyson_swarm_search_flag@root
+			}
+		}
+		# is_dialog_only = yes
+		# event_target:sba_dyson_swarm_energy_star_1 = { save_event_target_as = sba_goto_location }
+		hidden_effect = {
+			country_event = {
+				id = sba_system_search.31
+				scopes = { from = event_target:sba_dyson_swarm_energy_star_1 }
+			}
+		}
+	}
+	option = {
+		name = sba_system_search.31.energy2
+		trigger = {
+			exists = event_target:sba_dyson_swarm_energy_star_2
+			event_target:sba_dyson_swarm_energy_star_2 = {
+				has_planet_flag = sba_dyson_swarm_search_flag@root
+			}
+		}
+		# is_dialog_only = yes
+		# event_target:sba_dyson_swarm_energy_star_2 = { save_event_target_as = sba_goto_location }
+		hidden_effect = {
+			country_event = {
+				id = sba_system_search.31
+				scopes = { from = event_target:sba_dyson_swarm_energy_star_2 }
+			}
+		}
+	}
+	# Other mining
+	option = {
+		name = sba_system_search.31.minerals
+		trigger = {
+			exists = event_target:sba_dyson_swarm_minerals_star_0
+			event_target:sba_dyson_swarm_minerals_star_0 = {
+				has_planet_flag = sba_dyson_swarm_search_flag@root
+			}
+			# event_target:sba_dyson_swarm_minerals_star_0 = {
+			# 	has_resource = { type = minerals amount > 0 }
+			# }
+		}
+		hidden_effect = {
+			country_event = {
+				id = sba_system_search.31
+				scopes = { from = event_target:sba_dyson_swarm_minerals_star_0 }
+			}
+		}
+	}
+	option = {
+		name = sba_system_search.31.trade
+		trigger = {
+			exists = event_target:sba_dyson_swarm_trade_star_0
+			event_target:sba_dyson_swarm_trade_star_0 = {
+				has_planet_flag = sba_dyson_swarm_search_flag@root
+			}
+			# event_target:sba_dyson_swarm_trade_star_0 = {
+			# 	has_resource = { type = trade amount > 0 }
+			# }
+		}
+		hidden_effect = {
+			country_event = {
+				id = sba_system_search.31
+				scopes = { from = event_target:sba_dyson_swarm_trade_star_0 }
+			}
+		}
+	}
+	option = {
+		name = sba_system_search.31.alloys
+		trigger = {
+			exists = event_target:sba_dyson_swarm_alloys_star_0
+			event_target:sba_dyson_swarm_alloys_star_0 = {
+				has_planet_flag = sba_dyson_swarm_search_flag@root
+			}
+			# event_target:sba_dyson_swarm_alloys_star_0 = {
+			# 	has_resource = { type = alloys amount > 0 }
+			# }
+		}
+		hidden_effect = {
+			country_event = {
+				id = sba_system_search.31
+				scopes = { from = event_target:sba_dyson_swarm_alloys_star_0 }
+			}
+		}
+	}
+	option = {
+		name = sba_system_search.31.volatile_motes
+		trigger = {
+			exists = event_target:sba_dyson_swarm_volatile_motes_star_0
+			event_target:sba_dyson_swarm_volatile_motes_star_0 = {
+				has_planet_flag = sba_dyson_swarm_search_flag@root
+			}
+			# event_target:sba_dyson_swarm_volatile_motes_star_0 = {
+			# 	has_resource = { type = volatile_motes amount > 0 }
+			# }
+		}
+		hidden_effect = {
+			country_event = {
+				id = sba_system_search.31
+				scopes = { from = event_target:sba_dyson_swarm_volatile_motes_star_0 }
+			}
+		}
+	}
+	option = {
+		name = sba_system_search.31.exotic_gases
+		trigger = {
+			exists = event_target:sba_dyson_swarm_exotic_gases_star_0
+			event_target:sba_dyson_swarm_exotic_gases_star_0 = {
+				has_planet_flag = sba_dyson_swarm_search_flag@root
+			}
+			# event_target:sba_dyson_swarm_exotic_gases_star_0 = {
+			# 	has_resource = { type = exotic_gases amount > 0 }
+			# }
+		}
+		hidden_effect = {
+			country_event = {
+				id = sba_system_search.31
+				scopes = { from = event_target:sba_dyson_swarm_exotic_gases_star_0 }
+			}
+		}
+	}
+	option = {
+		name = sba_system_search.31.rare_crystals
+		trigger = {
+			exists = event_target:sba_dyson_swarm_rare_crystals_star_0
+			event_target:sba_dyson_swarm_rare_crystals_star_0 = {
+				has_planet_flag = sba_dyson_swarm_search_flag@root
+			}
+			# event_target:sba_dyson_swarm_rare_crystals_star_0 = {
+			# 	has_resource = { type = rare_crystals amount > 0 }
+			# }
+		}
+		hidden_effect = {
+			country_event = {
+				id = sba_system_search.31
+				scopes = { from = event_target:sba_dyson_swarm_rare_crystals_star_0 }
+			}
+		}
+	}
+	# Research
+	option = {
+		name = sba_system_search.31.physics
+		trigger = {
+			exists = event_target:sba_dyson_swarm_physics_star_0
+			event_target:sba_dyson_swarm_physics_star_0 = {
+				has_planet_flag = sba_dyson_swarm_search_flag@root
+			}
+			# event_target:sba_dyson_swarm_physics_star_0 = {
+			# 	has_resource = { type = physics_research amount > 0 }
+			# }
+		}
+		hidden_effect = {
+			country_event = {
+				id = sba_system_search.31
+				scopes = { from = event_target:sba_dyson_swarm_physics_star_0 }
+			}
+		}
+	}
+	option = {
+		name = sba_system_search.31.society
+		trigger = {
+			exists = event_target:sba_dyson_swarm_society_star_0
+			event_target:sba_dyson_swarm_society_star_0 = {
+				has_planet_flag = sba_dyson_swarm_search_flag@root
+			}
+			# event_target:sba_dyson_swarm_society_star_0 = {
+			# 	has_resource = { type = society_research amount > 0 }
+			# }
+		}
+		hidden_effect = {
+			country_event = {
+				id = sba_system_search.31
+				scopes = { from = event_target:sba_dyson_swarm_society_star_0 }
+			}
+		}
+	}
+	option = {
+		name = sba_system_search.31.engineering
+		trigger = {
+			exists = event_target:sba_dyson_swarm_engineering_star_0
+			event_target:sba_dyson_swarm_engineering_star_0 = {
+				has_planet_flag = sba_dyson_swarm_search_flag@root
+			}
+			# event_target:sba_dyson_swarm_engineering_star_0 = {
+			# 	has_resource = { type = engineering_research amount > 0 }
+			# }
+		}
+		hidden_effect = {
+			country_event = {
+				id = sba_system_search.31
+				scopes = { from = event_target:sba_dyson_swarm_engineering_star_0 }
+			}
+		}
+	}
+	option = {
+		name = sba_system_search.31.research
+		trigger = {
+			exists = event_target:sba_dyson_swarm_research_star_0
+			event_target:sba_dyson_swarm_research_star_0 = {
+				has_planet_flag = sba_dyson_swarm_search_flag@root
+			}
+			# event_target: = {
+			# 	has_resource = { type = _research amount > 0 }
+			# }
+		}
+		hidden_effect = {
+			country_event = {
+				id = sba_system_search.31
+				scopes = { from = event_target:sba_dyson_swarm_research_star_0 }
+			}
+		}
+	}
+	# Other research
+	option = {
+		name = sba_system_search.31.unity
+		trigger = {
+			exists = event_target:sba_dyson_swarm_unity_star_0
+			event_target:sba_dyson_swarm_unity_star_0 = {
+				has_planet_flag = sba_dyson_swarm_search_flag@root
+			}
+			# event_target:sba_dyson_swarm_unity_star_0 = {
+			# 	has_resource = { type = unity amount > 0 }
+			# }
+		}
+		hidden_effect = {
+			country_event = {
+				id = sba_system_search.31
+				scopes = { from = event_target:sba_dyson_swarm_unity_star_0 }
+			}
+		}
+	}
+	option = {
+		name = sba_system_search.31.zro
+		trigger = {
+			exists = event_target:sba_dyson_swarm_zro_star_0
+			event_target:sba_dyson_swarm_zro_star_0 = {
+				has_planet_flag = sba_dyson_swarm_search_flag@root
+			}
+			# event_target:sba_dyson_swarm_zro_star_0 = {
+			# 	has_resource = { type = sr_zro amount > 0 }
+			# }
+		}
+		hidden_effect = {
+			country_event = {
+				id = sba_system_search.31
+				scopes = { from = event_target:sba_dyson_swarm_zro_star_0 }
+			}
+		}
+	}
+	option = {
+		name = sba_system_search.31.dark_matter
+		trigger = {
+			exists = event_target:sba_dyson_swarm_dark_matter_star_0
+			event_target:sba_dyson_swarm_dark_matter_star_0 = {
+				has_planet_flag = sba_dyson_swarm_search_flag@root
+			}
+			# event_target:sba_dyson_swarm_dark_matter_star_0 = {
+			# 	has_resource = { type = sr_dark_matter amount > 0 }
+			# }
+		}
+		hidden_effect = {
+			country_event = {
+				id = sba_system_search.31
+				scopes = { from = event_target:sba_dyson_swarm_dark_matter_star_0 }
+			}
+		}
+	}
+	option = {
+		name = sba_system_search.31.nanites
+		trigger = {
+			exists = event_target:sba_dyson_swarm_nanites_star_0
+			event_target:sba_dyson_swarm_nanites_star_0 = {
+				has_planet_flag = sba_dyson_swarm_search_flag@root
+			}
+			# event_target:sba_dyson_swarm_nanites_star_0 = {
+			# 	has_resource = { type = nanites amount > 0 }
+			# }
+		}
+		hidden_effect = {
+			country_event = {
+				id = sba_system_search.31
+				scopes = { from = event_target:sba_dyson_swarm_nanites_star_0 }
+			}
+		}
+	}
+	option = {
+		name = sba_system_search.31.minor_artifacts
+		trigger = {
+			exists = event_target:sba_dyson_swarm_minor_artifacts_star_0
+			event_target:sba_dyson_swarm_minor_artifacts_star_0 = {
+				has_planet_flag = sba_dyson_swarm_search_flag@root
+			}
+			# event_target:sba_dyson_swarm_minor_artifacts_star_0 = {
+			# 	has_resource = { type = minor_artifacts amount > 0 }
+			# }
+		}
+		hidden_effect = {
+			country_event = {
+				id = sba_system_search.31
+				scopes = { from = event_target:sba_dyson_swarm_minor_artifacts_star_0 }
+			}
+		}
+	}
+	option = {
+		name = sba_system_search.31.astral_threads
+		trigger = {
+			exists = event_target:sba_dyson_swarm_astral_threads_star_0
+			event_target:sba_dyson_swarm_astral_threads_star_0 = {
+				has_planet_flag = sba_dyson_swarm_search_flag@root
+			}
+			# event_target:sba_dyson_swarm_astral_threads_star_0 = {
+			# 	has_resource = { type = astral_threads amount > 0 }
+			# }
+		}
+		hidden_effect = {
+			country_event = {
+				id = sba_system_search.31
+				scopes = { from = event_target:sba_dyson_swarm_astral_threads_star_0 }
+			}
+		}
+	}
+
+	# option = {
+	# 	name = sba_system_search.31.c
+	# 	trigger = {
+	# 		exists = event_target:sba_dyson_swarm_research_star_0
+	# 	}
+	# 	hidden_effect = {
+	# 		country_event = {
+	# 			id = sba_system_search.31
+	# 			scopes = { from = event_target:sba_dyson_swarm_research_star_0 }
+	# 		}
+	# 	}
+	# }
+	# option = {
+	# 	name = sba_system_search.31.d
+	# 	trigger = {
+	# 		exists = event_target:sba_dyson_swarm_research_star_1
+	# 	}
+	# 	hidden_effect = {
+	# 		country_event = {
+	# 			id = sba_system_search.31
+	# 			scopes = { from = event_target:sba_dyson_swarm_research_star_1 }
+	# 		}
+	# 	}
+	# }
+	# option = {
+	# 	name = sba_system_search.31.b
+	# 	trigger = {
+	# 		exists = event_target:sba_dyson_swarm_system_1
+	# 	}
+	# 	hidden_effect = {
+	# 		country_event = {
+	# 			id = sba_system_search.31
+	# 			scopes = { from = event_target:sba_dyson_swarm_system_1 }
+	# 		}
+	# 	}
+	# }
+	# option = {
+	# 	name = sba_system_search.31.c
+	# 	trigger = {
+	# 		exists = event_target:sba_dyson_swarm_system_2
+	# 	}
+	# 	hidden_effect = {
+	# 		country_event = {
+	# 			id = sba_system_search.31
+	# 			scopes = { from = event_target:sba_dyson_swarm_system_2 }
+	# 		}
+	# 	}
+	# }
+	# option = {
+	# 	name = sba_system_search.31.d
+	# 	trigger = {
+	# 		exists = event_target:sba_dyson_swarm_system_3
+	# 	}
+	# 	hidden_effect = {
+	# 		country_event = {
+	# 			id = sba_system_search.31
+	# 			scopes = { from = event_target:sba_dyson_swarm_system_3 }
+	# 		}
+	# 	}
+	# }
+	# option = {
+	# 	name = sba_system_search.31.e
+	# 	trigger = {
+	# 		exists = event_target:sba_dyson_swarm_system_4
+	# 	}
+	# 	hidden_effect = {
+	# 		country_event = {
+	# 			id = sba_system_search.31
+	# 			scopes = { from = event_target:sba_dyson_swarm_system_4 }
+	# 		}
+	# 	}
+	# }
+	option = {
+		name = BACK
+		hidden_effect = {
+			country_event = {
+				id = sba_system_search.10
+			}
+		}
+	}
+	option = {
+		name = DONE
+		default_hide_option = yes
+	}
+}
+
+# create_curator_guardian_poi = {
+	# root = {
+	# 	if = {
+	# 		limit = {
+	# 			NOT = {
+	# 				has_event_chain = curator_poi_chain
+	# 			}
+	# 		}
+	# 		begin_event_chain = {
+	# 			event_chain = curator_poi_chain
+	# 			target = this
+	# 		}
+	# 	}
+	# 	create_point_of_interest = {
+	# 		id = $POI$
+	# 		name = curator_poi_title
+	# 		desc = curator_poi_desc
+	# 		event_chain = curator_poi_chain
+	# 		location = prevprevprev
+	# 	}
+	# }
+# }
+
+# end_curator_chain = {
+	# if = {
+	# 	limit = {
+	# 		has_event_chain = curator_poi_chain
+	# 		NOR = {
+	# 			has_point_of_interest = { poi = curator_poi_dragon }
+	# 			has_point_of_interest = { poi = curator_poi_technosphere }
+	# 			has_point_of_interest = { poi = curator_poi_wraith }
+	# 			has_point_of_interest = { poi = curator_poi_horror }
+	# 			has_point_of_interest = { poi = curator_poi_fortress }
+	# 			has_point_of_interest = { poi = curator_poi_hiver }
+	# 			has_point_of_interest = { poi = curator_poi_stellarite }
+	# 			has_point_of_interest = { poi = curator_poi_dreadnought }
+	# 			has_point_of_interest = { poi = curator_poi_hatchling }
+	# 			has_point_of_interest = { poi = curator_poi_tiyanki }
+	# 			has_point_of_interest = { poi = curator_poi_scavenger_bot }
+	# 		}
+	# 	}
+	# 	end_event_chain = curator_poi_chain
+	# }
+# }
+
+## Habitat Central Complex ##
+
+country_event = { # Habitat system selector dialogue
+	id = sba_system_search.41
+	title = "sba_system_search.41.name"
+	desc = "sba_system_search.41.desc"
+	picture = GFX_evt_star_chart
+	show_sound = event_sensor_ping
+	location = FROM
+	
+	is_triggered_only = yes
+
+	immediate = {
+		every_system = { # _within_border = {
+			limit = { has_star_flag = sba_habitat_search_flag@root }
+			remove_star_flag = sba_habitat_search_flag@root
+		}
+		# every_system_within_border = { # Clear leftover variables from last time this was run, so they don't show up in the ordered list if no longer valid habitat systems
+		# 	clear_variable = sba_system_district_hab_any_max_var
+		# 	clear_variable = sba_system_district_hab_energy_max_var
+		# 	clear_variable = sba_system_district_hab_mining_max_var
+		# 	clear_variable = sba_system_district_hab_science_max_var
+		# }
+		sba_habitat_site_search_effect = yes
+
+		sba_habitat_site_ordered_effect = { POSITION = 0 TYPE = science }
+		sba_habitat_site_ordered_effect = { POSITION = 0 TYPE = energy }
+		sba_habitat_site_ordered_effect = { POSITION = 0 TYPE = mining }
+		sba_habitat_site_ordered_effect = { POSITION = 1 TYPE = science }
+		sba_habitat_site_ordered_effect = { POSITION = 1 TYPE = energy }
+		sba_habitat_site_ordered_effect = { POSITION = 1 TYPE = mining }
+		sba_habitat_site_ordered_effect = { POSITION = 0 TYPE = any }
+		sba_habitat_site_ordered_effect = { POSITION = 1 TYPE = any }
+	}
+
+	option = { # Search owned -> search neighbors
+		name = sba_search_range_owned
+		trigger = {
+			NOR = {
+				has_country_flag = sba_search_neighbor_systems_flag
+				has_country_flag = sba_search_all_systems_flag
+			}
+		}
+		set_country_flag = sba_search_neighbor_systems_flag
+		country_event = {
+			id = sba_system_search.41
+		}
+	}
+	option = { # Search neighbors -> Search all
+		name = sba_search_range_neighbor
+		trigger = {
+			has_country_flag = sba_search_neighbor_systems_flag
+		}
+		remove_country_flag = sba_search_neighbor_systems_flag
+		set_country_flag = sba_search_all_systems_flag
+		country_event = {
+			id = sba_system_search.41
+		}
+	}
+	option = { # Search all -> Search owned
+		name = sba_search_range_all
+		trigger = {
+			has_country_flag = sba_search_all_systems_flag
+		}
+		remove_country_flag = sba_search_all_systems_flag
+		country_event = {
+			id = sba_system_search.41
+		}
+	}
+
+	option = {
+		name = sba_system_search.41.any0
+		custom_tooltip = sba_system_search.41.any0.tooltip
+		trigger = {
+			exists = event_target:sba_any_habitat_system_0
+			event_target:sba_any_habitat_system_0 = {
+				# is_within_borders_of = root
+				has_star_flag = sba_habitat_search_flag@root
+			}
+		}
+		hidden_effect = {
+			country_event = {
+				id = sba_system_search.41
+				scopes = { from = event_target:sba_any_habitat_system_0 }
+			}
+		}
+	}
+	option = {
+		name = sba_system_search.41.any1
+		custom_tooltip = sba_system_search.41.any1.tooltip
+		trigger = {
+			exists = event_target:sba_any_habitat_system_1
+			event_target:sba_any_habitat_system_1 = {
+				# is_within_borders_of = root
+				has_star_flag = sba_habitat_search_flag@root
+			}
+		}
+		hidden_effect = {
+			country_event = {
+				id = sba_system_search.41
+				scopes = { from = event_target:sba_any_habitat_system_1 }
+			}
+		}
+	}
+
+	# option = {
+	# 	name = sba_system_search.41.minor0
+	# 	custom_tooltip = sba_system_search.41.minor0.tooltip
+	# 	trigger = {
+	# 		exists = event_target:sba_minor_habitat_system_0
+	# 		event_target:sba_minor_habitat_system_0 = {
+	# 			is_within_borders_of = root
+	# 		}
+	# 	}
+	# 	hidden_effect = {
+	# 		country_event = {
+	# 			id = sba_system_search.41
+	# 			scopes = { from = event_target:sba_minor_habitat_system_0 }
+	# 		}
+	# 	}
+	# }
+	# option = {
+	# 	name = sba_system_search.41.minor1
+	# 	custom_tooltip = sba_system_search.41.minor1.tooltip
+	# 	trigger = {
+	# 		exists = event_target:sba_minor_habitat_system_1
+	# 		event_target:sba_minor_habitat_system_1 = {
+	# 			is_within_borders_of = root
+	# 		}
+	# 	}
+	# 	hidden_effect = {
+	# 		country_event = {
+	# 			id = sba_system_search.41
+	# 			scopes = { from = event_target:sba_minor_habitat_system_1 }
+	# 		}
+	# 	}
+	# }
+
+	option = {
+		name = sba_system_search.41.research0
+		custom_tooltip = sba_system_search.41.research0.tooltip
+		trigger = {
+			exists = event_target:sba_science_habitat_system_0
+			event_target:sba_science_habitat_system_0 = {
+				# is_within_borders_of = root
+				has_star_flag = sba_habitat_search_flag@root
+			}
+		}
+		hidden_effect = {
+			country_event = {
+				id = sba_system_search.41
+				scopes = { from = event_target:sba_science_habitat_system_0 }
+			}
+		}
+	}
+	option = {
+		name = sba_system_search.41.research1
+		custom_tooltip = sba_system_search.41.research1.tooltip
+		trigger = {
+			exists = event_target:sba_science_habitat_system_1
+			event_target:sba_science_habitat_system_1 = {
+				# is_within_borders_of = root
+				has_star_flag = sba_habitat_search_flag@root
+			}
+		}
+		hidden_effect = {
+			country_event = {
+				id = sba_system_search.41
+				scopes = { from = event_target:sba_science_habitat_system_1 }
+			}
+		}
+	}
+
+	option = {
+		name = sba_system_search.41.energy0
+		custom_tooltip = sba_system_search.41.energy0.tooltip
+		trigger = {
+			exists = event_target:sba_energy_habitat_system_0
+			event_target:sba_energy_habitat_system_0 = {
+				# is_within_borders_of = root
+				has_star_flag = sba_habitat_search_flag@root
+			}
+		}
+		hidden_effect = {
+			country_event = {
+				id = sba_system_search.41
+				scopes = { from = event_target:sba_energy_habitat_system_0 }
+			}
+		}
+	}
+	option = {
+		name = sba_system_search.41.energy1
+		custom_tooltip = sba_system_search.41.energy1.tooltip
+		trigger = {
+			exists = event_target:sba_energy_habitat_system_1
+			event_target:sba_energy_habitat_system_1 = {
+				# is_within_borders_of = root
+				has_star_flag = sba_habitat_search_flag@root
+			}
+		}
+		hidden_effect = {
+			country_event = {
+				id = sba_system_search.41
+				scopes = { from = event_target:sba_energy_habitat_system_1 }
+			}
+		}
+	}
+
+	option = {
+		name = sba_system_search.41.mining0
+		custom_tooltip = sba_system_search.41.mining0.tooltip
+		trigger = {
+			exists = event_target:sba_mining_habitat_system_0
+			event_target:sba_mining_habitat_system_0 = {
+				# is_within_borders_of = root
+				has_star_flag = sba_habitat_search_flag@root
+			}
+		}
+		hidden_effect = {
+			country_event = {
+				id = sba_system_search.41
+				scopes = { from = event_target:sba_mining_habitat_system_0 }
+			}
+		}
+	}
+	option = {
+		name = sba_system_search.41.mining1
+		custom_tooltip = sba_system_search.41.mining1.tooltip
+		trigger = {
+			exists = event_target:sba_mining_habitat_system_1
+			event_target:sba_mining_habitat_system_1 = {
+				# is_within_borders_of = root
+				has_star_flag = sba_habitat_search_flag@root
+			}
+		}
+		hidden_effect = {
+			country_event = {
+				id = sba_system_search.41
+				scopes = { from = event_target:sba_mining_habitat_system_1 }
+			}
+		}
+	}
+	
+	option = { # BACK
+		name = BACK
+		hidden_effect = {
+			country_event = {
+				id = sba_system_search.10
+			}
+		}
+	}
+	option = { # DONE
+		name = DONE
+		default_hide_option = yes
+	}
+}
+
+## Nanite Harvester ##
+
+country_event = { # Locate top 5 nanite harvester systems
+	id = sba_system_search.50
+	hide_window = yes
+	location = FROM
+	
+	is_triggered_only = yes
+
+	immediate = {
+		set_variable = {
+			which = sba_num_nanite_harvester_systems
+			value = 0
+		}
+		every_system_within_border = {
+			set_variable = {
+				which = sba_nanite_harvester_var
+				value = 0
+			}
+			if = {
+				limit = {
+					starbase = {
+						NOR = {
+							has_starbase_building = nanite_harvester
+							is_starbase_building_building = nanite_harvester
+						}
+					}
+				}
+				export_trigger_value_to_variable = {
+					trigger = count_system_planet
+					parameters = {
+						limit = {
+							can_have_mineral_deposits = yes
+							NOR = {
+								has_deposit_for = shipclass_research_station
+								has_deposit = d_nanite_harvester_deposit
+							}
+						}
+					}
+					variable = sba_nanite_harvester_var
+				}
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					which = sba_num_nanite_harvester_systems
+					value > 0
+				}
+			}
+			ordered_system_within_border = {
+				position = 0
+				order_by = sba_nanite_harvester_var
+				save_event_target_as = sba_nanite_harvester_system_0
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					which = sba_num_nanite_harvester_systems
+					value > 1
+				}
+			}
+			ordered_system_within_border = {
+				position = 1
+				order_by = sba_nanite_harvester_var
+				save_event_target_as = sba_nanite_harvester_system_1
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					which = sba_num_nanite_harvester_systems
+					value > 2
+				}
+			}
+			ordered_system_within_border = {
+				position = 2
+				order_by = sba_nanite_harvester_var
+				save_event_target_as = sba_nanite_harvester_system_2
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					which = sba_num_nanite_harvester_systems
+					value > 3
+				}
+			}
+			ordered_system_within_border = {
+				position = 3
+				order_by = sba_nanite_harvester_var
+				save_event_target_as = sba_nanite_harvester_system_3
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					which = sba_num_nanite_harvester_systems
+					value > 4
+				}
+			}
+			ordered_system_within_border = {
+				position = 4
+				order_by = sba_nanite_harvester_var
+				save_event_target_as = sba_nanite_harvester_system_4
+			}
+		}
+
+		if = {
+			limit = {
+				exists = event_target:sba_nanite_harvester_system_0
+			}
+			country_event = {
+				id = sba_system_search.51
+				scopes = { from = event_target:sba_nanite_harvester_system_0 }
+			}
+		}
+		else = {
+			country_event = {
+				id = sba_system_search.51
+			}
+		}
+	}
+}
+country_event = { # Nanite Harvester system selector dialogue
+	id = sba_system_search.51
+	title = "sba_system_search.51.name"
+	desc = "sba_system_search.51.desc"
+	picture = GFX_evt_star_chart
+	show_sound = event_sensor_ping
+	location = FROM
+	
+	is_triggered_only = yes
+
+	immediate = {
+		sba_nanite_harvester_site_search_effect = yes
+	}
+
+	option = { # Search owned -> search neighbors
+		name = sba_search_range_owned
+		trigger = {
+			NOR = {
+				has_country_flag = sba_search_neighbor_systems_flag
+				has_country_flag = sba_search_all_systems_flag
+			}
+		}
+		set_country_flag = sba_search_neighbor_systems_flag
+		country_event = {
+			id = sba_system_search.51
+		}
+	}
+	option = { # Search neighbors -> Search all
+		name = sba_search_range_neighbor
+		trigger = {
+			has_country_flag = sba_search_neighbor_systems_flag
+		}
+		remove_country_flag = sba_search_neighbor_systems_flag
+		set_country_flag = sba_search_all_systems_flag
+		country_event = {
+			id = sba_system_search.51
+		}
+	}
+	option = { # Search all -> Search owned
+		name = sba_search_range_all
+		trigger = {
+			has_country_flag = sba_search_all_systems_flag
+		}
+		remove_country_flag = sba_search_all_systems_flag
+		country_event = {
+			id = sba_system_search.51
+		}
+	}
+
+	option = {
+		name = sba_system_search.51.a
+		trigger = {
+			exists = event_target:sba_nanite_harvester_system_0
+			event_target:sba_nanite_harvester_system_0 = {
+				has_star_flag = sba_nanite_harvester_search_flag@root
+			}
+		}
+		hidden_effect = {
+			country_event = {
+				id = sba_system_search.51
+				scopes = { from = event_target:sba_nanite_harvester_system_0 }
+			}
+		}
+	}
+	option = {
+		name = sba_system_search.51.b
+		trigger = {
+			exists = event_target:sba_nanite_harvester_system_1
+			event_target:sba_nanite_harvester_system_1 = {
+				has_star_flag = sba_nanite_harvester_search_flag@root
+			}
+		}
+		hidden_effect = {
+			country_event = {
+				id = sba_system_search.51
+				scopes = { from = event_target:sba_nanite_harvester_system_1 }
+			}
+		}
+	}
+	option = {
+		name = sba_system_search.51.c
+		trigger = {
+			exists = event_target:sba_nanite_harvester_system_2
+			event_target:sba_nanite_harvester_system_2 = {
+				has_star_flag = sba_nanite_harvester_search_flag@root
+			}
+		}
+		hidden_effect = {
+			country_event = {
+				id = sba_system_search.51
+				scopes = { from = event_target:sba_nanite_harvester_system_2 }
+			}
+		}
+	}
+	option = {
+		name = sba_system_search.51.d
+		trigger = {
+			exists = event_target:sba_nanite_harvester_system_3
+			event_target:sba_nanite_harvester_system_3 = {
+				has_star_flag = sba_nanite_harvester_search_flag@root
+			}
+		}
+		hidden_effect = {
+			country_event = {
+				id = sba_system_search.51
+				scopes = { from = event_target:sba_nanite_harvester_system_3 }
+			}
+		}
+	}
+	option = {
+		name = sba_system_search.51.e
+		trigger = {
+			exists = event_target:sba_nanite_harvester_system_4
+			event_target:sba_nanite_harvester_system_4 = {
+				has_star_flag = sba_nanite_harvester_search_flag@root
+			}
+		}
+		hidden_effect = {
+			country_event = {
+				id = sba_system_search.51
+				scopes = { from = event_target:sba_nanite_harvester_system_4 }
+			}
+		}
+	}
+	option = {
+		name = BACK
+		hidden_effect = {
+			country_event = {
+				id = sba_system_search.10
+			}
+		}
+	}
+	option = {
+		name = DONE
+		default_hide_option = yes
+	}
+}
+country_event = { # Nanite Harvester system selector dialogue
+	id = sba_system_search.52
+	title = "sba_system_search.51.name"
+	desc = "sba_system_search.52.desc"
+	picture = GFX_evt_star_chart
+	show_sound = event_sensor_ping
+	location = FROM
+	
+	is_triggered_only = yes
+
+	immediate = {
+		sba_nanite_harvester_site_search_effect_2 = yes
+		sba_nanite_harvester_site_ordered_effect = { POSITION = 0 MAX = nanites }
+		sba_nanite_harvester_site_ordered_effect = { POSITION = 0 MAX = swarmers }
+		sba_nanite_harvester_site_ordered_effect = { POSITION = 1 MAX = nanites }
+		sba_nanite_harvester_site_ordered_effect = { POSITION = 1 MAX = swarmers }
+		sba_nanite_harvester_site_ordered_effect = { POSITION = 2 MAX = nanites }
+		sba_nanite_harvester_site_ordered_effect = { POSITION = 2 MAX = swarmers }
+	}
+
+	option = {
+		name = sba_system_search.52.nanites0
+		trigger = {
+			exists = event_target:sba_nanites_harvester_system_0
+		}
+		hidden_effect = {
+			country_event = {
+				id = sba_system_search.52
+				scopes = { from = event_target:sba_nanites_harvester_system_0 }
+			}
+		}
+	}
+	option = {
+		name = sba_system_search.52.nanites1
+		trigger = {
+			exists = event_target:sba_nanites_harvester_system_1
+		}
+		hidden_effect = {
+			country_event = {
+				id = sba_system_search.52
+				scopes = { from = event_target:sba_nanites_harvester_system_1 }
+			}
+		}
+	}
+	option = {
+		name = sba_system_search.52.nanites2
+		trigger = {
+			exists = event_target:sba_nanites_harvester_system_2
+		}
+		hidden_effect = {
+			country_event = {
+				id = sba_system_search.52
+				scopes = { from = event_target:sba_nanites_harvester_system_2 }
+			}
+		}
+	}
+	option = {
+		name = sba_system_search.52.swarmers0
+		trigger = {
+			exists = event_target:sba_swarmers_harvester_system_0
+		}
+		hidden_effect = {
+			country_event = {
+				id = sba_system_search.52
+				scopes = { from = event_target:sba_swarmers_harvester_system_0 }
+			}
+		}
+	}
+	option = {
+		name = sba_system_search.52.swarmers1
+		trigger = {
+			exists = event_target:sba_swarmers_harvester_system_1
+		}
+		hidden_effect = {
+			country_event = {
+				id = sba_system_search.52
+				scopes = { from = event_target:sba_swarmers_harvester_system_1 }
+			}
+		}
+	}
+	option = {
+		name = sba_system_search.52.swarmers2
+		trigger = {
+			exists = event_target:sba_swarmers_harvester_system_2
+		}
+		hidden_effect = {
+			country_event = {
+				id = sba_system_search.52
+				scopes = { from = event_target:sba_swarmers_harvester_system_2 }
+			}
+		}
+	}
+	option = {
+		name = BACK
+		hidden_effect = {
+			country_event = {
+				id = sba_system_search.10
+			}
+		}
+	}
+	option = {
+		name = DONE
+		default_hide_option = yes
+	}
+}
+# country_event = { # Nanite Harvester system selector dialogue
+	# id = sba_system_search.52
+	# title = "sba_system_search.51.name"
+	# desc = "sba_system_search.52.desc"
+	# picture = GFX_evt_star_chart
+	# show_sound = event_sensor_ping
+	# location = FROM
+	
+	# is_triggered_only = yes
+
+	# immediate = {
+	# 	sba_nanite_harvester_site_search_effect_2 = yes
+	# 	sba_nanite_harvester_site_ordered_effect = { POSITION = 0 MAX = nanites }
+	# 	sba_nanite_harvester_site_ordered_effect = { POSITION = 0 MAX = swarmers }
+	# 	sba_nanite_harvester_site_ordered_effect = { POSITION = 1 MAX = nanites }
+	# 	sba_nanite_harvester_site_ordered_effect = { POSITION = 1 MAX = swarmers }
+	# 	sba_nanite_harvester_site_ordered_effect = { POSITION = 2 MAX = nanites }
+	# 	sba_nanite_harvester_site_ordered_effect = { POSITION = 2 MAX = swarmers }
+	# }
+
+	# option = {
+	# 	name = sba_system_search.52.nanites0
+	# 	trigger = {
+	# 		exists = event_target:sba_nanites_harvester_system_0
+	# 	}
+	# 	hidden_effect = {
+	# 		country_event = {
+	# 			id = sba_system_search.52
+	# 			scopes = { from = event_target:sba_nanites_harvester_system_0 }
+	# 		}
+	# 	}
+	# }
+	# option = {
+	# 	name = sba_system_search.52.nanites1
+	# 	trigger = {
+	# 		exists = event_target:sba_nanites_harvester_system_1
+	# 	}
+	# 	hidden_effect = {
+	# 		country_event = {
+	# 			id = sba_system_search.52
+	# 			scopes = { from = event_target:sba_nanites_harvester_system_1 }
+	# 		}
+	# 	}
+	# }
+	# option = {
+	# 	name = sba_system_search.52.nanites2
+	# 	trigger = {
+	# 		exists = event_target:sba_nanites_harvester_system_2
+	# 	}
+	# 	hidden_effect = {
+	# 		country_event = {
+	# 			id = sba_system_search.52
+	# 			scopes = { from = event_target:sba_nanites_harvester_system_2 }
+	# 		}
+	# 	}
+	# }
+	# option = {
+	# 	name = sba_system_search.52.swarmers0
+	# 	trigger = {
+	# 		exists = event_target:sba_swarmers_harvester_system_0
+	# 	}
+	# 	hidden_effect = {
+	# 		country_event = {
+	# 			id = sba_system_search.52
+	# 			scopes = { from = event_target:sba_swarmers_harvester_system_0 }
+	# 		}
+	# 	}
+	# }
+	# option = {
+	# 	name = sba_system_search.52.swarmers1
+	# 	trigger = {
+	# 		exists = event_target:sba_swarmers_harvester_system_1
+	# 	}
+	# 	hidden_effect = {
+	# 		country_event = {
+	# 			id = sba_system_search.52
+	# 			scopes = { from = event_target:sba_swarmers_harvester_system_1 }
+	# 		}
+	# 	}
+	# }
+	# option = {
+	# 	name = sba_system_search.52.swarmers2
+	# 	trigger = {
+	# 		exists = event_target:sba_swarmers_harvester_system_2
+	# 	}
+	# 	hidden_effect = {
+	# 		country_event = {
+	# 			id = sba_system_search.52
+	# 			scopes = { from = event_target:sba_swarmers_harvester_system_2 }
+	# 		}
+	# 	}
+	# }
+	# option = {
+	# 	name = BACK
+	# 	hidden_effect = {
+	# 		country_event = {
+	# 			id = sba_system_search.10
+	# 		}
+	# 	}
+	# }
+	# option = {
+	# 	name = DONE
+	# 	default_hide_option = yes
+	# }
+# }
+
+## Ice Mining ##
+country_event = { # Ice Mining Station system selector dialogue
+	id = sba_system_search.61
+	title = "sba_system_search.61.name"
+	desc = "sba_system_search.61.desc"
+	picture = GFX_evt_star_chart
+	show_sound = event_sensor_ping
+	location = FROM
+	
+	is_triggered_only = yes
+
+	immediate = {
+		every_system = {
+			limit = {
+				has_star_flag = sba_ice_mining_search_flag@root
+			}
+			remove_star_flag = sba_ice_mining_search_flag@root
+		}
+		sba_ice_mining_site_ordered_effect = { POSITION = 0 }
+		sba_ice_mining_site_ordered_effect = { POSITION = 1 }
+		sba_ice_mining_site_ordered_effect = { POSITION = 2 }
+		sba_ice_mining_site_ordered_effect = { POSITION = 3 }
+		sba_ice_mining_site_ordered_effect = { POSITION = 4 }
+	}
+
+	#TODO: Toggle - include/exclude frozen terraforming candidates
+	#TODO: Toggle - include/exclude systems with ice asteroids with deposits (which will be destroyed when mined)
+
+	option = { # Search owned -> search neighbors
+		name = sba_search_range_owned
+		trigger = {
+			NOR = {
+				has_country_flag = sba_search_neighbor_systems_flag
+				has_country_flag = sba_search_all_systems_flag
+			}
+		}
+		set_country_flag = sba_search_neighbor_systems_flag
+		country_event = {
+			id = sba_system_search.61
+		}
+	}
+	option = { # Search neighbors -> Search all
+		name = sba_search_range_neighbor
+		trigger = {
+			has_country_flag = sba_search_neighbor_systems_flag
+		}
+		remove_country_flag = sba_search_neighbor_systems_flag
+		set_country_flag = sba_search_all_systems_flag
+		country_event = {
+			id = sba_system_search.61
+		}
+	}
+	option = { # Search all -> Search owned
+		name = sba_search_range_all
+		trigger = {
+			has_country_flag = sba_search_all_systems_flag
+		}
+		remove_country_flag = sba_search_all_systems_flag
+		country_event = {
+			id = sba_system_search.61
+		}
+	}
+
+	option = {
+		name = sba_system_search.61.0
+		custom_tooltip = sba_system_search.61.0.tooltip
+		trigger = {
+			exists = event_target:sba_ice_mining_system_0
+			event_target:sba_ice_mining_system_0 = {
+				has_star_flag = sba_ice_mining_search_flag@root
+			}
+		}
+		hidden_effect = {
+			country_event = {
+				id = sba_system_search.61
+				scopes = { from = event_target:sba_ice_mining_system_0 }
+			}
+		}
+	}
+	option = {
+		name = sba_system_search.61.1
+		custom_tooltip = sba_system_search.61.1.tooltip
+		trigger = {
+			exists = event_target:sba_ice_mining_system_1
+			event_target:sba_ice_mining_system_1 = {
+				has_star_flag = sba_ice_mining_search_flag@root
+			}
+		}
+		hidden_effect = {
+			country_event = {
+				id = sba_system_search.61
+				scopes = { from = event_target:sba_ice_mining_system_1 }
+			}
+		}
+	}
+	option = {
+		name = sba_system_search.61.2
+		custom_tooltip = sba_system_search.61.2.tooltip
+		trigger = {
+			exists = event_target:sba_ice_mining_system_2
+			event_target:sba_ice_mining_system_2 = {
+				has_star_flag = sba_ice_mining_search_flag@root
+			}
+		}
+		hidden_effect = {
+			country_event = {
+				id = sba_system_search.61
+				scopes = { from = event_target:sba_ice_mining_system_2 }
+			}
+		}
+	}
+	option = {
+		name = sba_system_search.61.3
+		custom_tooltip = sba_system_search.61.3.tooltip
+		trigger = {
+			exists = event_target:sba_ice_mining_system_3
+			event_target:sba_ice_mining_system_3 = {
+				has_star_flag = sba_ice_mining_search_flag@root
+			}
+		}
+		hidden_effect = {
+			country_event = {
+				id = sba_system_search.61
+				scopes = { from = event_target:sba_ice_mining_system_3 }
+			}
+		}
+	}
+	option = {
+		name = sba_system_search.61.4
+		custom_tooltip = sba_system_search.61.4.tooltip
+		trigger = {
+			exists = event_target:sba_ice_mining_system_4
+			event_target:sba_ice_mining_system_4 = {
+				has_star_flag = sba_ice_mining_search_flag@root
+			}
+		}
+		hidden_effect = {
+			country_event = {
+				id = sba_system_search.61
+				scopes = { from = event_target:sba_ice_mining_system_4 }
+			}
+		}
+	}
+	
+	option = {
+		name = BACK
+		hidden_effect = {
+			country_event = {
+				id = sba_system_search.10
+			}
+		}
+	}
+	option = {
+		name = DONE
+		default_hide_option = yes
+	}
+}
+
+## Quantum Catapult ##
+
+country_event = { # Quantum Catapult system selector dialogue
+	id = sba_system_search.71
+	title = "sba_system_search.71.name"
+	desc = "sba_system_search.71.desc"
+	picture = GFX_evt_star_chart
+	show_sound = event_sensor_ping
+	location = FROM
+	
+	is_triggered_only = yes
+
+	immediate = {
+		every_system = {
+			limit = {
+				has_star_flag = sba_quantum_catapult_search_flag@root
+			}
+			remove_star_flag = sba_quantum_catapult_search_flag@root
+		}
+		sba_quantum_catapult_site_ordered_effect = { POSITION = 0 }
+		sba_quantum_catapult_site_ordered_effect = { POSITION = 1 }
+		sba_quantum_catapult_site_ordered_effect = { POSITION = 2 }
+		sba_quantum_catapult_site_ordered_effect = { POSITION = 3 }
+		sba_quantum_catapult_site_ordered_effect = { POSITION = 4 }
+	}
+
+	option = { # Search owned -> search neighbors
+		name = sba_search_range_owned
+		trigger = {
+			NOR = {
+				has_country_flag = sba_search_neighbor_systems_flag
+				has_country_flag = sba_search_all_systems_flag
+			}
+		}
+		set_country_flag = sba_search_neighbor_systems_flag
+		country_event = {
+			id = sba_system_search.71
+		}
+	}
+	option = { # Search neighbors -> Search all
+		name = sba_search_range_neighbor
+		trigger = {
+			has_country_flag = sba_search_neighbor_systems_flag
+		}
+		remove_country_flag = sba_search_neighbor_systems_flag
+		set_country_flag = sba_search_all_systems_flag
+		country_event = {
+			id = sba_system_search.71
+		}
+	}
+	option = { # Search all -> Search owned
+		name = sba_search_range_all
+		trigger = {
+			has_country_flag = sba_search_all_systems_flag
+		}
+		remove_country_flag = sba_search_all_systems_flag
+		country_event = {
+			id = sba_system_search.71
+		}
+	}
+
+	option = {
+		name = sba_system_search.71.0
+		trigger = {
+			exists = event_target:sba_quantum_catapult_system_0
+			event_target:sba_quantum_catapult_system_0 = {
+				# is_within_borders_of = root
+				has_star_flag = sba_quantum_catapult_search_flag@root
+			}
+		}
+		hidden_effect = {
+			country_event = {
+				id = sba_system_search.71
+				scopes = { from = event_target:sba_quantum_catapult_system_0 }
+			}
+		}
+	}
+	option = {
+		name = sba_system_search.71.1
+		trigger = {
+			exists = event_target:sba_quantum_catapult_system_1
+			event_target:sba_quantum_catapult_system_1 = {
+				# is_within_borders_of = root
+				has_star_flag = sba_quantum_catapult_search_flag@root
+				NOT = {
+					is_same_value = event_target:sba_quantum_catapult_system_0
+				}
+			}
+		}
+		hidden_effect = {
+			country_event = {
+				id = sba_system_search.71
+				scopes = { from = event_target:sba_quantum_catapult_system_1 }
+			}
+		}
+	}
+	option = {
+		name = sba_system_search.71.2
+		trigger = {
+			exists = event_target:sba_quantum_catapult_system_2
+			event_target:sba_quantum_catapult_system_2 = {
+				# is_within_borders_of = root
+				has_star_flag = sba_quantum_catapult_search_flag@root
+				NOR = {
+					is_same_value = event_target:sba_quantum_catapult_system_0
+					is_same_value = event_target:sba_quantum_catapult_system_1
+				}
+			}
+		}
+		hidden_effect = {
+			country_event = {
+				id = sba_system_search.71
+				scopes = { from = event_target:sba_quantum_catapult_system_2 }
+			}
+		}
+	}
+	option = {
+		name = sba_system_search.71.3
+		trigger = {
+			exists = event_target:sba_quantum_catapult_system_3
+			event_target:sba_quantum_catapult_system_3 = {
+				# is_within_borders_of = root
+				has_star_flag = sba_quantum_catapult_search_flag@root
+				NOR = {
+					is_same_value = event_target:sba_quantum_catapult_system_0
+					is_same_value = event_target:sba_quantum_catapult_system_1
+					is_same_value = event_target:sba_quantum_catapult_system_2
+				}
+			}
+		}
+		hidden_effect = {
+			country_event = {
+				id = sba_system_search.71
+				scopes = { from = event_target:sba_quantum_catapult_system_3 }
+			}
+		}
+	}
+	option = {
+		name = sba_system_search.71.4
+		trigger = {
+			exists = event_target:sba_quantum_catapult_system_4
+			event_target:sba_quantum_catapult_system_4 = {
+				# is_within_borders_of = root
+				has_star_flag = sba_quantum_catapult_search_flag@root
+				NOR = {
+					is_same_value = event_target:sba_quantum_catapult_system_0
+					is_same_value = event_target:sba_quantum_catapult_system_1
+					is_same_value = event_target:sba_quantum_catapult_system_2
+					is_same_value = event_target:sba_quantum_catapult_system_3
+				}
+			}
+		}
+		hidden_effect = {
+			country_event = {
+				id = sba_system_search.71
+				scopes = { from = event_target:sba_quantum_catapult_system_4 }
+			}
+		}
+	}
+	
+	option = {
+		name = BACK
+		hidden_effect = {
+			country_event = {
+				id = sba_system_search.10
+			}
+		}
+	}
+	option = {
+		name = DONE
+		default_hide_option = yes
+	}
+}
+
+
+## Branch Office ##
+# Can't be done. Requires way to check planet's trade value.
+
+country_event = { # Branch Office colony selector dialogue
+	id = sba_system_search.81
+	title = "sba_system_search.81.name"
+	desc = "sba_system_search.81.desc"
+	picture = GFX_evt_star_chart
+	show_sound = event_sensor_ping
+	location = FROM
+	
+	is_triggered_only = yes
+
+	immediate = {
+		every_galaxy_planet = {
+			limit = {
+				has_planet_flag = sba_branch_office_search_flag@root
+			}
+			remove_planet_flag = sba_branch_office_search_flag@root
+		}
+		sba_branch_office_site_ordered_effect = { POSITION = 0 }
+		sba_branch_office_site_ordered_effect = { POSITION = 1 }
+		sba_branch_office_site_ordered_effect = { POSITION = 2 }
+		sba_branch_office_site_ordered_effect = { POSITION = 3 }
+		sba_branch_office_site_ordered_effect = { POSITION = 4 }
+	}
+
+	# TODO: Toggle - require agreement yes/no
+
+	option = {
+		name = sba_system_search.81.0
+		# custom_tooltip = sba_system_search.81.0.tooltip
+		trigger = {
+			exists = event_target:sba_branch_office_colony_0
+			event_target:sba_branch_office_colony_0 = {
+				has_planet_flag = sba_branch_office_search_flag@root
+			}
+		}
+		hidden_effect = {
+			country_event = {
+				id = sba_system_search.81
+				scopes = { from = event_target:sba_branch_office_colony_0 }
+			}
+		}
+	}
+	option = {
+		name = sba_system_search.81.1
+		# custom_tooltip = sba_system_search.81.1.tooltip
+		trigger = {
+			exists = event_target:sba_branch_office_colony_1
+			event_target:sba_branch_office_colony_1 = {
+				has_planet_flag = sba_branch_office_search_flag@root
+			}
+		}
+		hidden_effect = {
+			country_event = {
+				id = sba_system_search.81
+				scopes = { from = event_target:sba_branch_office_colony_1 }
+			}
+		}
+	}
+	option = {
+		name = sba_system_search.81.2
+		# custom_tooltip = sba_system_search.81.2.tooltip
+		trigger = {
+			exists = event_target:sba_branch_office_colony_2
+			event_target:sba_branch_office_colony_2 = {
+				has_planet_flag = sba_branch_office_search_flag@root
+			}
+		}
+		hidden_effect = {
+			country_event = {
+				id = sba_system_search.81
+				scopes = { from = event_target:sba_branch_office_colony_2 }
+			}
+		}
+	}
+	option = {
+		name = sba_system_search.81.3
+		# custom_tooltip = sba_system_search.81.3.tooltip
+		trigger = {
+			exists = event_target:sba_branch_office_colony_3
+			event_target:sba_branch_office_colony_3 = {
+				has_planet_flag = sba_branch_office_search_flag@root
+			}
+		}
+		hidden_effect = {
+			country_event = {
+				id = sba_system_search.81
+				scopes = { from = event_target:sba_branch_office_colony_3 }
+			}
+		}
+	}
+	option = {
+		name = sba_system_search.81.4
+		# custom_tooltip = sba_system_search.81.4.tooltip
+		trigger = {
+			exists = event_target:sba_branch_office_colony_4
+			event_target:sba_branch_office_colony_4 = {
+				has_planet_flag = sba_branch_office_search_flag@root
+			}
+		}
+		hidden_effect = {
+			country_event = {
+				id = sba_system_search.81
+				scopes = { from = event_target:sba_branch_office_colony_4 }
+			}
+		}
+	}
+
+	option = {
+		name = BACK
+		hidden_effect = {
+			country_event = {
+				id = sba_system_search.10
+			}
+		}
+	}
+	option = {
+		name = DONE
+		default_hide_option = yes
+	}
+}
+
+## Pyroclastic Resonator ##
+country_event = { # Pyroclastic Resonator system selector dialogue
+	id = sba_system_search.91
+	title = "sba_system_search.91.name"
+	desc = "sba_system_search.91.desc"
+	picture = GFX_evt_star_chart
+	show_sound = event_sensor_ping
+	location = FROM
+	
+	is_triggered_only = yes
+
+	immediate = {
+		every_system = {
+			limit = {
+				has_star_flag = sba_pyroclastic_resonator_search_flag@root
+			}
+			remove_star_flag = sba_pyroclastic_resonator_search_flag@root
+		}
+		sba_pyroclastic_resonator_site_ordered_effect = { POSITION = 0 }
+		sba_pyroclastic_resonator_site_ordered_effect = { POSITION = 1 }
+		sba_pyroclastic_resonator_site_ordered_effect = { POSITION = 2 }
+		sba_pyroclastic_resonator_site_ordered_effect = { POSITION = 3 }
+		sba_pyroclastic_resonator_site_ordered_effect = { POSITION = 4 }
+	}
+
+	option = { # Search owned -> search neighbors
+		name = sba_search_range_owned
+		trigger = {
+			NOR = {
+				has_country_flag = sba_search_neighbor_systems_flag
+				has_country_flag = sba_search_all_systems_flag
+			}
+		}
+		set_country_flag = sba_search_neighbor_systems_flag
+		country_event = {
+			id = sba_system_search.91
+		}
+	}
+	option = { # Search neighbors -> Search all
+		name = sba_search_range_neighbor
+		trigger = {
+			has_country_flag = sba_search_neighbor_systems_flag
+		}
+		remove_country_flag = sba_search_neighbor_systems_flag
+		set_country_flag = sba_search_all_systems_flag
+		country_event = {
+			id = sba_system_search.91
+		}
+	}
+	option = { # Search all -> Search owned
+		name = sba_search_range_all
+		trigger = {
+			has_country_flag = sba_search_all_systems_flag
+		}
+		remove_country_flag = sba_search_all_systems_flag
+		country_event = {
+			id = sba_system_search.91
+		}
+	}
+
+	option = {
+		name = sba_system_search.91.0
+		custom_tooltip = sba_system_search.91.0.tooltip
+		trigger = {
+			exists = event_target:sba_pyroclastic_resonator_system_0
+			event_target:sba_pyroclastic_resonator_system_0 = {
+				has_star_flag = sba_pyroclastic_resonator_search_flag@root
+			}
+		}
+		hidden_effect = {
+			country_event = {
+				id = sba_system_search.91
+				scopes = { from = event_target:sba_pyroclastic_resonator_system_0 }
+			}
+		}
+	}
+	option = {
+		name = sba_system_search.91.1
+		custom_tooltip = sba_system_search.91.1.tooltip
+		trigger = {
+			exists = event_target:sba_pyroclastic_resonator_system_1
+			event_target:sba_pyroclastic_resonator_system_1 = {
+				has_star_flag = sba_pyroclastic_resonator_search_flag@root
+			}
+		}
+		hidden_effect = {
+			country_event = {
+				id = sba_system_search.91
+				scopes = { from = event_target:sba_pyroclastic_resonator_system_1 }
+			}
+		}
+	}
+	option = {
+		name = sba_system_search.91.2
+		custom_tooltip = sba_system_search.91.2.tooltip
+		trigger = {
+			exists = event_target:sba_pyroclastic_resonator_system_2
+			event_target:sba_pyroclastic_resonator_system_2 = {
+				has_star_flag = sba_pyroclastic_resonator_search_flag@root
+			}
+		}
+		hidden_effect = {
+			country_event = {
+				id = sba_system_search.91
+				scopes = { from = event_target:sba_pyroclastic_resonator_system_2 }
+			}
+		}
+	}
+	option = {
+		name = sba_system_search.91.3
+		custom_tooltip = sba_system_search.91.3.tooltip
+		trigger = {
+			exists = event_target:sba_pyroclastic_resonator_system_3
+			event_target:sba_pyroclastic_resonator_system_3 = {
+				has_star_flag = sba_pyroclastic_resonator_search_flag@root
+			}
+		}
+		hidden_effect = {
+			country_event = {
+				id = sba_system_search.91
+				scopes = { from = event_target:sba_pyroclastic_resonator_system_3 }
+			}
+		}
+	}
+	option = {
+		name = sba_system_search.91.4
+		custom_tooltip = sba_system_search.91.4.tooltip
+		trigger = {
+			exists = event_target:sba_pyroclastic_resonator_system_4
+			event_target:sba_pyroclastic_resonator_system_4 = {
+				has_star_flag = sba_pyroclastic_resonator_search_flag@root
+			}
+		}
+		hidden_effect = {
+			country_event = {
+				id = sba_system_search.91
+				scopes = { from = event_target:sba_pyroclastic_resonator_system_4 }
+			}
+		}
+	}
+	
+	option = {
+		name = BACK
+		hidden_effect = {
+			country_event = {
+				id = sba_system_search.10
+			}
+		}
+	}
+	option = {
+		name = DONE
+		default_hide_option = yes
+	}
+}
+
+
+## Wormhole ##
+
+# country_event = { # Wormhole system selector dialogue
+	# id = sba_system_search.101
+	# title = "sba_system_search.101.name"
+	# desc = "sba_system_search.101.desc"
+	# picture = GFX_evt_star_chart # GFX_evt_wormhole
+	# show_sound = event_sensor_ping
+	# location = FROM
+	
+	# is_triggered_only = yes
+
+	# immediate = {
+	# 	sba_unexplored_wormhole_site_ordered_effect = { POSITION = 0 }
+	# 	sba_unexplored_wormhole_site_ordered_effect = { POSITION = 1 }
+	# 	sba_unexplored_wormhole_site_ordered_effect = { POSITION = 2 }
+	# 	sba_unexplored_wormhole_site_ordered_effect = { POSITION = 3 }
+	# 	sba_unexplored_wormhole_site_ordered_effect = { POSITION = 4 }
+	# }
+
+	# option = {
+	# 	name = sba_system_search.101.0
+	# 	trigger = {
+	# 		exists = event_target:sba_unexplored_wormhole_system_0
+	# 	}
+	# 	hidden_effect = {
+	# 		country_event = {
+	# 			id = sba_system_search.101
+	# 			scopes = { from = event_target:sba_unexplored_wormhole_system_0 }
+	# 		}
+	# 	}
+	# }
+	# option = {
+	# 	name = sba_system_search.101.1
+	# 	trigger = {
+	# 		exists = event_target:sba_unexplored_wormhole_system_1
+	# 	}
+	# 	hidden_effect = {
+	# 		country_event = {
+	# 			id = sba_system_search.101
+	# 			scopes = { from = event_target:sba_unexplored_wormhole_system_1 }
+	# 		}
+	# 	}
+	# }
+	# option = {
+	# 	name = sba_system_search.101.2
+	# 	trigger = {
+	# 		exists = event_target:sba_unexplored_wormhole_system_2
+	# 	}
+	# 	hidden_effect = {
+	# 		country_event = {
+	# 			id = sba_system_search.101
+	# 			scopes = { from = event_target:sba_unexplored_wormhole_system_2 }
+	# 		}
+	# 	}
+	# }
+	# option = {
+	# 	name = sba_system_search.101.3
+	# 	trigger = {
+	# 		exists = event_target:sba_unexplored_wormhole_system_3
+	# 	}
+	# 	hidden_effect = {
+	# 		country_event = {
+	# 			id = sba_system_search.101
+	# 			scopes = { from = event_target:sba_unexplored_wormhole_system_3 }
+	# 		}
+	# 	}
+	# }
+	# option = {
+	# 	name = sba_system_search.101.4
+	# 	trigger = {
+	# 		exists = event_target:sba_unexplored_wormhole_system_4
+	# 	}
+	# 	hidden_effect = {
+	# 		country_event = {
+	# 			id = sba_system_search.101
+	# 			scopes = { from = event_target:sba_unexplored_wormhole_system_4 }
+	# 		}
+	# 	}
+	# }
+	
+	# option = {
+	# 	name = BACK
+	# 	hidden_effect = {
+	# 		country_event = {
+	# 			id = sba_system_search.10
+	# 		}
+	# 	}
+	# }
+	# option = {
+	# 	name = DONE
+	# 	default_hide_option = yes
+	# }
+# }
+
+## Waystation ##
+
+country_event = { # Waystation system selector dialogue
+	id = sba_system_search.111
+	title = "sba_system_search.111.name"
+	desc = "sba_system_search.111.desc"
+	picture = GFX_evt_star_chart
+	show_sound = event_sensor_ping
+	location = FROM
+	
+	is_triggered_only = yes
+
+	immediate = {
+		every_system = {
+			limit = { has_star_flag = sba_waystation_search_flag@root }
+			remove_star_flag = sba_waystation_search_flag@root
+		}
+		sba_waystation_site_search_effect = yes
+
+		sba_waystation_site_ordered_effect = { POSITION = 0 TYPE = sr_living_metal }
+		sba_waystation_site_ordered_effect = { POSITION = 0 TYPE = zro }
+		sba_waystation_site_ordered_effect = { POSITION = 0 TYPE = dark_matter }
+		sba_waystation_site_ordered_effect = { POSITION = 0 TYPE = nanites }
+		sba_waystation_site_ordered_effect = { POSITION = 0 TYPE = unity }
+		sba_waystation_site_ordered_effect = { POSITION = 0 TYPE = total }
+		sba_waystation_site_ordered_effect = { POSITION = 1 TYPE = total }
+		sba_waystation_site_ordered_effect = { POSITION = 0 TYPE = operational_reserves }
+		sba_waystation_site_ordered_effect = { POSITION = 1 TYPE = operational_reserves }
+		sba_waystation_site_ordered_effect = { POSITION = 0 TYPE = society }
+		sba_waystation_site_ordered_effect = { POSITION = 0 TYPE = engineering }
+		sba_waystation_site_ordered_effect = { POSITION = 0 TYPE = physics }
+		sba_waystation_site_ordered_effect = { POSITION = 0 TYPE = research }
+		# sba_waystation_site_ordered_effect = { POSITION = 0 TYPE = energy }
+		# sba_waystation_site_ordered_effect = { POSITION = 0 TYPE = minerals }
+		sba_waystation_site_ordered_effect = { POSITION = 0 TYPE = consumer_goods }
+		sba_waystation_site_ordered_effect = { POSITION = 0 TYPE = alloys }
+		sba_waystation_site_ordered_effect = { POSITION = 0 TYPE = volatile_motes }
+		sba_waystation_site_ordered_effect = { POSITION = 0 TYPE = exotic_gases }
+		sba_waystation_site_ordered_effect = { POSITION = 0 TYPE = rare_crystals }
+		sba_waystation_site_ordered_effect = { POSITION = 0 TYPE = minor_artifacts }
+		sba_waystation_site_ordered_effect = { POSITION = 0 TYPE = astral_threads }
+	}
+
+	# option = { # Search owned -> search neighbors
+		# name = sba_search_range_owned
+		# trigger = {
+		# 	NOR = {
+		# 		has_country_flag = sba_search_neighbor_systems_flag
+		# 		has_country_flag = sba_search_all_systems_flag
+		# 	}
+		# }
+		# set_country_flag = sba_search_neighbor_systems_flag
+		# country_event = {
+		# 	id = sba_system_search.111
+		# }
+	# }
+	option = { # Search neighbors -> Search all
+		name = sba_search_range_neighbor
+		trigger = {
+			# has_country_flag = sba_search_neighbor_systems_flag
+			NOT = {
+				has_country_flag = sba_search_all_systems_flag
+			}
+		}
+		remove_country_flag = sba_search_neighbor_systems_flag
+		set_country_flag = sba_search_all_systems_flag
+		country_event = {
+			id = sba_system_search.111
+		}
+	}
+	option = { # Search all -> Search neighbors
+		name = sba_search_range_all
+		trigger = {
+			has_country_flag = sba_search_all_systems_flag
+		}
+		remove_country_flag = sba_search_all_systems_flag
+		set_country_flag = sba_search_neighbor_systems_flag
+		country_event = {
+			id = sba_system_search.111
+		}
+	}
+
+	option = {
+		name = sba_system_search.111.total0
+		trigger = {
+			exists = event_target:sba_total_waystation_system_0
+			event_target:sba_total_waystation_system_0 = { # Event targets aren't cleared when the search is rerun, but the flag is
+				has_star_flag = sba_waystation_search_flag@root
+			}
+		}
+		hidden_effect = {
+			country_event = {
+				id = sba_system_search.111
+				scopes = { from = event_target:sba_total_waystation_system_0 }
+			}
+		}
+	}
+	option = {
+		name = sba_system_search.111.total1
+		trigger = {
+			exists = event_target:sba_total_waystation_system_1
+			event_target:sba_total_waystation_system_1 = { # Event targets aren't cleared when the search is rerun, but the flag is
+				has_star_flag = sba_waystation_search_flag@root
+			}
+		}
+		hidden_effect = {
+			country_event = {
+				id = sba_system_search.111
+				scopes = { from = event_target:sba_total_waystation_system_1 }
+			}
+		}
+	}
+	option = {
+		name = sba_system_search.111.reserves0
+		trigger = {
+			exists = event_target:sba_operational_reserves_waystation_system_0
+			event_target:sba_operational_reserves_waystation_system_0 = { # Event targets aren't cleared when the search is rerun, but the flag is
+				has_star_flag = sba_waystation_search_flag@root
+			}
+		}
+		hidden_effect = {
+			country_event = {
+				id = sba_system_search.111
+				scopes = { from = event_target:sba_operational_reserves_waystation_system_0 }
+			}
+		}
+	}
+	option = {
+		name = sba_system_search.111.reserves1
+		trigger = {
+			exists = event_target:sba_operational_reserves_waystation_system_1
+			event_target:sba_operational_reserves_waystation_system_1 = { # Event targets aren't cleared when the search is rerun, but the flag is
+				has_star_flag = sba_waystation_search_flag@root
+			}
+		}
+		hidden_effect = {
+			country_event = {
+				id = sba_system_search.111
+				scopes = { from = event_target:sba_operational_reserves_waystation_system_1 }
+			}
+		}
+	}
+	option = {
+		name = sba_system_search.111.research0
+		trigger = {
+			exists = event_target:sba_research_waystation_system_0
+			event_target:sba_research_waystation_system_0 = { # Event targets aren't cleared when the search is rerun, but the flag is
+				has_star_flag = sba_waystation_search_flag@root
+			}
+		}
+		hidden_effect = {
+			country_event = {
+				id = sba_system_search.111
+				scopes = { from = event_target:sba_research_waystation_system_0 }
+			}
+		}
+	}
+	# option = {
+	# 	name = sba_system_search.111.energy0
+	# 	trigger = {
+	# 		exists = event_target:sba_energy_waystation_system_0
+	# 		# event_target:sba_energy_waystation_system_0 = {
+	# 		# 	has_star_flag = sba_waystation_search_flag@root
+	# 		# }
+	# 	}
+	# 	hidden_effect = {
+	# 		country_event = {
+	# 			id = sba_system_search.111
+	# 			scopes = { from = event_target:sba_energy_waystation_system_0 }
+	# 		}
+	# 	}
+	# }
+
+	# option = {
+	# 	name = sba_system_search.111.minerals0
+	# 	trigger = {
+	# 		exists = event_target:sba_minerals_waystation_system_0
+	# 		# event_target:sba_minerals_waystation_system_0 = {
+	# 		# 	has_star_flag = sba_waystation_search_flag@root
+	# 		# }
+	# 	}
+	# 	hidden_effect = {
+	# 		country_event = {
+	# 			id = sba_system_search.111
+	# 			scopes = { from = event_target:sba_minerals_waystation_system_0 }
+	# 		}
+	# 	}
+	# }
+	option = {
+		name = sba_system_search.111.consumer_goods0
+		trigger = {
+			exists = event_target:sba_consumer_goods_waystation_system_0
+			event_target:sba_consumer_goods_waystation_system_0 = { # Event targets aren't cleared when the search is rerun, but the flag is
+				has_star_flag = sba_waystation_search_flag@root
+			}
+		}
+		hidden_effect = {
+			country_event = {
+				id = sba_system_search.111
+				scopes = { from = event_target:sba_consumer_goods_waystation_system_0 }
+			}
+		}
+	}
+	option = {
+		name = sba_system_search.111.alloys0
+		trigger = {
+			exists = event_target:sba_alloys_waystation_system_0
+			event_target:sba_alloys_waystation_system_0 = { # Event targets aren't cleared when the search is rerun, but the flag is
+				has_star_flag = sba_waystation_search_flag@root
+			}
+		}
+		hidden_effect = {
+			country_event = {
+				id = sba_system_search.111
+				scopes = { from = event_target:sba_alloys_waystation_system_0 }
+			}
+		}
+	}
+
+	option = {
+		name = sba_system_search.111.motes0
+		trigger = {
+			exists = event_target:sba_volatile_motes_waystation_system_0
+			event_target:sba_volatile_motes_waystation_system_0 = { # Event targets aren't cleared when the search is rerun, but the flag is
+				has_star_flag = sba_waystation_search_flag@root
+			}
+		}
+		hidden_effect = {
+			country_event = {
+				id = sba_system_search.111
+				scopes = { from = event_target:sba_volatile_motes_waystation_system_0 }
+			}
+		}
+	}
+	option = {
+		name = sba_system_search.111.gases0
+		trigger = {
+			exists = event_target:sba_exotic_gases_waystation_system_0
+			event_target:sba_exotic_gases_waystation_system_0 = { # Event targets aren't cleared when the search is rerun, but the flag is
+				has_star_flag = sba_waystation_search_flag@root
+			}
+		}
+		hidden_effect = {
+			country_event = {
+				id = sba_system_search.111
+				scopes = { from = event_target:sba_exotic_gases_waystation_system_0 }
+			}
+		}
+	}
+
+	option = {
+		name = sba_system_search.111.crystals0
+		trigger = {
+			exists = event_target:sba_rare_crystals_waystation_system_0
+			event_target:sba_rare_crystals_waystation_system_0 = { # Event targets aren't cleared when the search is rerun, but the flag is
+				has_star_flag = sba_waystation_search_flag@root
+			}
+		}
+		hidden_effect = {
+			country_event = {
+				id = sba_system_search.111
+				scopes = { from = event_target:sba_rare_crystals_waystation_system_0 }
+			}
+		}
+	}
+
+	
+	option = {
+		name = sba_system_search.111.physics0
+		trigger = {
+			exists = event_target:sba_physics_waystation_system_0
+			event_target:sba_physics_waystation_system_0 = { # Event targets aren't cleared when the search is rerun, but the flag is
+				has_star_flag = sba_waystation_search_flag@root
+			}
+		}
+		hidden_effect = {
+			country_event = {
+				id = sba_system_search.111
+				scopes = { from = event_target:sba_physics_waystation_system_0 }
+			}
+		}
+	}
+	option = {
+		name = sba_system_search.111.society0
+		trigger = {
+			exists = event_target:sba_society_waystation_system_0
+			event_target:sba_society_waystation_system_0 = { # Event targets aren't cleared when the search is rerun, but the flag is
+				has_star_flag = sba_waystation_search_flag@root
+			}
+		}
+		hidden_effect = {
+			country_event = {
+				id = sba_system_search.111
+				scopes = { from = event_target:sba_society_waystation_system_0 }
+			}
+		}
+	}
+	option = {
+		name = sba_system_search.111.engineering0
+		trigger = {
+			exists = event_target:sba_engineering_waystation_system_0
+			event_target:sba_engineering_waystation_system_0 = { # Event targets aren't cleared when the search is rerun, but the flag is
+				has_star_flag = sba_waystation_search_flag@root
+			}
+		}
+		hidden_effect = {
+			country_event = {
+				id = sba_system_search.111
+				scopes = { from = event_target:sba_engineering_waystation_system_0 }
+			}
+		}
+	}
+	option = {
+		name = sba_system_search.111.unity0
+		trigger = {
+			exists = event_target:sba_unity_waystation_system_0
+			event_target:sba_unity_waystation_system_0 = { # Event targets aren't cleared when the search is rerun, but the flag is
+				has_star_flag = sba_waystation_search_flag@root
+			}
+		}
+		hidden_effect = {
+			country_event = {
+				id = sba_system_search.111
+				scopes = { from = event_target:sba_unity_waystation_system_0 }
+			}
+		}
+	}
+
+	option = {
+		name = sba_system_search.111.sr_living_metal0
+		trigger = {
+			exists = event_target:sba_sr_living_metal_waystation_system_0
+			event_target:sba_sr_living_metal_waystation_system_0 = { # Event targets aren't cleared when the search is rerun, but the flag is
+				has_star_flag = sba_waystation_search_flag@root
+			}
+		}
+		hidden_effect = {
+			country_event = {
+				id = sba_system_search.111
+				scopes = { from = event_target:sba_sr_living_metal_waystation_system_0 }
+			}
+		}
+	}
+	option = {
+		name = sba_system_search.111.zro0
+		trigger = {
+			exists = event_target:sba_zro_waystation_system_0
+			event_target:sba_zro_waystation_system_0 = { # Event targets aren't cleared when the search is rerun, but the flag is
+				has_star_flag = sba_waystation_search_flag@root
+			}
+		}
+		hidden_effect = {
+			country_event = {
+				id = sba_system_search.111
+				scopes = { from = event_target:sba_zro_waystation_system_0 }
+			}
+		}
+	}
+	option = {
+		name = sba_system_search.111.dark_matter0
+		trigger = {
+			exists = event_target:sba_dark_matter_waystation_system_0
+			event_target:sba_dark_matter_waystation_system_0 = { # Event targets aren't cleared when the search is rerun, but the flag is
+				has_star_flag = sba_waystation_search_flag@root
+			}
+		}
+		hidden_effect = {
+			country_event = {
+				id = sba_system_search.111
+				scopes = { from = event_target:sba_dark_matter_waystation_system_0 }
+			}
+		}
+	}
+	option = {
+		name = sba_system_search.111.nanites0
+		trigger = {
+			exists = event_target:sba_nanites_waystation_system_0
+			event_target:sba_nanites_waystation_system_0 = { # Event targets aren't cleared when the search is rerun, but the flag is
+				has_star_flag = sba_waystation_search_flag@root
+			}
+		}
+		hidden_effect = {
+			country_event = {
+				id = sba_system_search.111
+				scopes = { from = event_target:sba_nanites_waystation_system_0 }
+			}
+		}
+	}
+
+	option = {
+		name = sba_system_search.111.minor_artifacts0
+		trigger = {
+			exists = event_target:sba_minor_artifacts_waystation_system_0
+			event_target:sba_minor_artifacts_waystation_system_0 = { # Event targets aren't cleared when the search is rerun, but the flag is
+				has_star_flag = sba_waystation_search_flag@root
+			}
+		}
+		hidden_effect = {
+			country_event = {
+				id = sba_system_search.111
+				scopes = { from = event_target:sba_minor_artifacts_waystation_system_0 }
+			}
+		}
+	}
+	option = {
+		name = sba_system_search.111.astral_threads0
+		trigger = {
+			exists = event_target:sba_astral_threads_waystation_system_0
+			event_target:sba_astral_threads_waystation_system_0 = { # Event targets aren't cleared when the search is rerun, but the flag is
+				has_star_flag = sba_waystation_search_flag@root
+			}
+		}
+		hidden_effect = {
+			country_event = {
+				id = sba_system_search.111
+				scopes = { from = event_target:sba_astral_threads_waystation_system_0 }
+			}
+		}
+	}
+	
+	option = { # BACK
+		name = BACK
+		hidden_effect = {
+			country_event = {
+				id = sba_system_search.10
+			}
+		}
+	}
+	option = { # DONE
+		name = DONE
+		default_hide_option = yes
+	}
+}
+
+##########################################################
+
+# Alert Messages for intermediate steps
+country_event = {
+	id = sba_system_search.4006
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_country_flag = sba_kilostructure_upgrade_alert_enabled
+		from = {
+			# Vanilla 4.6.1 (utopia.4006) now natively notifies for orbital_arc_furnace_2..4 and dyson_swarm_2..3
+			is_megastructure_type = orbital_arc_furnace_restored
+		}
+	}
+
+	immediate = {
+		create_message = {
+			type = MEGASTRUCTURE_UPGRADED
+			localization = MESSAGE_MEGASTRUCTURE_UPGRADED
+			days = 30
+			target = from.solar_system # from # the Go To
+			variable = {
+				type = name
+				localization = MEGASTRUCTURE
+				scope = from
+			}
+			variable = {
+				type = name
+				localization = SYSTEM
+				scope = fromfrom
+			}
+		}
+	}
+}
+
+# Alert Messages for initial step
+country_event = {
+	id = sba_system_search.4007
+	hide_window = yes
+	is_triggered_only = yes
+
+	#title = utopia.4010.name
+	#desc = utopia.4010.desc
+	#picture = GFX_evt_dyson_sphere
+	#show_sound = event_mega_structure_other_empire_build_complete
+	#location = FROMFROM
+
+	trigger = {
+		# Vanilla 4.6.1 (utopia.4007) now natively notifies for hyper_relay, orbital_arc_furnace_1, and dyson_swarm_1
+		always = no
+	}
+
+	immediate = {
+		create_message = {
+			type = MEGASTRUCTURE_BUILT
+			localization = MESSAGE_MEGASTRUCTURE_BUILT
+			days = 30
+			target = fromfromfrom # from # the Go To # megastructure -> fleet
+			variable = {
+				type = name
+				localization = MEGASTRUCTURE
+				scope = from
+			}
+			variable = {
+				type = name
+				localization = SYSTEM
+				scope = from.solar_system # fromfrom
+			}
+		}
+	}
+}

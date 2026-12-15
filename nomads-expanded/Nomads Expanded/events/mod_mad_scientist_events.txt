@@ -1,0 +1,311 @@
+###############################################
+# Nomads Expanded - Mad Scientist Events
+# File: events/mod_mad_scientist_events.txt
+#
+# Event IDs:
+#   mod_mad_scientist.1   — yearly gate check (hidden)
+#   mod_mad_scientist.10  — situation intro pop-up (country)
+#   mod_mad_scientist.11  — stage 2 "Prototype Assembly" enters
+#   mod_mad_scientist.21  — stage 3 "Final Integration" enters
+#   mod_mad_scientist.15  — random: minor breakthrough (+10 progress)
+#   mod_mad_scientist.16  — random: data anomaly setback (-10 progress)
+#   mod_mad_scientist.17  — random: artifact resonance surge (+20 progress,
+#                           or disaster if not on containment)
+#   mod_mad_scientist.30  — situation complete: megastructure unlocked
+#   mod_mad_scientist.35  — situation failed: costly setback
+#   mod_mad_scientist.40  — situation aborted: civic lost
+#   mod_mad_scientist.50  — Data Core Array construction complete
+###############################################
+
+namespace = mod_mad_scientist
+
+###############################################
+# Event 1: Yearly gate — fires on the country
+# this = country
+###############################################
+country_event = {
+	id   = mod_mad_scientist.1
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		# Only Nomadic Megacorp empires with the civic
+		has_valid_civic  = civic_proprietary_research_fleet
+		is_nomadic       = yes
+
+		# Year 20 or later
+		is_year = { value >= 20 }
+
+		# At least one relic in the archive (the "precursor artifact")
+		has_any_relic = yes
+
+		# Not already triggered, not already underway, not already built
+		NOT = { has_country_flag = mod_mad_scientist_situation_triggered }
+		NOT = { has_country_flag = mod_data_core_array_unlocked }
+		NOT = { has_country_flag = mod_data_core_array_built }
+
+		# Don't fire if the situation is already running
+		NOT = {
+			any_situation = {
+				is_situation_type = situation_mad_scientist_proposal
+			}
+		}
+	}
+
+	immediate = {
+		# Fire the intro pop-up event
+		country_event = { id = mod_mad_scientist.10 days = 3 }
+	}
+}
+
+###############################################
+# Event 10: Situation intro pop-up
+# this = country
+###############################################
+country_event = {
+	id    = mod_mad_scientist.10
+	title = mod_mad_scientist.10.name
+	desc  = mod_mad_scientist.10.desc
+	picture = GFX_evt_research_the_scanner
+
+	is_triggered_only = yes
+
+	# Option A: Launch the project — starts the situation
+	option = {
+		name = mod_mad_scientist.10.a
+		custom_tooltip = mod_mad_scientist.10.a_tt
+
+		hidden_effect = {
+			start_situation = {
+				type   = situation_mad_scientist_proposal
+				target = this
+			}
+		}
+	}
+
+	# Option B: Decline for now — can be restarted manually later via console,
+	#           or revisit by clearing the flag. Sets a 5-year postpone flag.
+	option = {
+		name = mod_mad_scientist.10.b
+		custom_tooltip = mod_mad_scientist.10.b_tt
+
+		hidden_effect = {
+			# Allow re-trigger after a delay by clearing the flag in 5 years
+			# (we set a temp flag instead of the permanent one)
+			set_timed_country_flag = {
+				flag = mod_mad_scientist_postponed
+				days = 1800   # ~5 years
+			}
+			# Note: mod_mad_scientist_situation_triggered is NOT set here,
+			# so the yearly gate will fire again after the timed flag expires.
+		}
+	}
+}
+
+###############################################
+# Event 11: Stage 2 entry — Prototype Assembly
+# this = country (fired from situation on_first_enter)
+###############################################
+country_event = {
+	id    = mod_mad_scientist.11
+	title = mod_mad_scientist.11.name
+	desc  = mod_mad_scientist.11.desc
+	picture = GFX_evt_construction_ship_2
+
+	is_triggered_only = yes
+
+	option = {
+		name = mod_mad_scientist.11.a
+		# Small resource surge as the fleet mobilises
+		add_resource = {
+			unity = 100
+		}
+	}
+}
+
+###############################################
+# Event 21: Stage 3 entry — Final Integration
+# this = country
+###############################################
+country_event = {
+	id    = mod_mad_scientist.21
+	title = mod_mad_scientist.21.name
+	desc  = mod_mad_scientist.21.desc
+	picture = GFX_evt_alien_comm
+
+	is_triggered_only = yes
+
+	option = {
+		name = mod_mad_scientist.21.a
+		# The artifact is committed — no going back. Lock the "careful" approach
+		# tooltip here as flavour only (no mechanical lock needed).
+	}
+}
+
+###############################################
+# Event 15: Random — Minor Breakthrough
+# Scope: situation (fired from on_monthly)
+# ROOT/this = situation; use owner to scope to country
+###############################################
+situation_event = {
+	id    = mod_mad_scientist.15
+	title = mod_mad_scientist.15.name
+	desc  = mod_mad_scientist.15.desc
+	picture = GFX_evt_science_ship_exploration
+
+	is_triggered_only = yes
+
+	immediate = {
+		# Progress boost applied immediately (in immediate, not option,
+		# so it takes effect even if left unopened)
+		add_situation_progress = 10
+	}
+
+	option = {
+		name = mod_mad_scientist.15.a
+	}
+}
+
+###############################################
+# Event 16: Random — Data Anomaly Setback
+# Scope: situation
+###############################################
+situation_event = {
+	id    = mod_mad_scientist.16
+	title = mod_mad_scientist.16.name
+	desc  = mod_mad_scientist.16.desc
+	picture = GFX_evt_space_debris
+
+	is_triggered_only = yes
+
+	immediate = {
+		add_situation_progress = -10
+	}
+
+	option = {
+		name = mod_mad_scientist.16.a
+	}
+}
+
+###############################################
+# Event 17: Random — Artifact Resonance Surge
+# +20 progress if Containment active, otherwise
+# big progress but also a resource cost.
+# Scope: situation
+###############################################
+situation_event = {
+	id    = mod_mad_scientist.17
+	title = mod_mad_scientist.17.name
+	desc  = {
+		trigger = { has_situation_flag = msp_containment_active }
+		text    = mod_mad_scientist.17.desc_contained
+	}
+	desc  = {
+		trigger = { NOT = { has_situation_flag = msp_containment_active } }
+		text    = mod_mad_scientist.17.desc_uncontained
+	}
+	picture = GFX_evt_leader_died
+
+	is_triggered_only = yes
+
+	immediate = {
+		# Both paths get progress; uncontained path pays an energy price
+		if = {
+			limit = { has_situation_flag = msp_containment_active }
+			add_situation_progress = 20
+		}
+		else = {
+			add_situation_progress = 20
+			owner = {
+				add_resource = { energy = -150 }   # equipment surge burns power
+			}
+		}
+	}
+
+	option = {
+		name = mod_mad_scientist.17.a
+	}
+}
+
+###############################################
+# Event 30: Situation Complete — Megastructure Unlocked
+# this = country (fired from situation on_progress_complete)
+###############################################
+country_event = {
+	id    = mod_mad_scientist.30
+	title = mod_mad_scientist.30.name
+	desc  = mod_mad_scientist.30.desc
+	picture = GFX_evt_megastructure_construction
+
+	is_triggered_only = yes
+
+	option = {
+		name = mod_mad_scientist.30.a
+		# Celebration resources
+		add_resource = {
+			unity            = 500
+			physics_research = 250
+			society_research = 250
+			engineering_research = 250
+		}
+	}
+}
+
+###############################################
+# Event 35: Situation Failed — Costly Setback
+# this = country
+###############################################
+country_event = {
+	id    = mod_mad_scientist.35
+	title = mod_mad_scientist.35.name
+	desc  = mod_mad_scientist.35.desc
+	picture = GFX_evt_crisis_planet_strike
+
+	is_triggered_only = yes
+
+	option = {
+		name    = mod_mad_scientist.35.a
+		# Clear the trigger flag after 3 years so a new attempt is possible
+		hidden_effect = {
+			set_timed_country_flag = {
+				flag = mod_mad_scientist_situation_triggered
+				days = 1080   # ~3 years
+			}
+		}
+	}
+}
+
+###############################################
+# Event 40: Situation Aborted (civic lost)
+# this = country
+###############################################
+country_event = {
+	id    = mod_mad_scientist.40
+	title = mod_mad_scientist.40.name
+	desc  = mod_mad_scientist.40.desc
+	picture = GFX_evt_advisor_events
+
+	is_triggered_only = yes
+
+	option = {
+		name = mod_mad_scientist.40.a
+	}
+}
+
+###############################################
+# Event 50: Data Core Array Construction Complete
+# this = country (fired from megastructure on_build_complete)
+###############################################
+country_event = {
+	id    = mod_mad_scientist.50
+	title = mod_mad_scientist.50.name
+	desc  = mod_mad_scientist.50.desc
+	picture = GFX_megastructure_think_tank_background
+
+	is_triggered_only = yes
+
+	option = {
+		name = mod_mad_scientist.50.a
+		add_resource = { unity = 250 }
+	}
+}

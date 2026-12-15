@@ -1,0 +1,1644 @@
+namespace = eo_op
+
+############################
+# 1. SIPHON RESOURCES
+############################
+
+espionage_operation_event = {
+	id = eo_op.100
+	title = eo_op.100.name
+	desc = eo_op.100.desc
+	picture = GFX_evt_smugglers_in_bar
+	show_sound = event_default
+	espionage_operation = yes
+	is_triggered_only = yes
+
+	option = { name = ACKNOWLEDGED }
+}
+
+espionage_operation_event = {
+	id = eo_op.105
+	title = eo_op.105.name
+	desc = eo_op.105.desc
+	picture = GFX_evt_decryption
+	show_sound = event_spymaster
+	espionage_operation = yes
+	is_triggered_only = yes
+
+	option = { name = ACKNOWLEDGED }
+}
+
+espionage_operation_event = {
+	id = eo_op.110
+	title = eo_op.110.name
+	desc = eo_op.110.desc
+	picture = GFX_evt_gunrunning
+	show_sound = event_spymaster
+	espionage_operation = yes
+	is_triggered_only = yes
+
+	immediate = {
+		set_espionage_operation_progress_locked = yes
+		target = { save_event_target_as = eo_target_country }
+	}
+
+	option = {
+		name = LAUNCH_OPERATION
+		hidden_effect = {
+			owner = { country_event = { id = eo_op.115 } }
+		}
+	}
+
+	after = {
+		set_espionage_operation_progress_locked = no
+	}
+}
+
+country_event = {
+	id = eo_op.115
+	title = eo_op.115.name
+	desc = eo_op.115.desc
+	picture = GFX_evt_smugglers_in_bar
+	show_sound = event_espionage_concluded
+	is_triggered_only = yes
+
+	trigger = {
+		exists = from
+		exists = from.target
+	}
+
+	immediate = {
+		from.target = { save_event_target_as = eo_target_country }
+	}
+
+	option = {
+		name = eo_op.115.a
+		ai_chance = { factor = 10 }
+		add_monthly_resource_mult = {
+			resource = energy
+			value = 10
+			min = 500
+			max = 15000
+		}
+		add_monthly_resource_mult = {
+			resource = alloys
+			value = 6
+			min = 150
+			max = 4000
+		}
+		from.target = {
+			add_modifier = {
+				modifier = eo_resources_siphoned
+				days = 1800
+			}
+			if = {
+				limit = { has_monthly_income = { resource = energy value > 0 } }
+				add_monthly_resource_mult = {
+					resource = energy
+					value = -8
+					min = -400
+					max = -10000
+				}
+			}
+			else = {
+				add_resource = { energy = -400 }
+			}
+			if = {
+				limit = { has_monthly_income = { resource = alloys value > 0 } }
+				add_monthly_resource_mult = {
+					resource = alloys
+					value = -6
+					min = -150
+					max = -3000
+				}
+			}
+			else = {
+				add_resource = { alloys = -150 }
+			}
+			hidden_effect = {
+				country_event = { id = eo_op.116 }
+			}
+		}
+		from.spynetwork = {
+			add_spy_network_level_on_success_effect = { VALUE = -25 }
+		}
+	}
+
+	option = {
+		name = eo_op.115.b
+		icon = {
+			icon = GFX_espionage_asset_icon
+			text = ESPIONAGE_OPERATION_ASSET_EVENT_OPTION
+		}
+		trigger = {
+			from = {
+				OR = {
+					has_espionage_asset_economy = yes
+					has_espionage_asset_sabotage = yes
+				}
+			}
+		}
+		ai_chance = { factor = 25 }
+		add_monthly_resource_mult = {
+			resource = energy
+			value = 16
+			min = 900
+			max = 25000
+		}
+		add_monthly_resource_mult = {
+			resource = alloys
+			value = 10
+			min = 300
+			max = 7000
+		}
+		from.target = {
+			add_modifier = {
+				modifier = eo_resources_siphoned
+				days = 2520
+			}
+			if = {
+				limit = { has_monthly_income = { resource = energy value > 0 } }
+				add_monthly_resource_mult = {
+					resource = energy
+					value = -12
+					min = -600
+					max = -15000
+				}
+			}
+			else = {
+				add_resource = { energy = -600 }
+			}
+			if = {
+				limit = { has_monthly_income = { resource = alloys value > 0 } }
+				add_monthly_resource_mult = {
+					resource = alloys
+					value = -9
+					min = -250
+					max = -5000
+				}
+			}
+			else = {
+				add_resource = { alloys = -250 }
+			}
+			hidden_effect = {
+				country_event = { id = eo_op.116 }
+			}
+		}
+		from = {
+			if = {
+				limit = { has_espionage_asset_economy = yes }
+				destroy_espionage_asset_economy = yes
+			}
+			else = {
+				destroy_espionage_asset_sabotage = yes
+			}
+			spynetwork = {
+				add_spy_network_level_on_success_effect = { VALUE = -35 }
+			}
+		}
+	}
+
+	after = {
+		custom_tooltip = eo_op.115.cooldown
+		hidden_effect = {
+			from.spynetwork = {
+				set_saved_date = {
+					key = eo_siphon_resources_cooldown
+					days_from_present = 2160
+					expires = 2160
+				}
+			}
+			if = {
+				limit = { has_ascension_perk = ap_become_the_crisis }
+				complete_crisis_objective = crisobj_perform_upsetting_operations
+			}
+			destroy_espionage_operation = from
+		}
+	}
+}
+
+country_event = {
+	id = eo_op.116
+	title = eo_op.116.name
+	desc = eo_op.116.desc
+	picture = GFX_evt_smugglers_in_bar
+	show_sound = event_comms_cutoff
+	is_triggered_only = yes
+
+	option = { name = CURSES }
+}
+
+############################
+# 2. SABOTAGE FLEET READINESS
+############################
+
+espionage_operation_event = {
+	id = eo_op.200
+	title = eo_op.200.name
+	desc = eo_op.200.desc
+	picture = GFX_evt_fleet_evil
+	show_sound = event_default
+	espionage_operation = yes
+	is_triggered_only = yes
+
+	option = { name = ACKNOWLEDGED }
+}
+
+espionage_operation_event = {
+	id = eo_op.205
+	title = eo_op.205.name
+	desc = eo_op.205.desc
+	picture = GFX_evt_ship_in_orbit
+	show_sound = event_spymaster
+	espionage_operation = yes
+	is_triggered_only = yes
+
+	option = { name = ACKNOWLEDGED }
+}
+
+espionage_operation_event = {
+	id = eo_op.210
+	title = eo_op.210.name
+	desc = eo_op.210.desc
+	picture = GFX_evt_synth_sabotage
+	show_sound = event_spymaster
+	espionage_operation = yes
+	is_triggered_only = yes
+
+	immediate = {
+		set_espionage_operation_progress_locked = yes
+		target = { save_event_target_as = eo_target_country }
+	}
+
+	option = {
+		name = LAUNCH_OPERATION
+		hidden_effect = {
+			owner = { country_event = { id = eo_op.215 } }
+		}
+	}
+
+	after = {
+		set_espionage_operation_progress_locked = no
+	}
+}
+
+country_event = {
+	id = eo_op.215
+	title = eo_op.215.name
+	desc = eo_op.215.desc
+	picture = GFX_evt_exploding_ship
+	show_sound = event_espionage_concluded
+	is_triggered_only = yes
+
+	trigger = {
+		exists = from
+		exists = from.target
+	}
+
+	immediate = {
+		from.target = { save_event_target_as = eo_target_country }
+	}
+
+	option = {
+		name = eo_op.215.a
+		ai_chance = { factor = 10 }
+		from.target = {
+			add_modifier = {
+				modifier = eo_fleet_readiness_sabotaged
+				days = 1440
+			}
+			hidden_effect = {
+				country_event = { id = eo_op.216 }
+			}
+		}
+		from.spynetwork = {
+			add_spy_network_level_on_success_effect = { VALUE = -30 }
+		}
+	}
+
+	option = {
+		name = eo_op.215.b
+		icon = {
+			icon = GFX_espionage_asset_icon
+			text = ESPIONAGE_OPERATION_ASSET_EVENT_OPTION
+		}
+		trigger = {
+			from = {
+				OR = {
+					has_espionage_asset_military = yes
+					has_espionage_asset_sabotage = yes
+				}
+			}
+		}
+		ai_chance = { factor = 25 }
+		from.target = {
+			add_modifier = {
+				modifier = eo_fleet_readiness_sabotaged_severe
+				days = 2160
+			}
+			hidden_effect = {
+				country_event = { id = eo_op.216 }
+			}
+		}
+		from = {
+			if = {
+				limit = { has_espionage_asset_military = yes }
+				destroy_espionage_asset_military = yes
+			}
+			else = {
+				destroy_espionage_asset_sabotage = yes
+			}
+			spynetwork = {
+				add_spy_network_level_on_success_effect = { VALUE = -40 }
+			}
+		}
+	}
+
+	after = {
+		custom_tooltip = eo_op.215.cooldown
+		hidden_effect = {
+			from.spynetwork = {
+				set_saved_date = {
+					key = eo_sabotage_fleets_cooldown
+					days_from_present = 2880
+					expires = 2880
+				}
+			}
+			if = {
+				limit = { has_ascension_perk = ap_become_the_crisis }
+				complete_crisis_objective = crisobj_perform_upsetting_operations
+			}
+			destroy_espionage_operation = from
+		}
+	}
+}
+
+country_event = {
+	id = eo_op.216
+	title = eo_op.216.name
+	desc = eo_op.216.desc
+	picture = GFX_evt_synth_sabotage
+	show_sound = event_red_alert
+	is_triggered_only = yes
+
+	option = { name = CURSES }
+}
+
+############################
+# 3. INCITE PLANETARY UNREST
+############################
+
+espionage_operation_event = {
+	id = eo_op.300
+	title = eo_op.300.name
+	desc = eo_op.300.desc
+	picture = GFX_evt_spy_network
+	show_sound = event_default
+	espionage_operation = yes
+	is_triggered_only = yes
+
+	option = { name = ACKNOWLEDGED }
+}
+
+espionage_operation_event = {
+	id = eo_op.305
+	title = eo_op.305.name
+	desc = eo_op.305.desc
+	picture = GFX_evt_civil_action
+	show_sound = event_spymaster
+	espionage_operation = yes
+	is_triggered_only = yes
+
+	option = { name = ACKNOWLEDGED }
+}
+
+espionage_operation_event = {
+	id = eo_op.310
+	title = eo_op.310.name
+	desc = eo_op.310.desc
+	picture = GFX_evt_open_revolt
+	show_sound = event_spymaster
+	espionage_operation = yes
+	is_triggered_only = yes
+
+	immediate = {
+		set_espionage_operation_progress_locked = yes
+		target = { save_event_target_as = eo_target_country }
+	}
+
+	option = {
+		name = LAUNCH_OPERATION
+		hidden_effect = {
+			owner = { country_event = { id = eo_op.315 } }
+		}
+	}
+
+	after = {
+		set_espionage_operation_progress_locked = no
+	}
+}
+
+country_event = {
+	id = eo_op.315
+	title = eo_op.315.name
+	desc = {
+		trigger = { exists = event_target:eo_unrest_planet }
+		text = eo_op.315.desc
+	}
+	desc = {
+		trigger = { NOT = { exists = event_target:eo_unrest_planet } }
+		text = eo_op.315.desc.no_target
+	}
+	picture = GFX_evt_open_revolt
+	show_sound = event_espionage_concluded
+	is_triggered_only = yes
+
+	trigger = {
+		exists = from
+		exists = from.target
+	}
+
+	immediate = {
+		from.target = {
+			save_event_target_as = eo_target_country
+			ordered_owned_planet = {
+				limit = {
+					is_colony = yes
+					is_capital = no
+					NOR = {
+						has_modifier = eo_incited_unrest
+						has_modifier = eo_incited_unrest_gestalt
+					}
+				}
+				position = 0
+				order_by = trigger:pop_amount
+				save_event_target_as = eo_unrest_planet
+			}
+			if = {
+				limit = { NOT = { exists = event_target:eo_unrest_planet } }
+				ordered_owned_planet = {
+					limit = {
+						is_colony = yes
+						NOR = {
+							has_modifier = eo_incited_unrest
+							has_modifier = eo_incited_unrest_gestalt
+						}
+					}
+					position = 0
+					order_by = trigger:pop_amount
+					save_event_target_as = eo_unrest_planet
+				}
+			}
+		}
+	}
+
+	option = {
+		name = eo_op.315.a
+		trigger = { exists = event_target:eo_unrest_planet }
+		ai_chance = { factor = 10 }
+		event_target:eo_unrest_planet = {
+			add_planet_devastation = 20
+			if = {
+				limit = { owner = { is_gestalt = yes } }
+				add_modifier = { modifier = eo_incited_unrest_gestalt days = 2160 }
+			}
+			else = {
+				add_modifier = { modifier = eo_incited_unrest days = 2160 }
+			}
+		}
+		from.spynetwork = {
+			add_spy_network_level_on_success_effect = { VALUE = -30 }
+		}
+		hidden_effect = {
+			from.target = { country_event = { id = eo_op.316 } }
+		}
+	}
+
+	option = {
+		name = eo_op.315.b
+		icon = {
+			icon = GFX_espionage_asset_icon
+			text = ESPIONAGE_OPERATION_ASSET_EVENT_OPTION
+		}
+		trigger = {
+			exists = event_target:eo_unrest_planet
+			from = {
+				OR = {
+					has_espionage_asset_government = yes
+					has_espionage_asset_manipulation = yes
+				}
+			}
+		}
+		ai_chance = { factor = 25 }
+		event_target:eo_unrest_planet = {
+			add_planet_devastation = 35
+			if = {
+				limit = { owner = { is_gestalt = yes } }
+				add_modifier = { modifier = eo_incited_unrest_gestalt days = 2880 }
+			}
+			else = {
+				add_modifier = { modifier = eo_incited_unrest days = 2880 }
+			}
+		}
+		if = {
+			limit = {
+				from.target = {
+					any_owned_planet = {
+						is_colony = yes
+						NOT = { is_same_value = event_target:eo_unrest_planet }
+						NOR = {
+							has_modifier = eo_incited_unrest
+							has_modifier = eo_incited_unrest_gestalt
+						}
+					}
+				}
+			}
+			from.target = {
+				ordered_owned_planet = {
+					limit = {
+						is_colony = yes
+						NOT = { is_same_value = event_target:eo_unrest_planet }
+						NOR = {
+							has_modifier = eo_incited_unrest
+							has_modifier = eo_incited_unrest_gestalt
+						}
+					}
+					position = 0
+					order_by = trigger:pop_amount
+					add_planet_devastation = 15
+					if = {
+						limit = { owner = { is_gestalt = yes } }
+						add_modifier = { modifier = eo_incited_unrest_gestalt days = 2160 }
+					}
+					else = {
+						add_modifier = { modifier = eo_incited_unrest days = 2160 }
+					}
+				}
+			}
+		}
+		from = {
+			if = {
+				limit = { has_espionage_asset_government = yes }
+				destroy_espionage_asset_government = yes
+			}
+			else = {
+				destroy_espionage_asset_manipulation = yes
+			}
+			spynetwork = {
+				add_spy_network_level_on_success_effect = { VALUE = -40 }
+			}
+		}
+		hidden_effect = {
+			from.target = { country_event = { id = eo_op.316 } }
+		}
+	}
+
+	option = {
+		name = UNFORTUNATE
+		trigger = { NOT = { exists = event_target:eo_unrest_planet } }
+	}
+
+	after = {
+		if = {
+			limit = { exists = event_target:eo_unrest_planet }
+			custom_tooltip = eo_op.315.cooldown
+			hidden_effect = {
+				from.spynetwork = {
+					set_saved_date = {
+						key = eo_incite_unrest_cooldown
+						days_from_present = 2160
+						expires = 2160
+					}
+				}
+				if = {
+					limit = { has_ascension_perk = ap_become_the_crisis }
+					complete_crisis_objective = crisobj_perform_upsetting_operations
+				}
+			}
+		}
+		hidden_effect = {
+			destroy_espionage_operation = from
+		}
+	}
+}
+
+country_event = {
+	id = eo_op.316
+	title = eo_op.316.name
+	desc = eo_op.316.desc
+	picture = GFX_evt_open_revolt
+	location = event_target:eo_unrest_planet
+	show_sound = event_red_alert
+	is_triggered_only = yes
+
+	option = { name = CURSES }
+}
+
+############################
+# 4. SUBVERT SUBJECT
+############################
+
+espionage_operation_event = {
+	id = eo_op.400
+	title = eo_op.400.name
+	desc = eo_op.400.desc
+	picture = GFX_evt_acquire_asset
+	show_sound = event_default
+	espionage_operation = yes
+	is_triggered_only = yes
+
+	option = { name = ACKNOWLEDGED }
+}
+
+espionage_operation_event = {
+	id = eo_op.405
+	title = eo_op.405.name
+	desc = eo_op.405.desc
+	picture = GFX_evt_intelligence_report
+	show_sound = event_spymaster
+	espionage_operation = yes
+	is_triggered_only = yes
+
+	option = { name = ACKNOWLEDGED }
+}
+
+espionage_operation_event = {
+	id = eo_op.410
+	title = eo_op.410.name
+	desc = eo_op.410.desc
+	picture = GFX_evt_galactic_senate
+	show_sound = event_spymaster
+	espionage_operation = yes
+	is_triggered_only = yes
+
+	immediate = {
+		set_espionage_operation_progress_locked = yes
+		target = {
+			save_event_target_as = eo_target_country
+			if = {
+				limit = { is_subject = yes exists = overlord }
+				overlord = { save_event_target_as = eo_target_overlord }
+			}
+		}
+	}
+
+	option = {
+		name = LAUNCH_OPERATION
+		hidden_effect = {
+			owner = { country_event = { id = eo_op.415 } }
+		}
+	}
+
+	after = {
+		set_espionage_operation_progress_locked = no
+	}
+}
+
+country_event = {
+	id = eo_op.415
+	title = eo_op.415.name
+	desc = {
+		trigger = { exists = event_target:eo_target_overlord }
+		text = eo_op.415.desc
+	}
+	desc = {
+		trigger = { NOT = { exists = event_target:eo_target_overlord } }
+		text = eo_op.415.desc.no_overlord
+	}
+	picture = GFX_evt_galactic_senate
+	show_sound = event_espionage_concluded
+	is_triggered_only = yes
+
+	trigger = {
+		exists = from
+		exists = from.target
+	}
+
+	immediate = {
+		from.target = {
+			save_event_target_as = eo_target_country
+			if = {
+				limit = { is_subject = yes exists = overlord }
+				overlord = { save_event_target_as = eo_target_overlord }
+			}
+		}
+	}
+
+	option = {
+		name = eo_op.415.a
+		trigger = { exists = event_target:eo_target_overlord }
+		ai_chance = { factor = 10 }
+		event_target:eo_target_country = {
+			random_agreement = {
+				limit = {
+					owner = { is_same_value = event_target:eo_target_overlord }
+					target = { is_same_value = event_target:eo_target_country }
+				}
+				add_loyalty = -60
+			}
+			add_opinion_modifier = {
+				who = event_target:eo_target_overlord
+				modifier = opinion_eo_subverted_subject
+			}
+			add_modifier = {
+				modifier = eo_subject_subverted
+				days = 2880
+			}
+		}
+		from.spynetwork = {
+			add_spy_network_level_on_success_effect = { VALUE = -25 }
+		}
+		hidden_effect = {
+			event_target:eo_target_overlord = { country_event = { id = eo_op.416 } }
+			eo_try_start_defection_chain = { CHANCE = 15 MISS = 85 }
+		}
+	}
+
+	option = {
+		name = eo_op.415.b
+		icon = {
+			icon = GFX_espionage_asset_icon
+			text = ESPIONAGE_OPERATION_ASSET_EVENT_OPTION
+		}
+		trigger = {
+			exists = event_target:eo_target_overlord
+			from = {
+				OR = {
+					has_espionage_asset_diplomacy = yes
+					has_espionage_asset_manipulation = yes
+				}
+			}
+		}
+		ai_chance = { factor = 25 }
+		event_target:eo_target_country = {
+			random_agreement = {
+				limit = {
+					owner = { is_same_value = event_target:eo_target_overlord }
+					target = { is_same_value = event_target:eo_target_country }
+				}
+				add_loyalty = -100
+			}
+			add_opinion_modifier = {
+				who = event_target:eo_target_overlord
+				modifier = opinion_eo_subverted_subject
+			}
+			add_opinion_modifier = {
+				who = root
+				modifier = opinion_eo_sympathetic_benefactor
+			}
+			add_modifier = {
+				modifier = eo_subject_subverted
+				days = 2880
+			}
+		}
+		from = {
+			if = {
+				limit = { has_espionage_asset_diplomacy = yes }
+				destroy_espionage_asset_diplomacy = yes
+			}
+			else = {
+				destroy_espionage_asset_manipulation = yes
+			}
+			spynetwork = {
+				add_spy_network_level_on_success_effect = { VALUE = -35 }
+			}
+		}
+		hidden_effect = {
+			event_target:eo_target_overlord = { country_event = { id = eo_op.416 } }
+			eo_try_start_defection_chain = { CHANCE = 25 MISS = 75 }
+		}
+	}
+
+	option = {
+		name = UNFORTUNATE
+		trigger = { NOT = { exists = event_target:eo_target_overlord } }
+	}
+
+	after = {
+		if = {
+			limit = { exists = event_target:eo_target_overlord }
+			custom_tooltip = eo_op.415.cooldown
+			hidden_effect = {
+				from.spynetwork = {
+					set_saved_date = {
+						key = eo_subvert_subject_cooldown
+						days_from_present = 2160
+						expires = 2160
+					}
+				}
+				if = {
+					limit = { has_ascension_perk = ap_become_the_crisis }
+					complete_crisis_objective = crisobj_perform_upsetting_operations
+				}
+			}
+		}
+		hidden_effect = {
+			destroy_espionage_operation = from
+		}
+	}
+}
+
+country_event = {
+	id = eo_op.416
+	title = eo_op.416.name
+	desc = eo_op.416.desc
+	picture = GFX_evt_galactic_senate
+	show_sound = event_comms_cutoff
+	is_triggered_only = yes
+
+	option = { name = CURSES }
+}
+
+country_event = {
+	id = eo_op.420
+	title = eo_op.420.name
+	desc = eo_op.420.desc
+	picture = GFX_evt_hand_shake
+	show_sound = event_spymaster
+	is_triggered_only = yes
+
+	trigger = {
+		exists = event_target:eo_defector
+		exists = event_target:eo_old_overlord
+		is_subject = no
+		event_target:eo_defector = {
+			is_subject = yes
+			exists = overlord
+			overlord = { is_same_value = event_target:eo_old_overlord }
+		}
+		NOR = {
+			is_in_federation_with = event_target:eo_old_overlord
+			has_defensive_pact = event_target:eo_old_overlord
+		}
+	}
+
+	option = {
+		name = eo_op.420.a
+		allow = {
+			resource_stockpile_compare = { resource = influence value >= 50 }
+			resource_stockpile_compare = { resource = energy value >= 500 }
+			resource_stockpile_compare = { resource = alloys value >= 250 }
+		}
+		add_resource = {
+			influence = -50
+			energy = -500
+			alloys = -250
+		}
+		custom_tooltip = eo_op.420.a.tooltip
+		hidden_effect = {
+			country_event = { id = eo_op.425 days = 60 random = 30 }
+		}
+		ai_chance = {
+			factor = 15
+			modifier = {
+				factor = 2
+				OR = {
+					is_rival = event_target:eo_old_overlord
+					is_at_war_with = event_target:eo_old_overlord
+				}
+			}
+			modifier = {
+				factor = 0
+				relative_power = {
+					who = event_target:eo_old_overlord
+					category = fleet
+					value <= inferior
+				}
+			}
+		}
+	}
+
+	option = {
+		name = eo_op.420.b
+		add_resource = { influence = 25 }
+		hidden_effect = {
+			event_target:eo_defector = { remove_country_flag = eo_defection_chain_active }
+		}
+		ai_chance = { factor = 10 }
+	}
+}
+
+country_event = {
+	id = eo_op.425
+	title = eo_op.425.name
+	desc = eo_op.425.desc
+	picture = GFX_evt_open_revolt
+	show_sound = event_red_alert
+	is_triggered_only = yes
+
+	trigger = {
+		exists = event_target:eo_defector
+		exists = event_target:eo_old_overlord
+		is_subject = no
+		event_target:eo_defector = {
+			is_subject = yes
+			exists = overlord
+			overlord = { is_same_value = event_target:eo_old_overlord }
+		}
+		NOR = {
+			is_in_federation_with = event_target:eo_old_overlord
+			has_defensive_pact = event_target:eo_old_overlord
+		}
+	}
+
+	immediate = {
+		event_target:eo_defector = {
+			remove_country_flag = eo_defection_chain_active
+			remove_modifier = eo_subject_subverted
+			set_subject_of = {
+				who = root
+			}
+			add_modifier = {
+				modifier = pledged_allegiance
+				years = 10
+			}
+			add_modifier = {
+				modifier = eo_defection_fervor
+				days = 1800
+			}
+			random_agreement = {
+				limit = {
+					owner = { is_same_value = root }
+					target = { is_same_value = event_target:eo_defector }
+				}
+				add_loyalty = 75
+			}
+			add_opinion_modifier = {
+				who = root
+				modifier = opinion_eo_backed_defection
+			}
+		}
+		event_target:eo_old_overlord = {
+			add_opinion_modifier = {
+				who = root
+				modifier = opinion_eo_stole_subject
+			}
+			add_opinion_modifier = {
+				who = event_target:eo_defector
+				modifier = opinion_eo_stole_subject
+			}
+		}
+	}
+
+	option = {
+		name = eo_op.425.a
+		custom_tooltip = eo_op.425.a.tooltip
+		hidden_effect = {
+			event_target:eo_old_overlord = { country_event = { id = eo_op.430 days = 3 } }
+		}
+	}
+}
+
+country_event = {
+	id = eo_op.430
+	title = eo_op.430.name
+	desc = eo_op.430.desc
+	picture = GFX_evt_fleet_evil
+	show_sound = event_red_alert
+	is_triggered_only = yes
+
+	trigger = {
+		exists = event_target:eo_defector
+		exists = event_target:eo_sponsor
+		event_target:eo_defector = {
+			is_subject = yes
+			exists = overlord
+			overlord = { is_same_value = event_target:eo_sponsor }
+		}
+	}
+
+	option = {
+		name = eo_op.430.a
+		ai_chance = {
+			factor = 85
+			modifier = {
+				factor = 0.2
+				relative_power = {
+					who = event_target:eo_sponsor
+					category = fleet
+					value = pathetic
+				}
+			}
+		}
+		custom_tooltip = eo_op.430.a.tooltip
+		hidden_effect = {
+			if = {
+				limit = { NOT = { is_at_war_with = event_target:eo_sponsor } }
+				event_target:eo_defector = {
+					set_timed_country_flag = {
+						flag = eo_defector_in_war@root
+						days = 7200
+					}
+				}
+				declare_war = {
+					target = event_target:eo_sponsor
+					attacker_war_goal = eo_wg_reclaim_defector
+					name = { key = NAME_EO_DEFECTION_WAR }
+					effect = {
+						save_event_target_as = eo_defection_war
+					}
+				}
+				if = {
+					limit = {
+						exists = event_target:eo_defection_war
+						event_target:eo_defector = { NOT = { is_at_war_with = root } }
+					}
+					event_target:eo_defector = {
+						join_war_on_side = {
+							war = event_target:eo_defection_war
+							side = defenders
+						}
+					}
+				}
+			}
+			else = {
+				random_war = {
+					limit = {
+						any_war_participant = { is_same_value = event_target:eo_sponsor }
+					}
+					save_event_target_as = eo_existing_war
+				}
+				if = {
+					limit = {
+						exists = event_target:eo_existing_war
+						event_target:eo_defector = { NOT = { is_at_war_with = root } }
+					}
+					event_target:eo_defector = {
+						join_war_on_side = {
+							war = event_target:eo_existing_war
+							side = event_target:eo_sponsor
+						}
+					}
+				}
+			}
+			event_target:eo_sponsor = { country_event = { id = eo_op.431 } }
+		}
+	}
+
+	option = {
+		name = eo_op.430.b
+		ai_chance = {
+			factor = 15
+			modifier = {
+				factor = 3
+				is_at_war = yes
+			}
+		}
+		add_modifier = {
+			modifier = humiliated
+			years = 10
+		}
+		hidden_effect = {
+			event_target:eo_sponsor = { country_event = { id = eo_op.432 } }
+		}
+	}
+}
+
+country_event = {
+	id = eo_op.431
+	title = eo_op.431.name
+	desc = eo_op.431.desc
+	picture = GFX_evt_fleet_evil
+	show_sound = event_space_battle
+	is_triggered_only = yes
+
+	option = { name = eo_op.431.a }
+}
+
+country_event = {
+	id = eo_op.432
+	title = eo_op.432.name
+	desc = eo_op.432.desc
+	picture = GFX_evt_hand_shake
+	show_sound = event_espionage_concluded
+	is_triggered_only = yes
+
+	option = { name = EXCELLENT }
+}
+
+############################
+# 5. ASSASSINATE LEADER
+############################
+
+espionage_operation_event = {
+	id = eo_op.500
+	title = eo_op.500.name
+	desc = eo_op.500.desc
+	picture = GFX_evt_spymaster
+	show_sound = event_default
+	espionage_operation = yes
+	is_triggered_only = yes
+
+	option = { name = ACKNOWLEDGED }
+}
+
+espionage_operation_event = {
+	id = eo_op.505
+	title = eo_op.505.name
+	desc = eo_op.505.desc
+	picture = GFX_evt_dark_alley
+	show_sound = event_spymaster
+	espionage_operation = yes
+	is_triggered_only = yes
+
+	option = { name = ACKNOWLEDGED }
+}
+
+espionage_operation_event = {
+	id = eo_op.510
+	title = eo_op.510.name
+	desc = eo_op.510.desc
+	picture = GFX_evt_dark_alley
+	show_sound = event_spymaster
+	espionage_operation = yes
+	is_triggered_only = yes
+
+	immediate = {
+		set_espionage_operation_progress_locked = yes
+		target = { save_event_target_as = eo_target_country }
+	}
+
+	option = {
+		name = LAUNCH_OPERATION
+		hidden_effect = {
+			owner = { country_event = { id = eo_op.515 } }
+		}
+	}
+
+	after = {
+		set_espionage_operation_progress_locked = no
+	}
+}
+
+country_event = {
+	id = eo_op.515
+	title = eo_op.515.name
+	desc = {
+		trigger = { exists = event_target:eo_victim_leader }
+		text = eo_op.515.desc
+	}
+	desc = {
+		trigger = { NOT = { exists = event_target:eo_victim_leader } }
+		text = eo_op.515.desc.no_target
+	}
+	picture = GFX_evt_dark_alley
+	show_sound = event_espionage_concluded
+	is_triggered_only = yes
+
+	trigger = {
+		exists = from
+		exists = from.target
+	}
+
+	immediate = {
+		save_event_target_as = eo_assassin_country
+		from.target = {
+			save_event_target_as = eo_target_country
+			ordered_owned_leader = {
+				limit = {
+					is_ruler = no
+					is_heir = no
+					is_gestalt_node = no
+					is_councilor = yes
+					NOT = { has_leader_flag = leader_death_events_blocked }
+				}
+				position = 0
+				order_by = level
+				save_event_target_as = eo_victim_leader
+			}
+			if = {
+				limit = { NOT = { exists = event_target:eo_victim_leader } }
+				ordered_owned_leader = {
+					limit = {
+						is_ruler = no
+						is_heir = no
+						is_gestalt_node = no
+						NOT = { has_leader_flag = leader_death_events_blocked }
+					}
+					position = 0
+					order_by = level
+					save_event_target_as = eo_victim_leader
+				}
+			}
+		}
+	}
+
+	option = {
+		name = eo_op.515.a
+		trigger = { exists = event_target:eo_victim_leader }
+		ai_chance = { factor = 10 }
+		custom_tooltip = eo_op.515.kill.tooltip
+		from.target = {
+			add_modifier = {
+				modifier = eo_leadership_shaken
+				days = 1800
+			}
+		}
+		from.spynetwork = {
+			add_spy_network_level_on_success_effect = { VALUE = -45 }
+		}
+		hidden_effect = {
+			eo_try_start_orphan_chain = yes
+			event_target:eo_victim_leader = {
+				exile_leader_as = eo_victim_leader
+			}
+			if = {
+				limit = {
+					relative_encryption_decryption = {
+						target = from.target
+						value < 1.0
+					}
+				}
+				random = {
+					chance = 35
+					from.target = {
+						set_timed_country_flag = {
+							flag = eo_assassination_traced
+							days = 30
+						}
+						add_opinion_modifier = {
+							who = root
+							modifier = opinion_eo_assassination_exposed
+						}
+					}
+				}
+			}
+			from.target = {
+				set_saved_date = {
+					key = eo_recent_assassination_victim
+					days_from_present = 1800
+					expires = 1800
+				}
+				country_event = { id = eo_op.516 }
+			}
+		}
+	}
+
+	option = {
+		name = eo_op.515.b
+		icon = {
+			icon = GFX_espionage_asset_icon
+			text = ESPIONAGE_OPERATION_ASSET_EVENT_OPTION
+		}
+		trigger = {
+			exists = event_target:eo_victim_leader
+			from = {
+				OR = {
+					has_espionage_asset_subterfuge = yes
+					has_espionage_asset_government = yes
+				}
+			}
+		}
+		ai_chance = { factor = 25 }
+		custom_tooltip = eo_op.515.kill.tooltip
+		from.target = {
+			add_modifier = {
+				modifier = eo_leadership_shaken
+				days = 1800
+			}
+		}
+		from = {
+			if = {
+				limit = { has_espionage_asset_subterfuge = yes }
+				destroy_espionage_asset_subterfuge = yes
+			}
+			else = {
+				destroy_espionage_asset_government = yes
+			}
+			spynetwork = {
+				add_spy_network_level_on_success_effect = { VALUE = -25 }
+			}
+		}
+		hidden_effect = {
+			eo_try_start_orphan_chain = yes
+			event_target:eo_victim_leader = {
+				exile_leader_as = eo_victim_leader
+			}
+			from.target = {
+				set_saved_date = {
+					key = eo_recent_assassination_victim
+					days_from_present = 1800
+					expires = 1800
+				}
+				country_event = { id = eo_op.516 }
+			}
+		}
+	}
+
+	option = {
+		name = UNFORTUNATE
+		trigger = { NOT = { exists = event_target:eo_victim_leader } }
+	}
+
+	after = {
+		if = {
+			limit = { exists = event_target:eo_victim_leader }
+			custom_tooltip = eo_op.515.cooldown
+			hidden_effect = {
+				from.spynetwork = {
+					set_saved_date = {
+						key = eo_assassinate_leader_cooldown
+						days_from_present = 3600
+						expires = 3600
+					}
+				}
+				if = {
+					limit = { has_ascension_perk = ap_become_the_crisis }
+					complete_crisis_objective = crisobj_perform_upsetting_operations
+				}
+			}
+		}
+		hidden_effect = {
+			destroy_espionage_operation = from
+		}
+	}
+}
+
+country_event = {
+	id = eo_op.516
+	title = eo_op.516.name
+	desc = {
+		trigger = { has_country_flag = eo_assassination_traced }
+		text = eo_op.516.desc.traced
+	}
+	desc = {
+		trigger = { NOT = { has_country_flag = eo_assassination_traced } }
+		text = eo_op.516.desc.covert
+	}
+	picture = GFX_evt_dark_alley
+	show_sound = event_red_alert
+	is_triggered_only = yes
+
+	option = { name = CURSES }
+
+	after = {
+		hidden_effect = {
+			remove_country_flag = eo_assassination_traced
+			if = {
+				limit = { exists = event_target:eo_victim_leader }
+				event_target:eo_victim_leader = {
+					kill_leader = { show_notification = no }
+				}
+			}
+		}
+	}
+}
+
+country_event = {
+	id = eo_op.520
+	title = eo_op.520.name
+	desc = eo_op.520.desc
+	picture = GFX_evt_dark_alley
+	show_sound = event_spymaster
+	is_triggered_only = yes
+
+	trigger = {
+		exists = event_target:eo_orphan_species
+		exists = event_target:eo_orphan_origin
+	}
+
+	option = {
+		name = eo_op.520.a
+		allow = {
+			resource_stockpile_compare = { resource = energy value >= 200 }
+			resource_stockpile_compare = { resource = unity value >= 100 }
+		}
+		add_resource = {
+			energy = -200
+			unity = -100
+		}
+		custom_tooltip = eo_op.520.a.tooltip
+		hidden_effect = {
+			set_country_flag = eo_orphan_class_official
+			country_event = { id = eo_op.525 days = 180 random = 60 }
+		}
+		ai_chance = { factor = 10 }
+	}
+
+	option = {
+		name = eo_op.520.b
+		allow = {
+			resource_stockpile_compare = { resource = energy value >= 200 }
+			resource_stockpile_compare = { resource = unity value >= 100 }
+		}
+		add_resource = {
+			energy = -200
+			unity = -100
+		}
+		custom_tooltip = eo_op.520.b.tooltip
+		hidden_effect = {
+			set_country_flag = eo_orphan_class_commander
+			country_event = { id = eo_op.525 days = 180 random = 60 }
+		}
+		ai_chance = { factor = 10 }
+	}
+
+	option = {
+		name = eo_op.520.c
+		allow = {
+			resource_stockpile_compare = { resource = energy value >= 200 }
+			resource_stockpile_compare = { resource = unity value >= 100 }
+		}
+		add_resource = {
+			energy = -200
+			unity = -100
+		}
+		custom_tooltip = eo_op.520.c.tooltip
+		hidden_effect = {
+			set_country_flag = eo_orphan_class_scientist
+			country_event = { id = eo_op.525 days = 180 random = 60 }
+		}
+		ai_chance = { factor = 10 }
+	}
+
+	option = {
+		name = eo_op.520.d
+		add_resource = { unity = 50 }
+		hidden_effect = {
+			remove_country_flag = eo_orphan_chain_active
+		}
+		ai_chance = {
+			factor = 5
+			modifier = {
+				factor = 5
+				is_xenophobe = yes
+			}
+		}
+	}
+}
+
+country_event = {
+	id = eo_op.525
+	title = eo_op.525.name
+	desc = eo_op.525.desc
+	picture = GFX_evt_acquire_asset
+	show_sound = event_espionage_concluded
+	is_triggered_only = yes
+
+	trigger = {
+		exists = event_target:eo_orphan_species
+	}
+
+	immediate = {
+		if = {
+			limit = { has_country_flag = eo_orphan_class_official }
+			eo_spawn_orphan_leader = { CLASS = official TRAIT = leader_trait_spycraft }
+		}
+		else_if = {
+			limit = { has_country_flag = eo_orphan_class_commander }
+			eo_spawn_orphan_leader = { CLASS = commander TRAIT = leader_trait_trickster }
+		}
+		else = {
+			eo_spawn_orphan_leader = { CLASS = scientist TRAIT = leader_trait_spark_of_genius }
+		}
+		remove_country_flag = eo_orphan_chain_active
+		remove_country_flag = eo_orphan_class_official
+		remove_country_flag = eo_orphan_class_commander
+		remove_country_flag = eo_orphan_class_scientist
+	}
+
+	option = {
+		name = eo_op.525.a
+		custom_tooltip = eo_op.525.a.tooltip
+	}
+}
+
+############################
+# 900. VANILLA OPERATION PAYOFF BUFFS
+############################
+
+espionage_operation_event = {
+	id = eo_op.900
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		exists = owner
+		exists = target
+	}
+
+	immediate = {
+		switch = {
+			trigger = has_espionage_type
+			operation_gather_information = {
+				owner = {
+					add_intel = {
+						amount = 5
+						who = root.target
+					}
+				}
+			}
+			operation_acquire_asset = {
+				spynetwork = {
+					add_spy_network_level = 5
+				}
+			}
+			operation_extort_favors = {
+				owner = {
+					add_favors = {
+						target = root.target
+						value = 1
+					}
+				}
+			}
+			operation_smear_campaign = {
+				target = {
+					add_modifier = {
+						modifier = eo_diplomatic_scandal
+						days = 1800
+					}
+				}
+			}
+			operation_steal_technology = {
+				if = {
+					limit = {
+						owner = {
+							NOT = { has_country_flag = cannot_steal_enigmatic_tech@root.target }
+						}
+					}
+					owner = {
+						add_monthly_resource_mult = {
+							resource = physics_research
+							value = 6
+							min = 500
+							max = 25000
+						}
+						add_monthly_resource_mult = {
+							resource = society_research
+							value = 6
+							min = 500
+							max = 25000
+						}
+						add_monthly_resource_mult = {
+							resource = engineering_research
+							value = 6
+							min = 500
+							max = 25000
+						}
+						if = {
+							limit = { NOT = { has_modifier = eo_stolen_research_insights } }
+							add_modifier = {
+								modifier = eo_stolen_research_insights
+								days = 1800
+							}
+						}
+					}
+				}
+			}
+			operation_sabotage_starbase = {
+				if = {
+					limit = {
+						target = {
+							exists = owner
+							owner = { has_sabotage_starbase_valid_target = yes }
+						}
+					}
+					target = {
+						if = {
+							limit = {
+								count_starbase_modules = {
+									type != shipyard
+									count >= 2
+								}
+								count_starbase_modules = {
+									type != orbital_ring_shipyard
+									count >= 2
+								}
+							}
+							remove_random_starbase_module = {
+								type != shipyard
+								count = 1
+							}
+						}
+						if = {
+							limit = {
+								exists = fleet
+								fleet = {
+									count_controlled_ship = {
+										count > 0
+										limit = {
+											exists = owner
+											is_ship_size = military_station_small
+										}
+									}
+								}
+							}
+							fleet = {
+								random_controlled_ship = {
+									limit = { is_ship_size = military_station_small }
+									destroy_ship = this
+								}
+							}
+						}
+						owner = {
+							add_modifier = {
+								modifier = eo_starbase_logistics_disrupted
+								days = 1800
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}

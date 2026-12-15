@@ -1,0 +1,42 @@
+namespace = grp_dan_menu_evt
+
+# Shrouded Regions: apply default settings and trigger galaxy generation without opening menu
+country_event = {
+	id = grp_dan_menu_evt.0
+	hide_window = yes
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	trigger = {
+		is_ai = no
+	}
+
+	immediate = {
+		f93_set_galaxy_size = yes
+		set_global_flag = f82_button_3_2_on
+		set_global_flag = f82_button_1_1_off
+		set_global_flag = f82_button_2_2_off
+		set_country_flag = host_country_flag
+		set_global_flag = f93_game_start_menu_done
+
+		if = {
+			limit = { has_global_flag = giga_game_started }
+			if = {
+				limit = { check_galaxy_setup_value = { setting = num_fallen_empires value = 1 } }
+				country_event = { id = galactic_crossing.0 days = 8 }
+			}
+			else = {
+				country_event = { id = f93_galactic_crossing.2 days = 8 }
+			}
+		}
+		else = {
+			if = {
+				limit = { check_galaxy_setup_value = { setting = num_fallen_empires value = 1 } }
+				country_event = { id = galactic_crossing.0 }
+			}
+			else = {
+				country_event = { id = f93_galactic_crossing.2 }
+			}
+		}
+	}
+}

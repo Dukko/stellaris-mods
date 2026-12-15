@@ -1,0 +1,1726 @@
+#Tooltips will be generated from these rules when they fail. Use of custom_tooltip is recommended
+#There are still multiple hard-coded rules that apply in addition to these.
+#If rules here evaluate to true, there might still be other rules that make the action unavailable.
+#If a rule here evaluates to false the action will become unavailable
+
+#Root = target country
+#This = country
+is_valid_rival = {
+	custom_tooltip = {
+		fail_text = INVALID_RIVAL_DESC
+		root = {
+			OR = {
+				prev = { NOT = { is_country_type = default } }
+				AND = {
+					relative_power = { who = prev value >= inferior }
+					OR = {
+						relative_power = { who = prev value <= superior }
+						prev = { has_policy_flag = diplo_stance_animosity }
+					}
+				}
+				is_country_type = mirrored_country # Mirrored Empire doesn't have relative power but we want to be rivals anyway
+				is_rival = prev
+				prev = { is_rival = prev }
+			}
+		}
+	}
+}
+
+# Root = claimer
+# This = system
+can_add_claim = {
+	hidden_trigger = {
+		if = {
+			limit = {
+				root = { NOT = { is_country_type = default } }
+			}
+			always = yes
+		}
+	}
+	custom_tooltip = {
+		fail_text = CANNOT_ADD_CLAIM_POLICY
+		OR = {
+			root = {
+				has_policy_flag = unrestricted_wars
+				NOT = { has_valid_civic = civic_closed_collective }
+				NOT = { has_valid_civic = civic_closed_network }
+			}
+			AND = {
+				root = {
+					has_policy_flag = liberation_wars
+					is_democratic_authority = yes
+					has_valid_ai_personality = yes
+					has_ai_personality = democratic_crusaders
+				}
+				owner = { NOT = { is_democratic_authority = yes } }
+				owner = { NOT = { is_exp_cooperative = yes } }
+			}
+			AND = {
+				exists = owner
+				owner = { is_gestalt = yes }
+			}
+			AND = {
+				exists = owner
+				owner = {
+					any_war = {
+						any_attacker = { is_same_value = prevprev }
+						any_defender = { is_same_value = root }
+					}
+				}
+			}
+		}
+	}
+	custom_tooltip = {
+		fail_text = CANNOT_ADD_CLAIM_NOT_VALID_EMPIRE
+		NAND = {
+			exists = owner
+			owner = {
+				NOR = {
+					is_playable = yes
+					is_country_type = fallen_empire
+					is_country_type = awakened_fallen_empire
+				}
+			}
+		}
+	}
+	custom_tooltip = {
+		fail_text = CANNOT_ADD_CLAIM_DEVOURING_SWARM
+		NAND = {
+			root = { has_valid_civic = civic_hive_devouring_swarm }
+			root = { is_lithoid_empire = no }
+		}
+	}
+	custom_tooltip = {
+		fail_text = CANNOT_ADD_CLAIM_DEVOURING_SWARM_LITHOID
+		NAND = {
+			root = { has_valid_civic = civic_hive_devouring_swarm }
+			root = { is_lithoid_empire = yes }
+		}
+	}
+	custom_tooltip = {
+		fail_text = CANNOT_ADD_CLAIM_ASSIMILATOR
+		NOT = {
+			root = {
+				OR = {
+					is_machine_assimilator = yes
+					has_government = gov_parasitic_overmind
+				}
+			}
+		}
+	}
+	custom_tooltip = {
+		fail_text = CANNOT_ADD_CLAIM_NOMAD
+		NOT = {
+			root = { is_nomadic = yes }
+		}
+	}
+	custom_tooltip = {
+		fail_text = CANNOT_ADD_CLAIM_PURIFIERS
+		NAND = {
+			exists = owner
+			root = { has_valid_civic = civic_fanatic_purifiers }
+			NOT = {	owner = { is_same_species = root } }
+		}
+	}
+	custom_tooltip = {
+		fail_text = CANNOT_ADD_CLAIM_EXTERMINATOR
+		NAND = {
+			exists = owner
+			root = { has_valid_civic = civic_machine_terminator }
+			owner = {
+				NOR = {
+					is_same_species = root
+					has_country_flag = synthetic_empire
+					is_machine_empire = yes
+					is_individual_machine = yes
+				}
+			}
+		}
+	}
+	custom_tooltip = {
+		fail_text = CANNOT_ADD_CLAIM_THEY_THREAT
+		NAND = {
+			exists = owner
+			owner = {
+				OR = {
+					has_valid_civic = civic_hive_devouring_swarm
+					has_valid_civic = civic_fanatic_purifiers
+					has_valid_civic = civic_machine_terminator
+					has_valid_civic = civic_machine_assimilator
+					has_valid_civic = civic_scorched_earth
+					has_valid_civic = civic_hive_scorched_earth
+					has_government = gov_parasitic_overmind
+				}
+			}
+			root = {
+				NOR = {
+					has_valid_civic = civic_hive_devouring_swarm
+					has_valid_civic = civic_fanatic_purifiers
+					has_valid_civic = civic_machine_terminator
+					has_valid_civic = civic_machine_assimilator
+					has_valid_civic = civic_scorched_earth
+					has_valid_civic = civic_hive_scorched_earth
+					has_government = gov_parasitic_overmind
+				}
+			}
+		}
+	}
+	custom_tooltip = {
+		fail_text = CANNOT_ADD_CLAIM_RENOUNCED
+		exists = owner
+		owner = {
+			NOT = { has_country_flag = renounced_claims@ROOT }
+		}
+	}
+}
+
+#Root = country
+#This = pop_group
+should_abduct_pop_group = {
+	planet = {
+		exists = owner
+		owner = { is_hostile = root }
+	}
+	has_virtual_species_trait = no
+	OR = {
+		ROOT = { has_valid_civic = civic_living_hosts }
+		ROOT = { has_government = gov_parasitic_overmind }
+		NAND = {
+			has_citizenship_type = { type = citizenship_purge country = root }
+			NOR = {
+				has_purge_type = { type = purge_matrix country = root }
+				has_purge_type = { type = purge_processing country = root }
+				has_purge_type = { type = purge_labor_camps country = root }
+				has_purge_type = { type = purge_necrophage country = root }
+				has_purge_type = { type = purge_cosmogenesis_lathe_resettle country = root }
+			}
+		}
+	}
+}
+
+#Checks whether this species can become espionage assets (note that some checks are also done in code)
+#Root = country
+#This = species
+can_create_espionage_asset_from_species = {
+	OR = {
+		NOT = { has_trait = "trait_mechanical" }
+		root = { has_technology = "tech_droid_workers" }
+	}
+	OR = {
+		ROOT = { NOT = { has_country_flag = non_gestalt_asset } }
+		NOR = {
+			has_trait = trait_hive_mind
+			has_trait = trait_machine_unit
+		}
+	}
+}
+
+#Root = species
+#This = country
+can_release_vassal_from_species = {
+	root = {
+		is_sapient = yes
+		NOR = {
+			AND = {
+				has_trait = trait_machine_unit
+				prev.this = {
+					NOR = {
+						is_individual_machine = yes
+						#has_origin = origin_master_computer
+						#has_civic = civic_machine_feudal
+					}
+				}
+			}
+			AND = {
+				has_trait = trait_hive_mind
+				NOT = { prev.this = { has_origin = origin_progenitor_hive } }
+			}
+			AND = {
+				NOT = { has_trait = trait_hive_mind }
+				prev.this = { is_hive_empire = yes }
+			}
+			AND = {
+				has_trait = trait_mechanical
+				prev.this = {
+					NOR = {
+						is_mechanical_empire = yes
+						has_technology = tech_synthetic_leaders
+					}
+				}
+			}
+			can_think = no
+			has_trait = trait_clone_soldier_infertile
+			has_trait = trait_clone_soldier_infertile_full_potential
+		}
+	}
+}
+
+#This = country, suject
+#Root = country, overlord
+#From = target solar system
+#This rule is a condition for when subjects that normally cannot colonize outside their borders are allowed to
+subject_can_expand = {
+	root = {
+		OR = {
+			has_valid_civic = civic_feudal_realm
+			has_valid_civic = civic_machine_feudal
+		}
+	}
+	NAND = {
+		is_ai = yes
+		NOT = { has_global_flag = expanded_pops_active }
+		AND = {
+			exists = overlord
+			overlord = { has_origin = origin_imperial_vassal_overlord }
+		}
+	}
+}
+
+#Root = country, attacker
+#This = country, target
+#This rule is a condition for declaring war
+can_declare_war = {
+	custom_tooltip = {
+		fail_text = "ACTION_DECLARE_WAR_OVERLORD_ON_SUBJECT"
+		NOT = {
+			has_overlord = ROOT
+		}
+	}
+	if = {
+		limit = {
+			exists = root
+			ROOT = {
+				has_policy_flag = no_wars
+				NOR = {
+					has_casus_belli = {
+						target = prev
+						type = cb_stop_dyson_gun
+					}
+					has_casus_belli = {
+						target = prev
+						type = cb_expel_nomads
+					}
+				}
+				OR = {
+					is_subject = no
+					overlord = {
+						is_same_value = root
+					}
+				}
+			}
+		}
+		custom_tooltip = {
+			text = "CAN_DECLARE_WAR_POLICY"
+			if = {
+				limit = {
+					has_global_flag = better_diplo_installed
+				}
+				OR = {
+					is_country_type = synth_queen
+					has_valid_civic = civic_fanatic_purifiers
+					has_valid_civic = civic_hive_devouring_swarm
+					has_valid_civic = civic_machine_assimilator
+					has_government = gov_parasitic_overmind
+					has_valid_civic = civic_machine_terminator
+					has_menace_perk = menp_behemoth_ever_hungry
+				}
+			}
+			else = {
+				always = no
+			}
+		}
+	}
+	if = {
+		limit = {
+			exists = root
+			ROOT = {
+				is_ai = yes
+			}
+		}
+		ROOT = {
+			is_at_war = no
+		}
+	}
+	if = {
+		limit = {
+			exists = root
+			has_global_flag = better_diplo_installed
+			ROOT = {
+				is_ai = yes
+				is_pacifist = yes
+			}
+		}
+		OR = {
+			is_rival = ROOT
+			is_country_type = synth_queen
+			has_valid_civic = civic_fanatic_purifiers
+			has_valid_civic = civic_hive_devouring_swarm
+			has_valid_civic = civic_machine_assimilator
+			has_government = gov_parasitic_overmind
+			has_valid_civic = civic_machine_terminator
+			has_menace_perk = menp_behemoth_ever_hungry
+		}
+	}
+}
+
+# this = system
+# root = country
+# Determines if AI-controlled empires should restrict (and thus avoid) a system
+# This game rule takes priority over ai_should_not_restrict_system below
+# Used by regular empires, fallen empires & crises
+ai_should_restrict_system = {
+	OR = {
+		AND = {
+			root = {
+				OR = {
+					is_country_type = caravaneer_fleet
+					is_country_type = fallen_empire
+				}
+			}
+			exists = owner
+			owner = { is_country_type = awakened_marauders }
+		}
+		AND = {
+			root = { 
+				OR = {
+					is_country_type = caravaneer_fleet
+					is_country_type = awakened_marauders
+					is_country_type = marauder_raiders # Doesn't actually work but I register my protest anyway.
+				}
+			}
+			exists = owner
+			owner = { is_country_type = fallen_empire }
+		}
+		AND = {
+			root = { is_country_type = voidworms }
+			exists = owner
+			owner = {
+				OR = {
+					is_country_type = dormant_marauders
+					is_country_type = awakened_marauders
+				}
+			}
+		}
+		AND = {
+			root = {
+				OR = {
+					is_country_type = fallen_empire
+					is_country_type = awakened_marauders
+					is_country_type = marauder_raiders
+					is_country_type = voidworms
+					is_country_type = caravaneer_fleet
+					ariphaos_patch_fleet_huge = no
+				}
+			}
+			OR = {
+				AND = {
+					has_star_flag = crystal_home_system
+					any_fleet_in_system = {
+						exists = owner
+						owner = {
+							is_country_type = crystal
+							is_hostile_to = root
+						}
+					}
+				}
+				AND = {
+					has_star_flag = great_wound
+					any_fleet_in_system = {
+						exists = owner
+						owner = {
+							is_hostile_to = root
+							is_country_type = cloud
+						}
+					}
+				}
+				AND = {
+					has_star_flag = amoeba_home_system
+					any_fleet_in_system = {
+						exists = owner
+						owner = {
+							is_hostile_to = root
+							is_country_type = amoeba_garrison
+						}
+					}
+				}
+				AND = {
+					has_star_flag = drone_home_system
+					any_fleet_in_system = {
+						exists = owner
+						owner = {
+							is_hostile_to = root
+							is_country_type = drone
+						}
+					}
+				}
+				AND = {
+					has_star_flag = guardian
+					any_fleet_in_system = {
+						exists = owner
+						owner = {
+							is_guardian_country = yes
+							is_hostile_to = root
+						}
+					}
+				}
+			}
+		}
+		AND = {
+			root = {
+				OR = {
+					is_crisis_faction = yes
+					is_country_type = awakened_fallen_empire
+					is_country_type = default
+				}
+			}
+			has_star_flag = guardian
+			any_fleet_in_system = {
+				exists = owner
+				owner = {
+					is_country_type = guardian_fortress
+				}
+			}
+		}
+		AND = {
+			root = {
+				is_country_type = default
+				ariphaos_patch_fleet_huge = no
+			}
+			has_star_flag = last_thought_system
+		}
+		AND = {
+			root = {
+				OR = {
+					is_country_type = fallen_empire
+					is_country_type = marauder_raiders
+					is_country_type = caravaneer_fleet
+					AND = {
+						is_country_type = default
+						ariphaos_patch_fleet_huge = no
+					}
+				}
+			}
+			OR = {
+				has_star_flag = lgate
+				has_star_flag = lcluster
+			}
+			has_global_flag = gray_goo_crisis_active
+		}
+	}
+}
+
+# This = pop_group
+can_resettle_pop_group = {
+	# Self-modified Pops won't leave
+	custom_tooltip = {
+		fail_text = "self_modified_refuse"
+		NAND = {
+			has_trait = trait_self_modified
+			is_enslaved = no
+		}
+	}
+	# Pathogenic Pops Can't Resettle
+	custom_tooltip = {
+		fail_text = "pathogenic_genes_warning"
+		NOT = { has_trait = trait_pathogenic_genes }
+	}
+	custom_tooltip = {
+		fail_text = "origin_egalitarian_refuse"
+		NAND = {
+			has_ethic = ethic_egalitarian
+			is_enslaved = no
+			planet = { has_modifier = paragon_origin_reformists }
+		}
+	}
+	custom_tooltip = {
+		fail_text = "no_resettling_apps"
+		if = {
+			limit = {
+				has_virtual_species_trait = yes
+			}
+			exists = owner
+			owner = {
+				is_fallen_empire = no
+				NOT = {
+					has_active_tradition = tr_virtuality_adopt
+				}
+			}
+		}
+	}
+	custom_tooltip = {
+		fail_text = "caretaker_refuse"
+		NOT = { is_exp_tree_caretaker = yes }
+	}
+	if = { #Done as an IF/ELSE so the tooltip isn't hideous and unreadable
+		limit = { is_shackled_robot = yes }
+		always = yes
+	}
+	else_if = {
+		limit = { is_enslaved = yes }
+		is_enslaved = yes
+	}
+	else_if = {
+		limit = {
+			planet = {
+				OR = {
+					is_doomsday_planet = yes
+				}
+			}
+		}
+		always = yes
+	}
+	else_if = {
+		limit = {
+			planet = {
+				has_modifier = planet_culture_shock
+			}
+		}
+		OR = {
+			is_same_species = planet.owner
+			planet = {
+				NOT = { has_modifier = planet_culture_shock }
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			planet = {
+				is_capital = yes
+				pop_amount < 200
+			}
+			NOT = {
+				owner = {
+					any_owned_colony = {
+						is_capital = no
+						NOT = {
+							planet = {
+								is_planet_class = pc_cosmogenesis_world
+							}
+						}
+					}
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = "no_abandon_capital_for_unviable_planet"
+			always = no
+		}
+	}
+	else_if = {
+		limit = {
+			planet = {
+				is_planet_class = pc_cosmogenesis_world
+				owner = {
+					has_ascension_perk = ap_cosmogenesis
+				}
+				pop_amount < 200
+			}
+		}
+		custom_tooltip = {
+			fail_text = "no_unfueled_lathe"
+			always = no
+		}
+	}
+	else_if = {
+		limit = {
+			planet = {
+				has_deposit = d_genesis_preserve
+				sapient_pop_amount < 200
+			}
+			owner = {
+				is_guided_sapience_empire = yes
+			}
+		}
+		custom_tooltip = {
+			fail_text = "no_abandon_genesis_preserve"
+			always = no
+		}
+	}
+	else_if = {
+		limit = {
+			owner = {
+				has_ascension_perk = ap_cosmogenesis
+			}
+		}
+		always = yes
+	}
+	else_if = {
+		limit = {
+			owner = {
+				is_gestalt = yes
+			}
+		}
+		always = yes
+	}
+	else = {
+		custom_tooltip = {
+			fail_text = RESETTLEMENT_POLICY_FAIL
+			owner = {
+				has_policy_flag = resettlement_allowed
+			}
+		}
+	}
+}
+
+# This = Country
+can_country_resettle = {
+	OR = {
+		has_policy_flag = resettlement_allowed
+		is_gestalt = yes
+		has_ascension_perk = ap_cosmogenesis
+		custom_tooltip = {
+			text = owns_non_sapient_robots
+			country_has_shackled_robots = yes
+		}
+		hidden_trigger = { #don't need to show this as tooltip only shown when all game rule fails, and this is a special case
+			any_owned_planet = {
+				OR = {
+					is_doomsday_planet = yes
+				}
+			}
+		}
+	}
+}
+
+# This = Colony
+can_resettle_colony = {
+	owner = {
+		OR = {
+			has_policy_flag = resettlement_allowed
+			is_gestalt = yes
+			country_has_shackled_robots = yes
+			has_ascension_perk = ap_cosmogenesis
+			any_owned_planet = {
+				OR = {
+					is_doomsday_planet = yes
+				}
+			}
+		}
+	}
+	is_controlled_by = owner
+	has_ground_combat = no
+	has_orbital_bombardment = no
+	custom_tooltip = {
+		text = "RESETTLE_PLANET_UNDER_COLONIZATION"
+		exists = this
+		is_under_colonization = no
+	}
+}
+
+## If this returns true, the species will be set to decline even if it is not being purged
+# This = species
+# From = colony
+## Note: success text tooltips are shown in alert_pops_declining alert.
+should_force_decline_species = {
+	OR = {
+		# Infertile Clone Army pops should decline if in Country that can't have Vats, or there is a Vat shortage.
+		custom_tooltip = {
+			success_text = CLONE_ARMY_FORCE_DECLINE
+			exists = this
+			OR = {
+				has_trait = trait_clone_soldier_infertile
+				has_trait = trait_clone_soldier_infertile_full_potential
+			}
+			from = {
+				OR = {
+					# Check if country is unable to build Vats for this species.
+					AND = {
+						exists = owner
+						owner = {
+							OR = {
+								NOT = { has_origin = origin_clone_army }					# Can't have Vats.
+								has_country_flag = clone_army_fertility_unlocked			# Can't have Vats anymore.
+								NOT = { owner_main_species = { is_same_species = root } }	# Our Vats can't build this species.
+							}
+						}
+					}
+					# Vats check out, but are there more pops than Vats support?
+					check_variable = { which = clone_pops_missing value < 0 }
+				}
+			}
+		}
+
+		from = {
+			custom_tooltip = {
+				success_text = VOIDSPAWN_FORCE_DECLINE
+				exists = this
+				has_modifier = voidspawn_colony_mod
+			}
+		}
+		custom_tooltip = {
+			success_text = TREEFOLK_FORCE_DECLINE
+			is_exp_tree_caretaker = yes
+			from = {
+				NOR = {
+					has_deposit = d_tree_of_life_colony
+					has_deposit = d_tree_of_life_home
+				}
+			}
+		}
+		custom_tooltip = {
+			success_text = UNIT04CHILDREN_FORCE_DECLINE
+			OR = {
+				has_trait = trait_organic_fourschildren
+				has_trait = trait_organic_fourschildren_2
+			}
+			from = {
+				OR = {
+					AND = {
+						exists = owner
+						owner = {
+							OR = {
+								NOT = {
+									has_origin = origin_techno_world
+								}
+								NOT = {
+									owner_main_species = {
+										is_same_species = root
+									}
+								}
+							}
+						}
+					}
+					check_variable = {
+						which = techno_pops_missing
+						value < 0
+					}
+				}
+			}
+		}
+	}
+}
+
+# This = colony
+# Root = country
+can_build_branch_office_on_colony = {
+	custom_tooltip = {
+		fail_text = requires_recipient_not_fanatic_purifiers
+		exists = owner
+		owner = {
+			OR = {
+				is_same_species = root
+				NOT = { has_civic = civic_fanatic_purifiers }
+			}
+		}
+	}
+	custom_tooltip = {
+		fail_text = BRANCH_OFFICE_NO_OBSERVATION_OUTPOST
+		if = {
+			limit = {
+				root = { is_criminal_syndicate = yes }
+				owner = { is_primitive = yes }
+			}
+			has_observation_outpost = yes
+			observation_outpost_owner = {
+				is_same_value = root
+			}
+		}
+	}
+	custom_tooltip = {
+		fail_text = BRANCH_OFFICE_NOT_COMMERCIAL_PACT
+		exists = owner
+		OR = {
+			root = { is_criminal_syndicate = yes }
+			owner = { has_commercial_pact = root }
+			owner = { is_in_federation_with = root }
+			owner = { has_country_flag = cb_markets_opened@root }
+			AND = {
+				has_observation_outpost = yes
+				observation_outpost = {
+					has_modifier = preftl_action_trade_pact
+				}
+			}
+
+			# allow branch offices in subsidiaries and vice versa (and fellow subjects)
+			root = {
+				is_subject = yes
+				OR = {
+					is_megacorp = yes
+					has_civic = civic_galactic_sovereign_megacorp
+				}
+				overlord = {
+					OR = {
+						is_same_value = prevprev.owner
+						is_same_value = prevprev.owner.overlord
+					}
+				}
+			}
+			owner = {
+				is_subject = yes
+				overlord = {
+					OR = {
+						is_same_value = root
+						is_same_value = root.overlord
+					}
+					OR = {
+						is_megacorp = yes
+						has_civic = civic_galactic_sovereign_megacorp
+					}
+				}
+			}
+			AND = {
+				root = { has_civic = civic_galactic_sovereign_megacorp }
+				owner = { is_galactic_community_member = yes }
+			}
+			AND = {
+				root = { has_modifier = imperial_charter }
+				owner = { is_galactic_community_member = yes }
+			}
+		}
+	}
+	custom_tooltip = {
+		fail_text = BRANCH_OFFICE_MEGACORP_OVERLORD
+		exists = owner
+		# failure message for having a corporate overlord
+
+		if = {
+			limit = {
+				OR = {
+					# Not valid if you aren't a subject.
+					root = {
+						is_subject = no
+					}
+					# Or if your overlord isn't a megacorp.
+					root = {
+						is_subject = yes
+						overlord = {
+							NOR = {
+								is_megacorp = yes
+								has_civic = civic_galactic_sovereign_megacorp
+							}
+						}
+					}
+				}
+			}
+			always = yes
+		}
+		else = {
+			AND = {
+				root = {
+					is_subject = yes
+					overlord = {
+						OR = {
+							is_megacorp = yes
+							has_civic = civic_galactic_sovereign_megacorp
+						}
+					}
+				}
+				owner = {
+					OR = {
+						is_subject = no
+						AND = {
+							is_subject = yes
+							overlord = { NOT = { is_same_value = root.overlord } }
+						}
+					}
+				}
+			}
+		}
+	}
+	custom_tooltip = {
+		fail_text = BRANCH_OFFICE_CRIMINAL_HERITAGE_HAS_TRUCE
+		exists = owner
+		OR = {
+			root = { is_criminal_syndicate = no }
+			owner = {
+				NOR = {
+					has_truce = root
+					is_at_war_with = root
+				}
+			}
+		}
+	}
+	custom_tooltip = {
+		fail_text = BRANCH_OFFICE_CRIMINAL_COOLDOWN
+		exists = owner
+		OR = {
+			root = { is_criminal_syndicate = no }
+			AND = {
+				root = { is_criminal_syndicate = yes }
+				NOT = { has_carrier_flag = criminal_branch_closed_cooldown_planet@root }
+			}
+		}
+	}
+	custom_tooltip = {
+		fail_text = NO_BRANCH_OFFICE_ON_AI_WORLD
+		NOT = { is_planet_class = pc_ai }
+	}
+	custom_tooltip = {
+		fail_text = NO_BRANCH_OFFICE_ON_NANITE_WORLD
+		NOT = { is_planet_class = pc_gray_goo }
+	}
+	custom_tooltip = {
+		fail_text = NO_BRANCH_OFFICE_ON_SYNAPTIC_LATHE
+		NOT = { is_planet_class = pc_cosmogenesis_world }
+	}
+	custom_tooltip = {
+		fail_text = NO_BRANCH_OFFICE_ON_SELF
+		owner = {
+			NOT = { is_same_value = root }
+		}
+	}
+}
+
+# ROOT = country
+# This = pop_group
+can_be_sold_on_slave_market = {
+	exists = owner
+	OR = {
+		is_enslaved = yes
+		is_non_sapient_robot = yes
+		is_shackled_robot = yes
+		is_being_purged = yes
+	}
+	OR ={
+		ROOT = { is_ai = no }
+		has_citizenship_rights = no
+		is_on_slave_market = yes	# pops that were already on the market should stay there
+		AND = {
+			is_civilian_pop_group = yes
+			is_being_assimilated = no
+			planet = {
+				count_owned_pop_amount = {
+					limit = {
+						is_civilian_pop_group = yes
+					}
+					count > 1000
+				}
+			}
+			OR = {
+				NOT = { has_trait = trait_syncretic_proles }
+				ROOT = { NOT = { has_origin = origin_syncretic_evolution } }
+			}
+		}
+	}
+	if = {
+		limit = {
+			has_global_flag = organic_slave_trade_banned_flag
+		}
+		is_organic_species = no
+	}
+	if = {
+		limit = {
+			has_global_flag = sentient_slave_trade_banned_flag
+		}
+		is_sapient = no
+	}
+	NOR = {
+		# Since they can't reproduce, they die out too fast for anyone to want to buy them.
+		has_trait = trait_clone_soldier_infertile
+		has_trait = trait_clone_soldier_infertile_full_potential
+		has_virtual_species_trait = yes
+		has_trait = trait_tree_caretaker
+		has_trait = trait_organic_fourschildren
+		has_trait = trait_organic_fourschildren_2
+	}
+}
+
+# Root = current colony
+# This = pop_group
+# Purge, Sapience, Migration Controls policy (ignored by Gestalts and Synths), and target habitability are checked in code.
+can_pop_group_auto_migrate = {
+	hidden_trigger = { # This is always true where this tooltip is called
+		OR = {
+			is_civilian_pop_group = yes
+			is_shackled_robot = yes
+			AND = {
+				is_enslaved = yes
+				ROOT = {
+					has_modifier = slave_colony
+					num_assigned_jobs = {
+						job = slave_toiler
+						value > 500
+					}
+				}
+			}
+		}
+	}
+	custom_tooltip = {
+		fail_text = AUTO_MIGRATE_ASSIMILATED
+		is_being_assimilated = no
+	}
+	custom_tooltip = {
+		fail_text = AUTO_MIGRATE_ROOTED
+		NOT = { has_trait = trait_rooted }
+	}
+	custom_tooltip = {
+		fail_text = AUTO_MIGRATE_VIRTUALITY
+		OR = {
+			has_virtual_species_trait = no
+			AND = {
+				has_virtual_species_trait = yes
+				exists = owner
+				owner = {
+					OR = {
+						is_individual_machine = no
+						is_machine_empire = no
+					}
+				}
+			}
+		}
+	}
+	if = {
+		limit = {
+			is_exp_tree_caretaker = yes
+		}
+		custom_tooltip = {
+			fail_text = caretaker_refuse
+			always = no
+		}
+	}
+}
+
+# This = colony
+# Checked before can_pop_auto_migrate to save performance
+can_colony_auto_migrate = {
+	hidden_trigger = {
+		is_colony = yes
+	}
+	custom_tooltip = {
+		fail_text = AUTO_MIGRATE_CULTURE_SHOCK
+		NOT = { has_modifier = planet_culture_shock }
+	}
+	custom_tooltip = {
+		fail_text = AUTO_MIGRATE_COLONY_TOO_NEW
+		OR = {
+			colony_age > 60
+			pop_amount > 2000
+			is_capital = yes # Don't break Doomsday!
+		}
+	}
+	custom_tooltip = {
+		fail_text = AUTO_MIGRATE_ONLY_HAS_ONE_POP
+		sapient_pop_amount > 100
+	}
+	hidden_trigger = {
+		exists = owner
+		owner = {
+			OR = {
+				is_country_type = default
+				is_country_type = awakened_fallen_empire
+			}
+		}
+	}
+	hidden_trigger = {
+		owner? = { is_nomadic = no }
+	}
+}
+
+#This, root = country
+can_add_negative_traits_organic = {
+	OR = {
+		has_tradition = tr_genetics_resequencing
+		has_active_tradition = tr_cybernetics_integrated_anatomy
+		has_active_tradition = tr_cybernetics_assimilator_integrated_anatomy
+		has_active_tradition = tr_purity_genotype_regeneration
+		has_active_tradition = tr_purity_genotype_regeneration_wilderness
+		has_active_tradition = tr_mutation_unnatural_selection
+		AND = {
+			has_global_flag = expanded_traits_active
+			has_technology = tech_cloning_mastery
+		}
+	}
+}
+
+#this/root = pop
+#checked if job's possible_precalc = can_fill_drone_job
+can_fill_drone_job = {
+	custom_tooltip = DRONE_JOB_TRIGGER
+	hidden_trigger = {
+		exists = owner
+		owner = { is_gestalt = yes }
+		is_being_purged = no
+		is_being_assimilated = no
+		OR = {
+			is_enslaved = no
+			has_global_flag = expanded_pops_active
+		}
+		NOR = {
+			has_citizenship_type = {
+				type = citizenship_organic_trophy
+				country = owner
+			}
+			has_citizenship_type = {
+				type = citizenship_cruise_passenger
+				country = owner
+			}
+		}
+		NAND = {
+			has_citizenship_type = { type = citizenship_slavery }
+			OR = {
+				has_slavery_type = { type = slavery_livestock }
+				has_slavery_type = { type = slavery_matrix }
+			}
+		}
+	}
+}
+
+#this/root = pop
+#checked if job's possible_precalc = can_fill_worker_job
+can_fill_worker_job = {
+	custom_tooltip = WORKER_JOB_TRIGGER
+	hidden_trigger = {
+		if = {
+			limit = {
+				planet = {
+					is_planet_class = pc_cosmogenesis_world #Everyone can become a chip slave
+				}
+			}
+			always = yes
+		}
+		else = {
+			NOT = { is_gestalt = yes }
+			NOT = { pop_group_has_trait = trait_tankbound }
+			exists = owner
+			OR = {
+				is_being_purged = no
+				AND = {
+					has_global_flag = expanded_pops_active
+					OR = {
+						has_purge_type = { type = purge_displacement }
+						has_purge_type = { type = purge_neutering }
+					}
+				}
+			}
+			is_being_assimilated = no
+			NOR = {
+				has_citizenship_type = {
+					type = citizenship_organic_trophy
+					country = owner
+				}
+				has_citizenship_type = {
+					type = citizenship_cruise_passenger
+					country = owner
+				}
+			}
+			NAND = {
+				has_citizenship_type = { type = citizenship_slavery }
+				OR = {
+					has_slavery_type = { type = slavery_livestock }
+					has_slavery_type = { type = slavery_matrix }
+				}
+			}
+			if = {
+				limit = {
+					has_disconnected_drone_citizenship_type = yes
+				}
+				disconnected_drone_can_be_worker = yes
+			}
+			if = {
+				limit = {
+					divinity_right_to_work_job_check_trigger_exempt = no
+				}
+				divinity_right_to_work_job_check_trigger_worker = yes
+			}
+		}
+	}
+}
+
+#this/root = pop
+#checked if job's possible_precalc = can_fill_ruler_job
+can_fill_ruler_job = {
+	if = {
+		limit = {
+			exists = owner
+			owner = {
+				has_origin = origin_necrophage
+				has_trait = trait_necrophage
+			}
+		}
+		custom_tooltip = {
+			text = RULER_JOB_NECROPHAGE_TRIGGER
+			has_trait = trait_necrophage
+			is_enslaved = no
+			is_being_purged = no
+			is_being_assimilated = no
+		}
+	}
+	else_if = {
+		limit = {
+			exists = owner
+			owner = {
+				is_country_type = primitive
+			}
+		}
+		custom_tooltip = RULER_JOB_TRIGGER
+		hidden_trigger = {
+			exists = owner
+			NOT = { has_ethic = ethic_gestalt_consciousness }
+			is_same_species = root.owner_species
+			is_enslaved = no
+			is_being_purged = no
+			is_being_assimilated = no
+		}
+	}
+	else = {
+		custom_tooltip = RULER_JOB_TRIGGER
+		hidden_trigger = {
+			exists = owner
+			NOT = { has_ethic = ethic_gestalt_consciousness }
+			has_citizenship_rights = yes
+			# Rule out Traits for servitude & lack of free will
+			can_think = yes
+			# Rule out Disconnected Drones
+			has_disconnected_drone_citizenship_type = no
+			NOR = {
+				has_trait = trait_syncretic_proles
+				has_trait = trait_tree_caretaker
+				has_trait = trait_infested_basic
+				is_exp_tree_caretaker = yes
+				has_trait = trait_presapient_docile_livestock
+			}
+			# Rule out Machine Pops, unless they're rendered sapient
+			OR = {
+				NOT = { has_trait = trait_mechanical }
+				AND = {
+					owner = { has_technology = tech_synthetic_workers }
+					owner = { has_policy_flag = ai_full_rights }
+				}
+				owner = { is_individual_machine = yes }
+				owner = { has_country_flag = synthetic_fertility_no_bodies_left }
+			}
+			# Rule out Organic Trophies
+			NOR = {
+				has_citizenship_type = {
+					type = citizenship_organic_trophy
+					country = owner
+				}
+				has_citizenship_type = {
+					type = citizenship_cruise_passenger
+					country = owner
+				}
+			}
+			if = {
+				limit = {
+					has_global_flag = expanded_pops_active
+					exists = owner
+					owner = {
+						OR = {
+							is_transcendent_authority = yes
+							is_corporeal_authority = yes
+						}
+					}
+				}
+				is_psionic_species = yes
+			}
+			# Rule out violations of the 'Right to Work' Resolution (prioritises organic workers)
+			if = {
+				limit = {
+					divinity_right_to_work_job_check_trigger_exempt = no
+				}
+				divinity_right_to_work_job_check_trigger_ruler = yes
+			}
+		}
+	}
+}
+
+# this = leader
+should_count_towards_leader_cap = {
+	NOR = {
+		leader_class = envoy
+		is_hidden = yes
+		has_leader_flag = marauder_merc_leader
+		has_leader_flag = hired_admiral_merc_leader
+		is_leader_tier = leader_tier_legendary
+		has_trait = leader_trait_rift_warped
+		has_trait = leader_trait_spiritual_prodigy
+		has_trait = leader_trait_golden_generation
+		AND = {
+			has_trait_tier1or2 = { TRAIT = leader_trait_eager }
+			has_base_skill < 4
+		}
+		AND = {
+			is_exp_eager3 = yes
+			has_base_skill < 8
+		}
+		AND = {
+			OR = {
+				is_ruler = yes
+				is_heir = yes
+			}
+			OR = {
+				has_trait = leader_trait_ruler_machine_intelligence
+				has_trait = leader_trait_ruler_hive_mind
+				has_global_flag = expanded_pops_active
+			}
+		}
+		has_trait = leader_trait_paladin
+		has_trait = leader_trait_nomadic_sage
+		has_leader_flag = temp_contestant_admiral
+		owner = {
+			any_owned_planet = {
+				exists = leader
+				leader = {
+					is_same_value = PREVPREVPREV
+				}
+			}
+		}
+	}
+}
+
+# Used to call the Second Chance toast when a leader dies, still need to clone it and actually have the leader survive
+# This = leader
+will_leader_survive = {
+	exists = owner
+	OR = {
+		# Spare Organs trait
+		AND = {
+			species = {
+				OR = {
+					has_trait = trait_spare_organs
+					has_trait = trait_mutational_immortality
+				}
+			}
+			NOR = {
+				has_trait = trait_leader_second_chanced
+				leader_class = envoy
+			}
+		}
+		leader_backup_clone_can_activate = yes
+	}
+}
+
+# this = leader scope
+leader_election_weight = {
+	base = 0
+
+	# Purity Elections
+	modifier = {
+		custom_tooltip = {
+			success_text = concept_genetic_purity
+			owner? = {
+				is_purity_authority = yes
+			}
+			species = {
+				is_variable_set = species_traits_purity_count
+			}
+		}
+		add = species.value:species_purity_times_ten
+	}
+
+	# Multiply by Faction support.
+	modifier = {
+		custom_tooltip = {
+			success_text = election_weight.faction_support
+			owner? = { has_country_flag = first_faction }
+		}
+		add = value:leader_faction_support_election_bonus
+	}
+
+	# If no Factions formed, fake faction support based on if it's an Empire ethic or not.
+	modifier = {
+		custom_tooltip = {
+			success_text = election_weight.no_faction_empire_ethic
+			NOT = { owner? = { has_country_flag = first_faction } }
+			leader_has_empire_ethic = yes
+		}
+		add = 50
+	}
+	modifier = {
+		custom_tooltip = {
+			success_text = election_weight.no_faction_not_empire_ethic
+			NOT = { owner? = { has_country_flag = first_faction } }
+			leader_has_empire_ethic = no
+		}
+		add = 25
+	}
+
+	# Not changing Ruler should be slightly preferred.
+	modifier = {
+		is_ruler = yes
+		mult = 1.1
+	}
+
+	# Bonus if Leader was Councilor when election started. Or if no Election, is a Councilor now.
+	modifier = {
+		custom_tooltip = {
+			success_text = election_weight.iswas_councilor
+			if = {
+				limit = {
+					owner? = { has_country_flag = election_under_way }
+				}
+				has_leader_flag = councilor_at_election_start
+			}
+			else = {
+				is_councilor = yes
+				is_ruler = no
+			}
+		}
+		mult = 1.05
+	}
+
+	#  low stability favors outsiders
+	modifier = {
+		custom_tooltip = {
+			success_text = election_weight.low_stability
+			OR = {
+				has_leader_flag = councilor_at_election_start
+				is_councilor = yes
+				is_ruler = yes
+			}
+			owner? = {
+				count_owned_colony = {
+					count = 1
+					limit = { planet_stability < 40 }
+				}
+			}
+		}
+		mult = 0.90
+	}
+	modifier = {
+		custom_tooltip = {
+			success_text = election_weight.low_stability
+			OR = {
+				has_leader_flag = councilor_at_election_start
+				is_councilor = yes
+				is_ruler = yes
+			}
+			owner? = {
+				count_owned_colony = {
+					count = 2
+					limit = { planet_stability < 40 }
+				}
+			}
+		}
+		mult = 0.80
+	}
+	modifier = {
+		custom_tooltip = {
+			success_text = election_weight.low_stability
+			OR = {
+				has_leader_flag = councilor_at_election_start
+				is_councilor = yes
+				is_ruler = yes
+			}
+			owner? = {
+				count_owned_colony = {
+					count = 3
+					limit = { planet_stability < 40 }
+				}
+			}
+		}
+		mult = 0.70
+	}
+	modifier = {
+		custom_tooltip = {
+			success_text = election_weight.low_stability
+			OR = {
+				has_leader_flag = councilor_at_election_start
+				is_councilor = yes
+				is_ruler = yes
+			}
+			owner? = {
+				count_owned_colony = {
+					count = 4
+					limit = { planet_stability < 40 }
+				}
+			}
+		}
+		mult = 0.60
+	}
+	modifier = {
+		custom_tooltip = {
+			success_text = election_weight.low_stability
+			OR = {
+				has_leader_flag = councilor_at_election_start
+				is_councilor = yes
+				is_ruler = yes
+			}
+			owner? = {
+				count_owned_colony = {
+					count > 5
+					limit = { planet_stability < 40 }
+				}
+			}
+		}
+		mult = 0.5
+	}
+
+	# Governments (based on Ethics and Civics) might prefer certain Leader classes. Hide if +/- 0%.
+	modifier = {
+		custom_tooltip = {
+			success_text = election_weight.leader_class_government_approves
+			check_variable_arithmetic = {
+				which = value:leader_class_government_match_bonus_mult
+				value != 1
+			}
+		}
+		mult = value:leader_class_government_match_bonus_mult
+	}
+
+	# Extra bonus for Councilor Subclass (which is a Trait).
+	modifier = {
+		custom_tooltip = {
+			success_text = election_weight.leader_councilor_subclass
+			has_council_subclass = yes
+		}
+		mult = 1.2
+	}
+
+	# Penalty for Non-Councilor Subclass (which is a Trait).
+	modifier = {
+		custom_tooltip = {
+			success_text = election_weight.leader_councilor_subclass
+			has_non_council_subclass = yes
+		}
+		mult = 0.8
+	}
+
+	# Bonus/penalty from Traits.
+	modifier = {
+		custom_tooltip = {
+			success_text = election_weight.leader_traits
+			check_variable_arithmetic = {
+				which = value:leader_traits_election_bonus_mult
+				value != 1
+			}
+		}
+		mult = value:leader_traits_election_bonus_mult
+	}
+
+	# Bonus from Skill level.
+	modifier = {
+		custom_tooltip = {
+			success_text = election_weight.leader_skill
+			check_variable_arithmetic = {
+				which = value:leader_skill_election_bonus_mult
+				value != 1
+			}
+		}
+		mult = value:leader_skill_election_bonus_mult
+	}
+
+	# Penalty from old Age, unless already ruler or immortal.
+	modifier = {
+		custom_tooltip = {
+			success_text = election_weight.leader_age
+			is_immortal = no
+			check_variable_arithmetic = {
+				which = value:leader_age_percentage_of_lifespan
+				value > 0.9
+			}
+		}
+		mult = 0.5
+	}
+	# Abysmal reduction if you are absolute xenophobic and the candidate is a xeno
+	modifier = {
+		custom_tooltip = {
+			success_text = Xeno
+			owner = {
+				has_ethic = ethic_absolute_xenophobe
+				NOT = { is_same_species = prev } #Invalidated if you have selective kinship
+				NAND = {
+					has_valid_civic = civic_selective_kinship
+					is_same_species_class = prev
+				}
+			}
+		}
+		mult = 0.0001
+	}
+	# Titanic reduction if you are fanatic xenophobic and the candidate is a xeno
+	modifier = {
+		custom_tooltip = {
+			success_text = Xeno
+			owner? = {
+				has_ethic = ethic_fanatic_xenophobe
+				NOT = { is_same_species = prev } #Invalidated if you have selective kinship
+				NAND = {
+					has_valid_civic = civic_selective_kinship
+					is_same_species_class = prev
+				}
+			}
+		}
+		mult = 0.001
+	}
+	# Huge Reduction if you are a xenophobe and the candidate is a xeno
+	modifier = {
+		custom_tooltip = {
+			success_text = Xeno
+			owner? = {
+				has_ethic = ethic_xenophobe
+				NOT = { is_same_species = prev }
+				NAND = {
+					has_valid_civic = civic_selective_kinship
+					is_same_species_class = prev
+				}
+			}
+		}
+		mult = 0.01
+	}
+	# Halve the chance if you are neither a xenophobe or xenophile
+	modifier = {
+		custom_tooltip = {
+			success_text = Xeno
+			owner? = {
+				NOR = {
+					is_xenophobe = yes
+					is_xenophile = yes
+				}
+				NOT = { is_same_species = prev }
+				NAND = {
+					has_valid_civic = civic_selective_kinship
+					is_same_species_class = prev
+				}
+			}
+		}
+		mult = 0.5
+	}
+	# No modifiers for regular xenophiles or selective kinship empires
+	# Fanatic Xenophiles prefer electing aliens that are not the same species as the current one in charge.
+	modifier = {
+		custom_tooltip = {
+			success_text = Xeno
+			owner? = { is_fanatic_xenophile = yes }
+			exists = owner.ruler
+			NOT = {
+				is_same_species = owner.ruler
+			}
+		}
+		mult = 1.2
+	}
+	# No event leaders
+	modifier = {
+		is_event_leader = yes
+		mult = 0
+	}
+}
+
+# Root = country
+# This = planet
+# Checked if the planet is special terraforming candidate and the country has the required matching ascension perk to do it
+has_ascension_for_terraforming_candidate = {
+	exists = root
+	OR = {
+		AND = {
+			#No ascension perk required for terraforming_candidate modifier
+			has_modifier = terraforming_candidate
+		}
+		AND = {
+			root = {
+				OR = {
+					has_ascension_perk = ap_detox
+					AND = {
+						has_ascension_perk = ap_world_shaper
+						has_global_flag = expanded_pops_active
+					}
+					has_origin = origin_fallen_empire_hive
+					has_country_flag = knights_detox
+				}
+			}
+			has_modifier = toxic_terraforming_candidate
+		}
+		AND = {
+			root = {
+				OR = {
+					has_ascension_perk = ap_hydrocentric
+					AND = {
+						has_ascension_perk = ap_world_shaper
+						has_global_flag = expanded_pops_active
+					}
+					has_origin = origin_fallen_empire_hive
+				}
+			}
+			has_modifier = frozen_terraforming_candidate
+		}
+	}
+}

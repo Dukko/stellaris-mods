@@ -1,0 +1,5 @@
+on_operation_finished = {
+	events = {
+		eo_op.900
+	}
+}

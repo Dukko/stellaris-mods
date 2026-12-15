@@ -1,0 +1,51 @@
+# Criminal Megacorp Only - Events
+#
+# On game start, if the human player is a megacorp:
+#   1. Pick one random AI megacorp → ensure it has Criminal Heritage.
+#   2. Convert every other AI megacorp to Oligarchic via change_government,
+#      which auto-strips all corporate civics and replaces them.
+#
+# The human player's empire is never touched.
+
+namespace = cmco
+
+country_event = {
+	id = cmco.1
+	hide_window = yes
+	is_triggered_only = yes
+
+	# Only fires for the human player's megacorp empire.
+	trigger = {
+		is_ai = no
+		has_authority = auth_corporate
+	}
+
+	immediate = {
+		# Step 1: Designate one random AI megacorp as the criminal corp.
+		# force_add_civic bypasses playability checks, matching vanilla usage.
+		# If there are no AI megacorps this block silently does nothing.
+		random_country = {
+			limit = {
+				is_ai = yes
+				has_authority = auth_corporate
+			}
+			set_country_flag = cmco_chosen_criminal
+			if = {
+				limit = { NOT = { has_civic = civic_criminal_heritage } }
+				force_add_civic = civic_criminal_heritage
+			}
+		}
+
+		# Step 2: Convert all remaining AI megacorps to Oligarchic empires.
+		# change_government with remove_invalid_civics = yes handles stripping
+		# all 50+ corporate civics automatically.
+		every_country = {
+			limit = {
+				is_ai = yes
+				has_authority = auth_corporate
+				NOT = { has_country_flag = cmco_chosen_criminal }
+			}
+			cmco_convert_megacorp_to_oligarchic = yes
+		}
+	}
+}

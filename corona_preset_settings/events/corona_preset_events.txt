@@ -1,0 +1,51 @@
+namespace = corona_preset
+
+# Apply pre-defined startup settings on game start (before on_game_start_country / on_press_begin)
+event = {
+	id = corona_preset.1
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		# 1. UI Overhaul Dynamic - Ascension Slots: pick 24 slots and suppress popup
+		event_target:global_event_country = {
+			set_variable = {
+				which = uiod_max_ascension_perk_slots
+				value = 24
+			}
+			set_variable = {
+				which = uiod_max_tradition_categories
+				value = @max_tradition_trees
+			}
+			set_variable = {
+				which = uiod_ascension_limit
+				value = @max_tradition_trees
+			}
+		}
+		set_global_flag = ui_overhaul_qhd_ascension_tech_popup
+		every_country = {
+			country_event = { id = ui_overhaul_qhd_ascension.02 }
+		}
+
+		# 2. Stellar AI: pick Stellar AI Recommended (boosted research) and suppress popup
+		remove_global_flag = stellarai_research_vanilla_jobs
+		set_global_flag = stellarai_settings_chosen
+		set_global_flag = stellarai_settings_owner_taken
+	}
+}
+
+# Assign Stellar AI settings owner flag to human player so the edict still works
+country_event = {
+	id = corona_preset.2
+	hide_window = yes
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	trigger = {
+		is_ai = no
+	}
+
+	immediate = {
+		set_country_flag = stellarai_settings_owner
+	}
+}

@@ -1,0 +1,618 @@
+fallen_empire_stop_atrocities_effect = {
+	hidden_effect = {
+		set_policy = {
+			policy = slavery
+			option = slavery_not_allowed
+			cooldown = yes
+		}
+		set_policy = {
+			policy = purge
+			option = purge_not_allowed
+			cooldown = yes
+		}
+		set_policy = {
+			policy = nomad_total_war
+			option = nomad_total_war_subject
+			cooldown = yes
+		}
+		set_policy = {
+			policy = nomad_deterrence
+			option = nomad_deterrence_do_no_harm
+			cooldown = yes
+		}
+		every_subject = {
+			set_policy = {
+				policy = slavery
+				option = slavery_not_allowed
+				cooldown = yes
+			}
+			set_policy = {
+				policy = purge
+				option = purge_not_allowed
+				cooldown = yes
+			}
+			set_policy = {
+				policy = nomad_total_war
+				option = nomad_total_war_subject
+				cooldown = yes
+			}
+			set_policy = {
+				policy = nomad_deterrence
+				option = nomad_deterrence_do_no_harm
+				cooldown = yes
+			}
+		}
+	}
+}
+
+payback_stop_atrocities_effect = {
+	hidden_effect = {
+		set_policy = {
+			policy = slavery
+			option = slavery_not_allowed
+			cooldown = yes
+		}
+		set_policy = {
+			policy = purge
+			option = purge_not_allowed
+			cooldown = yes
+		}
+		set_policy = {
+			policy = nomad_total_war
+			option = nomad_total_war_subject
+			cooldown = yes
+		}
+		set_policy = {
+			policy = nomad_deterrence
+			option = nomad_deterrence_do_no_harm
+			cooldown = yes
+		}
+		set_policy = {
+			policy = interference
+			option = interference_not_allowed
+			cooldown = yes
+		}
+		every_subject = {
+			set_policy = {
+				policy = slavery
+				option = slavery_not_allowed
+				cooldown = yes
+			}
+			set_policy = {
+				policy = purge
+				option = purge_not_allowed
+				cooldown = yes
+			}
+			set_policy = {
+				policy = nomad_total_war
+				option = nomad_total_war_subject
+				cooldown = yes
+			}
+			set_policy = {
+				policy = nomad_deterrence
+				option = nomad_deterrence_do_no_harm
+				cooldown = yes
+			}
+			set_policy = {
+				policy = interference
+				option = interference_not_allowed
+				cooldown = yes
+			}
+		}
+	}
+}
+
+create_fallen_empire_planet = {
+
+	set_planet_flag = fallen_empire_world
+
+	if = {
+		limit = {
+			is_artificial = no
+			root = {
+				is_gestalt = no
+			}
+		}
+		change_pc = pc_city
+	}
+
+	if = {
+		limit = {
+			is_artificial = no
+			root = {
+				is_hive_empire = yes
+			}
+		}
+		change_pc = pc_hive
+	}
+
+	if = {
+		limit = {
+			is_artificial = no
+			root = {
+				is_machine_empire = yes
+			}
+		}
+		change_pc = pc_machine
+	}
+
+	remove_all_buildings = yes
+
+	if = {
+		limit = {
+			root = { is_machine_empire = yes }
+		}
+		add_building = building_ancient_control_center
+	}
+	if = {
+		limit = {
+			root = { is_hive_empire = yes }
+		}
+		add_building = building_ancient_hive_capital
+	}
+	else = {
+		add_building = building_ancient_palace
+	}
+
+	add_building = building_fe_stronghold
+	if = {
+		limit = {
+			root = {
+				OR = {
+					is_gestalt = no
+					has_valid_civic = civic_machine_servitor
+				}
+			}
+		}
+		add_building = building_affluence_center
+		add_building = building_affluence_center
+	}
+	else = {
+		add_building = building_class_4_singularity
+		add_building = building_fe_security_2
+	}
+	add_building = building_nourishment_center
+	add_building = building_class_4_singularity
+	add_building = building_dimensional_fabricator
+	add_building = building_fe_mine_2
+	add_building = building_nano_forge
+	add_building = building_nano_forge
+	add_building = building_fe_dome
+	add_building = building_fe_administration_hive_2
+
+	remove_all_districts = yes
+	if = {
+		limit = {
+			is_planet_class = pc_city
+		}
+		while = {
+			limit = {
+				free_district_slots > 0
+			}
+			random_list = {
+				3 = { add_district = district_arcology_housing }
+				1 = { add_district = district_arcology_arms_industry }
+				1 = { add_district = district_arcology_civilian_industry }
+				1 = { add_district = district_arcology_leisure }
+				1 = { add_district = district_arcology_administrative }
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			is_planet_class = pc_ringworld_habitable
+		}
+		while = {
+			limit = {
+				free_district_slots > 0
+			}
+			random_list = {
+				3 = { add_district = district_rw_city }
+				1 = { add_district = district_rw_urban_1 }
+				1 = { add_district = district_rw_urban_2 }
+				1 = { add_district = district_rw_urban_3 }
+			}
+		}
+	}
+
+	else_if = {
+		limit = {
+			is_planet_class = pc_habitat
+		}
+		while = {
+			limit = {
+				free_district_slots > 0
+			}
+			add_district = district_hab_housing
+		}
+	}
+
+	else_if = {
+		limit = {
+			is_planet_class = pc_hive
+		}
+		while = {
+			limit = {
+				free_district_slots > 0
+			}
+			random_list = {
+				3 = { add_district = district_hive }
+				1 = { add_district = district_hive_1 }
+				1 = { add_district = district_hive_2 }
+				1 = { add_district = district_hive_3 }
+			}
+		}
+		if = {
+			limit = {
+				num_districts = {
+					type = district_hive_1
+					value >= 1
+				}
+			}
+			add_zone = {
+				district = district_hive_1
+				zone = zone_energy_hive
+			}
+		}
+		if = {
+			limit = {
+				num_districts = {
+					type = district_hive_2
+					value >= 1
+				}
+			}
+			add_zone = {
+				district = district_hive_2
+				zone = zone_minerals_hive
+			}
+		}
+		if = {
+			limit = {
+				num_districts = {
+					type = district_hive_3
+					value >= 1
+				}
+			}
+			add_zone = {
+				district = district_hive_3
+				zone = zone_food_hive
+			}
+		}
+	}
+
+	else_if = {
+		limit = {
+			is_planet_class = pc_machine
+		}
+		while = {
+			limit = {
+				free_district_slots > 0
+			}
+			random_list = {
+				3 = { add_district = district_nexus }
+				1 = { add_district = district_nexus_1 }
+				1 = { add_district = district_nexus_2 }
+				1 = { add_district = district_nexus_3 }
+			}
+		}
+		if = {
+			limit = {
+				num_districts = {
+					type = district_nexus_1
+					value >= 1
+				}
+			}
+			add_zone = {
+				district = district_nexus_1
+				zone = zone_energy_nexus
+			}
+		}
+		if = {
+			limit = {
+				num_districts = {
+					type = district_nexus_2
+					value >= 1
+				}
+			}
+			add_zone = {
+				district = district_nexus_2
+				zone = zone_minerals_nexus
+			}
+		}
+	}
+
+	while = {
+		count = 85
+		random_list = {
+			1 = {
+				modifier = {
+					add = 8
+					is_planet_class = pc_habitat
+				}
+				modifier = {
+					add = 4
+					is_planet_class = pc_hive
+				}
+				modifier = {
+					add = 4
+					is_planet_class = pc_machine
+				}
+			}
+			9 = {
+				create_pop_group = {
+					species = root.species
+				}
+			}
+		}
+	}
+
+	while = {
+		count = 20
+		random_list = {
+			1 = {
+				modifier = {
+					factor = 0
+					exists = owner
+					owner = {
+						is_machine_empire = no
+					}
+				}
+				create_army = {
+					name = random
+					owner = root
+					species = root
+					type = "machine_assault_2"
+				}
+			}
+			1 = {
+				modifier = {
+					factor = 0
+					exists = owner
+					owner = {
+						has_finished_psionic_tradition = no
+					}
+				}
+				create_army = {
+					name = random
+					owner = root
+					species = root
+					type = "psionic_army"
+				}
+			}
+
+			1 = {
+				modifier = {
+					factor = 0
+					exists = owner
+					owner = {
+						NOR = {
+							has_tradition = tr_cloning_finish
+							has_tradition = tr_purity_finish
+							has_tradition = tr_mutation_finish
+							has_tradition = tr_genetics_finish
+						}
+					}
+				}
+				create_army = {
+					name = random
+					owner = root
+					species = root
+					type = "gene_warrior_army"
+				}
+			}
+
+			1 = {
+				modifier = {
+					factor = 0
+					exists = owner
+					owner = {
+						OR = {
+							has_tradition = tr_genetics_finish
+							has_tradition = tr_cloning_finish
+							has_tradition = tr_purity_finish
+							has_tradition = tr_mutation_finish
+							has_finished_psionic_tradition = yes
+							is_machine_empire = yes
+						}
+					}
+				}
+				create_army = {
+					name = random
+					owner = root
+					species = root
+					type = "xenomorph_army"
+				}
+			}
+		}
+	}
+}
+
+save_deposits = {
+	if = {
+		limit = {
+			has_deposit = d_genesis_preserve
+		}
+		set_carrier_flag = d_genesis_preserve
+	}
+	if = {
+		limit = {
+			has_deposit = d_genesis_monument
+		}
+		set_carrier_flag = d_genesis_monument
+	}
+	if = {
+		limit = {
+			has_deposit = d_nanites_medium
+		}
+		set_carrier_flag = d_nanites_medium
+	}
+	if = {
+		limit = {
+			has_deposit = d_nanites_small
+		}
+		set_carrier_flag = d_nanites_small
+	}
+	if = {
+		limit = {
+			has_deposit = d_nanites_tiny
+		}
+		set_carrier_flag = d_nanites_tiny
+	}
+	if = {
+		limit = {
+			has_deposit = d_living_metal_medium
+		}
+		set_carrier_flag = d_living_metal_medium
+	}
+	if = {
+		limit = {
+			has_deposit = d_living_metal_small
+		}
+		set_carrier_flag = d_living_metal_small
+	}
+	if = {
+		limit = {
+			has_deposit = d_living_metal_tiny
+		}
+		set_carrier_flag = d_living_metal_tiny
+	}
+	if = {
+		limit = {
+			has_deposit = d_virtual_power_medium
+		}
+		set_carrier_flag = d_virtual_power_medium
+	}
+	if = {
+		limit = {
+			has_deposit = d_virtual_power_small
+		}
+		set_carrier_flag = d_virtual_power_small
+	}
+	if = {
+		limit = {
+			has_deposit = d_virtual_power_tiny
+		}
+		set_carrier_flag = d_virtual_power_tiny
+	}
+	if = {
+		always = no  # DRA-STUB: emptied, was limit
+		set_carrier_flag = d_galactic_senate
+	}
+	if = {
+		always = no  # DRA-STUB: emptied, was limit
+		set_carrier_flag = d_venerable_elder_site
+	}
+	if = {
+		limit = {
+			has_deposit = d_artist_monument
+		}
+		set_carrier_flag = d_artist_monument
+	}
+}
+
+restore_saved_deposits = {
+	if = {
+		limit = {
+			has_carrier_flag = d_genesis_preserve
+		}
+		add_deposit = d_genesis_preserve
+		remove_carrier_flag = d_genesis_preserve
+	}
+	if = {
+		limit = {
+			has_carrier_flag = d_genesis_monument
+		}
+		add_deposit = d_genesis_monument
+		remove_carrier_flag = d_genesis_monument
+	}
+	if = {
+		limit = {
+			has_carrier_flag = d_nanites_medium
+		}
+		add_deposit = d_nanites_medium
+		remove_carrier_flag = d_nanites_medium
+	}
+	if = {
+		limit = {
+			has_carrier_flag = d_nanites_small
+		}
+		add_deposit = d_nanites_small
+		remove_carrier_flag = d_nanites_small
+	}
+	if = {
+		limit = {
+			has_carrier_flag = d_nanites_tiny
+		}
+		add_deposit = d_nanites_tiny
+		remove_carrier_flag = d_nanites_tiny
+	}
+	if = {
+		limit = {
+			has_carrier_flag = d_living_metal_medium
+		}
+		add_deposit = d_living_metal_medium
+		remove_carrier_flag = d_living_metal_medium
+	}
+	if = {
+		limit = {
+			has_carrier_flag = d_living_metal_small
+		}
+		add_deposit = d_living_metal_small
+		remove_carrier_flag = d_living_metal_small
+	}
+	if = {
+		limit = {
+			has_carrier_flag = d_living_metal_tiny
+		}
+		add_deposit = d_living_metal_tiny
+		remove_carrier_flag = d_living_metal_tiny
+	}
+	if = {
+		limit = {
+			has_carrier_flag = d_virtual_power_medium
+		}
+		add_deposit = d_virtual_power_medium
+		remove_carrier_flag = d_virtual_power_medium
+	}
+	if = {
+		limit = {
+			has_carrier_flag = d_virtual_power_small
+		}
+		add_deposit = d_virtual_power_small
+		remove_carrier_flag = d_virtual_power_small
+	}
+	if = {
+		limit = {
+			has_carrier_flag = d_virtual_power_tiny
+		}
+		add_deposit = d_virtual_power_tiny
+		remove_carrier_flag = d_virtual_power_tiny
+	}
+	if = {
+		limit = {
+			has_carrier_flag = d_galactic_senate
+		}
+		add_deposit = d_galactic_senate
+		remove_carrier_flag = d_galactic_senate
+	}
+	if = {
+		limit = {
+			has_carrier_flag = d_venerable_elder_site
+		}
+		add_deposit = d_venerable_elder_site
+		remove_carrier_flag = d_venerable_elder_site
+	}
+	if = {
+		limit = {
+			has_carrier_flag = d_artist_monument
+		}
+		add_deposit = d_artist_monument
+		remove_carrier_flag = d_artist_monument
+	}
+	if = {
+		limit = {
+			has_carrier_flag = dportal_event
+		}
+		add_deposit = d_portal_research_zone
+	}
+}

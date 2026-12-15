@@ -1,0 +1,11 @@
+on_game_start = {
+	events = {
+		corona_preset.1
+	}
+}
+
+on_game_start_country = {
+	events = {
+		corona_preset.2
+	}
+}

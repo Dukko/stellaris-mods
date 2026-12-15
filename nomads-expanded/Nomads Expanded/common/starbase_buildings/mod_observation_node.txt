@@ -1,0 +1,48 @@
+###############################################
+# Nomads Expanded - Observation Node
+# File: common/starbase_buildings/mod_observation_node.txt
+###############################################
+
+building_observation_node = {
+	icon             = "GFX_starbase_observation_post"
+	construction_days = 360
+	category          = sm_utility_cat
+
+	# -- Potential: owner must have the civic; must be a Waystation starbase
+	potential = {
+		exists = owner
+		owner = {
+			has_valid_civic = civic_proprietary_research_fleet
+		}
+		# is_waystation_starbase = yes means the starbase is a nomadic Waystation
+		is_waystation_starbase = yes
+	}
+
+	possible = {
+		custom_tooltip = {
+			fail_text = "requires_waystation"
+			is_waystation_starbase = yes
+		}
+	}
+
+	# -- Effect: +5 flat Physics, Society, and Engineering research via monthly production
+	resources = {
+		category = starbase_buildings
+		cost = {
+			alloys = 100
+		}
+		produces = {
+			physics_research     = 5
+			society_research     = 5
+			engineering_research = 5
+		}
+		# -- Maintenance: 2 Energy per month
+		upkeep = {
+			energy = 2
+		}
+	}
+
+	ai_weight = {
+		weight = 100
+	}
+}

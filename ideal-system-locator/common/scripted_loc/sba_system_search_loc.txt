@@ -1,0 +1,655 @@
+defined_text = { # Country/leader/pop/species scope
+	name = SBAGetArcFurnaceCount
+	text = {
+		trigger = {
+			is_variable_set = arc_furnace_counter
+		}
+		localization_key = sba_arc_furnace_count
+	}
+	default = sba_num_zero
+}
+defined_text = { # Country/leader/pop/species scope
+	name = SBAGetDysonSwarmCount
+	text = {
+		trigger = {
+			is_variable_set = dyson_swarm_counter
+		}
+		localization_key = sba_dyson_swarm_count
+	}
+	default = sba_num_zero
+}
+
+defined_text = { 
+	name = SBAGetMaxOrbitalString
+	default = sba_max_orbital_string
+}
+
+defined_text = { 
+	name = GetHabitatMaxAnyDistricts
+	value = value:sba_district_hab_any_max_value
+}
+defined_text = { 
+	name = GetHabitatMaxEnergyDistricts
+	value = value:sba_district_hab_energy_max_value
+	# text = {
+	# 	trigger = {
+	# 		check_variable = {
+	# 			which = value:sba_district_hab_energy_max_value
+	# 			value >= 1
+	# 		}
+	# 	}
+	# 	localization_key = GetHabitatMaxEnergyDistrictsValue
+	# }
+	# default = sba_num_zero_red
+}
+defined_text = { 
+	name = GetHabitatMaxMiningDistricts
+	value = value:sba_district_hab_mining_max_value
+	# text = {
+	# 	trigger = {
+	# 		check_variable = {
+	# 			which = value:sba_district_hab_mining_max_value
+	# 			value = 0
+	# 		}
+	# 	}
+	# 	localization_key = sba_num_zero_red
+	# }
+	# default = value:sba_district_hab_mining_max_value
+}
+defined_text = { 
+	name = GetHabitatMaxScienceDistricts
+	value = value:sba_district_hab_science_max_value
+	# text = {
+	# 	trigger = {
+	# 		check_variable = {
+	# 			which = value:sba_district_hab_science_max_value
+	# 			value > 0
+	# 		}
+	# 	}
+	# 	localization_key = value:sba_district_hab_science_max_value
+	# }
+	# default = sba_num_zero_red
+}
+
+defined_text = { 
+	name = GetHabitatMaxEnergyDistrictsColor
+	# value = value:sba_district_hab_energy_max_value
+	text = {
+		trigger = {
+			check_variable_arithmetic = {
+				which = sba_system_district_hab_energy_max_var
+				value > 5
+			}
+		}
+		localization_key = color_green # sba_color_code_G
+	}
+	text = {
+		trigger = {
+			check_variable_arithmetic = {
+				which = sba_system_district_hab_energy_max_var
+				value < 1
+			}
+		}
+		localization_key = color_red # sba_color_code_R
+	}
+	default = color_yellow # sba_color_code_Y
+}
+defined_text = { 
+	name = GetHabitatMaxMiningDistrictsColor
+	# value = value:sba_district_hab_mining_max_value
+	text = {
+		trigger = {
+			check_variable_arithmetic = {
+				which = sba_system_district_hab_mining_max_var
+				value > 5
+			}
+		}
+		localization_key = color_green # sba_color_code_G
+	}
+	text = {
+		trigger = {
+			check_variable_arithmetic = {
+				which = sba_system_district_hab_mining_max_var
+				value < 1
+			}
+		}
+		localization_key = color_red # sba_color_code_R
+	}
+	default = color_yellow # sba_color_code_Y
+}
+defined_text = { 
+	name = GetHabitatMaxScienceDistrictsColor
+	# value = value:sba_district_hab_science_max_value
+	text = {
+		trigger = {
+			check_variable_arithmetic = {
+				which = sba_system_district_hab_science_max_var
+				value > 5
+			}
+		}
+		localization_key = color_green # sba_color_code_G
+	}
+	text = {
+		trigger = {
+			check_variable_arithmetic = {
+				which = sba_system_district_hab_science_max_var
+				value < 1
+			}
+		}
+		localization_key = color_red # sba_color_code_R
+	}
+	default = color_yellow # sba_color_code_Y
+}
+
+# Scope change strings
+
+defined_text = { 
+	name = SBAGetBaseResourceString
+	default = sba_base_resource_string
+}
+defined_text = { 
+	name = SBAGetBaseResourceSystemString
+	default = sba_base_resource_system_string
+}
+defined_text = { 
+	name = SBAGetNaniteHarvesterString
+	default = sba_nanite_harvester_string
+}
+defined_text = { 
+	name = SBAGetOrbitalTooltip
+	default = sba_system_orbital_tooltip
+}
+
+defined_text = { 
+	name = SBAGetIceMiningString
+	default = sba_ice_mining_string
+}
+defined_text = { 
+	name = SBAGetIceMiningValue
+	value = value:sba_ice_mining_value
+}
+defined_text = { 
+	name = SBAGetNumFrozenWorlds
+	value = value:sba_num_ice_mining_frozen_worlds
+}
+defined_text = { 
+	name = SBAGetNumIceAsteroids
+	value = value:sba_num_ice_mining_ice_asteroids
+}
+defined_text = { 
+	name = SBAGetIceMiningTooltip
+	default = sba_ice_mining_tooltip
+}
+
+defined_text = { 
+	name = SBAGetQuantumCatapultString
+	default = sba_quantum_catapult_string
+}
+
+defined_text = { 
+	name = SBAGetPyroclasticResonatorString
+	default = sba_pyroclastic_resonator_string
+}
+defined_text = { 
+	name = SBAGetNumMoltenWorlds
+	value = value:num_planet_of_class_in_system|CLASS|pc_molten|
+}
+defined_text = { 
+	name = SBAGetPyroclasticResonatorEnergyValue
+	value = value:sba_system_pyroclastic_resonator_energy
+}
+defined_text = { 
+	name = SBAGetPyroclasticResonatorTooltip
+	default = sba_pyroclastic_resonator_tooltip
+}
+
+# Resource strings
+
+defined_text = { 
+	name = SBAGetBaseEnergy
+	text = {
+		trigger = {
+			# has_resource = { type = energy amount > 0 } # Broken in 4.4
+			is_variable_set = sba_star_base_energy
+			check_variable = {
+				which = sba_star_base_energy
+				value > 0
+			}
+		}
+		localization_key = sba_energy_value
+	}
+	default = BLANK_STRING
+}
+defined_text = { 
+	name = SBAGetBaseMinerals
+	text = {
+		trigger = {
+			# has_resource = { type = minerals amount > 0 }
+			is_variable_set = sba_star_base_minerals
+			check_variable = {
+				which = sba_star_base_minerals
+				value > 0
+			}
+		}
+		localization_key = sba_minerals_value
+	}
+	default = BLANK_STRING
+}
+defined_text = { 
+	name = SBAGetBaseFood
+	text = {
+		trigger = {
+			# has_resource = { type = food amount > 0 }
+			is_variable_set = sba_star_base_food
+			check_variable = {
+				which = sba_star_base_food
+				value > 0
+			}
+		}
+		localization_key = sba_food_value
+	}
+	default = BLANK_STRING
+}
+defined_text = { 
+	name = SBAGetBaseTrade
+	text = {
+		trigger = {
+			# has_resource = { type = alloys amount > 0 }
+			is_variable_set = sba_star_base_trade
+			check_variable = {
+				which = sba_star_base_trade
+				value > 0
+			}
+		}
+		localization_key = sba_trade_value
+	}
+	default = BLANK_STRING
+}
+defined_text = { 
+	name = SBAGetBaseAlloys
+	text = {
+		trigger = {
+			# has_resource = { type = alloys amount > 0 }
+			is_variable_set = sba_star_base_alloys
+			check_variable = {
+				which = sba_star_base_alloys
+				value > 0
+			}
+		}
+		localization_key = sba_alloys_value
+	}
+	default = BLANK_STRING
+}
+defined_text = { 
+	name = SBAGetBaseMotes
+	text = {
+		trigger = {
+			# has_resource = { type = volatile_motes amount > 0 }
+			is_variable_set = sba_star_base_volatile_motes
+			check_variable = {
+				which = sba_star_base_volatile_motes
+				value > 0
+			}
+		}
+		localization_key = sba_volatile_motes_value
+	}
+	default = BLANK_STRING
+}
+defined_text = { 
+	name = SBAGetBaseGases
+	text = {
+		trigger = {
+			# has_resource = { type = exotic_gases amount > 0 }
+			is_variable_set = sba_star_base_exotic_gases
+			check_variable = {
+				which = sba_star_base_exotic_gases
+				value > 0
+			}
+		}
+		localization_key = sba_exotic_gases_value
+	}
+	default = BLANK_STRING
+}
+defined_text = { 
+	name = SBAGetBaseCrystals
+	text = {
+		trigger = {
+			# has_resource = { type = rare_crystals amount > 0 }
+			is_variable_set = sba_star_base_rare_crystals
+			check_variable = {
+				which = sba_star_base_rare_crystals
+				value > 0
+			}
+		}
+		localization_key = sba_rare_crystals_value
+	}
+	default = BLANK_STRING
+}
+defined_text = { 
+	name = SBAGetBasePhysics
+	text = {
+		trigger = {
+			# has_resource = { type = physics_research amount > 0 }
+			is_variable_set = sba_star_base_physics
+			check_variable = {
+				which = sba_star_base_physics
+				value > 0
+			}
+		}
+		localization_key = sba_physics_value
+	}
+	default = BLANK_STRING
+}
+defined_text = { 
+	name = SBAGetBaseSociety
+	text = {
+		trigger = {
+			# has_resource = { type = society_research amount > 0 }
+			is_variable_set = sba_star_base_society
+			check_variable = {
+				which = sba_star_base_society
+				value > 0
+			}
+		}
+		localization_key = sba_society_value
+	}
+	default = BLANK_STRING
+}
+defined_text = { 
+	name = SBAGetBaseEngineering
+	text = {
+		trigger = {
+			# has_resource = { type = engineering_research amount > 0 }
+			is_variable_set = sba_star_base_engineering
+			check_variable = {
+				which = sba_star_base_engineering
+				value > 0
+			}
+		}
+		localization_key = sba_engineering_value
+	}
+	default = BLANK_STRING
+}
+defined_text = { 
+	name = SBAGetBaseUnity
+	text = {
+		trigger = {
+			# has_resource = { type = unity amount > 0 }
+			is_variable_set = sba_star_base_unity
+			check_variable = {
+				which = sba_star_base_unity
+				value > 0
+			}
+		}
+		localization_key = sba_unity_value
+	}
+	default = BLANK_STRING
+}
+defined_text = { 
+	name = SBAGetBaseZro
+	text = {
+		trigger = {
+			# has_resource = { type = sr_zro amount > 0 }
+			is_variable_set = sba_star_base_zro
+			check_variable = {
+				which = sba_star_base_zro
+				value > 0
+			}
+		}
+		localization_key = sba_zro_value
+	}
+	default = BLANK_STRING
+}
+defined_text = { 
+	name = SBAGetBaseDarkMatter
+	text = {
+		trigger = {
+			# has_resource = { type = sr_dark_matter amount > 0 }
+			is_variable_set = sba_star_base_dark_matter
+			check_variable = {
+				which = sba_star_base_dark_matter
+				value > 0
+			}
+		}
+		localization_key = sba_dark_matter_value
+	}
+	default = BLANK_STRING
+}
+defined_text = { 
+	name = SBAGetBaseNanites
+	text = {
+		trigger = {
+			# has_resource = { type = nanites amount > 0 }
+			is_variable_set = sba_star_base_nanites
+			check_variable = {
+				which = sba_star_base_nanites
+				value > 0
+			}
+		}
+		localization_key = sba_nanites_value
+	}
+	default = BLANK_STRING
+}
+defined_text = { 
+	name = SBAGetBaseMinorArtifacts
+	text = {
+		trigger = {
+			# has_resource = { type = minor_artifacts amount > 0 }
+			is_variable_set = sba_star_base_minor_artifacts
+			check_variable = {
+				which = sba_star_base_minor_artifacts
+				value > 0
+			}
+		}
+		localization_key = sba_minor_artifacts_value
+	}
+	default = BLANK_STRING
+}
+defined_text = { 
+	name = SBAGetBaseAstralThreads
+	text = {
+		trigger = {
+			# has_resource = { type = astral_threads amount > 0 }
+			is_variable_set = sba_star_base_astral_threads
+			check_variable = {
+				which = sba_star_base_astral_threads
+				value > 0
+			}
+		}
+		localization_key = sba_astral_threads_value
+	}
+	default = BLANK_STRING
+}
+# defined_text = { 
+# 	name = SBAGetBase
+# 	text = {
+# 		trigger = {
+# 			has_resource = { type =  amount > 0 }
+# 		}
+# 		localization_key = sba__value
+# 	}
+# 	default = BLANK_STRING
+# }
+
+# System Resource strings
+
+defined_text = { 
+	name = SBAGetBaseEnergySystem
+	text = {
+		trigger = {
+			check_variable = { which = sba_system_base_energy value > 0 }
+		}
+		localization_key = sba_energy_system_value
+	}
+	default = BLANK_STRING
+}
+defined_text = { 
+	name = SBAGetBaseMineralsSystem
+	text = {
+		trigger = {
+			check_variable = { which = sba_system_base_minerals value > 0 }
+		}
+		localization_key = sba_minerals_system_value
+	}
+	default = BLANK_STRING
+}
+defined_text = { 
+	name = SBAGetBaseFoodSystem
+	text = {
+		trigger = {
+			check_variable = { which = sba_system_base_food value > 0 }
+		}
+		localization_key = sba_food_system_value
+	}
+	default = BLANK_STRING
+}
+defined_text = { 
+	name = SBAGetBaseConsumerGoodsSystem
+	text = {
+		trigger = {
+			check_variable = { which = sba_system_base_consumer_goods value > 0 }
+		}
+		localization_key = sba_consumer_goods_system_value
+	}
+	default = BLANK_STRING
+}
+defined_text = { 
+	name = SBAGetBaseAlloysSystem
+	text = {
+		trigger = {
+			check_variable = { which = sba_system_base_alloys value > 0 }
+		}
+		localization_key = sba_alloys_system_value
+	}
+	default = BLANK_STRING
+}
+defined_text = { 
+	name = SBAGetBaseMotesSystem
+	text = {
+		trigger = {
+			check_variable = { which = sba_system_base_volatile_motes value > 0 }
+		}
+		localization_key = sba_volatile_motes_system_value
+	}
+	default = BLANK_STRING
+}
+defined_text = { 
+	name = SBAGetBaseGasesSystem
+	text = {
+		trigger = {
+			check_variable = { which = sba_system_base_exotic_gases value > 0 }
+		}
+		localization_key = sba_exotic_gases_system_value
+	}
+	default = BLANK_STRING
+}
+defined_text = { 
+	name = SBAGetBaseCrystalsSystem
+	text = {
+		trigger = {
+			check_variable = { which = sba_system_base_rare_crystals value > 0 }
+		}
+		localization_key = sba_rare_crystals_system_value
+	}
+	default = BLANK_STRING
+}
+defined_text = { 
+	name = SBAGetBasePhysicsSystem
+	text = {
+		trigger = {
+			check_variable = { which = sba_system_base_physics value > 0 }
+		}
+		localization_key = sba_physics_system_value
+	}
+	default = BLANK_STRING
+}
+defined_text = { 
+	name = SBAGetBaseSocietySystem
+	text = {
+		trigger = {
+			check_variable = { which = sba_system_base_society value > 0 }
+		}
+		localization_key = sba_society_system_value
+	}
+	default = BLANK_STRING
+}
+defined_text = { 
+	name = SBAGetBaseEngineeringSystem
+	text = {
+		trigger = {
+			check_variable = { which = sba_system_base_engineering value > 0 }
+		}
+		localization_key = sba_engineering_system_value
+	}
+	default = BLANK_STRING
+}
+defined_text = { 
+	name = SBAGetBaseUnitySystem
+	text = {
+		trigger = {
+			check_variable = { which = sba_system_base_unity value > 0 }
+		}
+		localization_key = sba_unity_system_value
+	}
+	default = BLANK_STRING
+}
+defined_text = { 
+	name = SBAGetBaseLivingMetalSystem
+	text = {
+		trigger = {
+			check_variable = { which = sba_system_base_sr_living_metal value > 0 }
+		}
+		localization_key = sba_living_metal_system_value
+	}
+	default = BLANK_STRING
+}
+defined_text = { 
+	name = SBAGetBaseZroSystem
+	text = {
+		trigger = {
+			check_variable = { which = sba_system_base_zro value > 0 }
+		}
+		localization_key = sba_zro_system_value
+	}
+	default = BLANK_STRING
+}
+defined_text = { 
+	name = SBAGetBaseDarkMatterSystem
+	text = {
+		trigger = {
+			check_variable = { which = sba_system_base_dark_matter value > 0 }
+		}
+		localization_key = sba_dark_matter_system_value
+	}
+	default = BLANK_STRING
+}
+defined_text = { 
+	name = SBAGetBaseNanitesSystem
+	text = {
+		trigger = {
+			check_variable = { which = sba_system_base_nanites value > 0 }
+		}
+		localization_key = sba_nanites_system_value
+	}
+	default = BLANK_STRING
+}
+defined_text = { 
+	name = SBAGetBaseMinorArtifactsSystem
+	text = {
+		trigger = {
+			check_variable = { which = sba_system_base_minor_artifacts value > 0 }
+		}
+		localization_key = sba_minor_artifacts_system_value
+	}
+	default = BLANK_STRING
+}
+defined_text = { 
+	name = SBAGetBaseAstralThreadsSystem
+	text = {
+		trigger = {
+			check_variable = { which = sba_system_base_astral_threads value > 0 }
+		}
+		localization_key = sba_astral_threads_system_value
+	}
+	default = BLANK_STRING
+}

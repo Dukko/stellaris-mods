@@ -1,0 +1,7 @@
+# Local Steam Workshop upload configs (contain local paths)
+*.vdf
+
+# Root loose/scratch files and local agent tooling
+/awa65v.jpg
+/.opencode/
+.claude/

@@ -1,0 +1,15 @@
+# Materialist Ethics Initial Setup
+# Buildings Added:
+#	* Research Labs (research and unity zone)
+
+if = {
+	limit = {
+		owner? = {
+			is_materialist = yes
+   always = yes  # DRA-STUB: emptied NOT
+		}
+	}
+	add_building_to_starting_research_unity_zone = {
+		BUILDING = building_research_lab_1
+	}
+}

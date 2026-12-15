@@ -1,0 +1,37 @@
+###############################################
+# Nomads Expanded - Scientific Nomad Civics
+# File: common/governments/civics/mod_scientific_nomad_civics.txt
+###############################################
+
+civic_proprietary_research_fleet = {
+	# -- Potential: only available to Corporate authorities
+	potential = {
+		authority = { value = auth_corporate }
+	}
+
+	# -- Possible: empire must have the Voidfarers (Nomadic) origin
+	possible = {
+		origin = { value = origin_default_nomads }
+	}
+
+	# Prevent modification after game start so the civic stays tied to the origin
+	modification = no
+
+	pickable_at_start = yes
+
+	random_weight = { base = 3 }
+
+	ai_weight = {
+		base = 3
+		modifier = {
+			factor = 2
+			has_ai_personality = ruthless_capitalists
+		}
+	}
+
+	# -- Modifier: +10% anomaly discovery chance, +1 max science ships
+	modifier = {
+		ship_anomaly_generation_chance_mult = 0.10   # +10% anomaly discovery chance
+		country_science_ship_limit_add      = 1      # +1 maximum science ship limit
+	}
+}

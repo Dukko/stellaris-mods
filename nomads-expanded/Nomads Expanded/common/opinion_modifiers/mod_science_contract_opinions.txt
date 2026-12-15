@@ -1,0 +1,11 @@
+###############################################
+# Nomads Expanded - Science Contract Opinion Modifiers
+# File: common/opinion_modifiers/mod_science_contract_opinions.txt
+###############################################
+
+opinion_research_commission = {
+	opinion = {
+		base = 15   # Small goodwill bonus toward the Nomad contractor
+	}
+	months = 120   # Fades after 10 years (same duration as the research modifier)
+}

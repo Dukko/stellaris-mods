@@ -1,0 +1,97 @@
+# Vanilla smear campaign buffs (LIOS overrides)
+opinion_smear_campaign_insulted = {
+	opinion = {
+		base = -100
+	}
+	decay = {
+		base = 0.5
+		modifier = {
+			factor = value:negative_opinion_decay_rate
+		}
+	}
+}
+
+opinion_smear_campaign_deceived = {
+	opinion = {
+		base = -130
+	}
+	decay = {
+		base = 0.5
+		modifier = {
+			factor = value:negative_opinion_decay_rate
+		}
+	}
+}
+
+opinion_smear_campaign_espionage = {
+	opinion = {
+		base = -160
+	}
+	decay = {
+		base = 0.5
+		modifier = {
+			factor = value:negative_opinion_decay_rate
+		}
+	}
+}
+
+# New espionage opinion modifiers
+opinion_eo_subverted_subject = {
+	opinion = {
+		base = -100
+	}
+	decay = {
+		base = 0.5
+		modifier = {
+			factor = value:negative_opinion_decay_rate
+		}
+	}
+}
+
+opinion_eo_sympathetic_benefactor = {
+	opinion = {
+		base = 50
+	}
+	decay = {
+		base = 0.5
+		modifier = {
+			factor = value:positive_opinion_decay_rate
+		}
+	}
+}
+
+opinion_eo_assassination_exposed = {
+	opinion = {
+		base = -150
+	}
+	decay = {
+		base = 0.5
+		modifier = {
+			factor = value:negative_opinion_decay_rate
+		}
+	}
+}
+
+opinion_eo_backed_defection = {
+	opinion = {
+		base = 100
+	}
+	decay = {
+		base = 0.5
+		modifier = {
+			factor = value:positive_opinion_decay_rate
+		}
+	}
+}
+
+opinion_eo_stole_subject = {
+	opinion = {
+		base = -150
+	}
+	decay = {
+		base = 0.5
+		modifier = {
+			factor = value:negative_opinion_decay_rate
+		}
+	}
+}

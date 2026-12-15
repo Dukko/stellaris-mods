@@ -1,0 +1,112 @@
+﻿l_braz_por:
+# l_braz_por
+# l_french
+# l_german
+# l_japanese
+# l_korean
+# l_polish
+# l_russian
+# l_simp_chinese
+# l_spanish
+
+#  LOCATION:0 "Location"
+#  BACK:0 "Back"
+#  SYSTEM:0 "System"
+#  SYSTEMS:0 "Systems"
+#  GOTO:0 "Go To"
+#  ideal_furnace_system: "Ideal System Located"
+
+ decision_system_search: "Localizador de sistema ideal"
+ decision_system_search_desc: "Utilitário para localizar os melhores sistemas para construir determinadas estruturas."
+ decision_locate_arc_furnace_systems: "Localizador de sistema de $orbital_arc_furnace_4$"
+ decision_locate_arc_furnace_systems_desc: "Encontra os 5 principais sistemas que você possui e que obterão mais depósitos de um $orbital_arc_furnace_4$."
+
+ sba_change_goto_system: "§TSelecione um sistema para alterar o destino do botão §S$GOTO$§! para esse sistema.§!"
+ sba_change_goto_star: "§TSelecione uma estrela para alterar o destino do botão §S$GOTO$§! para essa estrela.§!"
+ sba_base_game_deposits_warning: "§PObserve que este utilitário só é capaz de avaliar os depósitos de recursos presentes no jogo base e assume que eles não foram modificados.§!"
+
+# concept_owned_systems: "Owned Systems"
+ sba_search_range_owned: "Intervalo de pesquisa: Somente sistemas próprios/de $waystation$"
+ sba_search_range_neighbor: "Intervalo de pesquisa: Incluir sistemas vizinhos"
+ sba_search_range_all: "Intervalo de pesquisa: Todos os sistemas pesquisados"
+
+ sba_system_search.10.name: "$decision_system_search$"
+ sba_system_search.10.desc: "Capacidade do $orbital_arc_furnace_4$: $sba_arc_furnace_cap$\nCapacidade do $dyson_swarm_3$: $sba_dyson_swarm_cap$\n\nPara que você deseja encontrar um bom local?"
+
+# Arc Furnace Site Locator
+ sba_system_search.21.name: "Locais de $orbital_arc_furnace_4$ localizados"
+ sba_system_search.21.desc: "Capacidade do $orbital_arc_furnace_4$: §Y[root.arc_furnace_counter]/[root.temp_arc_furnace_max]§!\n\nEstes são os sistemas que possuímos com maior valor potencial para um $orbital_arc_furnace_4$.\n\nTenha em mente que um $orbital_arc_furnace_4$ não melhora a produção de estações de mineração construídas sobre estrelas.\n\n$sba_change_goto_system$"
+ sba_system_search.21.a: "[event_target:sba_arc_furnace_system_0.GetName] (§Y[event_target:sba_arc_furnace_system_0.sba_arc_furnace_var]§! corpos mineráveis)"
+ sba_system_search.21.b: "[event_target:sba_arc_furnace_system_1.GetName] (§Y[event_target:sba_arc_furnace_system_1.sba_arc_furnace_var]§! corpos mineráveis)"
+ sba_system_search.21.c: "[event_target:sba_arc_furnace_system_2.GetName] (§Y[event_target:sba_arc_furnace_system_2.sba_arc_furnace_var]§! corpos mineráveis)"
+ sba_system_search.21.d: "[event_target:sba_arc_furnace_system_3.GetName] (§Y[event_target:sba_arc_furnace_system_3.sba_arc_furnace_var]§! corpos mineráveis)"
+ sba_system_search.21.e: "[event_target:sba_arc_furnace_system_4.GetName] (§Y[event_target:sba_arc_furnace_system_4.sba_arc_furnace_var]§! corpos mineráveis)"
+
+# Dyson Swarm Site Locator
+ sba_system_search.31.name: "Locais do $dyson_swarm_3$ localizados"
+ sba_system_search.31.desc: "Capacidade do $dyson_swarm_3$: $sba_dyson_swarm_cap$\n\nEstas são as estrelas que possuímos com maior valor potencial para um $dyson_swarm_3$.\n\n$sba_base_game_deposits_warning$\n\n$sba_change_goto_star$"
+
+# Habitat
+#  major_orbital: "Major Orbital"
+#  major_orbital_plural: "Major Orbitals"
+#  minor_orbital: "Minor Orbital"
+#  minor_orbital_plural: "Minor Orbitals"
+#  ORBITALS:0 "Orbitals"
+#  DISTRICTS:0 "Districts"
+#  MOD_PLANET_MAX_DISTRICTS_ADD:0 "Max Districts"
+#  GetHabitatMaxDistricts = value:max_habitat_districts_value
+
+ sba_system_search.41.name: "Locais do $habitat_complex$ localizados"
+ sba_system_search.41.desc: "Esses são os melhores sistemas para potenciais $habitat_complex_plural$.\n\n$sba_base_game_deposits_warning$\n\n$sba_change_goto_system$"
+# custom_tooltip = 
+# system_resources_tooltip, removing last \n\nline # TODO LOC
+ sba_system_orbital_tooltip: "O sistema §Y[solar_system.GetName]§! pode abrigar: $TABBED_NEW_LINE$$major_orbital_plural$: §Y[solar_system.GetMaxMajorOrbitals]§! $TABBED_NEW_LINE$$minor_orbital_plural$: §Y[solar_system.GetMaxMinorOrbitals]§!  $TABBED_NEW_LINE$  $major_orbital_science_plural$: §Y[solar_system.GetMaxOrbitalsScience]§! $TABBED_NEW_LINE$  $major_orbital_energy_plural$: §Y[solar_system.GetMaxOrbitalsEnergy]§! $TABBED_NEW_LINE$  $major_orbital_mining_plural$: §Y[solar_system.GetMaxOrbitalsMining]§!"
+
+# Nanite Harvester site locator
+ sba_system_search.51.name: "Locais de $sm_nanite_harvester$ localizados"
+ sba_system_search.51.desc: "Estes são os sistemas que possuímos e que obterão mais depósitos de um $sm_nanite_harvester$.\n\nTenha em mente que quais sistemas são os melhores dependem do tamanho de seus planetas, uma vez que o potencial máximo de um depósito de nanites dobra a cada £planetsize£ §Y+3§! tamanho do planeta até £planetsize£ §Y21§!, e mais uma vez em £planetsize£ §Y25§!. Os asteróides e a maioria das luas nunca atingirão o £planetsize£ §Y12§! tamanho do planeta necessário para gerar $nanite_swarmer_plural$.\n\n$sba_change_goto_system$"
+ sba_system_search.51.a: "[event_target:sba_nanite_harvester_system_0.GetName] (§Y[event_target:sba_nanite_harvester_system_0.sba_nanite_harvester_var]§! corpos colhíveis)"
+ sba_system_search.51.b: "[event_target:sba_nanite_harvester_system_1.GetName] (§Y[event_target:sba_nanite_harvester_system_1.sba_nanite_harvester_var]§! corpos colhíveis)"
+ sba_system_search.51.c: "[event_target:sba_nanite_harvester_system_2.GetName] (§Y[event_target:sba_nanite_harvester_system_2.sba_nanite_harvester_var]§! corpos colhíveis)"
+ sba_system_search.51.d: "[event_target:sba_nanite_harvester_system_3.GetName] (§Y[event_target:sba_nanite_harvester_system_3.sba_nanite_harvester_var]§! corpos colhíveis)"
+ sba_system_search.51.e: "[event_target:sba_nanite_harvester_system_4.GetName] (§Y[event_target:sba_nanite_harvester_system_4.sba_nanite_harvester_var]§! corpos colhíveis)"
+
+ sba_system_search.52.desc: "Estes são os melhores sistemas que possuímos para potenciais $sm_nanite_harvester_plural$.\n\n$sba_change_goto_system$"
+
+# Notification menu
+# MESSAGE_MEGASTRUCTURE_BUILT_TITLE
+# MESSAGE_MEGASTRUCTURE_UPGRADED_TITLE
+ sba_system_search.11.name: "Configurações de notificação de megaestrutura secundária"
+ sba_system_search.11.desc: "Você pode §Genable§! ou §Rdisable§! notificações para quando você construir ou atualizar certas megaestruturas no meio do jogo abaixo.\n\nEssas notificações não estão disponíveis no jogo base, mas podem ser úteis para acompanhar seu desenvolvimento interno. Eles não irão notificá-lo sobre megaestruturas em outros impérios."
+ enable_relay_built_alert: "Notificação construída de $hyper_relay$ - §R$planet_automation_setting_disabled$§!"
+ disable_relay_built_alert: "Notificação construída de $hyper_relay$ - §G$planet_automation_setting_enabled$§!"
+ enable_kilostructure_built_alert: "Notificação construída de $orbital_arc_furnace_4$ ou $dyson_swarm_3$ - §R$planet_automation_setting_disabled$§!"
+ disable_kilostructure_built_alert: "Notificação construída de $orbital_arc_furnace_4$ ou $dyson_swarm_3$ - §G$planet_automation_setting_enabled$§!"
+ enable_kilostructure_upgrade_alert: "Notificação de atualização de $orbital_arc_furnace_4$ ou $dyson_swarm_3$ - §R$planet_automation_setting_disabled$§!"
+ disable_kilostructure_upgrade_alert: "Notificação de atualização de $orbital_arc_furnace_4$ ou $dyson_swarm_3$ - §G$planet_automation_setting_enabled$§!"
+
+# Ice Mining Station
+# $pc_ice_asteroid$ $pc_frozen$ no plural loc
+ sba_system_search.61.name: "$sm_ice_mining_station$ Sites localizados"
+ sba_system_search.61.desc: "Estes são os sistemas que possuímos que darão mais suporte à £decision£§Y$decision_expand_planetary_sea$§! decisões com uma $sm_ice_mining_station$.\n\nTenha em mente que os depósitos de recursos nos Asteróides de Gelo serão perdidos quando consumidos desta forma. Além disso, um Enclave Mercenário impede que o planeta ou asteróide que ele orbita seja usado para mineração de gelo.\n\n$sba_change_goto_system$"
+#  sba_ice_mining_string: "[solar_system.GetName] (£decision£§Y[solar_system.SBAGetIceMiningValue]§!)"
+ sba_ice_mining_tooltip: "O sistema §Y[solar_system.GetName]§! contém:$TABBED_NEW_LINE$$pc_frozen$: §Y[solar_system.SBAGetNumFrozenWorlds]§!$TABBED_NEW_LINE$$pc_ice_asteroid$: §Y[solar_system.SBAGetNumIceAsteroids]§!\n\n$ice_mining_details$"
+
+# Quantum Catapult
+ sba_system_search.71.name: "$quantum_catapult_3$ / $dyson_gun_0$ Sites localizados"
+ sba_system_search.71.desc: "Estes são os sistemas mais próximos de nossa capital nos quais podemos construir uma $quantum_catapult_3$ ou um $dyson_gun_0$.\n\nTenha em mente que perderemos o acesso a quaisquer depósitos de recursos que a estrela possua.\n\n$sba_change_goto_system$"
+
+# Branch Office
+ sba_system_search.81.name: "$BRANCH_OFFICE$ Sites localizados"
+ sba_system_search.81.desc: "Estas são as colônias que conhecemos com o melhor custo-benefício para uma nova $BRANCH_OFFICE$.\n\n$sba_change_goto_system$"
+
+# Pyroclastic Resonator
+# $pc_molten$ no plural loc
+ sba_system_search.91.name: "$sm_pyroclastic_resonator$ Sites localizados"
+ sba_system_search.91.desc: "Estes são os sistemas que possuímos que produzirão a maior quantidade de $r_energy$ com um construção de base estelar chamado $sm_pyroclastic_resonator$.\n\n$sba_change_goto_system$"
+#  sba_pyroclastic_resonator_string: "[solar_system.GetName] (£energy£§Y[solar_system.SBAGetPyroclasticResonatorEnergyValue]§!)"
+ sba_pyroclastic_resonator_tooltip: "O sistema §Y[solar_system.GetName]§! contém:$TABBED_NEW_LINE$Mundos Derretidos: §Y[solar_system.SBAGetNumMoltenWorlds]§!"
+
+# Waystation
+ sba_system_search.111.name: "$waystation$ Sites localizados"
+ sba_system_search.111.desc: "Esses são os melhores sistemas que analisamos como possíveis $waystation_plural$.\n\n$sba_base_game_deposits_warning$\n\n$sba_change_goto_system$"

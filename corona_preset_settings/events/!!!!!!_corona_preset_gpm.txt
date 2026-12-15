@@ -1,0 +1,24 @@
+namespace = gpm_start_menu
+
+# Guilli's Planet Modifiers: silently accept defaults and launch gpm_engine.0
+country_event = {
+	id = gpm_start_menu.1
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = {
+				NOR = {
+					has_global_flag = gpm_modifier_amount_max_one
+					has_global_flag = gpm_modifier_amount_low
+					has_global_flag = gpm_modifier_amount_normal
+					has_global_flag = gpm_modifier_amount_high
+					has_global_flag = gpm_modifier_amount_extra_high
+				}
+			}
+			set_global_flag = gpm_modifier_amount_normal
+		}
+		country_event = { id = gpm_engine.0 days = 1 }
+	}
+}

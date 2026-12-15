@@ -1,0 +1,52 @@
+sba_system_pyroclastic_resonator_energy = {
+	base = 5
+	mult = value:num_planet_of_class_in_system|CLASS|pc_molten|
+	add = 10
+}
+
+sba_distance_to_capital_value = {
+	base = 0
+	complex_trigger_modifier = {
+		trigger = distance
+		parameters = {
+			source = root.capital_scope
+			type = euclidean # <hyperlane/euclidean>
+			# use_bypasses = no
+		}
+		mode = add
+	}
+	round_to = 0.1
+}
+
+# planet_resource_compare - Checks specific resource value for scoped colony. Warning: performance-intensive trigger!
+# planet_resource_compare = {
+# 	resource = <resource_name>
+# 	value ><= <value>/variable>
+# 	type = upkeep/produces/balance(default)
+# }
+sba_planet_trade_value = {
+	base = 0
+	complex_trigger_modifier = {
+		trigger = planet_resource_compare
+		parameters = {
+			resource = trade
+			type = produces
+		}
+		mode = add
+	}
+}
+# Supported Scopes: planet ship colony
+# branch_office_value - Checks the planet's branch officevalue
+# branch_office_value = { who = <target> value > 10/variable }
+# Supported Scopes: planet ship colony
+sba_branch_office_value = {
+	base = 0
+	complex_trigger_modifier = {
+		trigger = branch_office_value
+		parameters = {
+			who = root
+		}
+		mode = add
+	}
+	round_to = 0.01
+}

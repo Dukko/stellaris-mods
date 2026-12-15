@@ -1,0 +1,19 @@
+# Tempestuous Unification Initial Setup
+# Modifiers Added:
+#	* Tempestuous Unification
+
+if = {
+	# DRA-REBUILD: origin_militarist is defined in no enabled mod.
+	# Original guard: exists = owner + owner = { has_origin = origin_militarist }.
+	# Gated off (always = no = never fires) to avoid deferred-read spam
+	# and to stop the Tempestuous Unification modifier applying to everyone.
+	# To re-enable: replace the always = no line with the original guard.
+	limit = {
+		always = no
+	}
+
+	# DRA-REBUILD: temp_uni_mod / d_ego_statue are defined in no enabled mod;
+	# commented out to stop deferred-read spam. Restore with the origin mod.
+	#	add_modifier = { modifier = temp_uni_mod days = 7200 }
+	#	add_deposit = d_ego_statue
+}

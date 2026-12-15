@@ -1,0 +1,871 @@
+# triggered district names will pick the first one that they hit.
+
+triggered_name = {
+	trigger = {
+		has_any_research_unity_zone = yes
+		OR = {
+			has_any_normal_mixed_zone = yes
+			AND = {
+				has_global_flag = expanded_pops_active
+			}
+		}
+	}
+	text = city_research_bureaucracy_industrial_1
+}
+
+triggered_name = {
+	trigger = {
+		OR = {
+			AND = {
+				OR = {
+					has_any_research_unity_zone = yes
+					AND = {
+						has_global_flag = expanded_pops_active
+					}
+				}
+				AND = {
+					has_global_flag = expanded_pops_active
+				}
+			}
+			AND = {
+				has_any_normal_mixed_zone = yes
+				AND = {
+					has_global_flag = expanded_pops_active
+				}
+			}
+		}
+	}
+	text = city_mixed_fortress_trade_1
+}
+
+triggered_name = {
+	trigger = {
+		has_any_research_unity_zone = yes
+		has_any_normal_foundry_zone = yes
+	}
+	text = city_research_bureaucracy_foundry_1
+}
+
+triggered_name = {
+	trigger = {
+		has_any_research_unity_zone = yes
+		has_any_normal_factory_zone = yes
+	}
+	text = city_research_bureaucracy_factory_1
+}
+
+triggered_name = {
+	trigger = {
+		has_any_research_unity_zone = yes
+		OR = {
+			num_zones = {
+				type = zone_research
+				value > 0
+			}
+			has_any_specialized_research_zone = yes
+		}
+	}
+	text = city_research_bureaucracy_research_1
+}
+
+triggered_name = {
+	trigger = {
+		has_any_research_unity_zone = yes
+		OR = {
+			num_zones = {
+				type = zone_fortress
+				value > 0
+			}
+			AND = {
+				has_global_flag = expanded_pops_active
+			}
+		}
+	}
+	text = city_research_bureaucracy_fortress_1
+}
+
+triggered_name = {
+	trigger = {
+		has_any_research_unity_zone = yes
+		num_zones = {
+			type = zone_unity
+			value > 0
+		}
+	}
+	text = city_research_bureaucracy_bureaucracy_1
+}
+
+triggered_name = {
+	trigger = {
+		has_any_research_unity_zone = yes
+		num_zones = {
+			type = zone_trade
+			value > 0
+		}
+	}
+	text = city_research_bureaucracy_trade_1
+}
+
+triggered_name = {
+	trigger = {
+		num_zones = {
+			type = zone_trade
+			value > 0
+		}
+		num_zones = {
+			type = zone_unity
+			value > 0
+		}
+	}
+	text = city_bureaucracy_trade_1
+}
+
+triggered_name = {
+	trigger = {
+		AND = {
+			has_global_flag = expanded_pops_active
+		}
+		num_zones = {
+			type = zone_unity
+			value > 0
+		}
+	}
+	text = city_bureaucracy_factory_trade_1
+}
+
+triggered_name = {
+	trigger = {
+		OR = {
+			num_zones = {
+				type = zone_fortress
+				value > 0
+			}
+			AND = {
+				has_global_flag = expanded_pops_active
+			}
+		}
+		num_zones = {
+			type = zone_unity
+			value > 0
+		}
+	}
+	text = city_fortress_bureaucracy_1
+}
+
+triggered_name = {
+	trigger = {
+		num_zones = {
+			type = zone_fortress
+			value > 0
+		}
+		num_zones = {
+			type = zone_trade
+			value > 0
+		}
+	}
+	text = city_fortress_trade_1
+}
+
+triggered_name = {
+	trigger = {
+		has_global_flag = expanded_pops_active
+		OR = {
+			num_zones = {
+				type = zone_fortress
+				value > 0
+			}
+			num_zones = {
+				type = zone_trade
+				value > 0
+			}
+		}
+	}
+	text = city_fortress_logistics_1
+}
+
+triggered_name = {
+	trigger = {
+		has_global_flag = expanded_pops_active
+		OR = {
+			AND = {
+				num_zones = {
+					type = zone_trade
+					value > 0
+				}
+			}
+			AND = {
+				OR = {
+					has_any_normal_foundry_zone = yes
+				}
+			}
+		}
+	}
+	text = city_fortress_foundry_trade_1
+}
+
+triggered_name = {
+	trigger = {
+		OR = {
+			num_zones = {
+				type = zone_fortress
+				value > 0
+			}
+			AND = {
+				has_global_flag = expanded_pops_active
+			}
+		}
+		OR = {
+			num_zones = {
+				type = zone_research
+				value > 0
+			}
+			has_any_specialized_research_zone = yes
+		}
+	}
+	text = city_research_fortress_1
+}
+
+triggered_name = {
+	trigger = {
+		AND = {
+			has_global_flag = expanded_pops_active
+		}
+		OR = {
+			num_zones = {
+				type = zone_research
+				value > 0
+			}
+			has_any_specialized_research_zone = yes
+		}
+	}
+	text = city_research_foundry_fortress_1
+}
+
+triggered_name = {
+	trigger = {
+		OR = {
+			num_zones = {
+				type = zone_research
+				value > 0
+			}
+			has_any_research_unity_zone = yes
+			AND = {
+				has_global_flag = ecology_pops_patch_flag
+			}
+			has_any_specialized_research_zone = yes
+		}
+		AND = {
+			has_global_flag = ecology_pops_patch_flag
+		}
+	}
+	text = city_eco_research
+}
+
+triggered_name = {
+	trigger = {
+		OR = {
+			AND = {
+				OR = {
+					num_zones = {
+						type = zone_research
+						value > 0
+					}
+					has_any_specialized_research_zone = yes
+				}
+				num_zones = {
+					type = zone_unity
+					value > 0
+				}
+			}
+			has_any_research_unity_zone = yes
+			AND = {
+				has_global_flag = expanded_pops_active
+				OR = {
+					has_any_research_unity_zone = yes
+					num_zones = {
+						type = zone_unity
+						value > 0
+					}
+				}
+			}
+		}
+	}
+	text = city_research_bureaucracy_1
+}
+
+triggered_name = {
+	trigger = {
+		OR = {
+			num_zones = {
+				type = zone_research
+				value > 0
+			}
+			has_any_specialized_research_zone = yes
+		}
+		num_zones = {
+			type = zone_trade
+			value > 0
+		}
+	}
+	text = city_research_trade_1
+}
+
+triggered_name = {
+	trigger = {
+		AND = {
+			has_global_flag = ecology_pops_patch_flag
+		}
+		num_zones = {
+			type = zone_trade
+			value > 0
+		}
+	}
+	text = city_eco_trade
+}
+
+triggered_name = {
+	trigger = {
+		has_any_normal_foundry_zone = yes
+		OR = {
+			num_zones = {
+				type = zone_research
+				value > 0
+			}
+			has_any_specialized_research_zone = yes
+		}
+	}
+	text = city_foundry_research_1
+}
+
+triggered_name = {
+	trigger = {
+		OR = {
+			AND = {
+				has_any_normal_foundry_zone = yes
+				num_zones = {
+					type = zone_fortress
+					value > 0
+				}
+			}
+			AND = {
+				has_global_flag = expanded_pops_active
+				OR = {
+					has_any_normal_foundry_zone = yes
+					num_zones = {
+						type = zone_fortress
+						value > 0
+					}
+				}
+			}
+		}
+	}
+	text = city_foundry_fortress_1
+}
+
+triggered_name = {
+	trigger = {
+		OR = {
+			has_any_normal_foundry_zone = yes
+			AND = {
+				has_global_flag = expanded_pops_active
+			}
+		}
+		num_zones = {
+			type = zone_unity
+			value > 0
+		}
+	}
+	text = city_foundry_bureaucracy_1
+}
+
+triggered_name = {
+	trigger = {
+		OR = {
+			AND = {
+				num_zones = {
+					type = zone_foundry
+					value > 0
+				}
+				num_zones = {
+					type = zone_trade
+					value > 0
+				}
+			}
+			AND = {
+				has_global_flag = expanded_pops_active
+			}
+		}
+	}
+	text = city_foundry_trade_1
+}
+
+triggered_name = {
+	trigger = {
+		has_any_normal_factory_zone = yes
+		OR = {
+			num_zones = {
+				type = zone_research
+				value > 0
+			}
+			has_any_specialized_research_zone = yes
+		}
+	}
+	text = city_factory_research_1
+}
+
+triggered_name = {
+	trigger = {
+		AND = {
+			has_global_flag = expanded_pops_active
+		}
+		OR = {
+			num_zones = {
+				type = zone_research
+				value > 0
+			}
+			has_any_specialized_research_zone = yes
+		}
+	}
+	text = city_factory_research_trade_1
+}
+
+triggered_name = {
+	trigger = {
+		OR = {
+			has_any_normal_factory_zone = yes
+			AND = {
+				has_global_flag = expanded_pops_active
+			}
+		}
+		OR = {
+			num_zones = {
+				type = zone_fortress
+				value > 0
+			}
+			AND = {
+				has_global_flag = expanded_pops_active
+			}
+		}
+	}
+	text = city_factory_fortress_1
+}
+
+triggered_name = {
+	trigger = {
+		has_any_normal_factory_zone = yes
+		num_zones = {
+			type = zone_unity
+			value > 0
+		}
+	}
+	text = city_factory_bureaucracy_1
+}
+
+triggered_name = {
+	trigger = {
+		OR = {
+			AND = {
+				num_zones = {
+					type = zone_factory
+					value > 0
+				}
+				num_zones = {
+					type = zone_trade
+					value > 0
+				}
+			}
+			AND = {
+				AND = {
+					has_global_flag = expanded_pops_active
+				}
+				OR = {
+					has_any_normal_factory_zone = yes
+					num_zones = {
+						type = zone_trade
+						value > 0
+					}
+				}
+			}
+			AND = {
+				has_global_flag = expanded_pops_active
+			}
+		}
+	}
+	text = city_factory_trade_1
+}
+
+triggered_name = {
+	trigger = {
+		has_any_normal_mixed_zone = yes
+		num_zones = {
+			type = zone_foundry
+			value > 0
+		}
+	}
+	text = city_industrial_foundry_1
+}
+
+triggered_name = {
+	trigger = {
+		has_any_normal_mixed_zone = yes
+		num_zones = {
+			type = zone_factory
+			value > 0
+		}
+	}
+	text = city_industrial_factory_1
+}
+
+triggered_name = {
+	trigger = {
+		has_any_normal_mixed_zone = yes
+		OR = {
+			num_zones = {
+				type = zone_research
+				value > 0
+			}
+			has_any_specialized_research_zone = yes
+		}
+	}
+	text = city_industrial_research_1
+}
+
+triggered_name = {
+	trigger = {
+		OR = {
+			AND = {
+				has_any_normal_mixed_zone = yes
+				num_zones = {
+					type = zone_fortress
+					value > 0
+				}
+			}
+			AND = {
+				has_global_flag = expanded_pops_active
+				OR = {
+					has_any_normal_factory_zone = yes
+					has_any_normal_industrial_zone = yes
+				}
+			}
+		}
+	}
+	text = city_industrial_fortress_1
+}
+
+triggered_name = {
+	trigger = {
+		AND = {
+			has_global_flag = ecology_pops_patch_flag
+		}
+		OR = {
+			num_zones = {
+				type = zone_fortress
+				value > 0
+			}
+			AND = {
+				has_global_flag = ecology_pops_patch_flag
+			}
+			AND = {
+				has_global_flag = ecology_pops_patch_flag
+			}
+		}
+	}
+	text = city_eco_fortress
+}
+
+triggered_name = {
+	trigger = {
+		has_any_normal_mixed_zone = yes
+		num_zones = {
+			type = zone_unity
+			value > 0
+		}
+	}
+	text = city_industrial_bureaucracy_1
+}
+
+triggered_name = {
+	trigger = {
+		OR = {
+			AND = {
+				num_zones = {
+					type = zone_industrial
+					value > 0
+				}
+				num_zones = {
+					type = zone_trade
+					value > 0
+				}
+			}
+			AND = {
+				OR = {
+					num_zones = {
+						type = zone_industrial
+						value > 0
+					}
+					num_zones = {
+						type = zone_foundry
+						value > 0
+					}
+				}
+				AND = {
+					has_global_flag = expanded_pops_active
+				}
+			}
+			AND = {
+				has_global_flag = expanded_pops_active
+			}
+		}
+	}
+	text = city_industrial_trade_1
+}
+
+triggered_name = {
+	trigger = {
+		AND = {
+			has_global_flag = ecology_pops_patch_flag
+		}
+		OR = {
+			has_any_normal_industrial_zone = yes
+			has_any_normal_foundry_zone = yes
+			has_any_normal_factory_zone = yes
+			AND = {
+				has_global_flag = ecology_pops_patch_flag
+			}
+			AND = {
+				has_global_flag = ecology_pops_patch_flag
+			}
+		}
+	}
+	text = city_eco_industry
+}
+
+triggered_name = {
+	trigger = {
+		has_global_flag = expanded_pops_active
+		OR = {
+			num_zones = {
+				type = zone_fortress
+				value > 0
+			}
+		}
+	}
+	text = city_fortress_education_1
+}
+
+triggered_name = {
+	trigger = {
+		has_global_flag = expanded_pops_active
+		num_zones = {
+			type = zone_trade
+			value > 0
+		}
+	}
+	text = city_trade_education_1
+}
+
+triggered_name = {
+	trigger = {
+		has_global_flag = expanded_pops_active
+		OR = {
+			has_any_normal_factory_zone = yes
+			has_any_normal_foundry_zone = yes
+			has_any_normal_industrial_zone = yes
+		}
+	}
+	text = city_industrial_education_1
+}
+
+triggered_name = {
+	trigger = {
+		has_global_flag = expanded_pops_active
+	}
+	text = city_research_education_1
+}
+
+triggered_name = {
+	trigger = {
+		has_global_flag = expanded_pops_active
+		has_any_research_unity_zone = yes
+	}
+	text = city_research_bureaucracy_crime_1
+}
+
+triggered_name = {
+	trigger = {
+		has_global_flag = expanded_pops_active
+		OR = {
+			num_zones = {
+				type = zone_research
+				value > 0
+			}
+			has_any_specialized_research_zone = yes
+		}
+	}
+	text = city_research_crime_1
+}
+
+triggered_name = {
+	trigger = {
+		has_global_flag = expanded_pops_active
+		num_zones = {
+			type = zone_unity
+			value > 0
+		}
+	}
+	text = city_bureaucracy_crime_1
+}
+
+triggered_name = {
+	trigger = {
+		has_global_flag = expanded_pops_active
+		num_zones = {
+			type = zone_fortress
+			value > 0
+		}
+	}
+	text = city_fortress_1
+}
+
+triggered_name = {
+	trigger = {
+		OR = {
+			num_zones = {
+				type = zone_industrial
+				value > 0
+			}	
+			AND = {
+				num_zones = {
+					type = zone_foundry
+					value > 0
+				}
+				num_zones = {
+					type = zone_factory
+					value > 0
+				}	
+			}
+		}
+	}
+	text = city_industrial_1
+}
+
+triggered_name = {
+	trigger = {
+		num_zones = {
+			type = zone_foundry
+			value > 0
+		}
+	}
+	text = city_foundry_1
+}
+
+triggered_name = {
+	trigger = {
+		num_zones = {
+			type = zone_factory
+			value > 0
+		}
+	}
+	text = city_factory_1
+}
+
+triggered_name = {
+	trigger = {
+		has_global_flag = expanded_pops_active
+	}
+	text = city_factory_trade_1
+}
+
+triggered_name = {
+	trigger = {
+		has_global_flag = expanded_pops_active
+	}
+	text = city_foundry_fortress_1
+}
+
+triggered_name = {
+	trigger = {
+		has_global_flag = expanded_pops_active
+	}
+	text = city_fortress_logistics_1
+}
+
+triggered_name = {
+	trigger = {
+		has_global_flag = expanded_pops_active
+	}
+	text = city_crime_1
+}
+
+triggered_name = {
+	trigger = {
+		OR = {
+			num_zones = {
+				type = zone_research
+				value > 0
+			}
+			has_any_specialized_research_zone = yes
+		}
+	}
+	text = city_research_1
+}
+
+triggered_name = {
+	trigger = {
+		num_zones = {
+			type = zone_fortress
+			value > 0
+		}
+	}
+	text = city_fortress_1
+}
+
+triggered_name = {
+	trigger = {
+		num_zones = {
+			type = zone_unity
+			value > 0
+		}
+	}
+	text = city_bureaucracy_1
+}
+
+triggered_name = {
+	trigger = {
+		num_zones = {
+			type = zone_trade
+			value > 0
+		}
+	}
+	text = city_trade_1
+}
+
+triggered_name = {
+	trigger = {
+		AND = {
+			has_global_flag = ecology_pops_patch_flag
+		}
+		exists = owner
+		owner = {
+			has_active_tradition = tr_environmentalism_wildlife_preserves
+		}
+	}
+	text = city_park_3
+}
+triggered_name = {
+	trigger = {
+		AND = {
+			has_global_flag = ecology_pops_patch_flag
+		}
+	}
+	text = city_park_2
+}
+triggered_name = {
+	trigger = {
+		AND = {
+			has_global_flag = ecology_pops_patch_flag
+			has_deposit = d_eco_city_park
+		}
+	}
+	text = city_park_1
+}

@@ -1,0 +1,54 @@
+# triggered district flavor will pick the first one that they hit.
+
+# DRA-REBUILD: zone_generator_urban is defined in no enabled mod, so its
+# block is removed (same reason as the name file). Restore with the zone mod.
+# zone_agrarian_urban
+#triggered_flavor_desc = {
+#	trigger = {
+#		has_global_flag = expanded_pops_active
+#		num_zones = {
+#			type = zone_generator_urban
+#			value > 0
+#		}
+#	}
+#	text = zone_generator_urban_desc
+#}
+
+# zone_energy_physics
+triggered_flavor_desc = {
+	trigger = {
+		has_global_flag = expanded_pops_active
+		num_zones = {
+			type = zone_energy_physics
+			value > 0
+		}
+	}
+	text = zone_energy_physics_desc
+}
+
+# zone_replicator
+triggered_flavor_desc = {
+	trigger = {
+		has_global_flag = expanded_megastructures_installed
+		has_any_replicator_zone = yes
+	}
+	text = zone_replicator_desc
+}
+
+# zone_engos
+triggered_flavor_desc = {
+	trigger = {
+		has_global_flag = expanded_megastructures_installed
+		has_any_engos_zone = yes
+	}
+	text = zone_engos_desc
+}
+
+# zone_volatile_motes
+inline_script = {
+	script = districts/district_triggered_flavor_desc_generator_volatile_motes
+}
+
+inline_script = {
+	script = districts/district_triggered_flavor_desc_generator_default
+}

@@ -1,0 +1,89 @@
+###############################################
+# Nomads Expanded - Science Contract Diplomatic Action
+# File: common/diplomatic_actions/mod_science_actions.txt
+#
+# Scoping reminder:
+#   ROOT / THIS = the actor (the Nomad empire making the offer)
+#   FROM         = the recipient (the settled empire being approached)
+###############################################
+
+action_offer_research_commission = {
+	icon         = "GFX_diplomacy_status_research_agreement"
+	action_type  = positive
+	is_listed    = yes
+
+	# Show only when the actor has the civic and the recipient is a settled empire
+	potential = {
+		hidden_trigger = {
+			# Actor must be a Nomadic Megacorp with the civic
+			is_country_type = default
+			has_valid_civic = civic_proprietary_research_fleet
+			is_nomadic      = yes
+
+			# Recipient must be a normal (settled) empire
+			from = {
+				is_country_type = default
+				is_nomadic      = no
+			}
+		}
+	}
+
+	# Additional run-time checks shown to the player as tooltips
+	possible = {
+		# Both empires must have established communications
+		custom_tooltip = {
+			fail_text = "requires_communications"
+			has_communications = from
+		}
+		# Not at war with the recipient
+		custom_tooltip = {
+			fail_text = "DIPLOMACY_STATUS_WAR"
+			NOT = { is_at_war_with = from }
+		}
+		# Recipient must not already have the commission modifier active
+		custom_tooltip = {
+			fail_text = "research_commission_already_active"
+			from = {
+				NOT = { has_modifier = research_commission_boost }
+			}
+		}
+	}
+
+	# AI: base acceptance value; adjust to taste
+	AI_acceptance_base_value = 10
+
+	ai_acceptance = {
+		add = {
+			desc   = "DIPLO_AI_ACCEPT_RESEARCH_COMMISSION"
+			# Settled empires like research boosts
+			value  = 20
+		}
+		add = {
+			desc   = "DIPLO_AI_ACCEPT_NOT_ENOUGH_ENERGY"
+			# Penalise if the recipient can't afford the 500 Energy
+			value  = -40
+			trigger = {
+				from = {
+					resource_stockpile_compare = {
+						resource = energy
+						value    < 500
+					}
+				}
+			}
+		}
+	}
+
+	# on_accept fires the event chain.
+	# In on_accept: ROOT = actor (Nomad empire), FROM = recipient (settled empire).
+	on_accept = {
+		# Fire event 1 on the Nomad actor empire.
+		# The event will immediately scope into FROM (settled empire) to deduct energy
+		# and fire the follow-up pop-up events on both parties.
+		ROOT = {
+			country_event = {
+				id   = mod_science_contract.1
+				days = 0
+			}
+		}
+	}
+}

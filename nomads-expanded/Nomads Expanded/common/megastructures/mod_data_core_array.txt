@@ -1,0 +1,185 @@
+###############################################
+# Nomads Expanded - Data Core Array
+# File: common/megastructures/mod_data_core_array.txt
+#
+# A mid-game research megastructure exclusive to the Proprietary Research Fleet
+# civic. Unlocked not via vanilla tech, but via the "Mad Scientist Proposal"
+# situation chain (country flag: mod_data_core_array_unlocked).
+#
+# Intentionally weaker than the Science Nexus (Think Tank) — it is a single
+# completed stage, not an upgrade chain — but available ~20 years into the game.
+#
+# Output tuning reference:
+#   Science Nexus stage 1 (think_tank_1): 100 each + 5% research speed
+#   Data Core Array (completed):           75 each + 5% research speed
+#
+# Scoping in megastructures:
+#   ROOT / this = the star system
+#   FROM         = the empire building it
+###############################################
+
+@dca_research_output = 75
+@dca_build_time      = 1800   # ~5 in-game years; Science Nexus stage 0 = 1800
+
+# ──────────────────────────────────────────────────────
+# Stage 0: Construction Platform (site)
+# ──────────────────────────────────────────────────────
+data_core_array_0 = {
+	entity             = "construction_platform_entity"
+	construction_entity = "construction_platform_entity"
+	portrait           = "GFX_megastructure_construction_background"
+	place_entity_on_planet_plane = no
+	entity_offset      = { x = 0 y = -20 }
+
+	build_time = @dca_build_time
+
+	resources = {
+		category = megastructures
+		cost = {
+			alloys = 2000
+		}
+		cost = {
+			unity = 2000
+		}
+		upkeep = {
+			energy = 5
+		}
+	}
+
+	# No vanilla tech prerequisite — gated by civic + situation flag instead.
+	# potential hides it from the build menu entirely if conditions aren't met.
+	potential = {
+		# from = building empire
+		from = {
+			has_valid_civic       = civic_proprietary_research_fleet
+			has_country_flag      = mod_data_core_array_unlocked
+			NOT = { has_country_flag = mod_data_core_array_built }
+		}
+	}
+
+	possible = {
+		hidden_trigger = { exists = starbase }
+
+		custom_tooltip = {
+			fail_text = "requires_inside_border"
+			is_inside_border = from
+		}
+		custom_tooltip = {
+			fail_text = "requires_no_existing_megastructure"
+			has_no_non_gate_megastructure = yes
+		}
+		custom_tooltip = {
+			fail_text = "requires_surveyed_system"
+			NOT = {
+				any_system_planet = {
+					is_surveyed = { who = prev.from status = no }
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = "requires_data_core_array_unlock"
+			from = { has_country_flag = mod_data_core_array_unlocked }
+		}
+		custom_tooltip = {
+			fail_text = "requires_not_already_built_data_core_array"
+			from = { NOT = { has_country_flag = mod_data_core_array_built } }
+		}
+	}
+
+	placement_rules = {
+		planet_possible = {
+			custom_tooltip = {
+				fail_text = "requires_survey_not_habitable"
+				is_surveyed = { who = prev.from status = yes }
+				colonizable_planet = no
+			}
+			custom_tooltip = {
+				fail_text = "requires_no_anomaly"
+				NOT = { has_anomaly = yes }
+			}
+			custom_tooltip = {
+				fail_text = "requires_not_minor_planetary_body"
+				NOR = { is_asteroid = yes  is_moon = yes }
+			}
+			custom_tooltip = {
+				fail_text = "requires_not_star"
+				is_star = no
+			}
+			custom_tooltip = {
+				fail_text = "requires_no_existing_megastructure"
+				NOT = { has_carrier_flag = megastructure }
+			}
+		}
+	}
+
+	# Show a custom tooltip clarifying the unlock source in the build menu
+	custom_tooltip_requirements = "MEGASTRUCTURE_TOOLTIP_DATA_CORE_ARRAY_REQUIREMENTS"
+
+	ai_weight = {
+		factor = 10
+		modifier = {
+			factor = 0
+			from = { NOT = { has_country_flag = mod_data_core_array_unlocked } }
+		}
+	}
+}
+
+# ──────────────────────────────────────────────────────
+# Stage 1: Data Core Array (completed)
+# ──────────────────────────────────────────────────────
+data_core_array_1 = {
+	# Reuse the Think Tank stage 1 entity as a placeholder.
+	# Replace with a custom entity once GFX assets are available.
+	entity             = "thinktank_phase_01_entity"
+	construction_entity = "thinktank_phase_01_entity"
+	portrait           = "GFX_megastructure_think_tank_background"
+	place_entity_on_planet_plane = no
+	entity_offset      = { x = 0 y = -20 }
+
+	build_time = @dca_build_time
+
+	resources = {
+		category = megastructures
+		cost = {
+			alloys = 2000
+		}
+		cost = {
+			unity = 2000
+		}
+		upkeep = {
+			energy = 10
+		}
+		# Monthly research output — weaker than Science Nexus stage 1 by design
+		produces = {
+			physics_research     = @dca_research_output
+			society_research     = @dca_research_output
+			engineering_research = @dca_research_output
+		}
+	}
+
+	upgrade_from = { data_core_array_0 }
+
+	# Still require the civic on upgrades (in case of civic removal edge cases)
+	possible = {
+		from = { has_valid_civic = civic_proprietary_research_fleet }
+	}
+
+	# Passive country modifier while operational
+	country_modifier = {
+		all_technology_research_speed = 0.05   # +5% research speed empire-wide
+	}
+
+	on_build_complete = {
+		# Flag the empire so it cannot build a second one
+		from = {
+			set_country_flag = mod_data_core_array_built
+			set_country_flag = has_built_or_repaired_megastructure   # vanilla achievement hook
+			# Celebrate with a pop-up
+			country_event = { id = mod_mad_scientist.50 days = 1 }
+		}
+	}
+
+	ai_weight = {
+		factor = 10
+	}
+}

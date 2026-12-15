@@ -1,0 +1,35 @@
+# Syncretic Livestock Initial Setup
+# Rural Districts:
+#	If species is Biological
+#	* -2 Agriculture Districts
+#	Otherwise
+#	* -2 Mining Districts
+
+if = {
+	# DRA-REBUILD: origin_syncretic_livestock is defined in no enabled mod.
+	# Original guard: owner? = { has_origin = origin_syncretic_livestock }.
+	# Gated off (never fires) to stop -2 farming districts hitting everyone.
+	# To re-enable: replace the always = no line with the original guard.
+	limit = {
+		always = no
+	}
+
+	change_variable = {
+		which = farming_districts
+		value = -2
+	}
+}
+else_if = {
+	# DRA-REBUILD: origin_syncretic_livestock_lithoid is defined in no enabled mod.
+	# Original guard: owner? = { has_origin = origin_syncretic_livestock_lithoid is_nomadic = no }.
+	# Gated off (never fires) to stop -2 mining districts hitting non-nomads.
+	# To re-enable: replace the always = no line with the original guard.
+	limit = {
+		always = no
+	}
+
+	change_variable = {
+		which = mining_districts
+		value = -2
+	}
+}

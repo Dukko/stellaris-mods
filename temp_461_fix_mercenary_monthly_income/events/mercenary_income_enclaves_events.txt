@@ -1,0 +1,112 @@
+namespace = enclave
+
+# Override sadpot so that it doesn't give a lump sum, updated for 4.6.1 with nomad_can_afford_enclave_cost
+country_event = {
+	id = enclave.2025
+	title = enclave.2000.name
+	desc = enclave.2025.desc
+	picture = GFX_evt_mercenary_enclave
+	show_sound = evn_ove_mercenary_enclave
+	is_triggered_only = yes
+
+	option = {
+		name = enclave.2025.a
+		hidden_effect = {
+			event_target:mercenary_enclave_country = {
+				add_modifier = {
+					modifier = merc_financial_troubles
+					days = 3600
+				}
+			}
+		}
+	}
+
+	option = {
+		name = enclave.2025.b
+		event_target:mercenary_enclave_country = {
+			ruler = {
+				kill_leader = { show_notification = no }
+			}
+		}
+		hidden_effect = {
+			event_target:mercenary_enclave_country = {
+				add_modifier = {
+					modifier = merc_financial_troubles
+					days = 1000
+				}
+				create_leader = {
+					class = commander
+					species = owner_main_species
+					event_leader = yes
+					name = random
+					skill = 1
+				}
+				set_leader = last_created_leader
+			}
+		}
+	}
+
+	option = {
+		name = enclave.2025.c
+		trigger = {
+			event_target:mercenary_enclave_country = {
+				NOT = { has_modifier = mercenary_fleet_size_upgrade_2 }
+			}
+		}
+		allow = {
+			resource_stockpile_compare = { resource = energy value >= 1000 }
+			nomad_can_afford_enclave_cost = { COST = 1000 }
+		}
+		add_resource = { energy = -1000 }
+		add_resource = { influence = 50 }
+		event_target:mercenary_enclave_country = {
+			add_trust = {
+				who = root
+				amount = 20
+			}
+		}
+	}
+
+	option = {
+		name = enclave.2025.c
+		trigger = {
+			event_target:mercenary_enclave_country = {
+				NOT = { has_modifier = mercenary_fleet_size_upgrade_4 }
+				has_modifier = mercenary_fleet_size_upgrade_2
+			}
+		}
+		allow = {
+			resource_stockpile_compare = { resource = energy value >= 2500 }
+			nomad_can_afford_enclave_cost = { COST = 2500 }
+		}
+		add_resource = { energy = -2500 }
+		add_resource = { influence = 75 }
+		event_target:mercenary_enclave_country = {
+			add_trust = {
+				who = root
+				amount = 20
+			}
+		}
+	}
+
+	option = {
+		name = enclave.2025.c
+		trigger = {
+			event_target:mercenary_enclave_country = {
+				has_modifier = mercenary_fleet_size_upgrade_4
+			}
+		}
+		allow = {
+			resource_stockpile_compare = { resource = energy value >= 10000 }
+			nomad_can_afford_enclave_cost = { COST = 10000 }
+		}
+		add_resource = { energy = -10000 }
+		add_resource = { influence = 100 }
+		event_target:mercenary_enclave_country = {
+			add_trust = {
+				who = root
+				amount = 20
+			}
+		}
+	}
+}

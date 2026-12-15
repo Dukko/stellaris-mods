@@ -1,0 +1,108 @@
+###############################################
+# Nomads Expanded - Science Contract Events
+# File: events/mod_science_contract_events.txt
+#
+# Scoping notes:
+#   mod_science_contract.1 fires on ROOT = Nomad actor empire
+#     FROM = recipient (settled empire) — inherited from on_accept
+#   mod_science_contract.2 fires on FROM = settled empire
+#     ROOT = Nomad actor empire (passed via event_target)
+###############################################
+
+namespace = mod_science_contract
+
+###############################################
+# Event 1: Commission Accepted — fires on the ACTOR (Nomad empire)
+# ROOT = Nomad empire  |  FROM = settled (recipient) empire
+###############################################
+country_event = {
+	id   = mod_science_contract.1
+	hide_window = yes   # Silent trigger event; pop-ups handled in event 2
+
+	is_triggered_only = yes
+
+	immediate = {
+		# Save the Nomad empire as an event_target so event 2 can reference it
+		save_event_target_as = nomad_contractor
+
+		# The settled empire pays 500 Energy Credits to the Nomad empire
+		FROM = {
+			# Deduct 500 energy from the settled empire
+			add_resource = { energy = -500 }
+
+			# Save the settled empire for cross-referencing
+			save_event_target_as = settled_client
+
+			# Fire the confirmation event on the settled empire
+			country_event = { id = mod_science_contract.2 days = 1 }
+		}
+
+		# The Nomad empire receives the 500 Energy Credits
+		ROOT = {
+			add_resource = { energy = 500 }
+
+			# Pop-up notification for the Nomad empire
+			country_event = { id = mod_science_contract.3 days = 1 }
+		}
+	}
+}
+
+###############################################
+# Event 2: Commission Accepted — fires on the SETTLED empire (client)
+# ROOT = settled empire  |  event_target:nomad_contractor = Nomad empire
+###############################################
+country_event = {
+	id    = mod_science_contract.2
+	title = mod_science_contract.2.name
+	desc  = mod_science_contract.2.desc
+	picture = GFX_evt_alien_comm
+
+	is_triggered_only = yes
+
+	# Single acknowledgement option
+	option = {
+		name = mod_science_contract.2.a
+
+		# Apply the +15% Research Speed modifier for 10 years (3600 days)
+		# ROOT here is the settled empire
+		ROOT = {
+			add_modifier = {
+				modifier = research_commission_boost
+				days      = 3600   # 10 in-game years
+			}
+		}
+
+		# Add a small opinion bonus towards the Nomad contractor
+		ROOT = {
+			add_opinion_modifier = {
+				who      = event_target:nomad_contractor
+				modifier = opinion_research_commission
+			}
+		}
+	}
+}
+
+###############################################
+# Event 3: Payment Received — fires on the NOMAD empire
+# ROOT = Nomad empire
+###############################################
+country_event = {
+	id    = mod_science_contract.3
+	title = mod_science_contract.3.name
+	desc  = mod_science_contract.3.desc
+	picture = GFX_evt_credits_and_contracts
+
+	is_triggered_only = yes
+
+	option = {
+		name = mod_science_contract.3.a
+
+		# Optional: trigger a brief survey bonus as flavour
+		ROOT = {
+			add_modifier = {
+				modifier = commission_revenue_boost
+				days      = 360   # 1 year morale boost for the fleet
+			}
+		}
+	}
+}

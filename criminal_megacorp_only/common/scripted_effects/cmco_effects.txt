@@ -1,0 +1,23 @@
+# Criminal Megacorp Only - Scripted Effects
+#
+# cmco_convert_megacorp_to_oligarchic
+#   Called on an AI megacorp country that is NOT the chosen criminal corp.
+#
+#   Uses change_government with remove_invalid_civics = yes, which automatically
+#   strips ALL civics that require auth_corporate (the full 50+ list from
+#   03_corporate_civics.txt), so no manual list is needed.
+#
+#   Replacement civics chosen for universal compatibility:
+#     civic_efficient_bureaucracy — no ethics or authority restrictions
+#     civic_shadow_council       — valid for oligarchic, no ethics restriction
+
+cmco_convert_megacorp_to_oligarchic = {
+	change_government = {
+		authority = auth_oligarchic
+		remove_invalid_civics = yes
+		civics = {
+			civic = civic_efficient_bureaucracy
+			civic = civic_shadow_council
+		}
+	}
+}

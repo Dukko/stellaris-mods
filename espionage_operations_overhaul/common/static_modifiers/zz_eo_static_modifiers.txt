@@ -1,0 +1,107 @@
+# Vanilla operation buffs (LIOS overrides)
+sleeper_cell_operation_success = {
+	espionage_operation_skill_add = 2
+	espionage_operation_difficulty_add = -1
+	spy_network_daily_value_mult = 0.25
+	spy_network_decay_mult = -1
+}
+
+espionage_research_backdoor = {
+	all_technology_research_speed = 0.20
+}
+
+research_stolen_sabotaged = {
+	all_technology_research_speed = -0.20
+}
+
+gather_information_infiltration_5 = {
+	spy_network_levels_add = 10
+}
+
+gather_information_infiltration_10 = {
+	spy_network_levels_add = 15
+}
+
+gather_information_infiltration_15 = {
+	spy_network_levels_add = 20
+}
+
+gather_information_infiltration_20 = {
+	spy_network_levels_add = 25
+}
+
+# New modifiers
+eo_stolen_research_insights = {
+	icon = "gfx/interface/icons/modifiers/mod_country_all_tech_research_speed.dds"
+	all_technology_research_speed = 0.10
+}
+
+eo_starbase_logistics_disrupted = {
+	icon = "gfx/interface/icons/modifiers/mod_cat_sabotage_small.dds"
+	ship_home_territory_fire_rate_mult = -0.10
+	starbase_upgrade_speed_mult = -0.25
+}
+
+eo_diplomatic_scandal = {
+	icon = "gfx/interface/icons/modifiers/mod_diplo_weight_mult.dds"
+	diplo_weight_mult = -0.15
+	envoy_improve_relations_mult = -0.25
+}
+
+eo_resources_siphoned = {
+	icon = "gfx/interface/icons/modifiers/mod_alloys_produces_mult.dds"
+	country_energy_produces_mult = -0.15
+	country_alloys_produces_mult = -0.10
+	planet_jobs_trade_produces_mult = -0.15
+}
+
+eo_fleet_readiness_sabotaged = {
+	icon = "gfx/interface/icons/modifiers/mod_cat_sabotage_small.dds"
+	ship_fire_rate_mult = -0.15
+	ship_speed_mult = -0.15
+	ships_upkeep_mult = 0.25
+	starbase_shipyard_build_speed_mult = -0.25
+}
+
+eo_fleet_readiness_sabotaged_severe = {
+	icon = "gfx/interface/icons/modifiers/mod_cat_sabotage_small.dds"
+	ship_fire_rate_mult = -0.20
+	ship_speed_mult = -0.20
+	ships_upkeep_mult = 0.35
+	starbase_shipyard_build_speed_mult = -0.35
+	ship_disengage_chance_mult = -0.20
+}
+
+eo_incited_unrest = {
+	icon = "gfx/interface/icons/planet_modifiers/pm_unrest.dds"
+	icon_frame = 3
+	planet_stability_add = -20
+	planet_crime_add = 35
+	pop_happiness = -0.15
+	planet_jobs_produces_mult = -0.20
+}
+
+eo_incited_unrest_gestalt = {
+	icon = "gfx/interface/icons/planet_modifiers/pm_unrest.dds"
+	icon_frame = 3
+	planet_stability_add = -20
+	planet_crime_add = 35
+	planet_jobs_produces_mult = -0.25
+}
+
+eo_subject_subverted = {
+	icon = "gfx/interface/icons/modifiers/mod_monthly_loyalty_gain.dds"
+	monthly_loyalty = -2.5
+}
+
+eo_leadership_shaken = {
+	icon = "gfx/interface/icons/modifiers/mod_country_leader_cap.dds"
+	country_unity_produces_mult = -0.10
+	leaders_upkeep_mult = 0.25
+}
+
+eo_defection_fervor = {
+	icon = "gfx/interface/icons/modifiers/mod_cat_sabotage_small.dds"
+	ship_fire_rate_mult = 0.15
+	starbase_shipyard_build_speed_mult = 0.25
+}

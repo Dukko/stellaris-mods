@@ -1,0 +1,54 @@
+# Prosperous Unification Initial Setup
+# Rural Districts:
+#	If species is Biological
+#	* +1 Agriculture Districts
+#	Otherwise
+#	* +1 Mining Districts
+
+if = {
+	# DRA-REBUILD: origin_ancient_dynasty is defined in no enabled mod.
+	# Original guard: owner? = { has_origin = origin_ancient_dynasty }.
+	# has_origin on a missing key spams deferred-read errors, so gate off.
+	# always = no preserves intent (never fires while origin is absent).
+	# To re-enable: replace the always = no line with the original guard.
+	limit = {
+		always = no
+	}
+
+	if = {
+		limit = {
+			owner = {
+				country_uses_food_game_start = yes
+			}
+		}
+		change_variable = {
+			which = farming_districts
+			value = 1
+		}
+	}
+
+	if = {
+		limit = {
+			owner = {
+				country_uses_food_game_start = no
+			}
+		}
+		if = {
+			limit = {
+				owner = {
+					is_nomadic =yes
+				}
+			}
+			change_variable = {
+				which = energy_districts
+				value = 1
+			}
+		}
+		else = {
+			change_variable = {
+				which = mining_districts
+				value = 1
+			}
+		}
+	}
+}

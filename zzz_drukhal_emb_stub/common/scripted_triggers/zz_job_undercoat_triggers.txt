@@ -1,0 +1,635 @@
+complex_drone_job_check_trigger = {
+	custom_tooltip = DRONE_JOB_TRIGGER
+	hidden_trigger = {
+		OR = {
+			has_citizenship_rights = yes
+			has_citizenship_type = { type = citizenship_shroud_touched }
+		}
+		can_think = yes
+		NOT = { has_trait = trait_syncretic_proles }
+		NOT = { has_trait = trait_presapient_docile_livestock }	
+	}
+}
+
+can_take_servant_or_grunt_job = {
+	OR = {
+		can_take_servant_job = yes
+		AND = {
+			has_global_flag = expanded_pops_active
+			can_take_grunt_job = yes
+		}
+	}
+}
+
+politician_is_venerable_elder = {
+	always = no  # DRA-STUB: referenced content does not exist
+}
+
+
+politician_is_science_director = {
+	exists = owner
+	OR = {
+		owner = {
+			is_technocracy = { allow_invalid = yes }
+		}
+		has_active_building = building_institute
+		has_active_building = building_vultaum_reality_computer
+		has_active_building = building_fe_lab_1
+		has_active_building = building_fe_lab_2
+	}
+}
+
+politician_is_noble = {
+	exists = owner
+	OR = {
+		owner = { is_aristocratic_empire = { allow_invalid = yes } }
+		owner = { is_cyber_imperial = yes }
+		AND = {
+			has_global_flag = expanded_pops_active
+			has_deposit = d_ancient_palace
+			owner = {
+				is_imperial_authority = yes
+			}
+		}
+	}
+}
+
+politician_is_guildmaster = {
+	exists = owner
+	has_global_flag = expanded_pops_active
+	owner = { has_valid_civic = civic_mining_guilds }
+}
+
+politician_is_high_programer = {
+	always = no  # DRA-STUB: referenced content does not exist
+}
+
+
+politician_is_strategos = {
+	exists = owner
+	has_global_flag = expanded_pops_active
+	owner = {
+		has_warrior_culture = yes
+		is_autocracy = yes
+	}
+}
+
+politician_is_warlord = {
+	exists = owner
+	has_global_flag = expanded_pops_active
+	owner = {
+		has_warrior_culture = yes
+		is_oligarchy = yes
+	}
+}
+
+politician_is_clan_veteran = {
+	exists = owner
+	has_global_flag = expanded_pops_active
+	owner = {
+		has_warrior_culture = yes
+		is_democracy = yes
+	}
+}
+
+politician_is_shroud_noble = {
+	exists = owner
+	has_global_flag = expanded_pops_active
+	owner = {
+		is_transcendent_authority = yes
+		is_oligarchic_authority = yes
+	}
+}
+
+biologist_is_ranger_trigger = {
+	OR = {
+		has_active_building = building_ranger_lodge
+		AND = {
+			has_global_flag = ecology_pops_patch_flag
+		}
+	}
+}
+
+biologist_is_zookeeper_trigger = {
+	OR = {
+		has_active_building = building_xeno_zoo
+		has_active_building = building_pinniped_sanctuary
+		has_deposit = d_alien_sanctuary
+		has_zone = {
+			zone = zone_resort_zoo
+		}
+		AND = {
+			has_global_flag = expanded_pops_active
+			has_active_building = building_animal_evaluation_laboratory
+		}
+		AND = {
+			has_global_flag = expanded_pops_active
+			has_active_building = building_animal_evaluation_laboratory_hive
+		}
+	}
+}
+
+healthcare_is_mutagenic_trigger = {
+	OR = {
+		has_active_building = building_toxic_bath
+		AND = {
+			has_global_flag = expanded_pops_active
+			has_active_building = building_toxic_bath_advanced
+		}
+	}
+}
+
+roboticist_is_bath_attendant_individual_machine = {
+	OR = {
+		has_active_building = building_toxic_bath_machine
+		AND = {
+			has_global_flag = expanded_pops_active
+			has_active_building = building_toxic_bath_machine_advanced
+		}
+	}
+}
+
+replicator_is_bath_attendant_machine = {
+	OR = {
+		has_active_building = building_toxic_bath_machine
+		AND = {
+			has_global_flag = expanded_pops_active
+			has_active_building = building_toxic_bath_machine_advanced
+		}
+	}
+}
+
+spawning_drone_is_bath_attendant_hive_trigger = {
+	OR = {
+		has_active_building = building_toxic_bath_hive
+		AND = {
+			has_global_flag = expanded_pops_active
+			has_active_building = building_toxic_bath_hive_advanced
+		}
+	}
+}
+
+physicist_is_astrometeorologist_trigger = {
+	OR = {
+		has_active_building = building_astrometeorology_observation_center
+		AND = {
+			has_global_flag = expanded_pops_active
+			has_active_building = building_astrometeorology_research_institute
+		}
+	}
+}
+
+trader_is_logistics_officer = {
+	has_global_flag = expanded_pops_active
+	exists = owner
+	owner = { has_valid_civic = civic_private_military_companies }
+}
+
+trader_is_crypto_miner = {
+	has_global_flag = expanded_pops_active
+	exists = owner
+	OR = {
+		owner = {
+			is_synth_corporate = yes
+			has_country_flag = synth_virtual
+		}
+		planet = {
+			has_branch_office = yes
+			has_holding = {
+				holding = building_cryptographic_exchange
+				owner = branch_office_owner
+			}
+		}
+	}
+}
+
+bureaucrat_is_tech_priest = {
+	has_global_flag = expanded_pops_active
+	exists = owner
+	owner = { has_valid_civic = civic_machine_cult }
+	bureaucrat_is_spiritualist = yes
+}
+
+entertainer_is_duelist_trigger = {
+	exists = owner
+	OR = {
+		owner = {
+			OR = {
+				has_warrior_culture = yes
+				AND = {
+					has_global_flag = expanded_pops_active
+					is_imperial_authority = yes
+					has_country_flag = cyber_collectivist
+				}
+			}
+		}
+		planet = {
+			OR = {
+				has_zone = {
+					zone = zone_resort_proving_grounds
+				}
+				has_modifier = gia_zumon_arena
+			}
+		}
+	}
+}
+
+entertainer_is_cyberdome_duelist = {
+	has_global_flag = expanded_pops_active
+	exists = owner
+	owner = {
+		is_imperial_authority = yes
+		has_country_flag = cyber_collectivist
+	}
+	planet = {
+		has_building = building_cyberdome
+	}
+}
+
+enforcer_is_peace_officer = {
+	enforcer_is_educator_trigger = no
+	exists = owner
+	owner = {
+		OR = {
+			is_egalitarian = yes
+			is_pacifist = yes
+		}
+		is_xenophobe = no
+	}
+}
+
+enforcer_is_militia = {
+	enforcer_is_educator_trigger = no
+	exists = owner
+	owner = {
+		is_militarist = yes
+	}
+}
+
+enforcer_is_inquisitor = {
+	enforcer_is_educator_trigger = no
+	exists = owner
+	owner = {
+		is_spiritualist = yes
+		is_egalitarian = no
+		is_xenophile = no
+		OR = {
+			is_pacifist = no
+			is_xenophobe = yes
+		}
+	}
+}
+
+enforcer_is_secret_police = {
+	enforcer_is_educator_trigger = no
+	exists = owner
+	owner = {
+		OR = {
+			is_civic_police_state = yes
+			is_authoritarian = yes
+			is_xenophobe = yes
+		}
+		is_egalitarian = no
+		OR = {
+			is_xenophile = no
+			is_civic_police_state = yes
+		}
+		OR = {
+			is_pacifist = no
+			is_civic_police_state = yes
+		}
+	}
+}
+
+enforcer_is_sentinel = {
+	enforcer_is_educator_trigger = no
+	OR = {
+		has_active_building = building_order_keep
+		has_active_building = building_order_castle
+	}
+}
+
+artisan_is_pearl_diver_trigger = {
+	hidden_trigger = {
+		exists = owner
+		owner = { is_anglers_empire = yes }
+	}
+	OR = {
+		is_wet = yes
+		is_planet_class = pc_gaia
+	}
+}
+
+farmer_is_angler_trigger = {
+	hidden_trigger = {
+		exists = owner
+		owner = { is_anglers_empire = yes }
+	}
+	OR = {
+		is_wet = yes
+		is_planet_class = pc_gaia
+	}
+}
+
+farmer_is_crystal_farmer = {
+	has_global_flag = expanded_megastructures_installed
+	has_any_dianite_zone = yes
+}
+
+miner_is_scrap_miner_trigger = {
+	OR = {
+		has_deposit = d_space_ship_graveyard
+		has_deposit = d_fallen_orbital_shipyard
+		is_planet_class = pc_shattered_ring_habitable
+		AND = {
+			has_global_flag = expanded_events_active
+			always = no  # DRA-STUB: emptied, was OR
+		}
+	}
+}
+
+miner_is_betharian_miner_trigger = {
+	has_any_betharian_zone = yes
+}
+
+technician_is_engos_refiner = {
+	has_global_flag = expanded_megastructures_installed
+	has_any_engos_zone = yes
+}
+
+soldier_is_hunter = {
+	has_global_flag = expanded_pops_active
+	exists = owner
+	owner = {
+		OR = {
+			has_trophy_hunter_job = yes
+			has_beastfighter_job = yes
+			has_hunter_drone_job = yes
+		}
+	}
+	OR = {
+		has_modifier = untamed_wilds
+	}
+}
+
+soldier_is_mercenary = {
+	has_global_flag = expanded_pops_active
+	exists = owner
+	owner = {
+		has_valid_civic = civic_private_military_companies
+	}
+}
+
+soldier_is_templar = {
+	bureaucrat_is_spiritualist = yes
+	exists = owner
+	owner = {
+		OR = {
+			has_civic = civic_warrior_culture
+			has_civic = civic_crusader_spirit
+		}
+	}
+}
+
+soldier_is_knight = {
+	exists = owner
+	politician_is_noble = yes
+	owner = {
+		NOT = { has_origin = origin_toxic_knights } # have their own knights
+		OR = {
+			has_civic = civic_warrior_culture
+			has_civic = civic_feudal_realm
+		}
+	}
+}
+
+civilian_is_serf = {
+	exists = owner
+	politician_is_noble = yes
+	owner = {
+		has_valid_civic = civic_feudal_realm
+	}
+}
+
+civilian_is_laborer_pops = {
+	exists = owner
+	has_global_flag = expanded_pops_active
+	owner = {
+		has_valid_civic = civic_corvee_system
+	}
+}
+
+civilian_is_cyberdome_spectator = {
+	has_global_flag = expanded_pops_active
+	exists = owner
+	owner = {
+		is_imperial_authority = yes
+		has_country_flag = cyber_collectivist
+		has_edict = neurocasted_spectacles
+	}
+	planet = {
+		has_building = building_cyberdome
+	}
+}
+
+maintenance_drone_is_caretaker = {
+	has_global_flag = expanded_pops_active
+	exists = owner
+	owner = {
+		has_valid_civic = civic_machine_servitor
+	}
+}
+
+criminal_is_prisoner = {
+	has_modifier = penal_colony
+}
+
+criminal_is_smuggler = {
+	OR = {
+		AND = {
+			has_global_flag = expanded_pops_active
+			has_modifier = smuggler_activity
+		}
+		AND = {
+			has_global_flag = expanded_pops_active
+			has_modifier = center_of_drug_trade
+		}
+		AND = {
+			has_global_flag = expanded_pops_active
+			has_branch_office = yes
+			has_holding = {
+				holding = building_black_market
+				owner = branch_office_owner
+			}
+		}
+		AND = {
+			has_global_flag = ecology_pops_patch_flag
+		}
+	}
+}
+
+criminal_is_scrap_dealer = {
+	OR = {
+		AND = {
+			has_global_flag = expanded_pops_active
+			has_branch_office = yes
+			has_holding = {
+				holding = building_wrecking_yards
+				owner = branch_office_owner
+			}
+		}
+		AND = {
+			has_global_flag = expanded_pops_active
+			exists = owner
+			owner = { has_valid_civic = civic_corporate_scavengers }
+		}
+	}
+}
+
+criminal_is_pirate = {
+	OR = {
+		AND = {
+			has_global_flag = expanded_pops_active
+			has_branch_office = yes
+			has_holding = {
+				holding = building_pirate_haven
+				owner = branch_office_owner
+			}
+		}
+		AND = {
+			has_global_flag = expanded_pops_active
+			exists = owner
+			owner = { has_valid_civic = civic_crusader_spirit_corporate }
+		}
+	}
+}
+
+criminal_is_apothecary = {
+	OR = {
+		AND = {
+			has_global_flag = expanded_pops_active
+			has_branch_office = yes
+			has_holding = {
+				holding = building_underground_clubs
+				owner = branch_office_owner
+			}
+		}
+		AND = {
+			has_global_flag = expanded_pops_active
+			has_modifier = center_of_drug_trade
+		}
+		AND = {
+			has_global_flag = expanded_pops_active
+			has_modifier = substance_abuse
+		}
+	}
+}
+
+livestock_is_prey = {
+	has_global_flag = expanded_pops_active
+	exists = owner
+	owner = {
+		OR = {
+			has_trophy_hunter_job = yes
+			has_beastfighter_job = yes
+			has_hunter_drone_job = yes
+			AND = {
+				always = no  # DRA-STUB: emptied, was OR
+				OR = {
+					is_militarist = yes
+					has_civic = civic_hive_strength_of_legions
+				}
+			}
+		}
+	}
+}
+
+is_slave_or_better = {
+	OR = {
+		is_pop_category = ruler
+		is_specialist_category = yes
+		is_pop_category = worker
+		is_pop_category = civilian
+		is_pop_category = complex_drone
+		is_pop_category = simple_drone
+		is_pop_category = slave_unemployment
+		is_pop_category = robot_unemployment
+		is_pop_category = bio_trophy
+		is_pop_category = chip_slave
+		is_pop_category = maintenance_drone
+		is_pop_category = wilderness_heart_strata
+	}
+}
+
+is_free_pop_gestalt = {
+	custom_tooltip = is_free_pop_gestalt_tooltip
+	hidden_trigger = {
+		exists = owner
+		is_sapient = yes
+		is_enslaved = no
+		is_being_purged = no
+		is_being_assimilated = no
+		OR = {
+			AND = {
+				owner = { is_hive_empire = yes }
+				NOT = { has_trait = trait_hive_mind }
+			}
+			AND = {
+				owner = { is_machine_empire = yes }
+				is_robot_pop_group = no
+			}
+		}
+		owner = {
+			NOR = {
+				is_homicidal = yes
+				has_valid_civic = civic_closed_collective
+				is_machine_assimilator = yes
+				is_servitor_empire = yes
+				has_valid_civic = civic_closed_network
+				has_valid_civic = civic_living_hosts
+				is_current_or_former_necrophage_empire = yes
+			}
+		}
+	}
+}
+
+is_free_resident_pop_gestalt = {
+	is_free_pop_gestalt = yes
+	has_citizenship_type = { type = citizenship_outsider }
+}
+
+can_take_grunt_job = {
+	is_enslaved = yes
+	has_slavery_type = { type = slavery_military }
+	NOR = {
+		has_trait = trait_hive_mind
+		has_trait = trait_machine_unit
+	}
+}
+
+is_civilian_pop_group = {
+	OR = {
+		is_pop_category = civilian
+		is_pop_category = maintenance_drone
+		is_pop_category = wilderness_heart_strata
+	}
+}
+
+can_generate_crime = {
+	exists = owner
+	OR = {
+		NOT = { has_trait = "trait_mechanical" }
+		owner = { has_policy_flag = ai_full_rights }
+		owner = { is_mechanical_empire = yes }
+	}
+	can_think = yes
+}
+
+has_any_medical_zone = {
+	OR = {
+		num_zones = {
+			type = zone_resort_restoration_enclave
+			value > 0
+		}
+	}
+}

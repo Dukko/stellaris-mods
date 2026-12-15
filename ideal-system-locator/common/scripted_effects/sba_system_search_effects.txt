@@ -1,0 +1,1291 @@
+enable_nanite_harvester_system_search_cheat = {
+	set_country_flag = sba_nanite_harvester_system_search_cheat_enabled
+}
+disable_nanite_harvester_system_search_cheat = {
+	remove_country_flag = sba_nanite_harvester_system_search_cheat_enabled
+}
+enable_kilostructure_alerts = {
+	set_country_flag = sba_kilostructure_alerts_enabled
+}
+disable_kilostructure_alerts = {
+	remove_country_flag = sba_kilostructure_alerts_enabled
+}
+
+sba_dyson_swarm_site_search_effect = {
+	optimize_memory
+	every_system = { # every_system_within_border = {
+		limit = {
+			sba_should_search_system = yes
+		}
+		if = {
+			limit = {
+				sba_is_valid_dyson_swarm_system = yes
+				any_system_planet = {
+					sba_is_valid_dyson_swarm_planet = yes
+					# OR = {
+					# 	has_deposit_for = shipclass_mining_station
+					# 	has_deposit_for = shipclass_research_station
+					# }
+				}
+			}
+			every_system_planet = {
+				limit = {
+					sba_is_valid_dyson_swarm_planet = yes
+					# OR = {
+					# 	has_deposit_for = shipclass_mining_station
+					# 	has_deposit_for = shipclass_research_station
+					# }
+				}
+				set_variable = {
+					which = sba_star_base_energy
+					value = value:sba_planet_base_energy_value
+				}
+				# if = {
+				# 	limit = {
+				# 		check_variable = { which = sba_star_base_energy value > 0 }
+				# 	}
+				# 	solar_system.owner = {
+				# 		change_variable = {
+				# 			which = sba_num_dyson_swarm_energy_stars
+				# 			value = 1
+				# 		}
+				# 	}
+				# }
+				set_variable = {
+					which = sba_star_base_minerals
+					value = value:sba_planet_base_minerals_value
+				}
+				set_variable = {
+					which = sba_star_base_food
+					value = value:sba_planet_base_food_value
+				}
+
+				set_variable = {
+					which = sba_star_base_trade
+					value = value:sba_planet_base_trade_value
+				}
+				# set_variable = {
+				# 	which = sba_star_base_consumer_goods
+				# 	value = value:sba_planet_base_consumer_goods_value
+				# }
+				set_variable = {
+					which = sba_star_base_alloys
+					value = value:sba_planet_base_alloys_value
+				}
+
+				set_variable = {
+					which = sba_star_base_physics
+					value = value:sba_planet_base_physics_value
+				}
+				set_variable = {
+					which = sba_star_base_society
+					value = value:sba_planet_base_society_value
+				}
+				set_variable = {
+					which = sba_star_base_engineering
+					value = value:sba_planet_base_engineering_value
+				}
+				set_variable = {
+					which = sba_star_base_research
+					value = value:sba_planet_base_research_value
+				}
+				# set_variable = {
+				# 	which = sba_star_base_influence
+				# 	value = value:
+				# }
+				set_variable = {
+					which = sba_star_base_unity
+					value = value:sba_planet_base_unity_value
+				}
+
+				set_variable = {
+					which = sba_star_base_volatile_motes
+					value = value:sba_planet_base_volatile_motes_value
+				}
+				set_variable = {
+					which = sba_star_base_exotic_gases
+					value = value:sba_planet_base_exotic_gases_value
+				}
+				set_variable = {
+					which = sba_star_base_rare_crystals
+					value = value:sba_planet_base_rare_crystals_value
+				}
+
+				# set_variable = {
+				# 	which = sba_star_base_sr_living_metal
+				# 	value = value:sba_planet_base_d_living_metal_value
+				# }
+				set_variable = {
+					which = sba_star_base_zro
+					value = value:sba_planet_base_zro_value
+				}
+				set_variable = {
+					which = sba_star_base_dark_matter
+					value = value:sba_planet_base_dark_matter_value
+				}
+				set_variable = {
+					which = sba_star_base_nanites
+					value = value:sba_planet_base_nanites_value
+				}
+				set_variable = {
+					which = sba_star_base_minor_artifacts
+					value = value:sba_planet_base_minor_artifacts_value
+				}
+				set_variable = {
+					which = sba_star_base_astral_threads
+					value = value:sba_planet_base_astral_threads_value
+				}
+				# if = { # Star has 1 deposit
+				# 	limit = {
+				# 		num_deposits = 1
+				# 	}
+				# 	switch = {
+				# 		trigger = has_deposit_for
+				# 		shipclass_mining_station = {
+				# 			switch = {
+				# 				trigger = has_deposit
+				# 				d_minerals_ = {
+
+				# 				}
+				# 				default = {}
+				# 			}
+				# 		}
+				# 		shipclass_research_station = {
+				# 			switch = {
+				# 				trigger = has_deposit
+				# 				default = {}
+				# 			}
+				# 		}
+				# 		default = {}
+				# 	}
+				# }
+			}
+			# export_trigger_value_to_variable = {
+			# 	trigger = count_system_planet
+			# 	parameters = {
+			# 		limit = {
+			# 			NOT = { has_deposit_for = shipclass_research_station }
+			# 			is_star = no
+			# 			is_astral_scar = no
+			# 			colonizable_planet = no
+			# 		}
+			# 	}
+			# 	variable = sba_arc_furnace_var
+			# }
+			# prev = {
+			# 	change_variable = {
+			# 		which = sba_num_arc_furnace_systems
+			# 		value = 1
+			# 	}
+			# }
+		}
+	}
+}
+# sba_dyson_swarm_site_ordered_effect = { POSITION = 0 RESOURCE = energy }
+sba_dyson_swarm_site_ordered_effect = {
+	optimize_memory
+	ordered_galaxy_planet = { # ordered_planet_within_border = {
+		position = 0 # $POSITION|0$
+		order_by = sba_star_base_$RESOURCE|energy$
+		set_planet_flag = sba_dyson_swarm_search_flag@root
+		save_event_target_as = sba_dyson_swarm_$RESOURCE|energy$_star_$POSITION|0$
+		limit = {
+			sba_is_valid_dyson_swarm_planet = yes
+			is_variable_set = sba_star_base_$RESOURCE|energy$
+			check_variable = { which = sba_star_base_$RESOURCE|energy$ value > 0 }
+			NOT = {
+				has_planet_flag = sba_dyson_swarm_search_flag@root
+			}
+			solar_system = {
+				sba_is_valid_dyson_swarm_system = yes
+				sba_should_search_system = yes
+			}
+			# OR = {
+			# 	has_deposit_for = shipclass_mining_station
+			# 	has_deposit_for = shipclass_research_station
+			# }
+			[[EXCLUDE0]
+			NAND = {
+				exists = event_target:$EXCLUDE0$
+				is_same_value = event_target:$EXCLUDE0$
+			}
+			]
+			[[EXCLUDE1]
+			NAND = {
+				exists = event_target:$EXCLUDE1$
+				is_same_value = event_target:$EXCLUDE1$
+			}
+			]
+			[[EXCLUDE2]
+			NAND = {
+				exists = event_target:$EXCLUDE2$
+				is_same_value = event_target:$EXCLUDE2$
+			}
+			]
+			[[EXCLUDE3]
+			NAND = {
+				exists = event_target:$EXCLUDE3$
+				is_same_value = event_target:$EXCLUDE3$
+			}
+			]
+			[[EXCLUDE4]
+			NAND = {
+				exists = event_target:$EXCLUDE4$
+				is_same_value = event_target:$EXCLUDE4$
+			}
+			]
+		}
+	}
+}
+
+# $POSITION$ $RESOURCE$
+sba_dyson_swarm_site_search_effect_2 = {
+	optimize_memory
+	ordered_planet_within_border = {
+		position = $POSITION$
+		order_by = sba_star_base_$RESOURCE$
+		save_event_target_as = sba_dyson_swarm_energy_star_$POSITION$
+		limit = {
+			sba_is_valid_dyson_swarm_planet = yes
+			is_variable_set = sba_star_base_$RESOURCE$
+			check_variable = { which = sba_star_base_$RESOURCE$ value > 0 }
+			solar_system = {
+				sba_is_valid_dyson_swarm_system = yes
+			}
+			OR = {
+				has_deposit_for = shipclass_mining_station
+				has_deposit_for = shipclass_research_station
+			}
+		}
+	}
+
+}
+sba_dyson_swarm_site_search_effect_3 = {
+	optimize_memory
+	ordered_planet_within_border = {
+		position = $POSITION|0$
+		order_by = value:sba_planet_resource_value|TYPE|$RESOURCE|energy$|
+		save_event_target_as = sba_dyson_swarm_energy_star_$POSITION|0$
+		limit = {
+			sba_is_valid_dyson_swarm_planet = yes
+			has_resource = { type = $RESOURCE|energy$ amount > 0 }
+			solar_system = {
+				sba_is_valid_dyson_swarm_system = yes
+			}
+			OR = {
+				has_deposit_for = shipclass_mining_station
+				has_deposit_for = shipclass_research_station
+			}
+		}
+	}
+}
+
+sba_nanite_harvester_site_search_effect = {
+	optimize_memory
+	set_variable = {
+		which = sba_num_nanite_harvester_systems
+		value = 0
+	}
+	every_system = { # every_system_within_border = {
+		limit = {
+			sba_should_search_system = yes
+		}
+		set_variable = {
+			which = sba_nanite_harvester_var
+			value = 0
+		}
+		export_trigger_value_to_variable = {
+			trigger = count_system_planet
+			parameters = {
+				limit = {
+					can_have_mineral_deposits = yes
+					NOR = {
+						has_deposit_for = shipclass_research_station
+						has_deposit = d_nanite_harvester_deposit
+					}
+				}
+			}
+			variable = sba_nanite_harvester_var
+		}
+		if = {
+			limit = {
+				check_variable = {
+					which = sba_nanite_harvester_var
+					value > 0
+				}
+			}
+			prev = {
+				change_variable = {
+					which = sba_num_nanite_harvester_systems
+					value = 1
+				}
+			}
+		}
+	}
+	if = {
+		limit = {
+			check_variable = {
+				which = sba_num_nanite_harvester_systems
+				value > 0
+			}
+		}
+		ordered_system = { # ordered_system_within_border = {
+			position = 0
+			order_by = sba_nanite_harvester_var
+			save_event_target_as = sba_nanite_harvester_system_0
+			set_star_flag = sba_nanite_harvester_search_flag@root
+			limit = {
+				sba_should_search_system = yes
+			}
+		}
+	}
+	if = {
+		limit = {
+			check_variable = {
+				which = sba_num_nanite_harvester_systems
+				value > 1
+			}
+		}
+		ordered_system = { # ordered_system_within_border = {
+			position = 1
+			order_by = sba_nanite_harvester_var
+			save_event_target_as = sba_nanite_harvester_system_1
+			set_star_flag = sba_nanite_harvester_search_flag@root
+			limit = {
+				sba_should_search_system = yes
+			}
+		}
+	}
+	if = {
+		limit = {
+			check_variable = {
+				which = sba_num_nanite_harvester_systems
+				value > 2
+			}
+		}
+		ordered_system = { # ordered_system_within_border = {
+			position = 2
+			order_by = sba_nanite_harvester_var
+			save_event_target_as = sba_nanite_harvester_system_2
+			set_star_flag = sba_nanite_harvester_search_flag@root
+			limit = {
+				sba_should_search_system = yes
+			}
+		}
+	}
+	if = {
+		limit = {
+			check_variable = {
+				which = sba_num_nanite_harvester_systems
+				value > 3
+			}
+		}
+		ordered_system = { # ordered_system_within_border = {
+			position = 3
+			order_by = sba_nanite_harvester_var
+			save_event_target_as = sba_nanite_harvester_system_3
+			set_star_flag = sba_nanite_harvester_search_flag@root
+			limit = {
+				sba_should_search_system = yes
+			}
+		}
+	}
+	if = {
+		limit = {
+			check_variable = {
+				which = sba_num_nanite_harvester_systems
+				value > 4
+			}
+		}
+		ordered_system = { # ordered_system_within_border = {
+			position = 4
+			order_by = sba_nanite_harvester_var
+			save_event_target_as = sba_nanite_harvester_system_4
+			set_star_flag = sba_nanite_harvester_search_flag@root
+			limit = {
+				sba_should_search_system = yes
+			}
+		}
+	}
+}
+# effect every_system = { set_variable = { which = sba_harvester_max_nanites value = value:sba_system_harvested_nanites_max } set_variable = { which = sba_harvester_max_swarmers value = value:sba_system_harvested_swarmers_max } }
+sba_nanite_harvester_site_search_effect_2 = {
+	optimize_memory
+	every_system_within_border = {
+		remove_star_flag = sba_nanite_harvester_search_flag
+		if = {
+			limit = {
+				starbase = {
+					OR = {
+						has_starbase_building = nanite_harvester
+						is_starbase_building_building = nanite_harvester
+					}
+				}
+			}
+			set_variable = {
+				which = sba_harvester_max_nanites
+				value = 0
+			}
+			set_variable = {
+				which = sba_harvester_max_swarmers
+				value = 0
+			}
+		}
+		else = {
+			set_variable = {
+				which = sba_harvester_max_nanites
+				value = value:sba_system_harvested_nanites_max
+			}
+			set_variable = {
+				which = sba_harvester_max_swarmers
+				value = value:sba_system_harvested_swarmers_max
+			}
+		}
+		set_variable = {
+			which = sba_harvester_min_years
+			value = 0
+		}
+		ordered_system_planet = {
+			order_by = trigger:planet_size
+			position = 0
+			limit = {
+				can_have_mineral_deposits = yes
+				NOR = {
+					has_deposit_for = shipclass_research_station
+					has_deposit = d_nanite_harvester_deposit
+				}
+			}
+			if = {
+				limit = { planet_size >= 25 }
+				prev = {
+					set_variable = {
+						which = sba_harvester_min_years
+						value = 45
+					}
+				}
+			}
+			else_if = {
+				limit = { planet_size >= 21 }
+				prev = {
+					set_variable = {
+						which = sba_harvester_min_years
+						value = 40
+					}
+				}
+			}
+			else_if = {
+				limit = { planet_size >= 18 }
+				prev = {
+					set_variable = {
+						which = sba_harvester_min_years
+						value = 25
+					}
+				}
+			}
+			else_if = {
+				limit = { planet_size >= 15 }
+				prev = {
+					set_variable = {
+						which = sba_harvester_min_years
+						value = 30
+					}
+				}
+			}
+			else_if = {
+				limit = { planet_size >= 12 }
+				prev = {
+					set_variable = {
+						which = sba_harvester_min_years
+						value = 25
+					}
+				}
+			}
+			else_if = {
+				limit = { planet_size >= 9 }
+				prev = {
+					set_variable = {
+						which = sba_harvester_min_years
+						value = 20
+					}
+				}
+			}
+			else_if = {
+				limit = { planet_size >= 6 }
+				prev = {
+					set_variable = {
+						which = sba_harvester_min_years
+						value = 15
+					}
+				}
+			}
+			else_if = {
+				limit = { planet_size >= 3 }
+				prev = {
+					set_variable = {
+						which = sba_harvester_min_years
+						value = 10
+					}
+				}
+			}
+			else = {
+				prev = {
+					set_variable = {
+						which = sba_harvester_min_years
+						value = 5
+					}
+				}
+			}
+		}
+		# every_system_planet = {
+		# 	limit = {
+		# 		can_have_mineral_deposits = yes
+		# 		NOR = {
+		# 			has_deposit_for = shipclass_research_station
+		# 			# has_deposit = d_nanite_harvester_deposit
+		# 		}
+		# 	}
+			
+		# }
+	}
+}
+sba_nanite_harvester_site_ordered_effect = {
+	optimize_memory
+	ordered_system = { # ordered_system_within_border = {
+		position = 0 # $POSITION|0$ # Handled by star flag set/limit
+		order_by = sba_harvester_max_$MAX$ # nanites / swarmers
+		set_star_flag = sba_nanite_harvester_search_flag@root
+		save_event_target_as = sba_$MAX$_harvester_system_$POSITION|0$
+		limit = {
+			sba_should_search_system = yes
+			NOT = {
+				has_star_flag = sba_nanite_harvester_search_flag
+			}
+		}
+	}
+}
+# sba_nanite_harvester_site_ordered_range_effect = {
+# 	optimize_memory
+# 	ordered_system_within_border = {
+# 		position = $POSITION|0$
+# 		order_by = sba_system_harvested_$MAX$_rough_max # nanites / swarmers
+# 		set_star_flag = sba_nanite_harvester_search_flag
+# 		save_event_target_as = sba_$MAX$_harvester_system_$POSITION|0$
+# 		limit = {
+# 			NOT = {
+# 				has_star_flag = sba_nanite_harvester_search_flag
+# 			}
+# 		}
+# 	}
+# }
+
+# Habitats
+# value:max_habitat_districts_value
+# district_hab_energy_max, district_hab_mining_max, and district_hab_science_max can't be checked directly
+
+sba_habitat_site_search_effect = {
+	optimize_memory
+	every_system = { # every_system_within_border = {
+		limit = {
+			sba_should_search_system = yes
+		}
+		if = {
+			limit = {
+				sba_is_valid_habitat_system = yes
+				any_system_planet = {
+					sba_is_valid_habitat_planet = yes
+				}
+			}
+			set_variable = {
+				which = sba_system_district_hab_any_max_var
+				value = value:sba_district_hab_any_max_value # |FROM|from|
+			}
+			set_variable = {
+				which = sba_system_district_hab_energy_max_var
+				value = 0
+			}
+			set_variable = {
+				which = sba_system_district_hab_mining_max_var
+				value = 0
+			}
+			set_variable = {
+				which = sba_system_district_hab_science_max_var
+				value = 0
+			}
+			every_system_planet = {
+				limit = {
+					OR = {
+						has_deposit_for = shipclass_mining_station
+						has_deposit_for = shipclass_research_station
+					}
+				}
+				prev = {
+					change_variable = {
+						which = sba_system_district_hab_energy_max_var
+						value = prev.value:sba_district_hab_energy_max_value
+					}
+					change_variable = {
+						which = sba_system_district_hab_mining_max_var
+						value = prev.value:sba_district_hab_mining_max_value
+					}
+					change_variable = {
+						which = sba_system_district_hab_science_max_var
+						value = prev.value:sba_district_hab_science_max_value
+					}
+				}
+			}
+			# export_trigger_value_to_variable = {
+			# 	trigger = count_system_planet
+			# 	parameters = {
+			# 		limit = {
+			# 			NOT = { has_deposit_for = shipclass_research_station }
+			# 			is_star = no
+			# 			is_astral_scar = no
+			# 			colonizable_planet = no
+			# 		}
+			# 	}
+			# 	variable = sba_arc_furnace_var
+			# }
+			# prev = {
+			# 	change_variable = {
+			# 		which = sba_num_arc_furnace_systems
+			# 		value = 1
+			# 	}
+			# }
+		}
+	}
+}
+sba_habitat_site_ordered_effect = {
+	optimize_memory
+	ordered_system = { # ordered_system_within_border = {
+		position = 0 # $POSITION|0$ # Handled by star flag set/limit
+		order_by = sba_system_district_hab_$TYPE$_max_var
+		set_star_flag = sba_habitat_search_flag@root
+		save_event_target_as = sba_$TYPE$_habitat_system_$POSITION|0$
+		limit = {
+			NOT = {
+				has_star_flag = sba_habitat_search_flag@root
+			}
+			sba_should_search_system = yes
+			sba_is_valid_habitat_system = yes
+			any_system_planet = {
+				sba_is_valid_habitat_planet = yes
+			}
+			check_variable = {
+				which = sba_system_district_hab_$TYPE$_max_var
+				value > 0
+			}
+			[[EXCLUDE0]
+			NAND = {
+				exists = event_target:$EXCLUDE0$
+				is_same_value = event_target:$EXCLUDE0$
+			}
+			]
+			[[EXCLUDE1]
+			NAND = {
+				exists = event_target:$EXCLUDE1$
+				is_same_value = event_target:$EXCLUDE1$
+			}
+			]
+			[[EXCLUDE2]
+			NAND = {
+				exists = event_target:$EXCLUDE2$
+				is_same_value = event_target:$EXCLUDE2$
+			}
+			]
+			[[EXCLUDE3]
+			NAND = {
+				exists = event_target:$EXCLUDE3$
+				is_same_value = event_target:$EXCLUDE3$
+			}
+			]
+			[[EXCLUDE4]
+			NAND = {
+				exists = event_target:$EXCLUDE4$
+				is_same_value = event_target:$EXCLUDE4$
+			}
+			]
+		}
+	}
+}
+# value:max_major_orbitals
+# value:max_minor_orbitals
+# value:max_research_orbitals
+# value:max_energy_orbitals
+# value:max_mining_orbitals
+
+sba_ice_mining_site_ordered_effect = {
+	optimize_memory
+	ordered_system = { # ordered_system_within_border = {
+		position = $POSITION|0$
+		order_by = value:sba_ice_mining_value
+		set_star_flag = sba_ice_mining_search_flag@root
+		save_event_target_as = sba_ice_mining_system_$POSITION|0$
+		# set_variable = {
+		# 	which = sba_ice_mining_var
+		# 	value = value:sba_ice_mining_value
+		# }
+		limit = {
+			sba_should_search_system = yes
+			starbase? = {
+				NOR = {
+					has_starbase_building = ice_mining_station
+					is_starbase_building_building = ice_mining_station
+				}
+			}
+			any_system_planet = {
+				sba_is_valid_ice_mining_planet = yes
+				# is_terraforming = no # SBA added
+			}
+		}
+	}
+}
+
+sba_quantum_catapult_site_ordered_effect = {
+	optimize_memory
+	ordered_system = { # ordered_system_within_border = {
+		position = $POSITION|0$
+		# order_by = trigger:distance_to_capital # Euclidean distance
+		order_by = value:sba_distance_to_capital_value
+		inverse = yes # Want shortest distance
+		set_star_flag = sba_quantum_catapult_search_flag@root
+		save_event_target_as = sba_quantum_catapult_system_$POSITION|0$
+		# export_trigger_value_to_variable = {
+		# 	trigger = distance_to_capital
+		# 	variable = sba_distance_to_capital_var
+		# }
+		set_variable = {
+			which = sba_distance_to_capital_var
+			value = value:sba_distance_to_capital_value
+		}
+		if = { # ordered_system will pick a random system ignoring limit if it can't find one that respects limit. This removes the invalid system from the results.
+			limit = {
+				OR = {
+					sba_should_search_system = no
+					sba_is_valid_quantum_catapult_system = no
+					NOT = {
+						any_system_planet = {
+							sba_is_valid_quantum_catapult_planet = yes
+						}
+					}
+				}
+			}
+			remove_star_flag = sba_quantum_catapult_search_flag@root
+		}
+		limit = {
+			# NOT = {
+			# 	has_star_flag = sba_quantum_catapult_search_flag@root
+			# }
+			sba_should_search_system = yes
+			sba_is_valid_quantum_catapult_system = yes
+			# placement_rules (planet)
+			any_system_planet = {
+				sba_is_valid_quantum_catapult_planet = yes
+			}
+		}
+	}
+}
+
+# branch_office_value = { who = <target> value > 10/variable } # Checks the planet's branch office value
+sba_branch_office_site_ordered_effect = {
+	optimize_memory
+	ordered_galaxy_planet = {
+		position = $POSITION|0$
+		# order_by = trigger: # trade value (trigger DNE) / branch office value
+		# order_by = value:sba_planet_trade_value
+		order_by = value:sba_branch_office_value
+		set_planet_flag = sba_branch_office_search_flag@root
+		# set_carrier_flag = sba_branch_office_search_flag@root
+		save_event_target_as = sba_branch_office_colony_$POSITION|0$
+		set_variable = {
+			which = sba_branch_office_var
+			value = value:sba_branch_office_value # value:sba_planet_trade_value
+		}
+		if = { # Remove invalid planets from the results.
+			limit = {
+				OR = {
+					check_variable = {
+						which = sba_branch_office_var
+						value = 0
+					}
+					NOT = {
+						exists = owner
+					}
+					owner = {
+						OR = {
+							is_same_value = root
+							is_gestalt = yes
+							is_country_type = fallen_empire
+							is_country_type = awakened_fallen_empire
+							NOR = {
+								has_commercial_pact = root
+								is_in_federation_with = root
+							}
+						}
+					}
+				}
+			}
+			remove_planet_flag = sba_branch_office_search_flag@root
+		}
+		limit = {
+			is_colony = yes
+			is_under_colonization = no
+			has_branch_office = no
+			exists = owner
+			owner = {
+				NOT = {
+					is_same_value = root
+				}
+				OR = {
+					has_commercial_pact = root
+					is_in_federation_with = root
+					# has_subject = root.owner
+					# has_overlord = root.owner
+					# AND = {
+					# 	is_subject = yes
+					# 	overlord? = {
+					# 		has_subject = root.owner
+					# 	}
+					# }
+					# has_intel = {
+					# 	who = root.owner
+					# 	intel = intel_economy_colonies_med
+					# }
+					# has_stale_intel = {
+					# 	who = root.owner
+					# 	intel = intel_economy_colonies_med
+					# }
+				}
+				# is_megacorp = no
+				is_gestalt = no
+				NOR = {
+					# has_civic = civic_galactic_sovereign_megacorp
+					is_country_type = fallen_empire
+					is_country_type = awakened_fallen_empire
+				}
+			}
+		}
+	}
+}
+
+sba_pyroclastic_resonator_site_ordered_effect = {
+	optimize_memory
+	ordered_system = { # ordered_system_within_border = {
+		position = $POSITION|0$
+		order_by = value:num_planet_of_class_in_system|CLASS|pc_molten|
+		set_star_flag = sba_pyroclastic_resonator_search_flag@root
+		save_event_target_as = sba_pyroclastic_resonator_system_$POSITION|0$
+		if = { # ordered_system will pick a random system ignoring limit if it can't find one that respects limit. This removes the invalid system from the results.
+			limit = {
+				OR = {
+					sba_should_search_system = no
+					any_starbase_in_system = {
+						owner? = {
+							is_same_value = root
+						}
+						OR = {
+							has_starbase_building = pyroclastic_resonator
+							is_starbase_building_building = pyroclastic_resonator
+							has_starbase_module = waystation_pyroclastic_resonator
+							is_starbase_building_module = waystation_pyroclastic_resonator
+						}
+					}
+				}
+			}
+			remove_star_flag = sba_pyroclastic_resonator_search_flag@root
+		}
+		limit = {
+			sba_should_search_system = yes
+			# starbase? = {
+			# 	NOR = {
+			# 		has_starbase_building = pyroclastic_resonator
+			# 		is_starbase_building_building = pyroclastic_resonator
+			# 		has_starbase_module = waystation_pyroclastic_resonator
+			# 		is_starbase_building_module = waystation_pyroclastic_resonator
+			# 	}
+			# }
+			NOT = {
+				any_starbase_in_system = {
+					owner? = {
+						is_same_value = root
+					}
+					OR = {
+						has_starbase_building = pyroclastic_resonator
+						is_starbase_building_building = pyroclastic_resonator
+						has_starbase_module = waystation_pyroclastic_resonator
+						is_starbase_building_module = waystation_pyroclastic_resonator
+					}
+				}
+			}
+		}
+	}
+}
+
+# sba_unexplored_wormhole_site_ordered_effect = {
+# 	# Maybe set system flag on_bypass_explored?
+# 	# trigger solar_system = { any_bypass_in_system = { is_bypass_type = wormhole prev.space_owner = { NOT = { has_seen_specific_bypass = prev } } } }
+# 	# effect random_bypass_in_system = { limit = { is_bypass_type = wormhole } save_global_event_target_as = SBA_bypass }
+# 	# trigger has_seen_specific_bypass = event_target:SBA_bypass
+# 	# effect add_seen_bypass = event_target:SBA_bypass
+# 	optimize_memory
+# 	ordered_system = {
+# 		position = $POSITION|0$
+# 		order_by = trigger:distance_to_capital # Euclidean distance
+# 		inverse = yes # Want shortest distance
+# 		save_event_target_as = sba_unexplored_wormhole_system_$POSITION|0$
+# 		export_trigger_value_to_variable = {
+# 			trigger = distance_to_capital
+# 			variable = sba_distance_to_capital_var
+# 		}
+# 		limit = {
+# 			has_natural_wormhole = yes
+# 			any_bypass_in_system = {
+# 				is_bypass_type = wormhole
+# 				root = {
+# 					NOT = {
+# 						has_seen_specific_bypass = prev # Does this check exploration, or only intel?
+# 					}
+# 				}
+# 			}
+# 			root = {
+# 				intel_level = {
+# 					level > none
+# 					system = prev
+# 				}
+# 			}
+# 		}
+# 	}
+# }
+
+sba_waystation_site_search_effect = {
+	optimize_memory
+	every_system = {
+		limit = {
+			NOR = {
+				any_fleet_in_system = {
+					is_waystation_ship = yes
+				}
+				AND = {
+					any_system_planet = {
+						is_surveyed = {
+							who = root # prev.from
+							status = no
+						}
+					}
+					OR = {
+						NOT = {
+							exists = owner
+						}
+						owner = {
+							NOR = {
+								has_subject = root.owner
+								has_overlord = root.owner
+								AND = {
+									is_subject = yes
+									overlord? = {
+										has_subject = root.owner
+									}
+								}
+								has_intel = {
+									who = root.owner
+									intel = intel_economy_systems_high
+								}
+								has_stale_intel = {
+									who = root.owner
+									intel = intel_economy_systems_high
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+		set_variable = {
+			which = sba_system_base_energy
+			value = 0
+		}
+		set_variable = {
+			which = sba_system_base_minerals
+			value = 0
+		}
+		set_variable = {
+			which = sba_system_base_food
+			value = 0
+		}
+
+		set_variable = {
+			which = sba_system_base_consumer_goods
+			value = 0
+		}
+		set_variable = {
+			which = sba_system_base_alloys
+			value = 0
+		}
+
+		set_variable = {
+			which = sba_system_base_physics
+			value = 0
+		}
+		set_variable = {
+			which = sba_system_base_society
+			value = 0
+		}
+		set_variable = {
+			which = sba_system_base_engineering
+			value = 0
+		}
+		set_variable = {
+			which = sba_system_base_research
+			value = 0
+		}
+		# set_variable = {
+		# 	which = sba_system_base_influence
+		# 	value = value:
+		# }
+		set_variable = {
+			which = sba_system_base_unity
+			value = 0
+		}
+
+		set_variable = {
+			which = sba_system_base_volatile_motes
+			value = 0
+		}
+		set_variable = {
+			which = sba_system_base_exotic_gases
+			value = 0
+		}
+		set_variable = {
+			which = sba_system_base_rare_crystals
+			value = 0
+		}
+
+		set_variable = {
+			which = sba_system_base_sr_living_metal
+			value = 0
+		}
+		set_variable = {
+			which = sba_system_base_zro
+			value = 0
+		}
+		set_variable = {
+			which = sba_system_base_dark_matter
+			value = 0
+		}
+		set_variable = {
+			which = sba_system_base_nanites
+			value = 0
+		}
+		set_variable = {
+			which = sba_system_base_minor_artifacts
+			value = 0
+		}
+		set_variable = {
+			which = sba_system_base_astral_threads
+			value = 0
+		}
+		every_system_planet = {
+			limit = {
+				OR = {
+					has_deposit_for = shipclass_mining_station
+					has_deposit_for = shipclass_research_station
+				}
+			}
+			prev = {
+				change_variable = {
+					which = sba_system_base_energy
+					value = prev.value:sba_planet_base_energy_value
+				}
+				change_variable = {
+					which = sba_system_base_minerals
+					value = prev.value:sba_planet_base_minerals_value
+				}
+				change_variable = {
+					which = sba_system_base_food
+					value = prev.value:sba_planet_base_food_value
+				}
+
+				change_variable = {
+					which = sba_system_base_consumer_goods
+					value = prev.value:sba_planet_base_consumer_goods_value
+				}
+				change_variable = {
+					which = sba_system_base_alloys
+					value = prev.value:sba_planet_base_alloys_value
+				}
+
+				change_variable = {
+					which = sba_system_base_physics
+					value = prev.value:sba_planet_base_physics_value
+				}
+				change_variable = {
+					which = sba_system_base_society
+					value = prev.value:sba_planet_base_society_value
+				}
+				change_variable = {
+					which = sba_system_base_engineering
+					value = prev.value:sba_planet_base_engineering_value
+				}
+				change_variable = {
+					which = sba_system_base_research
+					value = prev.value:sba_planet_base_research_value
+				}
+				# change_variable = {
+				# 	which = sba_system_base_influence
+				# 	value = prev.value:
+				# }
+				change_variable = {
+					which = sba_system_base_unity
+					value = prev.value:sba_planet_base_unity_value
+				}
+
+				change_variable = {
+					which = sba_system_base_volatile_motes
+					value = prev.value:sba_planet_base_volatile_motes_value
+				}
+				change_variable = {
+					which = sba_system_base_exotic_gases
+					value = prev.value:sba_planet_base_exotic_gases_value
+				}
+				change_variable = {
+					which = sba_system_base_rare_crystals
+					value = prev.value:sba_planet_base_rare_crystals_value
+				}
+
+				change_variable = {
+					which = sba_system_base_sr_living_metal
+					value = prev.value:sba_planet_base_d_living_metal_value
+				}
+				change_variable = {
+					which = sba_system_base_zro
+					value = prev.value:sba_planet_base_zro_value
+				}
+				change_variable = {
+					which = sba_system_base_dark_matter
+					value = prev.value:sba_planet_base_dark_matter_value
+				}
+				change_variable = {
+					which = sba_system_base_nanites
+					value = prev.value:sba_planet_base_nanites_value
+				}
+				change_variable = {
+					which = sba_system_base_minor_artifacts
+					value = prev.value:sba_planet_base_minor_artifacts_value
+				}
+				change_variable = {
+					which = sba_system_base_astral_threads
+					value = prev.value:sba_planet_base_astral_threads_value
+				}
+			}
+		}
+		# Operational reserves = energy + minerals
+		set_variable = {
+			which = sba_system_base_operational_reserves
+			value = sba_system_base_energy
+		}
+		change_variable = {
+			which = sba_system_base_operational_reserves
+			value = sba_system_base_minerals
+		}
+		# Total system value
+		set_variable = {
+			which = sba_system_base_total
+			value = value:sba_system_total_base_value
+		}
+	}
+}
+sba_waystation_site_ordered_effect = {
+	optimize_memory
+	ordered_system = {
+		position = 0 # $POSITION|0$ # Handled by star flag set/limit
+		order_by = sba_system_base_$TYPE$
+		set_star_flag = sba_waystation_search_flag@root
+		save_event_target_as = sba_$TYPE$_waystation_system_$POSITION|0$
+		limit = {
+			check_variable = {
+				which = sba_system_base_$TYPE$
+				value > 0
+			}
+			NOR = {
+				has_star_flag = sba_waystation_search_flag@root
+				any_fleet_in_system = {
+					is_waystation_ship = yes
+				}
+				AND = {
+					any_system_planet = {
+						is_surveyed = {
+							who = root # prev.from
+							status = no
+						}
+					}
+					OR = {
+						NOT = {
+							exists = owner
+						}
+						owner = {
+							NOR = {
+								has_subject = root.owner
+								has_overlord = root.owner
+								AND = {
+									is_subject = yes
+									overlord? = {
+										has_subject = root.owner
+									}
+								}
+								has_intel = {
+									who = root.owner
+									intel = intel_economy_systems_high
+								}
+								has_stale_intel = {
+									who = root.owner
+									intel = intel_economy_systems_high
+								}
+							}
+						}
+					}
+				}
+			}
+			# System should be included in search if...
+			OR = {
+				root = {
+					has_country_flag = sba_search_all_systems_flag
+				}
+				# AND = {
+				# 	root = {
+				# 		has_country_flag = sba_search_neighbor_systems_flag
+				# 	}
+					any_neighbor_system = {
+						# We own a waystation in the system
+						any_starbase_in_system = {
+							is_waystation_starbase = yes
+							owner? = {
+								is_same_value = root
+							}
+						}
+					}
+				# }
+			}
+		}
+	}
+}
+
+# sba_arc_furnace_site_search_effect = {}
+sba_arc_furnace_site_ordered_effect = {
+	optimize_memory
+	ordered_system = {
+		position = 0
+		order_by = sba_arc_furnace_var
+		set_star_flag = sba_arc_furnace_search_flag@root
+		save_event_target_as = sba_arc_furnace_system_$POSITION|0$
+		limit = {
+			# is_variable_set = sba_arc_furnace_var
+			check_variable = {
+				which = sba_arc_furnace_var
+				value > 0
+			}
+			NOT = {
+				has_star_flag = sba_arc_furnace_search_flag@root
+			}
+			sba_should_search_system = yes
+		}
+	}
+}

@@ -1,0 +1,28 @@
+namespace = f93_galactic_crossing
+
+# Shrouded Regions: suppress "...All statements made without guarantees." summary popup
+country_event = {
+	id = f93_galactic_crossing.8
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_ai = no
+	}
+
+	immediate = {
+		export_trigger_value_to_variable = {
+			trigger = count_system
+			parameters = { limit = { has_star_flag = f93_shroud_region_flag } }
+			variable = f93_num_shrouded_systems
+		}
+		export_trigger_value_to_variable = {
+			trigger = count_system
+			variable = f93_num_systems
+		}
+		set_variable = { which = f93_star_ration_percent value = f93_num_shrouded_systems }
+		divide_variable = { which = f93_star_ration_percent value = f93_num_systems }
+		multiply_variable = { which = f93_star_ration_percent value = 100 }
+		round_variable = f93_star_ration_percent
+	}
+}

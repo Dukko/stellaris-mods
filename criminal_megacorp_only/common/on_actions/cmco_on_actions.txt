@@ -1,0 +1,6 @@
+# Criminal Megacorp Only - on_actions
+# Hooks into game start to enforce criminal heritage for megacorps
+
+on_game_start_country = {
+	events = { cmco.1 }
+}

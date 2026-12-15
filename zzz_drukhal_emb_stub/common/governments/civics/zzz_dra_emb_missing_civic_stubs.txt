@@ -1,0 +1,332 @@
+# DRA-STUB: stub civics referenced by EMB but defined nowhere.
+# potential=no: never selectable, checks evaluate false, no UI presence.
+
+civic_agrarian_idyll_lithoid = {
+	potential = { always = no }  # DRA-STUB: civic does not exist
+	possible = { }
+	random_weight = { base = 0 }
+	ai_weight = { base = 0 }
+}
+
+civic_agrarian_idyll_machine = {
+	potential = { always = no }  # DRA-STUB: civic does not exist
+	possible = { }
+	random_weight = { base = 0 }
+	ai_weight = { base = 0 }
+}
+
+civic_agribusiness = {
+	potential = { always = no }  # DRA-STUB: civic does not exist
+	possible = { }
+	random_weight = { base = 0 }
+	ai_weight = { base = 0 }
+}
+
+civic_avian_construction = {
+	potential = { always = no }  # DRA-STUB: civic does not exist
+	possible = { }
+	random_weight = { base = 0 }
+	ai_weight = { base = 0 }
+}
+
+civic_byzantine_bureaucracy_corp = {
+	potential = { always = no }  # DRA-STUB: civic does not exist
+	possible = { }
+	random_weight = { base = 0 }
+	ai_weight = { base = 0 }
+}
+
+civic_citizen_science = {
+	potential = { always = no }  # DRA-STUB: civic does not exist
+	possible = { }
+	random_weight = { base = 0 }
+	ai_weight = { base = 0 }
+}
+
+civic_closed_collective = {
+	potential = { always = no }  # DRA-STUB: civic does not exist
+	possible = { }
+	random_weight = { base = 0 }
+	ai_weight = { base = 0 }
+}
+
+civic_closed_network = {
+	potential = { always = no }  # DRA-STUB: civic does not exist
+	possible = { }
+	random_weight = { base = 0 }
+	ai_weight = { base = 0 }
+}
+
+civic_corp_avian_construction = {
+	potential = { always = no }  # DRA-STUB: civic does not exist
+	possible = { }
+	random_weight = { base = 0 }
+	ai_weight = { base = 0 }
+}
+
+civic_corp_machine_new_pops = {
+	potential = { always = no }  # DRA-STUB: civic does not exist
+	possible = { }
+	random_weight = { base = 0 }
+	ai_weight = { base = 0 }
+}
+
+civic_corp_machine_predictive_analysis = {
+	potential = { always = no }  # DRA-STUB: civic does not exist
+	possible = { }
+	random_weight = { base = 0 }
+	ai_weight = { base = 0 }
+}
+
+civic_corp_machine_replication = {
+	potential = { always = no }  # DRA-STUB: civic does not exist
+	possible = { }
+	random_weight = { base = 0 }
+	ai_weight = { base = 0 }
+}
+
+civic_corp_machine_warbots = {
+	potential = { always = no }  # DRA-STUB: civic does not exist
+	possible = { }
+	random_weight = { base = 0 }
+	ai_weight = { base = 0 }
+}
+
+civic_corp_philosopher_king = {
+	potential = { always = no }  # DRA-STUB: civic does not exist
+	possible = { }
+	random_weight = { base = 0 }
+	ai_weight = { base = 0 }
+}
+
+civic_corp_plant_organic = {
+	potential = { always = no }  # DRA-STUB: civic does not exist
+	possible = { }
+	random_weight = { base = 0 }
+	ai_weight = { base = 0 }
+}
+
+civic_corp_public_informants = {
+	potential = { always = no }  # DRA-STUB: civic does not exist
+	possible = { }
+	random_weight = { base = 0 }
+	ai_weight = { base = 0 }
+}
+
+civic_corp_security = {
+	potential = { always = no }  # DRA-STUB: civic does not exist
+	possible = { }
+	random_weight = { base = 0 }
+	ai_weight = { base = 0 }
+}
+
+civic_corvee_system_megacorp = {
+	potential = { always = no }  # DRA-STUB: civic does not exist
+	possible = { }
+	random_weight = { base = 0 }
+	ai_weight = { base = 0 }
+}
+
+civic_emancipators = {
+	potential = { always = no }  # DRA-STUB: civic does not exist
+	possible = { }
+	random_weight = { base = 0 }
+	ai_weight = { base = 0 }
+}
+
+civic_ethical_hedonism = {
+	potential = { always = no }  # DRA-STUB: civic does not exist
+	possible = { }
+	random_weight = { base = 0 }
+	ai_weight = { base = 0 }
+}
+
+civic_free_haven_corp = {
+	potential = { always = no }  # DRA-STUB: civic does not exist
+	possible = { }
+	random_weight = { base = 0 }
+	ai_weight = { base = 0 }
+}
+
+civic_functional_architecture_megacorp = {
+	potential = { always = no }  # DRA-STUB: civic does not exist
+	possible = { }
+	random_weight = { base = 0 }
+	ai_weight = { base = 0 }
+}
+
+civic_harm_hive = {
+	potential = { always = no }  # DRA-STUB: civic does not exist
+	possible = { }
+	random_weight = { base = 0 }
+	ai_weight = { base = 0 }
+}
+
+civic_harm_machine = {
+	potential = { always = no }  # DRA-STUB: civic does not exist
+	possible = { }
+	random_weight = { base = 0 }
+	ai_weight = { base = 0 }
+}
+
+civic_hive_avian_construction = {
+	potential = { always = no }  # DRA-STUB: civic does not exist
+	possible = { }
+	random_weight = { base = 0 }
+	ai_weight = { base = 0 }
+}
+
+civic_hive_new_pops = {
+	potential = { always = no }  # DRA-STUB: civic does not exist
+	possible = { }
+	random_weight = { base = 0 }
+	ai_weight = { base = 0 }
+}
+
+civic_individual_machine_new_pops = {
+	potential = { always = no }  # DRA-STUB: civic does not exist
+	possible = { }
+	random_weight = { base = 0 }
+	ai_weight = { base = 0 }
+}
+
+civic_integrated_bioarchitecture = {
+	potential = { always = no }  # DRA-STUB: civic does not exist
+	possible = { }
+	random_weight = { base = 0 }
+	ai_weight = { base = 0 }
+}
+
+civic_living_hosts = {
+	potential = { always = no }  # DRA-STUB: civic does not exist
+	possible = { }
+	random_weight = { base = 0 }
+	ai_weight = { base = 0 }
+}
+
+civic_machine_administrator = {
+	potential = { always = no }  # DRA-STUB: civic does not exist
+	possible = { }
+	random_weight = { base = 0 }
+	ai_weight = { base = 0 }
+}
+
+civic_machine_caretakers = {
+	potential = { always = no }  # DRA-STUB: civic does not exist
+	possible = { }
+	random_weight = { base = 0 }
+	ai_weight = { base = 0 }
+}
+
+civic_machine_cult = {
+	potential = { always = no }  # DRA-STUB: civic does not exist
+	possible = { }
+	random_weight = { base = 0 }
+	ai_weight = { base = 0 }
+}
+
+civic_machine_deepspace_networking = {
+	potential = { always = no }  # DRA-STUB: civic does not exist
+	possible = { }
+	random_weight = { base = 0 }
+	ai_weight = { base = 0 }
+}
+
+civic_machine_efficient_administrators = {
+	potential = { always = no }  # DRA-STUB: civic does not exist
+	possible = { }
+	random_weight = { base = 0 }
+	ai_weight = { base = 0 }
+}
+
+civic_machine_feudal = {
+	potential = { always = no }  # DRA-STUB: civic does not exist
+	possible = { }
+	random_weight = { base = 0 }
+	ai_weight = { base = 0 }
+}
+
+civic_machine_new_pops = {
+	potential = { always = no }  # DRA-STUB: civic does not exist
+	possible = { }
+	random_weight = { base = 0 }
+	ai_weight = { base = 0 }
+}
+
+civic_machine_police = {
+	potential = { always = no }  # DRA-STUB: civic does not exist
+	possible = { }
+	random_weight = { base = 0 }
+	ai_weight = { base = 0 }
+}
+
+civic_megastore = {
+	potential = { always = no }  # DRA-STUB: civic does not exist
+	possible = { }
+	random_weight = { base = 0 }
+	ai_weight = { base = 0 }
+}
+
+civic_memorialist_corp = {
+	potential = { always = no }  # DRA-STUB: civic does not exist
+	possible = { }
+	random_weight = { base = 0 }
+	ai_weight = { base = 0 }
+}
+
+civic_mineral_hoarders = {
+	potential = { always = no }  # DRA-STUB: civic does not exist
+	possible = { }
+	random_weight = { base = 0 }
+	ai_weight = { base = 0 }
+}
+
+civic_mining_company = {
+	potential = { always = no }  # DRA-STUB: civic does not exist
+	possible = { }
+	random_weight = { base = 0 }
+	ai_weight = { base = 0 }
+}
+
+civic_plant_organic = {
+	potential = { always = no }  # DRA-STUB: civic does not exist
+	possible = { }
+	random_weight = { base = 0 }
+	ai_weight = { base = 0 }
+}
+
+civic_public_informants = {
+	potential = { always = no }  # DRA-STUB: civic does not exist
+	possible = { }
+	random_weight = { base = 0 }
+	ai_weight = { base = 0 }
+}
+
+civic_self_experimentation = {
+	potential = { always = no }  # DRA-STUB: civic does not exist
+	possible = { }
+	random_weight = { base = 0 }
+	ai_weight = { base = 0 }
+}
+
+civic_shadow_council_megacorp = {
+	potential = { always = no }  # DRA-STUB: civic does not exist
+	possible = { }
+	random_weight = { base = 0 }
+	ai_weight = { base = 0 }
+}
+
+civic_starvation_fearing = {
+	potential = { always = no }  # DRA-STUB: civic does not exist
+	possible = { }
+	random_weight = { base = 0 }
+	ai_weight = { base = 0 }
+}
+
+eco_civic_scavenger = {
+	potential = { always = no }  # DRA-STUB: civic does not exist
+	possible = { }
+	random_weight = { base = 0 }
+	ai_weight = { base = 0 }
+}
+

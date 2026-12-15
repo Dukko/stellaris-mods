@@ -1,0 +1,114 @@
+﻿l_korean:
+# l_braz_por
+# l_french
+# l_german
+# l_japanese
+# l_korean
+# l_polish
+# l_russian
+# l_simp_chinese
+# l_spanish
+
+#  LOCATION:0 "Location"
+#  BACK:0 "Back"
+#  SYSTEM:0 "System"
+#  SYSTEMS:0 "Systems"
+#  GOTO:0 "Go To"
+#  ideal_furnace_system: "Ideal System Located"
+
+ decision_system_search: "이상적인 시스템 로케이터"
+ decision_system_search_desc: "특정 구조를 구축하기 위한 최상의 시스템을 찾는 유틸리티입니다."
+ decision_locate_arc_furnace_systems: "$orbital_arc_furnace_4$ 시스템 로케이터"
+ decision_locate_arc_furnace_systems_desc: "$orbital_arc_furnace_4$에서 가장 많은 예금을 얻을 수 있는 상위 5개 시스템을 찾습니다."
+
+ sba_change_goto_system: "§T§S$GOTO$§! 버튼의 대상을 해당 시스템으로 변경하려면 시스템을 선택하세요.§!"
+ sba_change_goto_star: "§T별을 선택하면 §S$GOTO$§! 버튼의 목적지가 해당 성계로 변경됩니다.§!"
+ sba_base_game_deposits_warning: "§P이 유틸리티는 기본 게임에 존재하는 자원 예치금만 평가할 수 있으며 해당 자원이 수정되지 않은 것으로 가정합니다.§!"
+
+# concept_owned_systems: "Owned Systems"
+ sba_search_range_owned: "검색 범위: 소유/$waystation$ 시스템만 해당"
+ sba_search_range_neighbor: "검색 범위: 인접 시스템 포함"
+ sba_search_range_all: "검색 범위: 조사 대상 시스템 전체"
+
+ sba_system_search.10.name: "$decision_system_search$"
+ sba_system_search.10.desc: "$orbital_arc_furnace_4$ 용량: $sba_arc_furnace_cap$\n$dyson_swarm_3$ 용량: $sba_dyson_swarm_cap$\n\n무엇을 위해 좋은 위치를 찾고 싶나요?"
+
+# Arc Furnace Site Locator
+ sba_system_search.21.name: "$orbital_arc_furnace_4$ 부지 위치"
+ sba_system_search.21.desc: "$orbital_arc_furnace_4$ 용량: §Y[root.arc_furnace_counter]/[root.temp_arc_furnace_max]§!\n\n이는 $orbital_arc_furnace_4$ 에 대한 가장 잠재적인 가치를 지닌 우리가 소유한 시스템입니다.\n\n$orbital_arc_furnace_4$는 별 위에 건설된 광산 스테이션의 생산량을 향상시키지 않는다는 점을 명심하세요.\n\n$sba_change_goto_system$"
+ sba_system_search.21.a: "[event_target:sba_arc_furnace_system_0.GetName] (§Y[event_target:sba_arc_furnace_system_0.sba_arc_furnace_var]§! minable bodies)"
+ sba_system_search.21.b: "[event_target:sba_arc_furnace_system_1.GetName] (§Y[event_target:sba_arc_furnace_system_1.sba_arc_furnace_var]§! minable bodies)"
+ sba_system_search.21.c: "[event_target:sba_arc_furnace_system_2.GetName] (§Y[event_target:sba_arc_furnace_system_2.sba_arc_furnace_var]§! minable bodies)"
+ sba_system_search.21.d: "[event_target:sba_arc_furnace_system_3.GetName] (§Y[event_target:sba_arc_furnace_system_3.sba_arc_furnace_var]§! minable bodies)"
+ sba_system_search.21.e: "[event_target:sba_arc_furnace_system_4.GetName] (§Y[event_target:sba_arc_furnace_system_4.sba_arc_furnace_var]§! minable bodies)"
+
+# Dyson Swarm Site Locator
+ sba_system_search.31.name: "$dyson_swarm_3$ 사이트 위치"
+ sba_system_search.31.desc: "$dyson_swarm_3$ 용량: $sba_dyson_swarm_cap$\n\n이들은 $dyson_swarm_3$ 의 잠재적 가치가 가장 높은 우리가 소유한 별입니다.\n\n$sba_base_game_deposits_warning$\n\n$sba_change_goto_star$"
+
+# Habitat
+#  major_orbital: "Major Orbital"
+#  major_orbital_plural: "Major Orbitals"
+#  minor_orbital: "Minor Orbital"
+#  minor_orbital_plural: "Minor Orbitals"
+#  ORBITALS:0 "Orbitals"
+#  DISTRICTS:0 "Districts"
+#  MOD_PLANET_MAX_DISTRICTS_ADD:0 "Max Districts"
+#  GetHabitatMaxDistricts = value:max_habitat_districts_value
+
+ sba_system_search.41.name: "$habitat_complex$ 위치"
+ sba_system_search.41.desc: "이것들은 잠재적인 $habitat_complex_plural$에 가장 적합한 시스템들입니다.\n\n$sba_base_game_deposits_warning$\n\n$sba_change_goto_system$"
+# custom_tooltip = 
+# system_resources_tooltip, removing last \n\nline # TODO LOC
+ sba_system_orbital_tooltip: "§Y[solar_system.GetName]§! 성계는 다음 수용 가능: $TABBED_NEW_LINE$$DISTRICTS$: §Y[solar_system.GetHabitatMaxAnyDistricts]§! $TABBED_NEW_LINE$  $district_hab_energy_plural$: §Y[solar_system.sba_system_district_hab_energy_max_var]§! $TABBED_NEW_LINE$  $district_hab_mining_plural$: §Y[solar_system.sba_system_district_hab_mining_max_var]§!  $TABBED_NEW_LINE$  $district_hab_science_plural$: §Y[solar_system.sba_system_district_hab_science_max_var]§!"
+
+# Nanite Harvester site locator
+ sba_system_search.51.name: "$sm_nanite_harvester$ 위치"
+ sba_system_search.51.desc: "T이것은 $sm_nanite_harvester$ 에서 가장 많은 예금을 얻을 수 있는 우리가 소유한 시스템입니다.\n\n나노나이트 매장지의 최대 잠재력은 £planetsize£ §Y+3§! 행성 크기마다 두 배로 증가하여 최대 £planetsize£ §Y21§!까지, 다시 한번 £planetsize£ §Y25§!로 증가하므로 어떤 시스템이 가장 좋은지는 행성의 크기에 따라 다릅니다. 소행성과 대부분의 달은 $nanite_swarmer_plural$를 생성하는 데 필요한 최소 £planetsize£ §Y12§! 행성 크기에 도달하지 않습니다.\n\n$sba_change_goto_system$"
+ sba_system_search.51.a: "[event_target:sba_nanite_harvester_system_0.GetName] (수확 가능한 행성체 §Y[event_target:sba_nanite_harvester_system_0.sba_nanite_harvester_var]§!개)"
+ sba_system_search.51.b: "[event_target:sba_nanite_harvester_system_1.GetName] (수확 가능한 행성체 §Y[event_target:sba_nanite_harvester_system_1.sba_nanite_harvester_var]§!개)"
+ sba_system_search.51.c: "[event_target:sba_nanite_harvester_system_2.GetName] (수확 가능한 행성체 §Y[event_target:sba_nanite_harvester_system_2.sba_nanite_harvester_var]§!개)"
+ sba_system_search.51.d: "[event_target:sba_nanite_harvester_system_3.GetName] (수확 가능한 행성체 §Y[event_target:sba_nanite_harvester_system_3.sba_nanite_harvester_var]§!개)"
+ sba_system_search.51.e: "[event_target:sba_nanite_harvester_system_4.GetName] (수확 가능한 행성체 §Y[event_target:sba_nanite_harvester_system_4.sba_nanite_harvester_var]§!개)"
+
+# TODO LOC (also sba_system_search.51.desc)
+ sba_system_search.52.desc: "이것은 잠재적인 $sm_nanite_harvester_plural$를 위해 우리가 소유한 최고의 시스템입니다.\n\n$sba_change_goto_system$"
+
+# Notification menu
+# MESSAGE_MEGASTRUCTURE_BUILT_TITLE
+# MESSAGE_MEGASTRUCTURE_UPGRADED_TITLE
+ sba_system_search.11.name: "사소한 거대구조 알림 설정"
+ sba_system_search.11.desc: "아래의 특정 게임 중반 거대 구조물을 건설하거나 업그레이드할 때 §Genable§! 또는 §Rdisable§! 알림을 보낼 수 있습니다.\n\n이러한 알림은 기본 게임에서는 사용할 수 없지만 내부 개발을 추적하는 데 유용할 수 있습니다. 다른 제국의 거대 구조물에 대해서는 알리지 않습니다."
+ enable_relay_built_alert: "$hyper_relay$ 알림 생성 - §R$planet_automation_setting_disabled$§!"
+ disable_relay_built_alert: "$hyper_relay$ 알림 생성 - §G$planet_automation_setting_enabled$§!"
+ enable_kilostructure_built_alert: "$orbital_arc_furnace_4$ 또는 $dyson_swarm_3$ 빌드 알림 - §R$planet_automation_setting_disabled$§!"
+ disable_kilostructure_built_alert: "$orbital_arc_furnace_4$ 또는 $dyson_swarm_3$ 빌드 알림 - §G$planet_automation_setting_enabled$§!"
+ enable_kilostructure_upgrade_alert: "$orbital_arc_furnace_4$ 또는 $dyson_swarm_3$ 업그레이드 알림 - §R$planet_automation_setting_disabled$§!"
+ disable_kilostructure_upgrade_alert: "$orbital_arc_furnace_4$ 또는 $dyson_swarm_3$ 업그레이드 알림 - §G$planet_automation_setting_enabled$§!"
+
+# Ice Mining Station
+# $pc_ice_asteroid$ $pc_frozen$ no plural loc
+ sba_system_search.61.name: "$sm_ice_mining_station$ 사이트 위치"
+ sba_system_search.61.desc: "이것은 $sm_ice_mining_station$로 가장 많은 £decision£§Y$decision_expand_planetary_sea$§! 결정을 지원하는 우리가 소유한 시스템입니다.\n\n얼음 소행성에 있는 자원 매장량을 이런 식으로 소비하면 손실된다는 점을 명심하세요. 또한, 용병 거주지는 그 궤도를 도는 행성이나 소행성이 얼음 채굴에 사용되는 것을 차단합니다.\n\n$sba_change_goto_system$"
+#  sba_ice_mining_string: "[solar_system.GetName] (£decision£§Y[solar_system.SBAGetIceMiningValue]§!)"
+ sba_ice_mining_tooltip: "§Y[solar_system.GetName]§!시스템에는 다음이 포함됩니다:$TABBED_NEW_LINE$$pc_frozen$: §Y[solar_system.SBAGetNumFrozenWorlds]§!$TABBED_NEW_LINE$$pc_ice_asteroid$: §Y[solar_system.SBAGetNumIceAsteroids]§!\n\n$ice_mining_details$"
+
+# Quantum Catapult
+ sba_system_search.71.name: "$quantum_catapult_3$ / $dyson_gun_0$ 사이트 위치"
+#  sba_system_search.71.desc: "이는 $quantum_catapult_3$를 구축할 수 있는 자본에 가장 가까운 시스템입니다.\n\n별이 보유하고 있는 자원 매장량에 대한 접근 권한을 잃게 된다는 점을 명심하세요.\n\n$sba_change_goto_system$"
+ sba_system_search.71.desc: "다음은 우리 수도에서 가장 가까운 행성계로, $quantum_catapult_3$ 또는 $dyson_gun_0$를 건설할 수 있는 곳입니다.\n\n별이 보유하고 있는 자원 매장량에 대한 접근 권한을 잃게 된다는 점을 명심하세요.\n\n$sba_change_goto_system$"
+
+# Branch Office
+ sba_system_search.81.name: "$BRANCH_OFFICE$ 사이트 위치"
+ sba_system_search.81.desc: "다음은 새로운 $BRANCH_OFFICE$을 설립하기에 가장 가성비가 좋은 것으로 알려진 지역들입니다.\n\n$sba_change_goto_system$"
+
+# Pyroclastic Resonator
+# $pc_molten$ no plural loc
+ sba_system_search.91.name: "$sm_pyroclastic_resonator$ 사이트 위치"
+ sba_system_search.91.desc: "이것들은 우리가 소유한 시스템 중에서 $sm_pyroclastic_resonator$ 우주 기지 건물을 통해 가장 많은 $r_energy$을 생산할 수 있는 시스템들입니다.\n\n$sba_change_goto_system$"
+#  sba_pyroclastic_resonator_string: "[solar_system.GetName] (£energy£§Y[solar_system.SBAGetPyroclasticResonatorEnergyValue]§!)"
+ sba_pyroclastic_resonator_tooltip: "§Y[solar_system.GetName]§!시스템에는 다음이 포함됩니다:$TABBED_NEW_LINE$용암 행성: §Y[solar_system.SBAGetNumMoltenWorlds]§!"
+
+# Waystation
+ sba_system_search.111.name: "$waystation$ 사이트 위치"
+ sba_system_search.111.desc: "이것들은 우리가 조사한 잠재적 $waystation_plural$ 중에서 가장 우수한 시스템들입니다.\n\n$sba_base_game_deposits_warning$\n\n$sba_change_goto_system$"

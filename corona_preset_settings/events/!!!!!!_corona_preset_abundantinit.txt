@@ -1,0 +1,22 @@
+namespace = abundantinit
+
+# Abundant Initializers: silently select "Enable" (prevent FEs from attacking space fauna) and run backup fixes
+country_event = {
+	id = abundantinit.1
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = {
+				NOT = { has_global_flag = abundant_init_installed }
+			}
+			set_global_flag = abundant_init_installed
+		}
+		event_target:global_event_country = {
+			country_event = { id = abundantinit.10 }
+			country_event = { id = abundantinit.20 } # Data Corrupted
+			country_event = { id = abundantinit.21 } # pre_ftl_shattered_ring
+		}
+	}
+}

@@ -1,0 +1,100 @@
+eo_wg_reclaim_defector = {
+	casus_belli = cb_event
+
+	cede_claims = occupied_only
+	set_defender_wargoal = eo_wg_defend_defection
+
+	potential = {
+		always = no # event only
+	}
+
+	possible = {
+		always = yes
+	}
+
+	ai_weight = {
+		weight = 100
+	}
+
+	on_accept = {
+		custom_tooltip = eo_wg_reclaim_defector_accept
+		hidden_effect = {
+			fromfrom = {
+				every_war_participant = {
+					limit = {
+						has_country_flag = eo_defector_in_war@root
+					}
+					remove_country_flag = eo_defector_in_war@root
+					remove_modifier = pledged_allegiance
+					set_subject_of = {
+						who = root
+					}
+					add_modifier = {
+						modifier = failed_betrayal
+						years = 5
+					}
+				}
+			}
+		}
+	}
+
+	on_status_quo = {
+		custom_tooltip = eo_wg_reclaim_defector_status_quo
+		hidden_effect = {
+			fromfrom = {
+				every_war_participant = {
+					limit = {
+						has_country_flag = eo_defector_in_war@root
+					}
+					remove_country_flag = eo_defector_in_war@root
+				}
+			}
+		}
+	}
+}
+
+eo_wg_defend_defection = {
+	casus_belli = cb_event
+
+	cede_claims = occupied_only
+
+	potential = {
+		always = no # event only
+	}
+
+	possible = {
+		always = yes
+	}
+
+	ai_weight = {
+		weight = 100
+	}
+
+	on_accept = {
+		custom_tooltip = eo_wg_defend_defection_accept
+		hidden_effect = {
+			from = {
+				add_modifier = {
+					modifier = humiliated
+					years = 10
+				}
+			}
+			fromfrom = {
+				every_war_participant = {
+					limit = {
+						has_country_flag = eo_defector_in_war@from
+					}
+					remove_country_flag = eo_defector_in_war@from
+					save_event_target_as = eo_war_defector
+					random_agreement = {
+						limit = {
+							owner = { is_same_value = root }
+							target = { is_same_value = event_target:eo_war_defector }
+						}
+						add_loyalty = 100
+					}
+				}
+			}
+		}
+	}
+}

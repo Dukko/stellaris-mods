@@ -1,0 +1,240 @@
+# LIOS override of vanilla create_privateer_fleet for stronger late-game scaling
+create_privateer_fleet = {
+	event_target:privateer_band = {
+		create_leader = {
+			class = commander
+			species = owner_main_species
+			name = random
+			skill = 4
+		}
+		create_fleet = {
+			name = "NAME_Privateers"
+			effect = {
+				set_owner = event_target:privateer_band
+				if = {
+					limit = {
+						event_target:target_country = {
+							fleet_power < 300
+						}
+					}
+					create_privateer_ships_2 = yes
+				}
+				if = {
+					limit = {
+						event_target:target_country = {
+							fleet_power >= 300
+							fleet_power < 600
+						}
+					}
+					create_privateer_ships_3 = yes
+				}
+				if = {
+					limit = {
+						event_target:target_country = {
+							fleet_power >= 600
+							fleet_power < 1000
+						}
+					}
+					create_privateer_ships_4 = yes
+				}
+				if = {
+					limit = {
+						event_target:target_country = {
+							fleet_power >= 1000
+							fleet_power < 2000
+						}
+					}
+					create_privateer_ships_5 = yes
+				}
+				if = {
+					limit = {
+						event_target:target_country = {
+							fleet_power >= 2000
+							fleet_power < 4000
+						}
+					}
+					create_privateer_ships_6 = yes
+				}
+				if = {
+					limit = {
+						event_target:target_country = {
+							fleet_power >= 4000
+							fleet_power < 8000
+						}
+					}
+					create_privateer_ships_7 = yes
+				}
+				if = {
+					limit = {
+						event_target:target_country = {
+							fleet_power >= 8000
+							fleet_power < 12000
+						}
+					}
+					create_privateer_ships_8 = yes
+				}
+				if = {
+					limit = {
+						event_target:target_country = {
+							fleet_power >= 12000
+							fleet_power < 20000
+						}
+					}
+					create_privateer_ships_9 = yes
+				}
+				if = {
+					limit = {
+						event_target:target_country = {
+							fleet_power >= 20000
+							fleet_power < 30000
+						}
+					}
+					create_privateer_ships_10 = yes
+				}
+				if = {
+					limit = {
+						event_target:target_country = {
+							fleet_power >= 30000
+							fleet_power < 50000
+						}
+					}
+					create_privateer_ships_11 = yes
+				}
+				if = {
+					limit = {
+						event_target:target_country = {
+							fleet_power >= 50000
+							fleet_power < 100000
+						}
+					}
+					create_privateer_ships_12 = yes
+				}
+				if = {
+					limit = {
+						event_target:target_country = {
+							fleet_power >= 100000
+							fleet_power < 250000
+						}
+					}
+					while = {
+						count = 2
+						create_privateer_ships_12 = yes
+					}
+				}
+				if = {
+					limit = {
+						event_target:target_country = {
+							fleet_power >= 250000
+						}
+					}
+					while = {
+						count = 3
+						create_privateer_ships_12 = yes
+					}
+				}
+				assign_leader = last_created_leader
+				set_location = event_target:privateer_home
+				set_fleet_stance = aggressive
+				set_aggro_range_measure_from = self
+				set_aggro_range = 800
+			}
+		}
+	}
+}
+
+# Roll random chance to spark the Subject Defection Civil War chain from eo_op.415
+eo_try_start_defection_chain = {
+	if = {
+		limit = {
+			is_subject = no
+			is_homicidal = no
+			NOR = {
+				is_in_federation_with = event_target:eo_target_overlord
+				has_defensive_pact = event_target:eo_target_overlord
+			}
+			event_target:eo_target_country = {
+				is_homicidal = no
+				NOT = { has_country_flag = eo_defection_chain_active }
+			}
+			event_target:eo_target_overlord = {
+				is_country_type = default
+				is_homicidal = no
+			}
+		}
+		random_list = {
+			$CHANCE$ = {
+				modifier = {
+					factor = 2
+					event_target:eo_target_country = { has_loyalty < 0 }
+				}
+				modifier = {
+					factor = 1.5
+					event_target:eo_target_country = { has_loyalty <= -50 }
+				}
+				save_event_target_as = eo_sponsor
+				event_target:eo_target_country = {
+					save_event_target_as = eo_defector
+					set_timed_country_flag = {
+						flag = eo_defection_chain_active
+						days = 360
+					}
+				}
+				event_target:eo_target_overlord = {
+					save_event_target_as = eo_old_overlord
+				}
+				country_event = { id = eo_op.420 days = 45 random = 30 }
+			}
+			$MISS$ = { }
+		}
+	}
+}
+
+# Roll small chance to spare target's child during Assassinate Leader (eo_op.515)
+eo_try_start_orphan_chain = {
+	if = {
+		limit = {
+			is_gestalt = no
+			is_homicidal = no
+			NOT = { has_country_flag = eo_orphan_chain_active }
+			exists = event_target:eo_victim_leader
+			from.target = { is_gestalt = no }
+			event_target:eo_victim_leader = {
+				exists = species
+				species = { is_robotic = no }
+			}
+		}
+		random = {
+			chance = 15
+			set_timed_country_flag = {
+				flag = eo_orphan_chain_active
+				days = 720
+			}
+			from.target = { save_event_target_as = eo_orphan_origin }
+			event_target:eo_victim_leader = {
+				species = { save_event_target_as = eo_orphan_species }
+			}
+			country_event = { id = eo_op.520 days = 20 random = 15 }
+		}
+	}
+}
+
+eo_spawn_orphan_leader = {
+	create_leader = {
+		class = $CLASS$
+		species = event_target:eo_orphan_species
+		name = random
+		skill = 2
+		event_leader = no
+		randomize_traits = no
+		set_age = 14
+		custom_description = eo_orphan_leader_desc
+		traits = {
+			0 = leader_trait_eager
+			1 = leader_trait_adaptable
+			2 = $TRAIT$
+		}
+		effect = {
+			save_event_target_as = eo_orphan_leader
+		}
+	}
+}

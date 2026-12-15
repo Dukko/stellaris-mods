@@ -1,0 +1,20 @@
+# A Megastructure has been built
+# Root = Country
+# From = Megastructure
+# FromFrom = System
+# FromFromFrom = Fleet
+on_megastructure_built = {
+	events = {
+		sba_system_search.4007 # Hyper-Relay, Arc Furnace, or Dyson Swarm built alert
+	}
+}
+
+# A Megastructure has been upgraded
+# Root = Country
+# From = Megastructure
+# FromFrom = System
+on_megastructure_upgraded = {
+	events = {
+		sba_system_search.4006 # Arc Furnace / Dyson Swarm upgraded alert
+	}
+}

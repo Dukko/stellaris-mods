@@ -1,0 +1,9 @@
+﻿l_english:
+ operation_gather_information_on_success:0 "$IF_SUCCESSFUL|E$\nGain bonus Intel and a higher Maximum Infiltration Level on the [root.target.GetName]."
+ operation_acquire_asset_on_success:0 "$IF_SUCCESSFUL|E$\nGain an Asset for use within this Spy Network and boost Infiltration Level by §G+5§!."
+ operation_sleeper_cells_on_success:0 "$IF_SUCCESSFUL|E$\nCease activity within this Spy Network, allowing its $role_spymaster$ to be reassigned while preventing $INFILTRATION_LEVEL$ decay and granting stronger Spy Network bonuses."
+ operation_extort_favors_on_success:0 "$IF_SUCCESSFUL|E$\nGain at least two Favors from the [root.target.GetName]."
+ operation_smear_campaign_on_success:0 "$IF_SUCCESSFUL|E$\nSharply lower Relations between the [root.target.GetName] and another empire, and inflict a §Y5-year§! Diplomatic Scandal penalty."
+ operation_steal_technology_on_success:0 "$IF_SUCCESSFUL|E$\nGain a random unknown Technology plus bonus Research across all fields and a §Y5-year§! Research Speed boost."
+ operation_sabotage_starbase_on_success:0 "$IF_SUCCESSFUL|E$\nDestroy up to two non-shipyard Modules or a Building on a Starbase, destroy a Defense Platform if present, and disrupt Starbase Logistics for §Y5 years§!."
+ operation_arm_privateers_on_success:0 "$IF_SUCCESSFUL|E$\nCause a powerful fleet of hostile Privateers led by a veteran commander to appear within [root.target.GetAdj] space."

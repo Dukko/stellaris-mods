@@ -1,0 +1,572 @@
+### REGULAR EMPIRES
+
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_regular_empire = yes
+			NOT = {
+				has_country_flag = fallen_empire_1
+			}
+		}
+		planet_is_habitat_equivalent = no
+		planet_is_ecu_equivalent = no
+		planet_is_ring_world_equivalent = no
+	}
+	job_engineer_add = $LARGE_AMOUNT$
+}
+
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			OR = { has_active_tradition = tr_virtuality_4 }
+			is_regular_empire = yes
+			NOT = {
+				has_country_flag = fallen_empire_1
+			}
+		}
+		planet_is_habitat_equivalent = no
+		planet_is_ecu_equivalent = no
+		planet_is_ring_world_equivalent = no
+	}
+	job_engineer_add = $LARGE_AMOUNT$
+	mult = 0.5
+}
+
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_regular_empire = yes
+			is_gestalt = no
+			has_active_tradition = tr_discovery_faith_in_science
+		}
+		planet_is_habitat_equivalent = no
+		planet_is_ecu_equivalent = no
+		planet_is_ring_world_equivalent = no
+	}
+	job_engineer_add = $LARGE_AMOUNT$
+	mult = 0.2
+}
+
+# Habitats
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_regular_empire = yes
+			NOT = {
+				has_country_flag = fallen_empire_1
+			}
+		}
+		planet_is_habitat_equivalent = yes
+	}
+	job_engineer_add = $LARGE_AMOUNT$
+	mult = owner.value:hab_void_dweller_jobs
+}
+
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_regular_empire = yes
+			OR = { has_active_tradition = tr_virtuality_4 }
+			NOT = {
+				has_country_flag = fallen_empire_1
+			}
+		}
+		planet_is_habitat_equivalent = yes
+	}
+	job_engineer_add = $LARGE_AMOUNT$
+	mult = owner.value:hab_void_dweller_virtual_jobs
+}
+
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_regular_empire = yes
+			is_gestalt = no
+			has_active_tradition = tr_discovery_faith_in_science
+		}
+		planet_is_habitat_equivalent = yes
+	}
+	job_engineer_add = $LARGE_AMOUNT$
+	mult = owner.value:hab_void_dweller_jobs
+	mult = 0.2
+}
+
+# Ecus
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_regular_empire = yes
+			NOT = {
+				has_country_flag = fallen_empire_1
+			}
+		}
+		planet_is_ecu_equivalent = yes
+	}
+	job_engineer_add = $LARGE_AMOUNT$
+	mult = 3
+}
+
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			OR = { has_active_tradition = tr_virtuality_4 }
+			is_regular_empire = yes
+			NOT = {
+				has_country_flag = fallen_empire_1
+			}
+		}
+		planet_is_ecu_equivalent = yes
+	}
+	job_engineer_add = $LARGE_AMOUNT$
+	mult = 1.5
+}
+
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_regular_empire = yes
+			is_gestalt = no
+			has_active_tradition = tr_discovery_faith_in_science
+		}
+		planet_is_ecu_equivalent = yes
+	}
+	job_engineer_add = $LARGE_AMOUNT$
+	mult = 3
+	mult = 0.2
+}
+
+# Ringworlds
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_regular_empire = yes
+			NOT = {
+				has_country_flag = fallen_empire_1
+			}
+		}
+		planet_is_ring_world_equivalent = yes
+	}
+	job_engineer_add = $LARGE_AMOUNT$
+	mult = 5
+}
+
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_regular_empire = yes
+			is_gestalt = no
+			has_active_tradition = tr_discovery_faith_in_science
+		}
+		planet_is_ring_world_equivalent = yes
+	}
+	job_engineer_add = $LARGE_AMOUNT$
+	mult = 5
+	mult = 0.2
+}
+
+# Nomads
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_regular_empire = yes
+			is_nomadic = yes
+		}
+	}
+	job_engineer_add = $LARGE_AMOUNT$
+}
+
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_regular_empire = yes
+			is_gestalt = no
+			is_nomadic = yes
+			has_active_tradition = tr_discovery_faith_in_science
+		}
+	}
+	job_engineer_add = $LARGE_AMOUNT$
+	mult = 0.2
+}
+
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			OR = { has_active_tradition = tr_virtuality_4 }
+			is_regular_empire = yes
+			NOT = {
+				has_country_flag = fallen_empire_1
+			}
+		}
+		planet_is_ring_world_equivalent = yes
+	}
+	job_engineer_add = $LARGE_AMOUNT$
+	mult = 2.5
+}
+
+
+### GESTALT EMPIRES
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_gestalt = yes
+		}
+		planet_is_habitat_equivalent = no
+		planet_is_ecu_equivalent = no
+		planet_is_ring_world_equivalent = no
+	}
+	job_calculator_engineer_add = $LARGE_AMOUNT$
+}
+
+# Nomads
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_gestalt = yes
+			is_nomadic = yes
+		}
+	}
+	job_calculator_engineer_add = $LARGE_AMOUNT$
+}
+
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_gestalt = yes
+			is_nomadic = yes
+			has_active_tradition = tr_discovery_faith_in_science
+		}
+	}
+	job_calculator_engineer_add = $LARGE_AMOUNT$
+	mult = 0.2
+}
+
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_gestalt = yes
+			OR = { has_active_tradition = tr_virtuality_4 }
+		}
+		planet_is_habitat_equivalent = no
+		planet_is_ecu_equivalent = no
+		planet_is_ring_world_equivalent = no
+	}
+	job_calculator_engineer_add = $LARGE_AMOUNT$
+	mult = 0.5
+}
+
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_gestalt = yes
+			has_active_tradition = tr_discovery_faith_in_science
+		}
+		planet_is_habitat_equivalent = no
+		planet_is_ecu_equivalent = no
+		planet_is_ring_world_equivalent = no
+	}
+	job_calculator_engineer_add = $LARGE_AMOUNT$
+	mult = 0.2
+}
+
+# Habitats
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = { is_gestalt = yes }
+		planet_is_habitat_equivalent = yes
+	}
+	job_calculator_engineer_add = $LARGE_AMOUNT$
+	mult = owner.value:hab_void_dweller_jobs
+}
+
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_gestalt = yes
+			OR = { has_active_tradition = tr_virtuality_4 }
+		}
+		planet_is_habitat_equivalent = yes
+	}
+	job_calculator_engineer_add = $LARGE_AMOUNT$
+	mult = owner.value:hab_void_dweller_virtual_jobs
+}
+
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_gestalt = yes
+			has_active_tradition = tr_discovery_faith_in_science
+		}
+		planet_is_habitat_equivalent = yes
+	}
+	job_calculator_engineer_add = $LARGE_AMOUNT$
+	mult = owner.value:hab_void_dweller_jobs
+	mult = 0.2
+}
+
+# Ecus
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_gestalt = yes
+		}
+		planet_is_ecu_equivalent = yes
+	}
+	job_calculator_engineer_add = $LARGE_AMOUNT$
+	mult = 3
+}
+
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_gestalt = yes
+			OR = { has_active_tradition = tr_virtuality_4 }
+		}
+		planet_is_ecu_equivalent = yes
+	}
+	job_calculator_engineer_add = $LARGE_AMOUNT$
+	mult = 1.5
+}
+
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_gestalt = yes
+			has_active_tradition = tr_discovery_faith_in_science
+		}
+		planet_is_ecu_equivalent = yes
+	}
+	job_calculator_engineer_add = $LARGE_AMOUNT$
+	mult = 3
+	mult = 0.2
+}
+
+# Ringworlds
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_gestalt = yes
+		}
+		planet_is_ring_world_equivalent = yes
+	}
+	job_calculator_engineer_add = $LARGE_AMOUNT$
+	mult = 5
+}
+
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_gestalt = yes
+			OR = { has_active_tradition = tr_virtuality_4 }
+		}
+		planet_is_ring_world_equivalent = yes
+	}
+	job_calculator_engineer_add = $LARGE_AMOUNT$
+	mult = 2.5
+}
+
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_gestalt = yes
+			has_active_tradition = tr_discovery_faith_in_science
+		}
+		planet_is_ring_world_equivalent = yes
+	}
+	job_calculator_engineer_add = $LARGE_AMOUNT$
+	mult = 5
+	mult = 0.2
+}
+
+### MATERIALIST FE
+
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			has_country_flag = fallen_empire_1
+		}
+		planet_is_habitat_equivalent = no
+		planet_is_ecu_equivalent = no
+		planet_is_ring_world_equivalent = no
+	}
+	job_fe_archivist_add = $LARGE_AMOUNT$
+}
+
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			OR = { has_active_tradition = tr_virtuality_4 }
+			has_country_flag = fallen_empire_1
+		}
+		planet_is_habitat_equivalent = no
+		planet_is_ecu_equivalent = no
+		planet_is_ring_world_equivalent = no
+	}
+	job_fe_archivist_add = $LARGE_AMOUNT$
+	mult = 0.5
+}
+
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			has_active_tradition = tr_discovery_faith_in_science
+			has_country_flag = fallen_empire_1
+		}
+		planet_is_habitat_equivalent = no
+		planet_is_ecu_equivalent = no
+		planet_is_ring_world_equivalent = no
+	}
+	job_fe_archivist_add = $LARGE_AMOUNT$
+	mult = 0.2
+}
+
+# Habitats
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			has_country_flag = fallen_empire_1
+		}
+		planet_is_habitat_equivalent = yes
+	}
+	job_fe_archivist_add = $LARGE_AMOUNT$
+	mult = owner.value:hab_void_dweller_jobs
+}
+
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_regular_empire = yes
+			OR = { has_active_tradition = tr_virtuality_4 }
+			has_country_flag = fallen_empire_1
+		}
+		planet_is_habitat_equivalent = yes
+	}
+	job_fe_archivist_add = $LARGE_AMOUNT$
+	mult = owner.value:hab_void_dweller_virtual_jobs
+}
+
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			has_active_tradition = tr_discovery_faith_in_science
+			has_country_flag = fallen_empire_1
+		}
+		planet_is_habitat_equivalent = yes
+	}
+	job_fe_archivist_add = $LARGE_AMOUNT$
+	mult = owner.value:hab_void_dweller_jobs
+	mult = 0.2
+}
+
+# Ecus
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			has_country_flag = fallen_empire_1
+		}
+		planet_is_ecu_equivalent = yes
+	}
+	job_fe_archivist_add = $LARGE_AMOUNT$
+	mult = 3
+}
+
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			OR = { has_active_tradition = tr_virtuality_4 }
+			has_country_flag = fallen_empire_1
+		}
+		planet_is_ecu_equivalent = yes
+	}
+	job_fe_archivist_add = $LARGE_AMOUNT$
+	mult = 1.5
+}
+
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			has_active_tradition = tr_discovery_faith_in_science
+			has_country_flag = fallen_empire_1
+		}
+		planet_is_ecu_equivalent = yes
+	}
+	job_fe_archivist_add = $LARGE_AMOUNT$
+	mult = 3
+	mult = 0.2
+}
+
+# Ringworlds
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			has_country_flag = fallen_empire_1
+		}
+		planet_is_ring_world_equivalent = yes
+	}
+	job_fe_archivist_add = $LARGE_AMOUNT$
+	mult = 5
+}
+
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			OR = { has_active_tradition = tr_virtuality_4 }
+			has_country_flag = fallen_empire_1
+		}
+		planet_is_ring_world_equivalent = yes
+	}
+	job_fe_archivist_add = $LARGE_AMOUNT$
+	mult = 2.5
+}
+
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			has_active_tradition = tr_discovery_faith_in_science
+			has_country_flag = fallen_empire_1
+		}
+		planet_is_ring_world_equivalent = yes
+	}
+	job_fe_archivist_add = $LARGE_AMOUNT$
+	mult = 5
+	mult = 0.2
+}

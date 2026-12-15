@@ -1,0 +1,237 @@
+﻿l_spanish:
+# l_braz_por
+# l_french
+# l_german
+# l_japanese
+# l_korean
+# l_polish
+# l_russian
+# l_simp_chinese
+# l_spanish
+
+#  LOCATION:0 "Location"
+#  BACK:0 "Back"
+#  SYSTEM:0 "System"
+#  SYSTEMS:0 "Systems"
+#  GOTO:0 "Go To"
+#  ideal_furnace_system: "Ideal System Located"
+
+# BLANK_STRING:0 ""
+ sba_num_zero: "0"
+ sba_num_zero_red: "§R0§!"
+
+ sba_arc_furnace_count: "[root.arc_furnace_counter]"
+ sba_dyson_swarm_count: "[root.dyson_swarm_counter]"
+ sba_arc_furnace_cap: "§Y[root.SBAGetArcFurnaceCount]/[root.temp_arc_furnace_max]§!"
+ sba_dyson_swarm_cap: "§Y[root.SBAGetDysonSwarmCount]/[root.temp_dyson_swarm_max]§!"
+
+# Planet
+ sba_energy_value: "£energy£§Y[carrier.sba_star_base_energy]§! "
+ sba_minerals_value: "£minerals£§Y[carrier.sba_star_base_minerals]§! "
+ sba_food_value: "£food£§Y[carrier.sba_star_base_food]§! "
+ sba_trade_value: "£trade_value£§Y[carrier.sba_star_base_trade]§! "
+# consumer goods?
+ sba_alloys_value: "£alloys£§Y[carrier.sba_star_base_alloys]§! "
+
+ sba_volatile_motes_value: "£volatile_motes£§Y[carrier.sba_star_base_volatile_motes]§! "
+ sba_exotic_gases_value: "£exotic_gases£§Y[carrier.sba_star_base_exotic_gases]§! "
+ sba_rare_crystals_value: "£rare_crystals£§Y[carrier.sba_star_base_rare_crystals]§! "
+
+ sba_physics_value: "£physics£§Y[carrier.sba_star_base_physics]§! "
+ sba_society_value: "£society£§Y[carrier.sba_star_base_society]§! "
+ sba_engineering_value: "£engineering£§Y[carrier.sba_star_base_engineering]§! "
+
+ sba_unity_value: "£unity£§Y[carrier.sba_star_base_unity]§! "
+ sba_zro_value: "£sr_zro£§Y[carrier.sba_star_base_zro]§! "
+ sba_dark_matter_value: "£sr_dark_matter£§Y[carrier.sba_star_base_dark_matter]§! "
+ sba_nanites_value: "£nanites£§Y[carrier.sba_star_base_nanites]§! "
+ sba_minor_artifacts_value: "£minor_artifacts£§Y[carrier.sba_star_base_minor_artifacts]§! "
+ sba_astral_threads_value: "£astral_threads£§Y[carrier.sba_star_base_astral_threads]§! "
+
+#  sba_base_resource_string: "Base[event_target:.SBAGetBaseEnergy][event_target:.SBAGetBaseMinerals][event_target:.SBAGetBaseFood][event_target:.SBAGetBaseAlloys][event_target:.SBAGetBaseMotes][event_target:.SBAGetBaseGases][event_target:.SBAGetBaseCrystals][event_target:.SBAGetBasePhysics][event_target:.SBAGetBaseSociety][event_target:.SBAGetBaseEngineering][event_target:.SBAGetBaseZro][event_target:.SBAGetBaseDarkMatter][event_target:.SBAGetBaseNanites][event_target:.SBAGetBaseMinorArtifacts]"
+#  sba_base_resource_string: "[this.SBAGetBaseEnergy][this.SBAGetBaseMinerals][this.SBAGetBaseFood][this.SBAGetBaseAlloys][this.SBAGetBaseMotes][this.SBAGetBaseGases][this.SBAGetBaseCrystals][this.SBAGetBasePhysics][this.SBAGetBaseSociety][this.SBAGetBaseEngineering][this.SBAGetBaseUnity][this.SBAGetBaseZro][this.SBAGetBaseDarkMatter][this.SBAGetBaseNanites][this.SBAGetBaseMinorArtifacts][this.SBAGetBaseAstralThreads]base"
+ sba_base_resource_string: "[carrier.SBAGetBaseEnergy][carrier.SBAGetBaseMinerals][carrier.SBAGetBaseFood][carrier.SBAGetBaseTrade][carrier.SBAGetBaseAlloys][carrier.SBAGetBaseMotes][carrier.SBAGetBaseGases][carrier.SBAGetBaseCrystals][carrier.SBAGetBasePhysics][carrier.SBAGetBaseSociety][carrier.SBAGetBaseEngineering][carrier.SBAGetBaseUnity][carrier.SBAGetBaseZro][carrier.SBAGetBaseDarkMatter][carrier.SBAGetBaseNanites][carrier.SBAGetBaseMinorArtifacts][carrier.SBAGetBaseAstralThreads]$BASE$"
+
+# System
+ sba_energy_system_value: "£energy£§Y[solar_system.sba_system_base_energy]§! "
+ sba_minerals_system_value: "£minerals£§Y[solar_system.sba_system_base_minerals]§! "
+ sba_food_system_value: "£food£§Y[solar_system.sba_system_base_food]§! "
+# trade value?
+ sba_consumer_goods_system_value: "£consumer_goods£§Y[solar_system.sba_system_base_consumer_goods]§! "
+ sba_alloys_system_value: "£alloys£§Y[solar_system.sba_system_base_alloys]§! "
+
+ sba_volatile_motes_system_value: "£volatile_motes£§Y[solar_system.sba_system_base_volatile_motes]§! "
+ sba_exotic_gases_system_value: "£exotic_gases£§Y[solar_system.sba_system_base_exotic_gases]§! "
+ sba_rare_crystals_system_value: "£rare_crystals£§Y[solar_system.sba_system_base_rare_crystals]§! "
+
+ sba_physics_system_value: "£physics£§Y[solar_system.sba_system_base_physics]§! "
+ sba_society_system_value: "£society£§Y[solar_system.sba_system_base_society]§! "
+ sba_engineering_system_value: "£engineering£§Y[solar_system.sba_system_base_engineering]§! "
+
+ sba_unity_system_value: "£unity£§Y[solar_system.sba_system_base_unity]§! "
+ sba_living_metal_system_value: "£sr_living_metal£§Y[solar_system.sba_system_base_sr_living_metal]§! "
+ sba_zro_system_value: "£sr_zro£§Y[solar_system.sba_system_base_zro]§! "
+ sba_dark_matter_system_value: "£sr_dark_matter£§Y[solar_system.sba_system_base_dark_matter]§! "
+ sba_nanites_system_value: "£nanites£§Y[solar_system.sba_system_base_nanites]§! "
+ sba_minor_artifacts_system_value: "£minor_artifacts£§Y[solar_system.sba_system_base_minor_artifacts]§! "
+ sba_astral_threads_system_value: "£astral_threads£§Y[solar_system.sba_system_base_astral_threads]§! "
+
+ sba_base_resource_system_string: "[solar_system.SBAGetBaseEnergySystem][solar_system.SBAGetBaseMineralsSystem][solar_system.SBAGetBaseFoodSystem][solar_system.SBAGetBaseConsumerGoodsSystem][solar_system.SBAGetBaseAlloysSystem][solar_system.SBAGetBaseMotesSystem][solar_system.SBAGetBaseGasesSystem][solar_system.SBAGetBaseCrystalsSystem][solar_system.SBAGetBasePhysicsSystem][solar_system.SBAGetBaseSocietySystem][solar_system.SBAGetBaseEngineeringSystem][solar_system.SBAGetBaseUnitySystem][solar_system.SBAGetBaseLivingMetalSystem][solar_system.SBAGetBaseZroSystem][solar_system.SBAGetBaseDarkMatterSystem][solar_system.SBAGetBaseNanitesSystem][solar_system.SBAGetBaseMinorArtifactsSystem][solar_system.SBAGetBaseAstralThreadsSystem]$BASE$"
+
+# Arc Furnace Site Locator
+
+# Dyson Swarm Site Locator
+ sba_system_search.31.energy0: "[event_target:sba_dyson_swarm_energy_star_0.GetName] ([event_target:sba_dyson_swarm_energy_star_0.SBAGetBaseResourceString])"
+ sba_system_search.31.energy1: "[event_target:sba_dyson_swarm_energy_star_1.GetName] ([event_target:sba_dyson_swarm_energy_star_1.SBAGetBaseResourceString])"
+ sba_system_search.31.energy2: "[event_target:sba_dyson_swarm_energy_star_2.GetName] ([event_target:sba_dyson_swarm_energy_star_2.SBAGetBaseResourceString])"
+
+ sba_system_search.31.minerals: "[event_target:sba_dyson_swarm_minerals_star_0.GetName] ([event_target:sba_dyson_swarm_minerals_star_0.SBAGetBaseResourceString])"
+ sba_system_search.31.trade: "[event_target:sba_dyson_swarm_trade_star_0.GetName] ([event_target:sba_dyson_swarm_trade_star_0.SBAGetBaseResourceString])"
+ sba_system_search.31.alloys: "[event_target:sba_dyson_swarm_alloys_star_0.GetName] ([event_target:sba_dyson_swarm_alloys_star_0.SBAGetBaseResourceString])"
+
+ sba_system_search.31.volatile_motes: "[event_target:sba_dyson_swarm_volatile_motes_star_0.GetName] ([event_target:sba_dyson_swarm_volatile_motes_star_0.SBAGetBaseResourceString])"
+ sba_system_search.31.exotic_gases: "[event_target:sba_dyson_swarm_exotic_gases_star_0.GetName] ([event_target:sba_dyson_swarm_exotic_gases_star_0.SBAGetBaseResourceString])"
+ sba_system_search.31.rare_crystals: "[event_target:sba_dyson_swarm_rare_crystals_star_0.GetName] ([event_target:sba_dyson_swarm_rare_crystals_star_0.SBAGetBaseResourceString])"
+
+ sba_system_search.31.physics: "[event_target:sba_dyson_swarm_physics_star_0.GetName] ([event_target:sba_dyson_swarm_physics_star_0.SBAGetBaseResourceString])"
+ sba_system_search.31.society: "[event_target:sba_dyson_swarm_society_star_0.GetName] ([event_target:sba_dyson_swarm_society_star_0.SBAGetBaseResourceString])"
+ sba_system_search.31.engineering: "[event_target:sba_dyson_swarm_engineering_star_0.GetName] ([event_target:sba_dyson_swarm_engineering_star_0.SBAGetBaseResourceString])"
+ sba_system_search.31.research: "[event_target:sba_dyson_swarm_research_star_0.GetName] ([event_target:sba_dyson_swarm_research_star_0.SBAGetBaseResourceString])"
+
+ sba_system_search.31.unity: "[event_target:sba_dyson_swarm_unity_star_0.GetName] ([event_target:sba_dyson_swarm_unity_star_0.SBAGetBaseResourceString])"
+ sba_system_search.31.zro: "[event_target:sba_dyson_swarm_zro_star_0.GetName] ([event_target:sba_dyson_swarm_zro_star_0.SBAGetBaseResourceString])"
+ sba_system_search.31.dark_matter: "[event_target:sba_dyson_swarm_dark_matter_star_0.GetName] ([event_target:sba_dyson_swarm_dark_matter_star_0.SBAGetBaseResourceString])"
+ sba_system_search.31.nanites: "[event_target:sba_dyson_swarm_nanites_star_0.GetName] ([event_target:sba_dyson_swarm_nanites_star_0.SBAGetBaseResourceString])"
+ sba_system_search.31.minor_artifacts: "[event_target:sba_dyson_swarm_minor_artifacts_star_0.GetName] ([event_target:sba_dyson_swarm_minor_artifacts_star_0.SBAGetBaseResourceString])"
+ sba_system_search.31.astral_threads: "[event_target:sba_dyson_swarm_astral_threads_star_0.GetName] ([event_target:sba_dyson_swarm_astral_threads_star_0.SBAGetBaseResourceString])"
+
+# Habitat
+#  major_orbital: "Major Orbital"
+#  major_orbital_plural: "Major Orbitals"
+#  minor_orbital: "Minor Orbital"
+#  minor_orbital_plural: "Minor Orbitals"
+#  ORBITALS:0 "Orbitals"
+#  DISTRICTS:0 "Districts"
+#  MOD_PLANET_MAX_DISTRICTS_ADD:0 "Max Districts"
+#  GetHabitatMaxDistricts = value:max_habitat_districts_value
+#  sba_color_code_G: "§G"
+#  sba_color_code_R: "§R"
+#  sba_color_code_Y: "§Y"
+# #  color_red: "§R"
+# #  color_yellow: "§Y"
+# #  color_green: "§G"
+#  sba_max_orbital_string: "§Y[this.GetHabitatMaxAnyDistricts]§! $DISTRICTS$ (£job_technician£[this.GetHabitatMaxEnergyDistrictsColor][this.sba_system_district_hab_energy_max_var]§!, £job_miner£[this.GetHabitatMaxMiningDistrictsColor][this.sba_system_district_hab_mining_max_var]§!, £job_researcher£[this.GetHabitatMaxScienceDistrictsColor][this.sba_system_district_hab_science_max_var]§!)"
+ sba_max_orbital_string: "§Y[solar_system.GetHabitatMaxAnyDistricts]§! $DISTRICTS$ (£job_technician£[solar_system.GetHabitatMaxEnergyDistrictsColor][solar_system.sba_system_district_hab_energy_max_var]§!, £job_miner£[solar_system.GetHabitatMaxMiningDistrictsColor][solar_system.sba_system_district_hab_mining_max_var]§!, £job_researcher£[solar_system.GetHabitatMaxScienceDistrictsColor][solar_system.sba_system_district_hab_science_max_var]§!)"
+
+ sba_system_search.41.any0: "[event_target:sba_any_habitat_system_0.GetName]: [event_target:sba_any_habitat_system_0.SBAGetMaxOrbitalString]"
+ sba_system_search.41.any0.tooltip: "[event_target:sba_any_habitat_system_0.SBAGetOrbitalTooltip]"
+ sba_system_search.41.minor0: "[event_target:sba_minor_habitat_system_0.GetName]: [event_target:sba_minor_habitat_system_0.SBAGetMaxOrbitalString]"
+ sba_system_search.41.minor0.tooltip: "[event_target:sba_minor_habitat_system_0.SBAGetOrbitalTooltip]"
+ sba_system_search.41.research0: "[event_target:sba_science_habitat_system_0.GetName]: [event_target:sba_science_habitat_system_0.SBAGetMaxOrbitalString]"
+ sba_system_search.41.research0.tooltip: "[event_target:sba_science_habitat_system_0.SBAGetOrbitalTooltip]"
+ sba_system_search.41.energy0: "[event_target:sba_energy_habitat_system_0.GetName]: [event_target:sba_energy_habitat_system_0.SBAGetMaxOrbitalString]"
+ sba_system_search.41.energy0.tooltip: "[event_target:sba_energy_habitat_system_0.SBAGetOrbitalTooltip]"
+ sba_system_search.41.mining0: "[event_target:sba_mining_habitat_system_0.GetName]: [event_target:sba_mining_habitat_system_0.SBAGetMaxOrbitalString]"
+ sba_system_search.41.mining0.tooltip: "[event_target:sba_mining_habitat_system_0.SBAGetOrbitalTooltip]"
+ sba_system_search.41.any1: "[event_target:sba_any_habitat_system_1.GetName]: [event_target:sba_any_habitat_system_1.SBAGetMaxOrbitalString]"
+ sba_system_search.41.any1.tooltip: "[event_target:sba_any_habitat_system_1.SBAGetOrbitalTooltip]"
+ sba_system_search.41.minor1: "[event_target:sba_minor_habitat_system_1.GetName]: [event_target:sba_minor_habitat_system_1.SBAGetMaxOrbitalString]"
+ sba_system_search.41.minor1.tooltip: "[event_target:sba_minor_habitat_system_1.SBAGetOrbitalTooltip]"
+ sba_system_search.41.research1: "[event_target:sba_science_habitat_system_1.GetName]: [event_target:sba_science_habitat_system_1.SBAGetMaxOrbitalString]"
+ sba_system_search.41.research1.tooltip: "[event_target:sba_science_habitat_system_1.SBAGetOrbitalTooltip]"
+ sba_system_search.41.energy1: "[event_target:sba_energy_habitat_system_1.GetName]: [event_target:sba_energy_habitat_system_1.SBAGetMaxOrbitalString]"
+ sba_system_search.41.energy1.tooltip: "[event_target:sba_energy_habitat_system_1.SBAGetOrbitalTooltip]"
+ sba_system_search.41.mining1: "[event_target:sba_mining_habitat_system_1.GetName]: [event_target:sba_mining_habitat_system_1.SBAGetMaxOrbitalString]"
+ sba_system_search.41.mining1.tooltip: "[event_target:sba_mining_habitat_system_1.SBAGetOrbitalTooltip]"
+
+# Nanite Harvester site locator
+ sba_nanite_harvester_string: "[solar_system.GetName] (£nanites£§Y[solar_system.sba_harvester_max_nanites]§! £military_ship£§Y[solar_system.sba_harvester_max_swarmers]§! £time£§R[solar_system.sba_harvester_min_years]§!)"
+ sba_system_search.52.nanites0: "[event_target:sba_nanites_harvester_system_0.SBAGetNaniteHarvesterString]"
+ sba_system_search.52.nanites1: "[event_target:sba_nanites_harvester_system_1.SBAGetNaniteHarvesterString]"
+ sba_system_search.52.nanites2: "[event_target:sba_nanites_harvester_system_2.SBAGetNaniteHarvesterString]"
+ sba_system_search.52.swarmers0: "[event_target:sba_swarmers_harvester_system_0.SBAGetNaniteHarvesterString]"
+ sba_system_search.52.swarmers1: "[event_target:sba_swarmers_harvester_system_1.SBAGetNaniteHarvesterString]"
+ sba_system_search.52.swarmers2: "[event_target:sba_swarmers_harvester_system_2.SBAGetNaniteHarvesterString]"
+
+# Ice Mining Station
+# $pc_ice_asteroid$ $pc_frozen$ no plural loc
+ sba_ice_mining_string: "[solar_system.GetName] (£decision£§Y[solar_system.SBAGetIceMiningValue]§!)"
+
+ sba_system_search.61.0: "[event_target:sba_ice_mining_system_0.SBAGetIceMiningString]"
+ sba_system_search.61.1: "[event_target:sba_ice_mining_system_1.SBAGetIceMiningString]"
+ sba_system_search.61.2: "[event_target:sba_ice_mining_system_2.SBAGetIceMiningString]"
+ sba_system_search.61.3: "[event_target:sba_ice_mining_system_3.SBAGetIceMiningString]"
+ sba_system_search.61.4: "[event_target:sba_ice_mining_system_4.SBAGetIceMiningString]"
+ sba_system_search.61.0.tooltip: "[event_target:sba_ice_mining_system_0.SBAGetIceMiningTooltip]"
+ sba_system_search.61.1.tooltip: "[event_target:sba_ice_mining_system_1.SBAGetIceMiningTooltip]"
+ sba_system_search.61.2.tooltip: "[event_target:sba_ice_mining_system_2.SBAGetIceMiningTooltip]"
+ sba_system_search.61.3.tooltip: "[event_target:sba_ice_mining_system_3.SBAGetIceMiningTooltip]"
+ sba_system_search.61.4.tooltip: "[event_target:sba_ice_mining_system_4.SBAGetIceMiningTooltip]"
+# is_starbase_type
+
+# Quantum Catapult
+ sba_quantum_catapult_stellar_cannon: "$quantum_catapult_3$ / $dyson_gun_0$"
+ sba_quantum_catapult_string: "[solar_system.GetName] ($DISTANCE$: §Y[solar_system.sba_distance_to_capital_var]§!)"
+
+ sba_system_search.71.0: "[event_target:sba_quantum_catapult_system_0.SBAGetQuantumCatapultString]"
+ sba_system_search.71.1: "[event_target:sba_quantum_catapult_system_1.SBAGetQuantumCatapultString]"
+ sba_system_search.71.2: "[event_target:sba_quantum_catapult_system_2.SBAGetQuantumCatapultString]"
+ sba_system_search.71.3: "[event_target:sba_quantum_catapult_system_3.SBAGetQuantumCatapultString]"
+ sba_system_search.71.4: "[event_target:sba_quantum_catapult_system_4.SBAGetQuantumCatapultString]"
+# Include ruined quantum catapult?
+
+# Branch Office
+ sba_system_search.81.0: "[event_target:sba_branch_office_colony_0.owner.GetName] - [event_target:sba_branch_office_colony_0.GetName] (£trade_value£§Y[event_target:sba_branch_office_colony_0.sba_branch_office_var]§!)"
+ sba_system_search.81.1: "[event_target:sba_branch_office_colony_1.owner.GetName] - [event_target:sba_branch_office_colony_1.GetName] (£trade_value£§Y[event_target:sba_branch_office_colony_1.sba_branch_office_var]§!)"
+ sba_system_search.81.2: "[event_target:sba_branch_office_colony_2.owner.GetName] - [event_target:sba_branch_office_colony_2.GetName] (£trade_value£§Y[event_target:sba_branch_office_colony_2.sba_branch_office_var]§!)"
+ sba_system_search.81.3: "[event_target:sba_branch_office_colony_3.owner.GetName] - [event_target:sba_branch_office_colony_3.GetName] (£trade_value£§Y[event_target:sba_branch_office_colony_3.sba_branch_office_var]§!)"
+ sba_system_search.81.4: "[event_target:sba_branch_office_colony_4.owner.GetName] - [event_target:sba_branch_office_colony_4.GetName] (£trade_value£§Y[event_target:sba_branch_office_colony_4.sba_branch_office_var]§!)"
+
+# Pyroclastic Resonator
+# $pc_molten$ no plural loc
+ sba_pyroclastic_resonator_string: "[solar_system.GetName] (£energy£§Y[solar_system.SBAGetPyroclasticResonatorEnergyValue]§!)"
+
+ sba_system_search.91.0: "[event_target:sba_pyroclastic_resonator_system_0.SBAGetPyroclasticResonatorString]"
+ sba_system_search.91.1: "[event_target:sba_pyroclastic_resonator_system_1.SBAGetPyroclasticResonatorString]"
+ sba_system_search.91.2: "[event_target:sba_pyroclastic_resonator_system_2.SBAGetPyroclasticResonatorString]"
+ sba_system_search.91.3: "[event_target:sba_pyroclastic_resonator_system_3.SBAGetPyroclasticResonatorString]"
+ sba_system_search.91.4: "[event_target:sba_pyroclastic_resonator_system_4.SBAGetPyroclasticResonatorString]"
+ sba_system_search.91.0.tooltip: "[event_target:sba_pyroclastic_resonator_system_0.SBAGetPyroclasticResonatorTooltip]"
+ sba_system_search.91.1.tooltip: "[event_target:sba_pyroclastic_resonator_system_1.SBAGetPyroclasticResonatorTooltip]"
+ sba_system_search.91.2.tooltip: "[event_target:sba_pyroclastic_resonator_system_2.SBAGetPyroclasticResonatorTooltip]"
+ sba_system_search.91.3.tooltip: "[event_target:sba_pyroclastic_resonator_system_3.SBAGetPyroclasticResonatorTooltip]"
+ sba_system_search.91.4.tooltip: "[event_target:sba_pyroclastic_resonator_system_4.SBAGetPyroclasticResonatorTooltip]"
+
+# Wormhole
+#  sba_quantum_catapult_string: "[solar_system.GetName] ($DISTANCE$: §Y[solar_system.sba_distance_to_capital_var]§!)"
+ sba_system_search.101.0: "[event_target:sba_unexplored_wormhole_system_0.SBAGetQuantumCatapultString]"
+ sba_system_search.101.1: "[event_target:sba_unexplored_wormhole_system_1.SBAGetQuantumCatapultString]"
+ sba_system_search.101.2: "[event_target:sba_unexplored_wormhole_system_2.SBAGetQuantumCatapultString]"
+ sba_system_search.101.3: "[event_target:sba_unexplored_wormhole_system_3.SBAGetQuantumCatapultString]"
+ sba_system_search.101.4: "[event_target:sba_unexplored_wormhole_system_4.SBAGetQuantumCatapultString]"
+
+# Waystation
+ sba_system_search.111.total0: "[event_target:sba_total_waystation_system_0.GetName]: [event_target:sba_total_waystation_system_0.SBAGetBaseResourceSystemString]"
+ sba_system_search.111.total1: "[event_target:sba_total_waystation_system_1.GetName]: [event_target:sba_total_waystation_system_1.SBAGetBaseResourceSystemString]"
+ sba_system_search.111.reserves0: "[event_target:sba_operational_reserves_waystation_system_0.GetName]: [event_target:sba_operational_reserves_waystation_system_0.SBAGetBaseResourceSystemString]"
+ sba_system_search.111.reserves1: "[event_target:sba_operational_reserves_waystation_system_1.GetName]: [event_target:sba_operational_reserves_waystation_system_1.SBAGetBaseResourceSystemString]"
+ sba_system_search.111.research0: "[event_target:sba_research_waystation_system_0.GetName]: [event_target:sba_research_waystation_system_0.SBAGetBaseResourceSystemString]"
+ sba_system_search.111.energy0: "[event_target:sba_energy_waystation_system_0.GetName]: [event_target:sba_energy_waystation_system_0.SBAGetBaseResourceSystemString]"
+ sba_system_search.111.minerals0: "[event_target:sba_minerals_waystation_system_0.GetName]: [event_target:sba_minerals_waystation_system_0.SBAGetBaseResourceSystemString]"
+ sba_system_search.111.consumer_goods0: "[event_target:sba_consumer_goods_waystation_system_0.GetName]: [event_target:sba_consumer_goods_waystation_system_0.SBAGetBaseResourceSystemString]"
+ sba_system_search.111.alloys0: "[event_target:sba_alloys_waystation_system_0.GetName]: [event_target:sba_alloys_waystation_system_0.SBAGetBaseResourceSystemString]"
+ sba_system_search.111.motes0: "[event_target:sba_volatile_motes_waystation_system_0.GetName]: [event_target:sba_volatile_motes_waystation_system_0.SBAGetBaseResourceSystemString]"
+ sba_system_search.111.gases0: "[event_target:sba_exotic_gases_waystation_system_0.GetName]: [event_target:sba_exotic_gases_waystation_system_0.SBAGetBaseResourceSystemString]"
+ sba_system_search.111.crystals0: "[event_target:sba_rare_crystals_waystation_system_0.GetName]: [event_target:sba_rare_crystals_waystation_system_0.SBAGetBaseResourceSystemString]"
+ sba_system_search.111.zro0: "[event_target:sba_zro_waystation_system_0.GetName]: [event_target:sba_zro_waystation_system_0.SBAGetBaseResourceSystemString]"
+ # sba_system_search.111.energy1: "[event_target:sba_energy_habitat_system_1.GetName]: [event_target:sba_energy_habitat_system_1.SBAGetBaseResourceSystemString]"
+ # sba_system_search.111.mining1: "[event_target:sba_mining_habitat_system_1.GetName]: [event_target:sba_mining_habitat_system_1.SBAGetBaseResourceSystemString]"
+ sba_system_search.111.physics0: "[event_target:sba_physics_waystation_system_0.GetName]: [event_target:sba_physics_waystation_system_0.SBAGetBaseResourceSystemString]"
+ sba_system_search.111.society0: "[event_target:sba_society_waystation_system_0.GetName]: [event_target:sba_society_waystation_system_0.SBAGetBaseResourceSystemString]"
+ sba_system_search.111.engineering0: "[event_target:sba_engineering_waystation_system_0.GetName]: [event_target:sba_engineering_waystation_system_0.SBAGetBaseResourceSystemString]"
+ sba_system_search.111.unity0: "[event_target:sba_unity_waystation_system_0.GetName]: [event_target:sba_unity_waystation_system_0.SBAGetBaseResourceSystemString]"
+ sba_system_search.111.sr_living_metal0: "[event_target:sba_sr_living_metal_waystation_system_0.GetName]: [event_target:sba_sr_living_metal_waystation_system_0.SBAGetBaseResourceSystemString]"
+ sba_system_search.111.dark_matter0: "[event_target:sba_dark_matter_waystation_system_0.GetName]: [event_target:sba_dark_matter_waystation_system_0.SBAGetBaseResourceSystemString]"
+ sba_system_search.111.nanites0: "[event_target:sba_nanites_waystation_system_0.GetName]: [event_target:sba_nanites_waystation_system_0.SBAGetBaseResourceSystemString]"
+ sba_system_search.111.minor_artifacts0: "[event_target:sba_minor_artifacts_waystation_system_0.GetName]: [event_target:sba_minor_artifacts_waystation_system_0.SBAGetBaseResourceSystemString]"
+ sba_system_search.111.astral_threads0: "[event_target:sba_astral_threads_waystation_system_0.GetName]: [event_target:sba_astral_threads_waystation_system_0.SBAGetBaseResourceSystemString]"

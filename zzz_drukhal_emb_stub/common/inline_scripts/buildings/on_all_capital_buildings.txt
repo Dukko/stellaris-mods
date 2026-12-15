@@ -1,0 +1,1035 @@
+# All capital buildings... except the Synaptic Lathe
+
+### Authorities ###
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		has_global_flag = expanded_pops_active
+		owner = {
+			OR = {
+				is_dictatorial_authority = yes
+				is_imperial_authority = yes
+				is_exp_private_auth = yes
+			}
+		}
+	}
+	pop_cat_ruler_happiness = 0.10
+	pop_cat_worker_happiness = -0.05
+	pop_cat_civilian_happiness = -0.05
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		exists = solar_system
+		owner = {
+			is_imperial_authority = yes
+			is_cyber_imperial = no
+			is_synth_imperial = no
+			is_purity_authority = no
+			is_cloning_authority = no
+			is_mutation_authority = no
+			is_transcendent_authority = no
+			is_corporeal_authority = no
+			capital_scope.solar_system? = {
+				is_same_value = ROOT.solar_system
+			}
+		}
+		OR = {
+			is_capital = yes
+			owner.capital_scope.solar_system = {
+				is_same_value = root.solar_system
+			}
+		}
+	}
+	planet_jobs_produces_mult = 0.1
+}
+
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = { is_gestalt = no }
+		NOT = { has_modifier = slave_colony }
+		NOT = { has_knights_zone = yes }
+	}
+	job_soldier_add = 1
+	mult = modifier:job_soldier_or_warrior_add
+}
+
+# Knights colonies (habitat or nomad/arkship) get knight jobs instead of soldiers, at half the count
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = { is_gestalt = no }
+		NOT = { has_modifier = slave_colony }
+		has_knights_zone = yes
+	}
+	job_knight_add = 0.5
+	mult = modifier:job_soldier_or_warrior_add
+}
+
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = { is_gestalt = no }
+		has_modifier = slave_colony
+	}
+	job_battle_thrall_add = 1
+	mult = modifier:job_soldier_or_warrior_add
+}
+
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_gestalt = yes
+			is_wilderness_empire = no # no effect for Wilderness
+		}
+	}
+	job_warrior_drone_add = 1
+	mult = modifier:job_soldier_or_warrior_add
+}
+
+# Productivity Techs
+triggered_planet_modifier = {
+	potential = {
+		capital_tier >= 2
+		exists = owner
+		owner = {
+			has_technology = tech_capital_productivity_1
+			NAND = {
+				has_technology = tech_capital_productivity_2
+				prev = { capital_tier >= 3 }
+			}
+		}
+	}
+	pop_bonus_workforce_mult = 0.05
+}
+
+triggered_planet_modifier = {
+	potential = {
+		capital_tier >= 3
+		exists = owner
+		owner = {
+			has_technology = tech_capital_productivity_2
+			NAND = {
+				has_technology = tech_capital_productivity_3
+				prev = { capital_tier >= 4 }
+			}
+		}
+	}
+	pop_bonus_workforce_mult = 0.1
+}
+
+triggered_planet_modifier = {
+	potential = {
+		capital_tier >= 4
+		exists = owner
+		owner = {
+			has_technology = tech_capital_productivity_3
+		}
+	}
+	pop_bonus_workforce_mult = 0.15
+}
+
+# Cyber Organ Harvesting
+triggered_planet_modifier = {
+	potential = {
+		owner? = { has_active_tradition = tr_cybernetics_organ_harvesting }
+			carrier_is_type = planet
+			has_current_purge = yes
+	}
+	logistic_growth_mult = 0.1
+}
+
+# Cyber Organ Harvesting (Nomads)
+triggered_planet_modifier = {
+	potential = {
+		owner? = { has_active_tradition = tr_cybernetics_organ_harvesting_nomads }
+		carrier_is_type = ship
+		ship.orbit? = {
+			has_orbital_bombardment = yes
+			controller? = {
+				is_hostile = root.controller
+			}
+		}
+	}
+	logistic_growth_mult = 0.1
+}
+
+# Cyber Implant Taxes
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = { has_modifier = cyber_implant_taxes }
+		exists = growing_species
+		growing_species = {
+			species = { has_trait = trait_cybernetic }
+		}
+	}
+	planet_augmentors_upkeep_mult = 0.10
+}
+
+# Cyber Oligarchic Individualist
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_oligarchic_authority = yes
+			has_country_flag = cyber_individualist
+		}
+	}
+	key = auth_cyber_oligarchic_individualist
+	planet_jobs_ruler_produces_mult = 0.01
+	mult = planet.value:count_specialists
+}
+
+# Cyber Imperial Jobs
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_cyber_imperial = yes
+		}
+	}
+	job_politician_add = @building_static_jobs
+}
+
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_cyber_imperial = yes
+			is_aristocratic_empire = { allow_invalid = yes }
+		}
+	}
+	pop_cat_ruler_bonus_workforce_mult = 0.10
+}
+
+# Cyber Imperial Collectivist
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_cyber_imperial = yes
+			NOT = { has_edict = neurocasted_spectacles }
+			is_nomadic = no
+		}
+		OR = {
+			NOT = { exists = sector }
+			AND = {
+				exists = sector
+				NOT = {
+					sector = { has_sector_type = core_sector }
+				}
+			}
+		}
+	}
+	pop_happiness = -0.1
+}
+
+# Cyber Imperial Collectivist
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_cyber_imperial = yes
+			has_edict = neurocasted_spectacles
+			capital_scope = {
+				NOT = { is_same_value = ROOT }
+			}
+		}
+	}
+	pop_happiness = 0.1
+}
+
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_cyber_imperial = yes
+			has_country_flag = cyber_collectivist
+			has_warrior_culture = yes
+		}
+	}
+	pop_entertainer_bonus_workforce_mult = 0.10
+}
+
+# Synthetic Identity Policy: Identity Fusion
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = { has_policy_flag = identity_fusion }
+	}
+	planet_pop_assemblers_upkeep_mult = 0.10
+}
+
+# Synthetic Identity Policy: Identity Initialization
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = { has_policy_flag = identity_initialization }
+	}
+	planet_pop_assemblers_upkeep_mult = 0.20
+}
+# Synthetic Physical District Upkeep
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_democratic_authority = yes
+			has_country_flag = synth_physical
+		}
+	}
+	key = auth_synth_democratic_physical
+	planet_districts_upkeep_mult = 0.01
+	mult = value:count_any_districts
+}
+
+# Synthetic Physical Specialist Production
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_democratic_authority = yes
+			has_country_flag = synth_physical
+		}
+	}
+	key = auth_synth_democratic_physical
+	pop_cat_specialist_bonus_workforce_mult = 0.01
+	mult = value:count_any_districts
+}
+
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			OR = {
+				has_active_tradition = tr_virtuality_5
+				AND = {
+					has_tradition = tr_synthetics_finish
+					has_country_flag = synth_virtual
+				}
+			}
+		}
+		has_planetary_ascension_tier >= 1
+	}
+	planet_max_districts_add = 1
+}
+
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			OR = {
+				has_active_tradition = tr_virtuality_5
+				AND = {
+					has_tradition = tr_synthetics_finish
+					has_country_flag = synth_virtual
+				}
+			}
+		}
+		has_planetary_ascension_tier >= 5
+	}
+	planet_max_districts_add = 1
+}
+
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			OR = {
+				has_active_tradition = tr_virtuality_5
+				AND = {
+					has_tradition = tr_synthetics_finish
+					has_country_flag = synth_virtual
+				}
+			}
+		}
+		has_planetary_ascension_tier >= 10
+	}
+	planet_max_districts_add = 1
+}
+
+# prefabricated components
+# +1 Replicator
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_gestalt = yes
+			has_active_tradition = tr_synthetics_prefabricated_components_machine
+		}
+	}
+	job_replicator_add = 100
+}
+
+#Traders from Branch Offices
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = { has_corporate_government = yes } # not is_megacorp: keep Traders after a Megacorp becomes Galactic Emperor (auth_imperial)
+		is_capital = yes
+	}
+	job_trader_add = 1
+	mult = owner.modifier:job_capital_trader_add
+}
+
+# Corporate Evolutionary Predators
+triggered_country_modifier = {
+	potential = {
+		exists = owner
+		is_capital = yes
+		owner = {
+			has_corporate_government = yes # not is_megacorp: survives becoming Galactic Emperor (auth_imperial)
+			has_origin = origin_evolutionary_predators
+			is_mutation_authority = yes
+		}
+	}
+	commercial_pact_mult = 0.01
+	mult = owner.species.species_traits_evopred_count
+}
+
+triggered_country_modifier = {
+	potential = {
+		has_deposit = d_relic_arkship
+		has_ancrel = yes
+	}
+	category_archaeostudies_research_speed_mult = 0.25
+}
+
+triggered_country_modifier = {
+	potential = {
+		has_global_flag = expanded_pops_active
+		exists = owner
+		is_capital = yes
+		owner = {
+			is_megacorp = yes
+			has_origin = origin_evolutionary_predators
+			is_mutation_authority = yes
+		}
+	}
+	planet_branch_offices_influence_cost_mult = -0.01
+	empire_size_branch_office_mult = -0.01
+	mult = owner.species.species_traits_evopred_count
+}
+
+# Hive Mind Evolutionary Predators
+triggered_planet_modifier = {
+	potential = {
+		has_global_flag = expanded_pops_active
+		exists = owner
+		owner = {
+			is_megacorp = yes
+			has_origin = origin_evolutionary_predators
+			is_mutation_authority = yes
+		}
+		has_current_purge = yes
+	}
+	logistic_growth_mult = 0.10
+}
+
+#Storm Chasers get Storm Shelter effects for free
+triggered_planet_modifier = { #basic shelter
+	potential = {
+		exists = owner
+		owner = {
+			AND = {
+				has_origin = origin_storm_chasers
+				has_technology = tech_industrial_storm_protection
+			}
+		}
+		solar_system? = {
+			has_star_flag = storm_system
+		}
+	}
+	modifier = {
+		planet_miners_minerals_produces_add = 1
+		planet_farmers_food_produces_add = 1
+		planet_technician_energy_produces_add = 1
+	}
+}
+
+triggered_planet_modifier = { #add advanced shelter effect
+	potential = {
+		exists = owner
+		owner = {
+			AND = {
+				has_origin = origin_storm_chasers
+				has_technology = tech_advanced_industrial_storm_protection
+			}
+		}
+		solar_system? = {
+			has_star_flag = storm_system
+		}
+	}
+	modifier = {
+		planet_miners_minerals_produces_add = 1
+		planet_farmers_food_produces_add = 1
+		planet_technician_energy_produces_add = 1
+	}
+}
+
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_galactic_community_member = yes
+			AND = {
+				has_origin = origin_storm_chasers
+				has_technology = tech_industrial_storm_protection
+			}
+		}
+	}
+	modifier = {
+		planet_miners_produces_mult = 1
+		planet_farmers_produces_mult = 1
+		planet_technician_produces_mult = 1
+	}
+	mult = value:storm_building_production_multiplier
+}
+
+triggered_planet_modifier = {
+	potential = {
+		has_cosmic_storms_dlc = yes
+		exists = owner
+		owner = {
+			has_origin = origin_storm_chasers
+		}
+	}
+
+	planet_jobs_unity_produces_mult = @storm_chasers_storm_building_unity_produces_mult
+}
+
+# Imperious Architecture
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_gestalt = no
+			is_worker_coop_empire = no
+			has_tradition = tr_domination_imperious_architecture
+		}
+	}
+	planet_housing_add = 100
+	job_politician_add = 100
+	mult = value:imperious_architecture_scaling_value
+}
+
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_gestalt = no
+			is_worker_coop_empire = yes
+			has_tradition = tr_domination_imperious_architecture
+		}
+	}
+	planet_housing_add = 100
+	job_bureaucrat_add = 150
+	mult = value:imperious_architecture_scaling_value
+}
+
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_hive_empire = yes
+			is_wilderness_empire = no
+			has_tradition = tr_domination_imperious_architecture
+		}
+	}
+	planet_housing_add = 150
+	job_coordinator_add = 150
+	mult = value:imperious_architecture_scaling_value
+}
+
+triggered_planet_modifier = {
+	potential = {
+		exists = leader
+		exists = owner
+		owner = {
+			is_gestalt = no
+			has_tradition = tr_aptitude_specialist_training
+		}
+	}
+	key = tr_aptitude_specialist_training
+	pop_cat_specialist_bonus_workforce_mult = 0.02
+	mult = leader.trigger:has_total_skill
+}
+
+triggered_planet_modifier = {
+	potential = {
+		exists = leader
+		exists = owner
+		owner = {
+			is_hive_empire = yes
+			has_tradition = tr_aptitude_specialist_training
+		}
+	}
+	key = tr_aptitude_specialist_training_hive
+	pop_cat_complex_drone_bonus_workforce_mult = 0.02
+	mult = leader.trigger:has_total_skill
+}
+
+triggered_planet_modifier = {
+	potential = {
+		exists = leader
+		exists = owner
+		owner = {
+			is_machine_empire = yes
+			has_tradition = tr_aptitude_specialist_training
+		}
+	}
+	key = tr_aptitude_specialist_training_machine
+	pop_cat_complex_drone_bonus_workforce_mult = 0.02
+	mult = leader.trigger:has_total_skill
+}
+
+# Knights of the Toxic God: Lord Commander and Knights on the Keep world
+triggered_planet_modifier = {
+	potential = {
+		OR = {
+			has_carrier_flag = toxic_knights_arkship
+			has_planet_flag = toxic_knights_settled_world
+			has_planet_flag = toxic_knights_habitat
+		}
+		capital_tier >= 2
+		owner? = {
+			has_origin = origin_toxic_knights
+		}
+	}
+	job_knight_commander_add = 1
+	job_knight_add = 100
+}
+
+triggered_planet_modifier = {
+	potential = {
+		OR = {
+			has_carrier_flag = toxic_knights_arkship
+			has_planet_flag = toxic_knights_settled_world
+			has_planet_flag = toxic_knights_habitat
+		}
+		capital_tier >= 4
+		owner? = {
+			has_origin = origin_toxic_knights
+		}
+	}
+	job_knight_add = 100
+}
+
+# Matriarch's Flagella
+triggered_planet_pop_group_modifier_for_species = {
+	potential = {
+		planet = {
+			has_modifier = tiyanki_trophy
+		}
+		is_robotic_species = no
+	}
+	key = tiyanki_trophy
+	bonus_pop_growth = @tiyanki_trophy_pop_growth
+}
+
+# Absolute Pacifist Ethic
+triggered_planet_modifier = {
+	potential = {
+		planet_stability >= 0.9
+		exists = owner
+		owner = {
+			has_ethic = ethic_absolute_pacifist
+		}
+	}
+	planet_jobs_produces_mult = 0.1
+}
+
+# Administrative Enforcement tenet
+triggered_planet_modifier = {
+	potential = {
+		has_carrier_flag = used_decision_ideology_authority
+		owner? = {
+			is_hive_empire = no
+			is_machine_empire = no
+		}
+	}
+	job_politician_add = @decision_ideology_authority_jobs_count
+}
+
+triggered_planet_modifier = {
+	potential = {
+		has_carrier_flag = used_decision_ideology_authority
+		owner? = { is_hive_empire = yes }
+	}
+	job_spawning_drone_add = @decision_ideology_authority_gestalt_jobs_count
+}
+
+triggered_planet_modifier = {
+	potential = {
+		has_carrier_flag = used_decision_ideology_authority
+		owner? = { is_machine_empire = yes }
+	}
+	job_replicator_add = @decision_ideology_authority_gestalt_jobs_count
+}
+
+# Homogeneity Tenet - Hive Mind
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			is_hive_empire = yes
+			has_active_tenet = tenet_homogeneity
+		}
+	}
+	job_spawning_drone_add = 1
+	mult = owner.modifier:capital_buildings_assembler_add
+}
+
+# Homogeneity Tenet - Machine
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			is_machine_empire = yes
+			has_active_tenet = tenet_homogeneity
+		}
+	}
+	job_replicator_add = 1
+	mult = owner.modifier:capital_buildings_assembler_add
+}
+
+
+# Environmental Integration Ideal World Habitability
+triggered_country_modifier = {
+	potential = {
+		has_global_flag = expanded_traits_active
+		exists = owner
+		is_ideal = yes
+		owner = {
+			has_mutation_environmental_integration_tradition = yes
+		}
+	}
+	pop_environment_tolerance = 0.5
+}
+
+# Transcendent Theocracy
+triggered_country_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_dictatorial_authority = yes
+			is_transcendent_authority = yes
+		}
+	}
+	pop_cat_ruler_bonus_workforce_mult = 0.1
+}
+
+### Civics ###
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		has_global_flag = expanded_pops_active
+		owner = {
+			is_dictatorial_authority = yes
+			has_valid_civic = civic_philosopher_king
+		}
+	}
+	planet_stability_add = 1
+	mult = value:councilor_level|TYPE|councilor_ruler_dictatorial|
+}
+
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		has_global_flag = expanded_pops_active
+		owner = {
+			is_imperial_authority = yes
+			has_valid_civic = civic_philosopher_king
+		}
+	}
+	planet_stability_add = 1
+	mult = value:councilor_level|TYPE|councilor_ruler_imperial|
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		has_global_flag = expanded_pops_active
+		owner = {
+			is_megacorp = yes
+			has_valid_civic = civic_corp_philosopher_king
+		}
+	}
+	planet_stability_add = 1
+	mult = value:councilor_level|TYPE|councilor_ruler_corporate|
+}
+
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		has_global_flag = expanded_pops_active
+		owner = {
+			has_valid_civic = civic_starvation_fearing
+			any_situation = {
+				is_situation_type = situation_food_deficit
+			}
+		}
+	}
+	planet_stability_add = -10
+	planet_crime_no_happiness_add = 5
+}
+
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		has_global_flag = expanded_pops_active
+		owner = {
+			has_valid_civic = civic_corvee_system
+		}
+	}
+	planet_structures_cost_mult = -0.002
+	mult = value:count_civilians
+}
+
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		has_global_flag = expanded_pops_active
+		is_capital = yes
+		owner = {
+			OR = {
+				has_valid_civic = civic_shadow_council
+				has_valid_civic = civic_shadow_council_megacorp
+			}
+		}
+	}
+}
+
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		has_planetary_ascension_tier >= 1
+		owner = {
+			OR = {
+				has_valid_civic = civic_inwards_perfection
+				has_valid_civic = civic_closed_collective
+				has_valid_civic = civic_closed_network
+			}
+		}
+	}
+	pop_workforce_mult = 0.02
+	mult = trigger:has_planetary_ascension_tier
+}
+
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		has_global_flag = expanded_pops_active
+		OR = {
+			is_capital = yes
+			AND = {
+				owner = { is_nomadic = no }
+				exists = sector
+				NOT = {
+					sector = { has_sector_type = core_sector }
+				}
+			}
+		}
+		owner = {
+			has_valid_civic = civic_imperial_cult
+		}
+	}
+	planet_jobs_unity_produces_mult = 0.10
+	planetary_ascension_cost_mult = -0.10
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		has_global_flag = expanded_pops_active
+		is_capital = yes
+		owner = {
+			has_valid_civic = civic_imperial_cult
+		}
+	}
+	planet_jobs_unity_produces_mult = 0.05
+	planetary_ascension_cost_mult = -0.05
+}
+
+### Origins ###
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = { has_ascension_perk = ap_imperial_prerogative }
+		OR = {
+			is_capital = yes
+			AND = {
+				owner = { is_nomadic = no }
+				exists = sector
+				NOT = {
+					sector = { has_sector_type = core_sector }
+				}
+			}
+		}
+	}
+	planet_jobs_produces_mult = 0.10
+}
+
+# Tempestuous Unification
+triggered_planet_modifier = {
+	potential = {
+		is_capital = yes
+		exists = owner
+		has_global_flag = expanded_pops_active
+		# DRA-REBUILD: origin_militarist is defined in no enabled mod.
+		# Original: owner = { has_origin = origin_militarist }.
+		# Gated off (never fires) so every capital stops getting +200 soldiers.
+		owner = { always = no }
+	}
+	modifier = {
+		job_soldier_add = 200
+	}
+}
+
+# Fanatic Befrienders
+triggered_country_modifier = {
+	potential = {
+		is_capital = yes
+		exists = owner
+		has_global_flag = expanded_pops_active
+		# DRA-REBUILD: origin_befrienders is defined in no enabled mod.
+		# Original: owner = { has_origin = origin_befrienders }.
+		# Gated off (never fires) so every capital stops getting free unity.
+		owner = { always = no }
+	}
+	country_unity_produces_mult = 0.05
+	mult = value:befriender_migration_unity
+}
+triggered_country_modifier = {
+	potential = {
+		exists = owner
+		has_global_flag = expanded_pops_active
+		# DRA-REBUILD: origin_befrienders is defined in no enabled mod.
+		# Original: owner = { has_origin = origin_befrienders }.
+		# Gated off (never fires) so every empire stops getting free happiness.
+		owner = { always = no }
+		count_owned_species = {
+			limit = {
+				is_sapient = yes
+				is_shackled_robot_species_rights = no
+			}
+			count >= 2
+		}
+	}
+	modifier = {
+		pop_happiness = 0.10
+	}
+}
+
+# Storm Effects
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		has_global_flag = expanded_pops_active
+		solar_system? = {
+			has_star_flag = storm_system
+		}
+		owner = { is_astrometeorologist_empire = yes }
+	}
+	modifier = {
+		planet_jobs_engineering_research_produces_mult = 0.10
+		planet_jobs_society_research_produces_mult = 0.10
+		planet_jobs_physics_research_produces_mult = 0.10
+		planet_jobs_energy_produces_mult = 0.10
+	}
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		has_global_flag = expanded_pops_active
+		solar_system? = {
+			has_star_flag = storm_system
+		}
+		owner = { is_storm_callers_empire = yes }
+	}
+	modifier = {
+		pop_happiness = 0.15
+		planet_amenities_mult = 0.15
+	}
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		has_global_flag = expanded_pops_active
+		solar_system? = {
+			has_star_flag = storm_system
+		}
+		owner = { has_origin = origin_storm_chasers }
+	}
+	modifier = {
+		planet_jobs_produces_mult = 0.10
+	}
+}
+
+### General ###
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		has_global_flag = expanded_pops_active
+		owner = {
+			is_gestalt = no
+			is_nomadic = no
+		}
+		OR = {
+			NOT = { exists = sector }
+			AND = {
+				exists = sector
+				NOT = {
+					sector = { has_sector_type = core_sector }
+				}
+			}
+		}
+	}
+	planet_stability_add = -5
+	pop_government_ethic_attraction = -0.25
+	species_empire_size_mult = 0.1
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		has_global_flag = expanded_pops_active
+		owner = {
+			is_gestalt = yes
+			is_nomadic = no
+		}
+		OR = {
+			NOT = { exists = sector }
+			AND = {
+				exists = sector
+				NOT = {
+					sector = { has_sector_type = core_sector }
+				}
+			}
+		}
+	}
+	planet_stability_add = -5
+	planet_crime_no_happiness_mult = 0.25
+	species_empire_size_mult = 0.1
+}
+
+triggered_country_modifier = {
+	potential = {
+		is_capital = yes
+		exists = owner
+		has_global_flag = expanded_pops_active
+		owner = { is_at_war = yes }
+	}
+	modifier = {
+		refugee_attraction = -0.50
+	}
+}
+
+triggered_planet_modifier = {
+	potential = {
+		OR = {
+			is_artificial = yes
+			is_planet_class = pc_machine
+			is_planet_class = pc_nanotech
+		}
+	}
+	pop_environment_tolerance = 1
+	mult = modifier:pc_artificial_environment_tolerance
+}

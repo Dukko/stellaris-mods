@@ -1,0 +1,3755 @@
+#Everything with # means they will load with vanilla (AKA no changes)
+#Since 4.0 used different files in each main categories, some of the less impactful ones will not be included
+#LOCAL 4.6.1 PATCH: UMP 4.4 base + merged vanilla 4.6.1 ships triggers (ion cannon, cultural envoy, starbase defenses)
+#
+
+####-------00_common_categories-------####
+	#buffer skipped
+	#country skipped
+
+	# Base income of country
+	country_base = {
+		parent = country
+		generate_add_modifiers = {
+			produces
+		}
+		generate_mult_modifiers = {
+			produces
+		}
+		modifier_category = country
+	}
+
+	#country_focus skipped
+	#trade skipped
+	#trade_routes skipped, added in 3.10, edited in 4.0
+	#situations skipped, added in 3.4
+	#resolutions skipped
+
+		   
+	edicts = {
+		use_for_ai_budget = yes
+		parent = country
+		ai_use_parent_for_resources_upkeep = { #AI is dumb for not considering Unity, but you know the drill
+			energy
+			food
+		}
+		generate_mult_modifiers = {
+			produces 
+			cost
+			upkeep
+		}
+		generate_add_modifiers = {
+			produces
+			cost
+			upkeep
+		}
+		modifier_category = country
+		add_unscaled_value_to_tooltip = yes
+		scaled_value_key = "ECONOMICS_SCALED_RESOURCES_EMPIRE_SIZE_STRING"
+	}
+
+	#edicts_unscaled skipped, added in 3.10
+
+	rare_edicts = {
+		use_for_ai_budget = no			
+		parent = edicts
+		
+		generate_mult_modifiers = {
+			produces 
+			cost
+			upkeep
+		}
+
+		generate_add_modifiers = {
+			produces
+			cost
+			upkeep
+		}
+	}
+
+	#ship_edicts skipped
+
+	campaigns = {
+		use_for_ai_budget = no				
+		parent = edicts
+		generate_mult_modifiers = {
+			produces 
+			cost
+			upkeep
+		}
+
+		generate_add_modifiers = {
+			produces
+			cost
+			upkeep
+		}
+	}
+
+	decisions = {
+		use_for_ai_budget = yes
+		parent = country
+		generate_mult_modifiers = {
+			produces 
+			cost
+		}
+
+		generate_add_modifiers = {
+			produces
+			cost
+		}
+	}
+
+	megastructures = {
+		use_for_ai_budget = yes
+		ai_use_parent_for_resources_upkeep = {
+			energy
+			consumer_goods
+		}
+		parent = country
+		generate_mult_modifiers = {
+			cost
+			produces
+			upkeep
+		}
+		generate_add_modifiers = {
+			cost
+			produces
+			upkeep
+		}
+		modifier_category = megastructure
+	}
+
+	megastructures_habitat = {
+		use_for_ai_budget = yes
+		parent = megastructures
+		generate_mult_modifiers = {
+			cost
+			produces
+			upkeep
+		}
+		generate_add_modifiers = {
+			cost
+			produces
+			upkeep
+		}
+		modifier_category = megastructure
+	}
+
+	megastructures_grand_archive = { #added in 4.1
+		use_for_ai_budget = yes
+		parent = megastructures
+		generate_mult_modifiers = {
+			cost
+			produces
+			upkeep
+		}
+		generate_add_modifiers = {
+			cost
+			produces
+			upkeep
+		}
+		modifier_category = megastructure
+	}
+
+	megastructures_gateways = { #added in 3.11
+		use_for_ai_budget = yes
+		parent = megastructures
+		generate_mult_modifiers = {
+			cost
+			produces
+			upkeep
+		}
+		generate_add_modifiers = {
+			cost
+			produces
+			upkeep
+		}
+		modifier_category = megastructure
+	}
+
+
+	megastructures_hyper_relay = { #added in 3.4
+		parent = megastructures
+		use_for_ai_budget = yes
+		ai_use_parent_for_resources_upkeep = {
+			energy
+			consumer_goods
+		}
+		generate_mult_modifiers = {
+			cost
+			produces
+			upkeep
+		}
+		generate_add_modifiers = {
+			cost
+			produces
+			upkeep
+		}
+		modifier_category = megastructure
+	}
+
+	megastructures_arkships = { #added in 4.4
+		use_for_ai_budget = yes
+		parent = megastructures
+		generate_mult_modifiers = {
+			cost
+			produces
+		}
+		generate_add_modifiers = {
+			cost
+			produces
+		}
+		modifier_category = megastructure
+	}
+
+	megastructures_waystations = { #added in 4.4
+		use_for_ai_budget = yes
+		parent = megastructures
+		generate_mult_modifiers = {
+			cost
+			produces
+		}
+		generate_add_modifiers = {
+			cost
+			produces
+		}
+		modifier_category = megastructure
+	}
+
+	#in 3.4 offspring ships added
+	#during 3.6 beta phase 1 to 3, size-related ships are separated from ships category, they can have their own category with ships as their parent (supposedly)
+	#removed triigered_upkeep_modifier on each key modifiers as it was insufficent to consider as a thing
+	#all mod related ships modifiers are removed as I cannot keep track on them, please request me if anything needed
+	ships = { 
+		use_for_ai_budget = yes
+		generate_mult_modifiers = {
+			upkeep
+			cost
+			logistics #added in 4.0 to counter doomstack in one system
+		}
+		
+		generate_add_modifiers = {
+			upkeep
+			cost
+			logistics #added in 4.0 to counter doomstack in one system
+		}
+
+		ai_use_parent_for_resources_upkeep = {
+			energy
+		}
+
+		parent = country
+		modifier_category = ship
+
+		###starbase_shipyard_build
+			triggered_cost_modifier = {
+				key = starbase_shipyard_build
+				use_parent_icon = yes
+
+				modifier_types = {
+					mult
+					add
+				}
+				trigger = {
+					is_scope_valid = yes
+				}
+			}
+		###
+
+		###starbase_shipyard_artificial_build
+			triggered_cost_modifier = {
+				key = starbase_shipyard_artificial_build
+				use_parent_icon = yes
+
+				modifier_types = {
+					mult
+					add
+				}
+
+				trigger = {
+					is_scope_valid = yes
+					is_space_fauna = no
+				}
+			}
+		###
+
+		###starbase_shipyard_space_fauna_build
+			triggered_cost_modifier = {
+				key = starbase_shipyard_space_fauna_build
+				use_parent_icon = yes
+
+				modifier_types = {
+					mult
+					add
+				}
+
+				trigger = {
+					is_scope_valid = yes
+					is_space_fauna = yes
+				}
+			}
+		###
+
+		###gdf_ship
+			triggered_cost_modifier = {
+				key = gdf_ship
+				use_parent_icon = yes
+				modifier_types = {
+					mult
+					add
+				}
+
+				trigger = {
+					is_scope_valid = yes
+					has_ship_owner_type = galactic_community
+				}
+			}
+		###
+
+		###ship_nanite_swarmer #added in 3.13
+			triggered_cost_modifier = {
+				key = ship_nanite_swarmer
+				use_parent_icon = yes
+				modifier_types = {
+					mult
+					add
+				}
+
+				trigger = {
+					is_scope_valid = yes
+					is_ship_size = nanite_swarmer
+				}
+			}
+		###
+
+		###ship_corvette
+			triggered_cost_modifier = {
+				key = ship_corvette
+				use_parent_icon = yes
+				modifier_types = {
+					mult
+					add
+				}
+
+				trigger = {
+					is_scope_valid = yes
+					OR = {
+						is_ship_size = corvette
+						is_ship_size = offspring_corvette
+						is_ship_size = frigate
+					}
+				}
+			}
+		###
+
+		###ship_destroyer
+			triggered_cost_modifier = {
+				key = ship_destroyer
+				use_parent_icon = yes
+				modifier_types = {
+					mult
+					add
+				}
+
+				trigger = {
+					is_scope_valid = yes
+					OR = {
+						is_ship_size = destroyer
+						is_ship_size = offspring_destroyer
+					}
+				}
+			}
+		###
+
+		###ship_cruiser
+			triggered_cost_modifier = {
+				key = ship_cruiser
+				use_parent_icon = yes
+				modifier_types = {
+					mult
+					add
+				}
+
+				trigger = {
+					is_scope_valid = yes
+					OR = {
+						is_ship_size = cruiser
+						is_ship_size = offspring_cruiser
+					}
+				}
+			}
+		###
+
+		###ship_battleship
+			triggered_cost_modifier = {
+				key = ship_battleship
+				use_parent_icon = yes
+				modifier_types = {
+					mult
+					add
+				}
+
+				trigger = {
+					is_scope_valid = yes
+					OR = {
+						is_ship_size = battleship
+						is_ship_size = offspring_battleship
+					}
+				}
+			}
+		###
+
+		###ship_mauler added in 4.0
+			triggered_cost_modifier = {
+				key = ship_mauler
+				use_parent_icon = yes
+				modifier_types = {
+					mult
+					add
+				}
+
+				trigger = {
+					is_scope_valid = yes
+					OR = {
+						is_ship_size = mauler_stage_1
+						is_ship_size = mauler_stage_2
+						is_ship_size = mauler_stage_3
+						is_ship_size = offspring_mauler_stage_1
+						is_ship_size = offspring_mauler_stage_2
+						is_ship_size = offspring_mauler_stage_3
+					}
+				}
+			}
+		###
+
+		###ship_stinger added in 4.0
+			triggered_cost_modifier = {
+				key = ship_stinger
+				use_parent_icon = yes
+				modifier_types = {
+					mult
+					add
+				}
+
+				trigger = {
+					is_scope_valid = yes
+					OR = {
+						is_ship_size = stinger_stage_1
+						is_ship_size = stinger_stage_2
+						is_ship_size = stinger_stage_3
+						is_ship_size = offspring_stinger_stage_1
+						is_ship_size = offspring_stinger_stage_2
+						is_ship_size = offspring_stinger_stage_3
+					}
+				}
+			}
+		###
+
+		###ship_weaver added in 4.0
+			triggered_cost_modifier = {
+				key = ship_weaver
+				use_parent_icon = yes
+				modifier_types = {
+					mult
+					add
+				}
+
+				trigger = {
+					is_scope_valid = yes
+					OR = {
+						is_ship_size = weaver_stage_1
+						is_ship_size = weaver_stage_2
+						is_ship_size = weaver_stage_3
+						is_ship_size = offspring_stinger_stage_1
+						is_ship_size = offspring_stinger_stage_2
+						is_ship_size = offspring_stinger_stage_3
+					}
+				}
+			}
+		###
+
+		###ship_harbinger
+			triggered_cost_modifier = {
+				key = ship_harbinger
+				use_parent_icon = yes
+				modifier_types = {
+					mult
+					add
+				}
+
+				trigger = {
+					is_scope_valid = yes
+					OR = {
+						is_ship_size = harbinger_stage_1
+						is_ship_size = harbinger_stage_2
+						is_ship_size = harbinger_stage_3
+						is_ship_size = offspring_harbinger_stage_1
+						is_ship_size = offspring_harbinger_stage_2
+						is_ship_size = offspring_harbinger_stage_3
+					}
+				}
+			}
+		###
+
+		###ship_titan (ask paradox notice it to fix)
+			triggered_cost_modifier = {
+				key = ship_titan
+				use_parent_icon = yes
+				modifier_types = {
+					mult
+					add
+				}
+
+				trigger = {
+					is_scope_valid = yes
+					is_ship_size = titan
+				}
+			}
+		###
+
+		###ship_juggernaut (ask paradox notice it to fix)
+			triggered_cost_modifier = {
+				key = ship_juggernaut
+				use_parent_icon = yes
+				modifier_types = {
+					mult
+					add
+				}
+
+				trigger = {
+					is_scope_valid = yes
+					is_ship_size = juggernaut
+				}
+			}
+		###
+
+		###ship_colossus removed
+
+		###ship_military_station_small
+			triggered_cost_modifier = {
+				key = ship_military_station_small
+				use_parent_icon = yes
+				modifier_types = {
+					mult
+					add
+				}
+
+				trigger = {
+					is_scope_valid = yes
+					is_ship_size = military_station_small
+				}
+			}
+
+			triggered_upkeep_modifier = {
+				key = ship_military_station_small
+				use_parent_icon = yes
+				modifier_types = {
+					mult
+					add
+				}
+		
+				trigger = {
+					is_scope_valid = yes
+					is_ship_size = military_station_small
+				}
+			}
+		###
+
+		###ship_ion_cannon removed
+
+		###ship_military
+			triggered_cost_modifier = {
+				key = ship_military
+				use_parent_icon = yes
+				modifier_types = {
+					mult
+					add
+				}
+
+				trigger = {
+					is_scope_valid = yes
+					OR = {
+						is_ship_class = shipclass_military
+						is_ship_class = shipclass_military_special
+					}
+				}
+			}
+
+			triggered_upkeep_modifier = {
+				key = ship_military
+				use_parent_icon = yes
+				modifier_types = {
+					mult
+					add
+				}
+
+				trigger = {
+					is_scope_valid = yes
+					OR = {
+						is_ship_class = shipclass_military
+						is_ship_class = shipclass_military_special
+					}
+				}
+			}
+		###
+
+		###ship_science
+			triggered_cost_modifier = {
+				key = ship_science
+				use_parent_icon = yes
+				modifier_types = {
+					mult
+					add
+				}
+
+				trigger = {
+					is_scope_valid = yes
+					is_ship_class = shipclass_science_ship
+				}
+			}
+
+			triggered_upkeep_modifier = {
+				key = ship_science
+				use_parent_icon = yes
+				modifier_types = {
+					mult
+					add
+				}
+
+				trigger = {
+					is_scope_valid = yes
+					is_ship_class = shipclass_science_ship
+				}
+			}
+		###
+
+		###ship_military_artificaial
+			triggered_cost_modifier = {
+				key = ship_military_artificial
+				use_parent_icon = yes
+
+				modifier_types = {
+					mult
+					add
+				}
+
+				trigger = {
+					is_scope_valid = yes
+					OR = {
+						is_ship_class = shipclass_military
+						is_ship_class = shipclass_military_special
+					}
+					is_space_fauna = no
+				}
+			}
+			triggered_upkeep_modifier = {
+				key = ship_military_artificial
+				use_parent_icon = yes
+
+				modifier_types = {
+					mult
+					add
+				}
+
+				trigger = {
+					is_scope_valid = yes
+					OR = {
+						is_ship_class = shipclass_military
+						is_ship_class = shipclass_military_special
+					}
+					is_space_fauna = no
+				}
+			}
+		###
+
+		###ship_tiyanki
+
+			triggered_produces_modifier = {
+				key = ship_tiyanki
+				use_parent_icon = yes
+
+				modifier_types = {
+					add
+				}
+
+				trigger = {
+					is_scope_valid = yes
+					is_ship_category = tiyanki
+				}
+			}
+
+		###
+
+		###ship_amoeba
+
+			triggered_produces_modifier = {
+				key = ship_amoeba
+				use_parent_icon = yes
+
+				modifier_types = {
+					add
+				}
+
+				trigger = {
+					is_scope_valid = yes
+					is_ship_category = space_amoeba
+				}
+			}
+
+		###
+
+		###ship_crystalline_entity
+
+			triggered_produces_modifier = {
+				key = ship_crystalline_entity
+				use_parent_icon = yes
+
+				modifier_types = {
+					add
+				}
+
+				trigger = {
+					is_scope_valid = yes
+					is_ship_category = crystalline_entity
+				}
+			}
+
+		###
+
+		###ship_voidworm
+
+			triggered_produces_modifier = {
+				key = ship_voidworm
+				use_parent_icon = yes
+
+				modifier_types = {
+					add
+				}
+
+				trigger = {
+					is_scope_valid = yes
+					is_ship_category = voidworm
+				}
+			}
+
+		###
+
+		###ship_cutholoid
+
+			triggered_produces_modifier = {
+				key = ship_cutholoid
+				use_parent_icon = yes
+
+				modifier_types = {
+					add
+				}
+
+				trigger = {
+					is_scope_valid = yes
+					is_ship_category = cutholoid
+				}
+			}
+
+		###
+
+	###ship_ion_cannon (restored, vanilla 4.6 still defines it)
+		triggered_cost_modifier = {
+			key = ship_ion_cannon
+			use_parent_icon = yes
+			modifier_types = {
+				mult
+				add
+			}
+
+			trigger = {
+				is_scope_valid = yes
+				is_ship_size = ion_cannon
+			}
+		}
+
+		triggered_upkeep_modifier = {
+			key = ship_ion_cannon
+			use_parent_icon = yes
+			modifier_types = {
+				mult
+				add
+			}
+
+			trigger = {
+				is_scope_valid = yes
+				is_ship_size = ion_cannon
+			}
+		}
+	###
+
+	###ship_cultural_envoy (added in 4.6 Willpower)
+		triggered_cost_modifier = {
+			key = ship_cultural_envoy_ship
+			use_parent_icon = yes
+			modifier_types = {
+				mult
+				add
+			}
+
+			trigger = {
+				is_scope_valid = yes
+				is_ship_size = cultural_envoy_ship
+			}
+		}
+
+		triggered_upkeep_modifier = {
+			key = ship_cultural_envoy
+			use_parent_icon = yes
+			modifier_types = {
+				mult
+				add
+			}
+
+			trigger = {
+				is_scope_valid = yes
+				is_ship_class = shipclass_cultural_envoy
+			}
+		}
+	###
+
+	###starbase_defenses_build (added in 4.6)
+		triggered_cost_modifier = {
+			key = starbase_defenses_build
+			use_parent_icon = yes
+
+			modifier_types = {
+				mult
+				add
+			}
+
+			trigger = {
+				is_scope_valid = yes
+				is_ship_class = shipclass_military_station
+			}
+		}
+
+		triggered_upkeep_modifier = {
+			key = starbase_defenses_build
+			use_parent_icon = yes
+
+			modifier_types = {
+				mult
+				add
+			}
+
+			trigger = {
+				is_scope_valid = yes
+				is_ship_class = shipclass_military_station
+			}
+		}
+	###
+}
+
+
+	###ship_[series] added in 3.6 beta###
+		###was existed during phase 1 to 3###
+		###Hidden as it no longer use in final build beta###
+		#All mod-added ship modifiers can be added via this method, supposedly
+
+		#ship_corvette = {
+			#	parent = ships
+			#	modifier_category = ship
+			#	generate_add_modifiers = {
+			#		cost
+			#		produces
+			#		upkeep
+			#	}
+			#
+			#	generate_mult_modifiers = {
+			#		cost
+			#		produces
+			#		upkeep
+			#	}
+		#}
+
+		#ship_destroyer = {
+			#	parent = ships
+			#	modifier_category = ship
+			#	generate_add_modifiers = {
+			#		cost
+			#		produces
+			#		upkeep
+			#	}
+			#
+			#	generate_mult_modifiers = {
+			#		cost
+			#		produces
+			#		upkeep
+			#	}
+		#}
+
+		#ship_cruiser = {
+			#	parent = ships
+			#	modifier_category = ship
+			#	generate_add_modifiers = {
+			#		cost
+			#		produces
+			#		upkeep
+			#	}
+			#
+			#	generate_mult_modifiers = {
+			#		cost
+			#		produces
+			#		upkeep
+			#	}
+		#}
+
+		#ship_battleship = {
+			#	parent = ships
+			#	modifier_category = ship
+			#	generate_add_modifiers = {
+			#		cost
+			#		produces
+			#		upkeep
+			#	}
+			#
+			#	generate_mult_modifiers = {
+			#		cost
+			#		produces
+			#		upkeep
+			#	}
+		#}
+
+		#ship_military_station_small = {
+			#	parent = ships
+			#	modifier_category = ship
+			#	generate_add_modifiers = {
+			#		cost
+			#		produces
+			#		upkeep
+			#	}
+			#
+			#	generate_mult_modifiers = {
+			#		cost
+			#		produces
+			#		upkeep
+			#	}
+		#}
+
+		#ship_science = {
+			#	parent = ships
+			#	modifier_category = ship
+			#	generate_add_modifiers = {
+			#		cost
+			#		produces
+			#		upkeep
+			#	}
+			#
+			#	generate_mult_modifiers = {
+			#		cost
+			#		produces
+			#		upkeep
+			#	}
+		#}
+
+	###end of ship_[series]###
+
+	colonies = {
+		use_for_ai_budget = yes
+		ai_use_parent_for_resources_upkeep = {
+			energy
+		}
+		modifier_category = ship
+		
+		triggered_cost_modifier = {
+			key = ship_colonizer
+			use_parent_icon = yes
+			modifier_types = {
+				add
+				mult
+			}
+
+			trigger = {
+				is_scope_valid = yes #When called from ship designer the design is not valid yet.
+				is_ship_class = shipclass_colonizer
+			}
+		}
+		
+		triggered_upkeep_modifier = {
+			key = ship_colonizer
+			use_parent_icon = yes
+			modifier_types = {
+				mult
+				add
+			}
+
+			trigger = {
+				is_scope_valid = yes #When called from ship designer the design is not valid yet.
+				is_ship_class = shipclass_colonizer
+			}
+		}
+		parent = ships
+	}
+
+	ship_components = {
+		parent = ships
+		generate_mult_modifiers = {
+			cost
+			produces
+			upkeep
+		}
+		generate_add_modifiers = {
+			cost
+			produces
+			upkeep
+		}
+	}
+
+	ship_sections = {
+		parent = ships
+		
+		generate_mult_modifiers = {
+			cost
+			produces
+			upkeep
+		}
+		
+		generate_add_modifiers = {
+			cost
+			produces
+			upkeep
+		}
+	}
+
+	ship_upgrades = {
+		parent = ships
+		use_for_ai_budget = yes
+		generate_mult_modifiers = {
+			upkeep 
+			cost
+		}
+		generate_add_modifiers = {
+			upkeep 
+			cost
+		}
+	}
+
+	stations = {
+		use_for_ai_budget = yes
+		ai_use_parent_for_resources_upkeep = {
+			energy
+		}
+
+		generate_mult_modifiers = {
+			produces
+			cost
+			upkeep
+		}
+		generate_add_modifiers = {
+			produces
+			cost
+			upkeep
+		}
+
+		parent = country
+	}
+
+	station_gatherers = {
+		parent = stations
+
+		generate_mult_modifiers = {
+			produces
+			cost
+			upkeep
+		}
+		generate_add_modifiers = {
+			produces
+			cost
+			upkeep
+		}
+		modifier_category = deposit #it applies to the planet
+	}
+
+	station_researchers = {
+		parent = stations
+
+		generate_mult_modifiers = {
+			produces
+			cost
+			upkeep
+		}
+		generate_add_modifiers = {
+			produces
+			cost
+			upkeep
+		}
+		modifier_category = deposit #it applies to the planet
+	}
+
+	station_observers = {
+		parent = stations
+		generate_mult_modifiers = {
+			produces
+			cost
+			upkeep
+		}
+		generate_add_modifiers = {
+			produces
+			cost
+			upkeep
+		}
+	}
+
+	station_observer_missions = {
+		parent = station_observers
+		generate_mult_modifiers = {
+			produces
+			cost
+			upkeep
+		}
+		generate_add_modifiers = {
+			produces
+			cost
+			upkeep
+		}
+	}
+
+	starbases = {
+		parent = country
+		use_for_ai_budget = yes
+
+		generate_mult_modifiers = {
+			cost
+			upkeep
+		}
+		generate_add_modifiers = {
+			cost
+			upkeep
+		}
+		ai_use_parent_for_resources_upkeep = {
+			energy
+			trade
+			food
+		}
+
+		triggered_cost_modifier = {
+			key = starbase_outpost
+			modifier_types = {
+				mult
+				add
+			}
+
+			trigger = {
+				is_scope_valid = yes #When called from ship designer the design is not valid yet.
+				OR = {
+					is_ship_size = starbase_outpost
+					is_ship_size = orbital_ring_tier_1
+				}
+			}
+		}
+	}
+
+	#starbase_stations are removed in 4.0
+
+	###added in 3.0
+	starbase_constructions = {
+		parent = starbases
+
+		generate_mult_modifiers = {
+			cost
+			upkeep
+			produces
+		}
+		
+		generate_add_modifiers = {
+			cost
+			upkeep
+			produces
+		}
+		modifier_category = starbase
+	}
+
+	starbase_buildings = {
+		parent = starbase_constructions
+
+		generate_mult_modifiers = {
+			cost
+			upkeep
+			produces
+		}
+		
+		generate_add_modifiers = {
+			cost
+			upkeep
+			produces
+		}
+		modifier_category = starbase
+	}
+
+	starbase_modules = {
+		parent = starbase_constructions
+
+		generate_mult_modifiers = {
+			cost
+			upkeep
+			produces
+		}
+	
+		generate_add_modifiers = {
+			cost
+			upkeep
+			produces
+		}
+		modifier_category = starbase
+	}
+
+	starbase_arkship_upgrades = { #added in 4.4
+		parent = starbase_constructions
+
+		generate_mult_modifiers = {
+			cost
+		}
+		modifier_category = starbase
+
+		triggered_cost_modifier = {
+			key = starbase_shipyard_build
+			use_parent_icon = yes
+
+			modifier_types = {
+				mult
+				add
+			}
+
+			trigger = {
+				is_scope_valid = yes
+			}
+		}
+	}
+
+	#starbase_arkships skipped, added in 4.4
+
+	starbase_waystations = { #added in 4.4
+		parent = starbases
+		generate_add_modifiers = {
+			cost
+			upkeep
+		}
+		generate_mult_modifiers = {
+			cost
+			upkeep
+		}
+		modifier_category = starbase
+	}
+
+	starbase_waystations_modules = { #added in 4.4
+		parent = starbase_modules
+		generate_add_modifiers = {
+			upkeep
+		}
+
+		generate_mult_modifiers = {
+	#		cost
+			upkeep
+		}
+		modifier_category = starbase
+	}
+
+	#terraforming skipped
+	#terraforming_ocean skipped, added in 3.3
+
+	planets = {
+		parent = country
+		use_for_ai_budget = yes
+		ai_use_parent_for_resources_upkeep = {
+			energy
+			consumer_goods #counted since 3.9
+		}
+		hidden = yes
+		generate_mult_modifiers = {
+			upkeep
+			produces
+		}
+		generate_add_modifiers = {
+			upkeep
+			produces
+		}
+	}
+
+	planet_structures = {
+		parent = planets
+		hidden = yes
+		generate_add_modifiers = {
+			cost
+			upkeep
+			produces
+		}
+		
+		generate_mult_modifiers = {
+			cost
+			upkeep
+			produces
+		}
+		modifier_category = colony
+	}
+
+	planet_buildings = {
+		parent = planet_structures
+
+		generate_mult_modifiers = {
+			cost
+			upkeep
+			produces
+		}
+		generate_add_modifiers = {
+			cost
+			upkeep
+			produces
+		}
+		modifier_category = colony
+	}
+
+	planet_buildings_strongholds = { #buildings that add soldier
+		parent = planet_buildings
+
+		generate_mult_modifiers = {
+			cost
+			upkeep
+			produces
+		}
+		generate_add_modifiers = {
+			cost
+			upkeep
+			produces
+		}
+	}
+
+	planet_branch_offices = {
+		parent = planets
+
+		generate_mult_modifiers = {
+			cost
+			upkeep
+			produces
+		}
+
+		generate_add_modifiers = {
+			cost
+			upkeep
+			produces
+		}
+		modifier_category = colony
+	}
+
+	planet_buildings_hab_capital = { #new in 3.4
+		parent = planet_buildings
+
+		generate_mult_modifiers = {
+			cost
+			upkeep
+			produces
+		}
+
+		generate_add_modifiers = {
+			cost
+			upkeep
+			produces
+		}
+		modifier_category = colony
+	}
+
+	planet_buildings_clone_vats = { #added in 3.12
+		parent = planet_buildings
+
+		generate_mult_modifiers = {
+			cost
+			upkeep
+			produces
+		}
+
+		generate_add_modifiers = {
+			cost
+			upkeep
+			produces
+		}
+		modifier_category = colony
+	}
+
+	planet_branch_office_buildings = {
+		parent = planets
+		generate_mult_modifiers = {
+			cost
+			upkeep
+			produces
+		}
+
+		generate_add_modifiers = {
+			cost
+			upkeep
+			produces
+		}
+	}
+
+	planet_holdings = { #new in 3.4
+		parent = planets
+		generate_mult_modifiers = {
+			cost
+			upkeep
+			produces
+		}
+
+		generate_add_modifiers = {
+			cost
+			upkeep
+			produces
+		}
+	}
+
+	planet_districts = {
+		parent = planet_structures
+
+		generate_add_modifiers = {
+			cost
+			upkeep
+			produces
+		}
+		
+		generate_mult_modifiers = {
+			cost
+			upkeep
+			produces
+		}
+		modifier_category = colony
+	}
+
+	planet_districts_farming = {
+		parent = planet_districts
+
+		generate_add_modifiers = {
+			cost
+			upkeep
+			produces
+		}
+		
+		generate_mult_modifiers = {
+			cost
+			upkeep
+			produces
+		}
+		modifier_category = colony
+	}
+
+	planet_districts_mining = {
+		parent = planet_districts
+
+		generate_add_modifiers = {
+			cost
+			upkeep
+			produces
+		}
+		
+		generate_mult_modifiers = {
+			cost
+			upkeep
+			produces
+		}
+		modifier_category = colony
+	}
+
+	planet_districts_generator = {
+		parent = planet_districts
+
+		generate_add_modifiers = {
+			cost
+			upkeep
+			produces
+		}
+		
+		generate_mult_modifiers = {
+			cost
+			upkeep
+			produces
+		}
+		modifier_category = colony
+	}
+
+	planet_districts_cities = {
+		parent = planet_districts
+
+		generate_add_modifiers = {
+			cost
+			upkeep
+			produces
+		}
+		
+		generate_mult_modifiers = {
+			cost
+			upkeep
+			produces
+		}
+	}
+
+	planet_districts_industrial = {
+		parent = planet_districts
+
+		generate_add_modifiers = {
+			cost
+			upkeep
+			produces
+		}
+		
+		generate_mult_modifiers = {
+			cost
+			upkeep
+			produces
+		}
+	}
+
+	planet_districts_hab = {
+		parent = planet_districts
+		generate_mult_modifiers = {
+			cost
+			upkeep
+			produces
+		}
+
+		generate_add_modifiers = {
+			cost
+			upkeep
+			produces
+		}
+	}
+
+	planet_districts_hab_energy = {
+		parent = planet_districts_hab
+
+		generate_mult_modifiers = {
+			cost
+			upkeep
+			produces
+		}
+
+		generate_add_modifiers = {
+			cost
+			upkeep
+			produces
+		}
+	}
+
+	planet_districts_hab_industrial = {
+		parent = planet_districts_hab
+
+		generate_mult_modifiers = {
+			cost
+			upkeep
+			produces
+		}
+
+		generate_add_modifiers = {
+			cost
+			upkeep
+			produces
+		}
+	}
+
+	planet_districts_hab_research = {
+		parent = planet_districts_hab
+
+		generate_mult_modifiers = {
+			cost
+			upkeep
+			produces
+		}
+
+		generate_add_modifiers = {
+			cost
+			upkeep
+			produces
+		}
+	}
+
+	planet_districts_hab_mining = {
+		parent = planet_districts_hab
+
+		generate_mult_modifiers = {
+			cost
+			upkeep
+			produces
+		}
+
+		generate_add_modifiers = {
+			cost
+			upkeep
+			produces
+		}
+	}
+
+	planet_districts_hab_trade = {
+		parent = planet_districts_hab
+
+		generate_mult_modifiers = {
+			cost
+			upkeep
+			produces
+		}
+
+		generate_add_modifiers = {
+			cost
+			upkeep
+			produces
+		}
+	}
+
+	planet_districts_hab_leisure = {
+		parent = planet_districts_hab
+
+		generate_mult_modifiers = {
+			cost
+			upkeep
+			produces
+		}
+
+		generate_add_modifiers = {
+			cost
+			upkeep
+			produces
+		}
+	}
+
+	planet_districts_orders_demesne = { #added in 3.5 (Toxic God Origin)
+		parent = planet_districts_hab
+		
+		generate_mult_modifiers = {
+			cost
+			upkeep
+			produces
+		}
+
+		generate_add_modifiers = {
+			cost
+			upkeep
+			produces
+		}
+	}
+
+	planet_districts_rw_generator = {
+		parent = planet_districts
+
+		generate_mult_modifiers = {
+			cost
+			upkeep
+			produces
+		}
+
+		generate_add_modifiers = {
+			cost
+			upkeep
+			produces
+		}
+	}
+
+	planet_districts_rw_farming = {
+		parent = planet_districts
+
+		generate_mult_modifiers = {
+			cost
+			upkeep
+			produces
+		}
+
+		generate_add_modifiers = {
+			cost
+			upkeep
+			produces
+		}
+	}
+
+	#planet_automated_jobs skipped
+	#planet_zones skipped, added in 4.0
+
+	planet_deposits = {
+		parent = planets
+		generate_add_modifiers = {
+			produces
+		}
+		generate_mult_modifiers = {
+			produces
+		}
+		modifier_category = deposit
+	}
+
+	hab_deposits = { #added in 3.9
+		parent = planet_deposits
+		generate_add_modifiers = {
+			produces
+		}
+		generate_mult_modifiers = {
+			produces
+		}
+	}
+
+	orbital_mining_deposits = {
+		parent = station_gatherers
+		generate_mult_modifiers = {
+			produces
+			cost
+			upkeep
+		}
+		generate_add_modifiers = {
+			produces
+			cost
+			upkeep
+		}
+	}
+
+	orbital_research_deposits = {
+		parent = station_researchers
+		generate_mult_modifiers = {
+			produces
+			cost
+			upkeep
+		}
+		generate_add_modifiers = {
+			produces
+			cost
+			upkeep
+		}
+	}
+
+	hab_mining_deposits = { #added in 3.9
+		parent = orbital_mining_deposits
+		generate_add_modifiers = {
+			produces
+		}
+		generate_mult_modifiers = {
+			produces
+		}
+	}
+
+	hab_research_deposits = { #added in 3.9
+		parent = station_researchers
+		generate_add_modifiers = {
+			produces
+		}
+		generate_mult_modifiers = {
+			produces
+		}
+	}
+
+	deposit_blockers = {
+		use_for_ai_budget = yes
+		generate_add_modifiers = {
+			cost
+		}
+		generate_mult_modifiers = {
+			cost
+		}
+		modifier_category = deposit
+
+		ai_use_parent_for_resources_upkeep = {
+			energy
+		}
+
+		parent = country
+	}
+
+	#deposit_blockers_natural skipped, added in 3.4
+
+	armies = {
+		use_for_ai_budget = yes
+		generate_add_modifiers = {
+			produces
+			cost
+			upkeep
+		}
+		generate_mult_modifiers = {
+			produces
+			cost
+			upkeep
+		}
+		modifier_category = army
+		parent = country
+	}
+
+	leaders = { 
+		use_for_ai_budget = yes
+		generate_add_modifiers = {
+			cost
+			upkeep
+			produces
+		}
+		generate_mult_modifiers = {
+			cost
+			upkeep
+			produces
+		}
+		modifier_category = leader
+		parent = country
+	}
+
+	leader_commanders = { #added in 3.10
+		parent = leaders
+		generate_mult_modifiers = {
+			cost
+			upkeep
+			produces
+		}
+		generate_add_modifiers = {
+			cost
+			upkeep
+			produces
+		}
+		modifier_category = leader
+		triggered_produces_modifier = {
+			key = leader_commanders_psionic
+			modifier_types = {
+				add
+				mult
+			}
+			trigger = {
+				species = {
+					OR = {
+						has_trait = trait_latent_psionic
+						has_trait = trait_psionic
+					}
+				}
+			}
+		}
+	}
+
+	#leader_generals skipped
+	#leader_admirals skipped
+
+	leader_scientists = {
+		parent = leaders
+		generate_mult_modifiers = {
+			cost
+			upkeep
+			produces
+		}
+		generate_add_modifiers = {
+			cost
+			upkeep
+			produces
+		}
+		modifier_category = leader	
+		triggered_produces_modifier = {
+			key = leader_scientists_psionic
+			modifier_types = {
+				add
+				mult
+			}
+			trigger = {
+				species = {
+					OR = {
+						has_trait = trait_latent_psionic
+						has_trait = trait_psionic
+					}
+				}
+			}
+		}
+	}
+
+	leader_officials = { #added in 3.10
+		parent = leaders
+		generate_mult_modifiers = {
+			cost
+			upkeep
+			produces
+		}
+		generate_add_modifiers = {
+			cost
+			upkeep
+			produces
+		}
+		modifier_category = leader
+		triggered_produces_modifier = {
+			key = leader_officials_psionic
+			modifier_types = {
+				add
+				mult
+			}
+			trigger = {
+				species = {
+					OR = {
+						has_trait = trait_latent_psionic
+						has_trait = trait_psionic
+					}
+				}
+			}
+		}
+	}
+
+	#leader_governors skipped
+
+	diplomacy = {
+		hidden = yes
+		parent = country
+		generate_mult_modifiers = {
+			cost
+			produces
+			upkeep
+		}
+
+		generate_add_modifiers = {
+			cost
+			produces
+			upkeep
+		}
+		modifier_category = country
+	}
+
+	#proxy_war skipped, added in 4.1
+	#Country wide modifier collection
+	#country_container and its sub categories are excluded
+
+	pop_factions = {
+		parent = country
+		generate_mult_modifiers = {
+			produces
+		}
+
+		generate_add_modifiers = {
+			produces
+		}
+		modifier_category = country #pop factions category currently unused
+	}
+
+	#subjects skipped
+	#federation skipped
+	#rivalries skipped
+	#non_aggression_pacts skipped
+	#migration_pacts skipped
+	#research_agreements skipped
+	#commercial_pacts skipped
+	#defensive_pacts skipped
+	#waystation_pacts skipped, added in 4.4
+	#guarantees skipped
+
+	monthly_trades = {
+		generate_add_modifiers = {
+			produces
+		}
+		generate_mult_modifiers = {
+			produces
+		}
+		modifier_category = country	
+	}
+
+	#claims skipped
+	#agreement_proposals skipped, added in 3.6
+	#subject_tax skipped
+	#envoy_costs skipped
+	#diplo_closed_borders skipped
+	#diplomatic_networking skipped
+	#societal_enlightenment_pacts skipped, added in 3.7
+	#open_technological_enlightenment_pacts skipped, added in 3.7
+	#stratified_technological_enlightenment_pacts skipped, added in 3.7
+	#pre_ftl_trade_pacts skipped, added in 3.7
+	#subject_integration skipped
+	#overlord_subsidy skipped
+	#specialist_subject_conversion skipped
+
+	relics = {
+		generate_mult_modifiers = {
+			cost
+			upkeep
+		}
+
+		generate_add_modifiers = {
+			cost
+			upkeep
+		}
+	}
+
+	artifact_actions = {
+		generate_mult_modifiers = {
+			cost
+		}
+
+		generate_add_modifiers = {
+			cost
+		}
+	}
+
+	specimens = { #added in 3.14
+		parent = country
+		use_for_ai_budget = yes
+		triggered_produces_modifier = {
+			key = xeno_geology_specimens
+			modifier_types = {
+				mult
+				add
+			}
+			trigger = {
+				is_specimen_category = xeno_geology
+			}
+		}
+
+		triggered_produces_modifier = {
+			key = aesthetic_wonder_specimens
+			modifier_types = {
+				mult
+				add
+			}
+			trigger = {
+				is_specimen_category = aesthetic_wonder
+			}
+		}
+
+		triggered_produces_modifier = {
+			key = historical_item_specimens
+			modifier_types = {
+				mult
+				add
+			}
+			trigger = {
+				is_specimen_category = historical_item
+			}
+		}
+
+		generate_mult_modifiers = {
+			produces
+			upkeep
+		}
+
+		add_unscaled_value_to_tooltip = yes
+		scaled_value_key = "ECONOMICS_SCALED_RESOURCES_EMPIRE_SIZE_STRING"
+	}
+
+	#vivarium skipped, added in 3.14
+	#sector skipped
+	#menace skipped  
+
+	#traditions skipped
+	#operations skipped
+	#country_situations skipped
+	#country_storms skipped
+	#planet_buildings_storm_tech skipped, added in 3.13
+	#emergency_fund skipped, added in 3.13
+	#planet_resource_deficit skipped, added in 4.1
+	#trade_policy skipped, added in 4.1
+
+####-------00_common_categories-------####
+
+####-------01_job_categories-------####
+
+	planet_jobs = { #jobs are reworked on how they count
+		parent = planets
+
+		generate_mult_modifiers = {
+			produces
+			upkeep
+		}
+
+		generate_add_modifiers = {
+			produces
+			upkeep
+		}
+		
+		modifier_category = colony
+
+	}
+
+
+	#planet_jobs_productive skipped
+
+	#planet_jobs_worker skipped
+
+	#planet_jobs_specialist skipped
+
+	#planet_jobs_ruler skipped
+
+	planet_pop_assemblers = {
+		parent = planet_jobs
+		generate_add_modifiers = {
+			produces
+			upkeep
+		}
+		generate_mult_modifiers = {
+			produces
+			upkeep
+		}
+		modifier_category = colony
+	}
+
+	planet_farmers = {
+		icon = "job_farmer"
+		parent = planet_jobs_worker
+		generate_add_modifiers = {
+			produces
+			upkeep
+		}
+		generate_mult_modifiers = {
+			produces
+			upkeep
+		}
+		modifier_category = colony
+	}
+
+	planet_miners = {
+		icon = "job_miner"
+		parent = planet_jobs_worker
+		generate_add_modifiers = {
+			produces
+			upkeep
+		}
+		generate_mult_modifiers = {
+			produces
+			upkeep
+		}
+		modifier_category = colony
+	}
+
+	planet_livestock_farmers = {
+		parent = planet_farmers
+		generate_add_modifiers = {
+			produces
+			upkeep
+		}
+		generate_mult_modifiers = {
+			produces
+			upkeep
+		}
+		modifier_category = colony #duplicated itself in 4.0 pre release patch
+	}
+
+	planet_technician = {
+		icon = "job_technician"
+		parent = planet_jobs_worker
+		generate_add_modifiers = {
+			produces
+			upkeep
+		}
+		generate_mult_modifiers = {
+			produces
+			upkeep
+		}
+		modifier_category = colony
+	}
+
+	planet_organic_batteries = { #added in 3.12
+		parent = planet_jobs_productive
+		modifier_category = colony
+		#Inherited Modifiers
+		triggered_produces_modifier = {
+			key = planet_technician
+			modifier_types = {
+				mult
+				add
+			}
+			trigger = {
+				always = yes
+			}
+			use_parent_icon = yes
+		}
+	}
+
+	planet_politicians = {
+		parent = planet_jobs_ruler
+		modifier_category = colony
+		generate_add_modifiers = {
+			produces
+			upkeep
+		}
+		generate_mult_modifiers = {
+			produces
+			upkeep
+		}
+		
+		triggered_produces_modifier = {
+			key = planet_sacred_path_elites
+			modifier_types = {
+				add
+			}
+			trigger = {
+				exists = planet
+				planet = {
+					politician_is_sacred_path_elite = yes
+				}
+			}
+			use_parent_icon = yes
+		}
+		triggered_upkeep_modifier = {
+			key = planet_sacred_path_elites
+			modifier_types = {
+				add
+			}
+			trigger = {
+				exists = planet
+				planet = {
+					politician_is_sacred_path_elite = yes
+				}
+			}
+			use_parent_icon = yes
+		}
+		
+	}
+
+	planet_bureaucrats = {
+		icon = "job_bureaucrat"
+		parent = planet_jobs_specialist
+		modifier_category = colony
+		generate_mult_modifiers = {
+			produces
+			upkeep
+		}
+		generate_add_modifiers = {
+			produces
+			upkeep
+		}
+		# Inherited Modifiers
+		triggered_produces_modifier = {
+			key = planet_sacred_path_specialists
+			modifier_types = {
+				add
+			}
+			trigger = {
+				exists = planet
+				planet = {
+					bureaucrat_is_sacred_path_specialist = yes
+				}
+			}
+			use_parent_icon = yes
+		}
+		triggered_upkeep_modifier = {
+			key = planet_sacred_path_specialists
+			modifier_types = {
+				add
+			}
+			trigger = {
+				exists = planet
+				planet = {
+					bureaucrat_is_sacred_path_specialist = yes
+				}
+			}
+			use_parent_icon = yes
+		}
+	}
+
+	planet_executives = {
+		parent = planet_politicians
+		generate_mult_modifiers = {
+			produces
+			upkeep
+		}
+		generate_add_modifiers = {
+			produces
+			upkeep
+		}
+		modifier_category = colony
+	}
+
+	planet_managers = {
+		parent = planet_bureaucrats
+		modifier_category = colony
+		generate_mult_modifiers = {
+			produces
+			upkeep
+		}
+	#Inherited Modifiers
+		triggered_produces_modifier = {
+			key = planet_bureaucrats
+			modifier_types = {
+				add
+				mult
+			}
+			trigger = {
+				always = yes
+			}
+			use_parent_icon = yes
+		}
+	}
+
+	planet_researchers = {
+		icon = "job_researcher"
+		parent = planet_jobs_specialist
+		generate_mult_modifiers = {
+			produces
+			upkeep
+		}
+		generate_add_modifiers = {
+			produces
+			upkeep
+		}
+		modifier_category = colony
+	}
+
+	planet_rangers = {
+		icon = "job_ranger"
+		parent = planet_researchers
+		generate_mult_modifiers = {
+			produces
+			upkeep
+		}
+		generate_add_modifiers = {
+			produces
+			upkeep
+		}
+		modifier_category = colony
+	}
+
+	planet_metallurgists = {
+		icon = "job_foundry"
+		parent = planet_jobs_specialist
+		generate_mult_modifiers = {
+			produces
+			upkeep
+		}
+		generate_add_modifiers = {
+			produces
+			upkeep
+		}
+		modifier_category = colony
+	}
+
+	planet_laborer = {
+		icon = "low_tech_laborer"
+		parent = planet_jobs_worker
+		generate_mult_modifiers = {
+			produces
+			upkeep
+		}
+		generate_add_modifiers = {
+			produces
+			upkeep
+		}
+		modifier_category = colony
+	}
+
+	planet_culture_workers = {
+		parent = planet_bureaucrats
+		generate_mult_modifiers = {
+			produces
+			upkeep
+		}
+		generate_add_modifiers = {
+			produces
+			upkeep
+		}
+		modifier_category = colony
+	}
+
+	planet_bio_trophies = {
+		parent = planet_culture_workers
+		generate_mult_modifiers = {
+			produces
+			upkeep
+		}
+		generate_add_modifiers = {
+			produces
+			upkeep
+		}
+		modifier_category = colony
+	}
+
+	planet_cruise_passengers = { #added in 4.4
+		parent = planet_culture_workers
+		generate_mult_modifiers = {
+			produces
+			upkeep
+		}
+		generate_add_modifiers = {
+			produces
+			upkeep
+		}
+		modifier_category = colony
+	}
+
+	planet_evaluators = {
+		parent = planet_bureaucrats
+		generate_mult_modifiers = {
+			produces
+			upkeep
+		}
+		generate_add_modifiers = {
+			produces
+			upkeep
+		}
+		modifier_category = colony
+	}
+
+	planet_synapse_drones = {
+		parent = planet_bureaucrats
+		generate_mult_modifiers = {
+			produces
+			upkeep
+		}
+		generate_add_modifiers = {
+			produces
+			upkeep
+		}
+		modifier_category = colony
+	}
+
+	planet_nobles = {
+		parent = planet_politicians
+		generate_mult_modifiers = {
+			produces
+			upkeep
+		}
+		generate_add_modifiers = {
+			produces
+			upkeep
+		}
+		modifier_category = colony
+	}
+	
+	planet_necro_apprentices = {
+		parent = planet_pop_assemblers
+		generate_mult_modifiers = {
+			produces
+			upkeep
+		}
+		generate_add_modifiers = {
+			produces
+			upkeep
+		}
+		modifier_category = colony
+	}
+	
+	planet_merchants = {
+		parent = planet_jobs
+		generate_mult_modifiers = {
+			produces
+			upkeep
+		}
+		generate_add_modifiers = {
+			produces
+			upkeep
+		}
+		modifier_category = colony
+	}
+
+	planet_entertainers = {
+		parent = planet_jobs_specialist
+		generate_add_modifiers = {
+			produces
+			upkeep
+		}
+		generate_mult_modifiers = {
+			produces
+			upkeep
+		}
+		modifier_category = colony
+	}
+	
+	planet_soldiers = {
+		parent = planet_jobs_specialist
+		generate_add_modifiers = {
+			produces
+			upkeep
+		}
+		generate_mult_modifiers = {
+			produces
+			upkeep
+		}
+		modifier_category = colony
+	}
+
+	planet_squires = {
+		parent = planet_jobs_worker
+	}
+	
+	planet_knights = {
+		parent = planet_jobs_specialist
+		generate_add_modifiers = {
+			produces
+			upkeep
+		}
+		generate_mult_modifiers = {
+			produces
+			upkeep
+		}
+		modifier_category = colony
+		# Inherited Modifiers
+		triggered_produces_modifier = {
+			key = planet_soldiers
+			modifier_types = {
+				mult
+				add
+			}
+			trigger = {
+				always = yes
+			}
+			use_parent_icon = yes
+		}
+		triggered_upkeep_modifier = {
+			key = planet_soldiers
+			modifier_types = {
+				add
+			}
+			trigger = {
+				always = yes
+			}
+			use_parent_icon = yes
+		}
+	}
+
+	planet_enforcers = {
+		parent = planet_jobs_specialist
+		generate_add_modifiers = {
+			produces
+			upkeep
+		}
+		generate_mult_modifiers = {
+			produces
+			upkeep
+		}
+		modifier_category = colony
+	}
+
+	planet_telepaths = {
+		parent = planet_enforcers
+		modifier_category = colony
+		generate_add_modifiers = {
+			produces
+			upkeep
+		}
+		generate_mult_modifiers = {
+			produces
+			upkeep
+		}
+		triggered_produces_modifier = {
+			key = planet_enforcers
+			modifier_types = {
+				mult
+				add
+			}
+			trigger = {
+				always = yes
+			}
+			use_parent_icon = yes
+		}
+		triggered_upkeep_modifier = {
+			key = planet_enforcers
+			modifier_types = {
+				mult
+				add
+			}
+			trigger = {
+				always = yes
+			}
+			use_parent_icon = yes
+		}
+	}
+
+	planet_clerks = {
+		parent = planet_jobs_worker
+		generate_add_modifiers = {
+			produces
+			upkeep
+		}
+		generate_mult_modifiers = {
+			produces
+			upkeep
+		}
+		modifier_category = colony
+	}
+	
+	planet_traders = {
+		parent = planet_jobs_specialist
+		generate_add_modifiers = {
+			produces
+			upkeep
+		}
+		generate_mult_modifiers = {
+			produces
+			upkeep
+		}
+		modifier_category = colony
+	}
+
+	planet_transference_volunteers = {
+		parent = planet_jobs
+		modifier_category = colony
+		# Inherited Modifiers
+		triggered_produces_modifier = {
+			key = planet_bureaucrats
+			modifier_types = {
+				add
+				mult
+			}
+			trigger = {
+				always = yes
+			}
+			use_parent_icon = yes
+		}
+	}
+
+	planet_doctors = {
+		parent = planet_jobs_specialist
+		generate_add_modifiers = {
+			produces
+			upkeep
+		}
+		generate_mult_modifiers = {
+			produces
+			upkeep
+		}
+		modifier_category = colony
+	}
+
+	planet_augmentors = {
+		parent = planet_jobs_specialist
+		generate_add_modifiers = {
+			produces
+			upkeep
+		}
+		generate_mult_modifiers = {
+			produces
+			upkeep
+		}
+		modifier_category = colony
+	}
+	
+	planet_refiners = {
+		parent = planet_jobs_specialist
+		generate_add_modifiers = {
+			produces
+			upkeep
+		}
+		generate_mult_modifiers = {
+			produces
+			upkeep
+		}
+		modifier_category = colony
+	}
+	
+	planet_translucers = {
+		parent = planet_jobs_specialist
+		generate_add_modifiers = {
+			produces
+			upkeep
+		}
+		generate_mult_modifiers = {
+			produces
+			upkeep
+		}
+		modifier_category = colony
+	}
+	
+	planet_chemists = {
+		parent = planet_jobs_specialist
+		generate_add_modifiers = {
+			produces
+			upkeep
+		}
+		generate_mult_modifiers = {
+			produces
+			upkeep
+		}
+		modifier_category = colony
+	}
+
+	planet_artisans = {
+		icon = "job_artisan"
+		parent = planet_jobs_specialist
+		generate_mult_modifiers = {
+			produces
+			upkeep
+		}
+		generate_add_modifiers = {
+			produces
+			upkeep
+		}
+		modifier_category = colony
+	}
+	
+	planet_bath_attendants = {
+		icon = "job_bath_attendant"
+		parent = planet_jobs_specialist
+		generate_mult_modifiers = {
+			produces
+			upkeep
+		}
+		generate_add_modifiers = {
+			produces
+			upkeep
+		}
+		modifier_category = colony
+	}
+	
+	planet_bath_attendants_hive = {
+		icon = "job_bath_attendant"
+		parent = planet_jobs_specialist
+		generate_mult_modifiers = {
+			produces
+			upkeep
+		}
+		generate_add_modifiers = {
+			produces
+			upkeep
+		}
+		modifier_category = colony
+	}
+	
+	planet_bath_attendants_machine = {
+		icon = "job_bath_attendant"
+		parent = planet_jobs_specialist
+		generate_mult_modifiers = {
+			produces
+			upkeep
+		}
+		generate_add_modifiers = {
+			produces
+			upkeep
+		}
+		modifier_category = colony
+	}
+	
+	planet_bath_attendants_individual_machine = {
+		icon = "job_bath_attendant"
+		parent = planet_jobs_specialist
+		generate_mult_modifiers = {
+			produces
+			upkeep
+		}
+		generate_add_modifiers = {
+			produces
+			upkeep
+		}
+		modifier_category = colony
+	}
+
+	planet_neural_chips = {
+		icon = "job_neural_chip"
+		parent = planet_jobs_productive
+		generate_mult_modifiers = {
+			produces
+			upkeep
+		}
+		generate_add_modifiers = {
+			produces
+			upkeep
+		}
+		modifier_category = colony
+	}
+	
+	planet_primal_jobs = {
+		parent = planet_culture_workers
+		generate_mult_modifiers = {
+			produces
+			upkeep
+		}
+		generate_add_modifiers = {
+			produces
+			upkeep
+		}
+		modifier_category = colony
+	}
+	
+	planet_treasure_gatherers = {
+		parent = planet_culture_workers
+		generate_mult_modifiers = {
+			produces
+			upkeep
+		}
+		generate_add_modifiers = {
+			produces
+			upkeep
+		}
+		modifier_category = colony
+	}
+
+	planet_jobs_slave = {
+		parent = planet_jobs
+		generate_mult_modifiers = {
+			produces
+			upkeep
+		}
+		generate_add_modifiers = {
+			produces
+			upkeep
+		}
+		modifier_category = colony
+	}
+	
+	planet_worker_ownership_jobs = {
+		parent = planet_jobs
+		generate_mult_modifiers = {
+			produces
+			upkeep
+		}
+		generate_add_modifiers = {
+			produces
+			upkeep
+		}
+		modifier_category = colony
+	}
+	
+	planet_jobs_cyborg_worker = {
+		parent = planet_jobs
+		generate_mult_modifiers = {
+			produces
+			upkeep
+		}
+		generate_add_modifiers = {
+			produces
+			upkeep
+		}
+		modifier_category = colony
+	}
+	
+	planet_jobs_robot_worker = {
+		parent = planet_jobs_productive
+		generate_mult_modifiers = {
+			produces
+			upkeep
+		}
+		generate_add_modifiers = {
+			produces
+			upkeep
+		}
+		modifier_category = colony
+	}
+	
+	planet_jobs_worker_only = {
+		parent = planet_jobs_productive
+		generate_mult_modifiers = {
+			produces
+			upkeep
+		}
+		generate_add_modifiers = {
+			produces
+			upkeep
+		}
+		modifier_category = colony
+	}
+	
+	planet_jobs_specialist_only = {
+		parent = planet_jobs_productive
+		generate_mult_modifiers = {
+			produces
+			upkeep
+		}
+		generate_add_modifiers = {
+			produces
+			upkeep
+		}
+		modifier_category = colony
+	}
+	
+	planet_jobs_simple_drone = {
+		parent = planet_jobs_worker
+		generate_mult_modifiers = {
+			produces
+			upkeep
+		}
+		generate_add_modifiers = {
+			produces
+			upkeep
+		}
+		modifier_category = colony
+	}
+	
+	planet_jobs_complex_and_simple_drone = {
+		parent = planet_jobs
+		generate_mult_modifiers = {
+			produces
+			upkeep
+		}
+		generate_add_modifiers = {
+			produces
+			upkeep
+		}
+		modifier_category = colony
+	}
+	
+	planet_jobs_robotic = {
+		parent = planet_jobs
+		generate_mult_modifiers = {
+			produces
+			upkeep
+		}
+		generate_add_modifiers = {
+			produces
+			upkeep
+		}
+		modifier_category = colony
+	}
+
+	planet_livestock_miners = {
+		parent = planet_miners
+		generate_mult_modifiers = {
+			produces
+			upkeep
+		}
+		generate_add_modifiers = {
+			produces
+			upkeep
+		}
+		modifier_category = colony
+	}
+
+	planet_livestock_metallurgists = {
+		parent = planet_jobs_worker
+			generate_add_modifiers = {
+				produces
+				upkeep
+			}
+		modifier_category = colony
+
+			generate_mult_modifiers = {
+				produces
+				upkeep
+			}
+		modifier_category = colony
+	}
+	
+	planet_civilians = {
+		parent = planet_jobs
+		modifier_category = colony
+		generate_mult_modifiers = {
+			produces
+			upkeep
+		}
+		generate_add_modifiers = {
+			produces
+			upkeep
+		}
+		triggered_produces_modifier = {
+			key = planet_sacred_path_civilians
+			modifier_types = {
+				add
+			}
+			trigger = {
+				exists = planet
+				planet = {
+					civilian_is_sacred_path_civilian = yes
+				}
+			}
+			use_parent_icon = yes
+		}
+		triggered_upkeep_modifier = {
+			key = planet_sacred_path_civilians
+			modifier_types = {
+				add
+			}
+			trigger = {
+				exists = planet
+				planet = {
+					civilian_is_sacred_path_civilian = yes
+				}
+			}
+			use_parent_icon = yes
+		}
+	}
+	
+	planet_maintenance_drones = {
+		parent = planet_jobs
+		generate_mult_modifiers = {
+			produces
+			upkeep
+		}
+		generate_add_modifiers = {
+			produces
+			upkeep
+		}
+		modifier_category = colony
+	}
+
+	planet_criminals = { #added in 4.3
+		parent = planet_jobs
+		modifier_category = colony
+		generate_mult_modifiers = {
+			produces
+			upkeep
+		}
+		generate_add_modifiers = {
+			produces
+			upkeep
+		}
+	}
+	
+	
+	planet_physicists = {
+		parent = planet_researchers
+		generate_mult_modifiers = {
+			produces
+			upkeep
+		}
+		generate_add_modifiers = {
+			produces
+			upkeep
+		}
+		modifier_category = colony
+		triggered_upkeep_modifier = {
+			key = planet_researchers
+			modifier_types = {
+				add
+			}
+			trigger = {
+				always = yes
+			}
+			use_parent_icon = yes
+		}
+	}
+	
+	planet_biologists = {
+		parent = planet_researchers
+		generate_mult_modifiers = {
+			produces
+			upkeep
+		}
+		generate_add_modifiers = {
+			produces
+			upkeep
+		}
+		modifier_category = colony
+		triggered_upkeep_modifier = {
+			key = planet_researchers
+			modifier_types = {
+				add
+			}
+			trigger = {
+				always = yes
+			}
+			use_parent_icon = yes
+		}
+	}
+	
+	planet_engineers = {
+		parent = planet_researchers
+		generate_mult_modifiers = {
+			produces
+			upkeep
+		}
+		generate_add_modifiers = {
+			produces
+			upkeep
+		}
+		modifier_category = colony
+		triggered_upkeep_modifier = {
+			key = planet_researchers
+			modifier_types = {
+				add
+			}
+			trigger = {
+				always = yes
+			}
+			use_parent_icon = yes
+		}
+	}
+
+	planet_mentors = { #added in 4.4
+		icon = "job_polytechnic_mentor"
+		parent = planet_researchers
+		generate_mult_modifiers = {
+			produces
+			upkeep
+		}
+		generate_add_modifiers = {
+			produces
+			upkeep
+		}
+		modifier_category = colony
+	}
+
+	planet_ark_harvester = { #added in 4.4
+		modifier_category = colony
+		parent = planet_jobs_specialist
+		generate_mult_modifiers = {
+			produces
+			upkeep
+		}
+		generate_add_modifiers = {
+			produces
+			upkeep
+		}
+	}
+
+	planet_xeno_zoo_animals = { #added in 4.4
+		modifier_category = colony
+		parent = planet_jobs
+		generate_mult_modifiers = {
+			produces
+			upkeep
+		}
+		generate_add_modifiers = {
+			produces
+			upkeep
+		}
+	}
+
+	planet_ark_deep_sleep = { #added in 4.4
+		modifier_category = colony
+		parent = planet_jobs
+		generate_mult_modifiers = {
+			produces
+			upkeep
+		}
+		generate_add_modifiers = {
+			produces
+			upkeep
+		}
+	}
+####-------01_job_categories-------####
+
+###Mod related planet_[series] are removed###
+#use your own category - if your job produces resources, use planet_jobs_productive as parent
+#if don't, use planet_jobs as parent
+
+####-------02_pop_categories_categories-------####
+	planet_pops = {
+		parent = planets
+		generate_mult_modifiers = {
+			produces
+			upkeep
+		}
+		generate_add_modifiers = {
+			produces
+			upkeep
+		}
+		modifier_category = pop_group
+
+		triggered_upkeep_modifier = {
+			key = planet_pops_robotics
+			modifier_types = {
+				mult
+				add
+			}
+			trigger = {
+				is_robot_pop_group = yes
+			}
+		}
+
+		triggered_upkeep_modifier = {
+			key = planet_pops_cyborgs
+			modifier_types = {
+				mult
+				add
+			}
+			trigger = {
+				has_trait = trait_cybernetic
+			}
+		}
+
+		triggered_upkeep_modifier = {
+			key = planet_pops_organics
+			modifier_types = {
+				mult
+				add
+			}
+			trigger = {
+				is_robot_pop_group = no
+			}
+		}
+
+		triggered_upkeep_modifier = {
+			key = planet_pops_unemployed
+			modifier_types = {
+				mult
+				add
+			}
+			trigger = {
+				is_unemployed = yes
+			}
+		}
+
+		triggered_upkeep_modifier = {
+			key = planet_pops_psionic
+			modifier_types = {
+				mult
+				add
+			}
+			trigger = {
+				has_psionic_species_trait = yes
+			}
+		}
+	}
+
+	unemployment_resources = {
+		parent = planet_pops
+		generate_add_modifiers = {
+			produces
+			upkeep
+		}
+		generate_mult_modifiers = {
+			produces
+			upkeep
+		}
+		modifier_category = pop_group
+	}
+
+	planet_disconnected_drones = {
+		parent = unemployment_resources
+		modifier_category = pop_group
+	}
+
+	pop_category_precursor = {
+		parent = planet_pops
+		generate_add_modifiers = {
+			produces
+			upkeep
+		}
+		generate_mult_modifiers = {
+			produces
+			upkeep
+		}
+		modifier_category = pop_group
+	}
+
+	pop_category_xeno_ward = {
+		parent = planet_pops
+		generate_add_modifiers = {
+			produces
+			upkeep
+		}
+		generate_mult_modifiers = {
+			produces
+			upkeep
+		}
+		modifier_category = pop_group
+	}
+
+	pop_category_pre_sapients = {
+		parent = planet_pops
+		generate_add_modifiers = {
+			produces
+			upkeep
+		}
+		generate_mult_modifiers = {
+			produces
+			upkeep
+		}
+		modifier_category = pop_group
+	}
+
+	pop_category_chip_slave = {
+		parent = planet_pops
+		generate_add_modifiers = {
+			produces
+			upkeep
+		}
+		generate_mult_modifiers = {
+			produces
+			upkeep
+		}
+		modifier_category = pop_group
+	}
+
+	pop_category_purge = {
+		parent = planet_pops
+		generate_add_modifiers = {
+			produces
+			upkeep
+		}
+		generate_mult_modifiers = {
+			produces
+			upkeep
+		}
+		modifier_category = pop_group
+	}
+
+	pop_category_bio_trophy = {
+		parent = planet_pops
+		generate_add_modifiers = {
+			produces
+			upkeep
+		}
+		generate_mult_modifiers = {
+			produces
+			upkeep
+		}
+		modifier_category = pop_group
+	}
+
+	pop_category_cruise_passenger = {
+		parent = planet_pops
+		generate_add_modifiers = {
+			produces
+			upkeep
+		}
+		generate_mult_modifiers = {
+			produces
+			upkeep
+		}
+		modifier_category = pop_group
+	}
+
+	pop_category_robot = {
+		parent = planet_pops
+		generate_add_modifiers = {
+			produces
+			upkeep
+		}
+		generate_mult_modifiers = {
+			produces
+			upkeep
+		}
+		modifier_category = pop_group
+	}
+
+	pop_category_drones = {
+		parent = planet_pops
+		generate_add_modifiers = {
+			produces
+			upkeep
+		}
+		generate_mult_modifiers = {
+			produces
+			upkeep
+		}
+		modifier_category = pop_group
+	}
+
+	pop_category_maintenance_drones = {
+		parent = pop_category_drones
+		generate_add_modifiers = {
+			produces
+			upkeep
+		}
+		generate_mult_modifiers = {
+			produces
+			upkeep
+		}
+		modifier_category = pop_group
+	}
+
+	pop_category_workers = {
+		parent = planet_pops
+		generate_add_modifiers = {
+			produces
+			upkeep
+		}
+		generate_mult_modifiers = {
+			produces
+			upkeep
+		}
+		modifier_category = pop_group
+	}
+
+	pop_category_specialists = {
+		parent = planet_pops
+		generate_add_modifiers = {
+			produces
+			upkeep
+		}
+		generate_mult_modifiers = {
+			produces
+			upkeep
+		}
+		modifier_category = pop_group
+	}
+
+	pop_category_rulers = {
+		parent = planet_pops
+		generate_add_modifiers = {
+			produces
+			upkeep
+		}
+		generate_mult_modifiers = {
+			produces
+			upkeep
+		}
+		modifier_category = pop_group
+	}
+
+	pop_category_civilians = {
+		parent = planet_pops
+		generate_add_modifiers = {
+			produces
+			upkeep
+		}
+		generate_mult_modifiers = {
+			produces
+			upkeep
+		}
+		modifier_category = pop_group
+	}
+
+	pop_category_assimilation = {
+		parent = planet_pops
+		generate_add_modifiers = {
+			produces
+			upkeep
+		}
+		generate_mult_modifiers = {
+			produces
+			upkeep
+		}
+		modifier_category = pop_group
+	}
+####-------02_pop_categories_categories-------####
+
+####-------02_wilderness_categories-------####
+	planet_research_buildings = {
+		parent = planet_buildings
+		generate_mult_modifiers = {
+			cost
+			upkeep
+			produces
+		}
+		generate_add_modifiers = {
+			cost
+			upkeep
+			produces
+		}
+		modifier_category = colony
+	}
+####-------02_wilderness_categories-------####
+
+####-------03_machine_age_categories-------####
+	planet_cyberdome_duelist = {
+		parent = planet_jobs
+		generate_add_modifiers = {
+			produces
+			upkeep
+		}
+		generate_mult_modifiers = {
+			produces
+			upkeep
+		}
+		modifier_category = colony
+	}
+
+	planet_cyberdome_spectator = {
+		parent = planet_jobs
+		generate_add_modifiers = {
+			produces
+			upkeep
+		}
+		generate_mult_modifiers = {
+			produces
+			upkeep
+		}
+		modifier_category = colony
+	}
+
+	planet_clip_maximizer = {
+		parent = planet_jobs
+		generate_add_modifiers = {
+			produces
+			upkeep
+		}
+		generate_mult_modifiers = {
+			produces
+			upkeep
+		}
+		modifier_category = colony
+	}
+
+####-------03_machine_age_categories-------####
+
+####-------04_overlord_categories are excluded-------####
+
+####-------05_shroud_categories-------####
+
+	planet_test_subjects = {
+		parent = planet_jobs
+		generate_add_modifiers = {
+			produces
+		}
+		generate_mult_modifiers = {
+			produces
+		}
+		modifier_category = colony
+	}
+
+	planet_experiment_engineer = {
+		parent = planet_researchers
+		generate_add_modifiers = {
+			produces
+		}
+		generate_mult_modifiers = {
+			produces
+		}
+		modifier_category = colony
+	}
+
+	planet_production_overseers = {
+		parent = planet_bureaucrats
+		generate_add_modifiers = {
+			produces
+		}
+		generate_mult_modifiers = {
+			produces
+		}
+		modifier_category = colony
+	}
+
+
+		#shroud_envoys = {
+		#	parent = country
+		#	modifier_category = leader
+		#}
+
+	planet_energy_thralls = {
+		parent = planet_jobs_worker
+		generate_add_modifiers = {
+			produces
+		}
+		generate_mult_modifiers = {
+			produces
+		}
+		modifier_category = colony
+	}
+####-------05_shroud_categories-------####
+
+####-------4.6.1 additions (local patch, UMP 4.4 base + vanilla 4.6.1 delta)-------####
+
+	#starbase_arkships skipped in UMP 4.4, vanilla 4.6.1 has no generate blocks
+	starbase_arkships = {
+		parent = starbases
+		generate_mult_modifiers = {
+			cost
+			upkeep
+		}
+		generate_add_modifiers = {
+			cost
+			upkeep
+		}
+		modifier_category = starbase
+	}
+
+	#sb_dimensional_shrines added in 4.6, vanilla only produces mult
+	sb_dimensional_shrines = {
+		parent = starbase_buildings
+		generate_mult_modifiers = {
+			cost
+			upkeep
+			produces
+		}
+		generate_add_modifiers = {
+			cost
+			upkeep
+			produces
+		}
+		modifier_category = starbase
+	}
+
+	#sm_trading_hubs, vanilla only produces add
+	sm_trading_hubs = {
+		parent = starbase_modules
+		generate_mult_modifiers = {
+			cost
+			upkeep
+			produces
+		}
+		generate_add_modifiers = {
+			cost
+			upkeep
+			produces
+		}
+		modifier_category = starbase
+	}
+
+	#megastructures_galactic_halls added in 4.6 Willpower, vanilla only cost mult
+	megastructures_galactic_halls = {
+		parent = megastructures
+		generate_mult_modifiers = {
+			cost
+			upkeep
+		}
+		generate_add_modifiers = {
+			cost
+			upkeep
+		}
+		modifier_category = megastructure
+	}
+
+	#adopted_ideology added in 4.6 Willpower, vanilla only upkeep mult
+	adopted_ideology = {
+		use_for_ai_budget = yes
+		parent = country
+		generate_mult_modifiers = {
+			cost
+			upkeep
+		}
+		generate_add_modifiers = {
+			cost
+			upkeep
+		}
+		modifier_category = country
+	}
+
+	#planet_buildings_golden_academies added in 4.6 Willpower, vanilla only upkeep mult
+	planet_buildings_golden_academies = {
+		parent = planet_buildings
+		generate_mult_modifiers = {
+			cost
+			upkeep
+			produces
+		}
+		generate_add_modifiers = {
+			cost
+			upkeep
+			produces
+		}
+		modifier_category = colony
+	}
+
+	#planet_professors added in 4.6 Willpower, vanilla has no generate blocks
+	planet_professors = {
+		parent = planet_jobs_ruler
+		generate_mult_modifiers = {
+			produces
+			upkeep
+		}
+		generate_add_modifiers = {
+			produces
+			upkeep
+		}
+		modifier_category = colony
+	}
+
+	#planet_purge_jobs, vanilla only produces add
+	planet_purge_jobs = {
+		parent = planet_jobs
+		generate_mult_modifiers = {
+			produces
+			upkeep
+		}
+		generate_add_modifiers = {
+			produces
+			upkeep
+		}
+		modifier_category = colony
+	}
+
+	#pop_category_simple_drones / complex_drones, vanilla has no generate blocks
+	pop_category_simple_drones = {
+		parent = pop_category_drones
+		generate_add_modifiers = {
+			produces
+			upkeep
+		}
+		generate_mult_modifiers = {
+			produces
+			upkeep
+		}
+		modifier_category = pop_group
+	}
+
+	pop_category_complex_drones = {
+		parent = pop_category_drones
+		generate_add_modifiers = {
+			produces
+			upkeep
+		}
+		generate_mult_modifiers = {
+			produces
+			upkeep
+		}
+		modifier_category = pop_group
+	}
+
+	#leader_admirals / leader_generals, vanilla has no generate blocks (broadened like leader_commanders)
+	leader_admirals = {
+		parent = leader_commanders
+		generate_mult_modifiers = {
+			cost
+			upkeep
+			produces
+		}
+		generate_add_modifiers = {
+			cost
+			upkeep
+			produces
+		}
+		modifier_category = leader
+	}
+
+	leader_generals = {
+		parent = leader_commanders
+		generate_mult_modifiers = {
+			cost
+			upkeep
+			produces
+		}
+		generate_add_modifiers = {
+			cost
+			upkeep
+			produces
+		}
+		modifier_category = leader
+	}
+
+	#leader_governors, vanilla has no generate blocks (broadened like leader_officials)
+	leader_governors = {
+		parent = leader_officials
+		generate_mult_modifiers = {
+			cost
+			upkeep
+			produces
+		}
+		generate_add_modifiers = {
+			cost
+			upkeep
+			produces
+		}
+		modifier_category = leader
+	}
+
+	#planet_zones added in 4.0, vanilla generate blocks empty
+	planet_zones = {
+		parent = planet_structures
+		generate_mult_modifiers = {
+			cost
+			upkeep
+			produces
+		}
+		generate_add_modifiers = {
+			cost
+			upkeep
+			produces
+		}
+		modifier_category = colony
+	}
+
+	#planet_automated_jobs, vanilla only upkeep mult
+	planet_automated_jobs = {
+		parent = planets
+		generate_mult_modifiers = {
+			produces
+			upkeep
+		}
+		generate_add_modifiers = {
+			produces
+			upkeep
+		}
+		modifier_category = colony
+	}
+
+	#planet_buildings_storm_tech, vanilla only upkeep mult
+	planet_buildings_storm_tech = {
+		parent = planet_buildings
+		generate_mult_modifiers = {
+			cost
+			upkeep
+			produces
+		}
+		generate_add_modifiers = {
+			cost
+			upkeep
+			produces
+		}
+		modifier_category = colony
+	}
+
+	#planet_buildings_temples, vanilla only cost mult
+	planet_buildings_temples = {
+		parent = planet_buildings
+		generate_mult_modifiers = {
+			cost
+			upkeep
+			produces
+		}
+		generate_add_modifiers = {
+			cost
+			upkeep
+			produces
+		}
+		modifier_category = colony
+	}
+
+	#holdings_jobs (overlord), vanilla has no generate blocks; mult inherited from planet_jobs, add is not
+	holdings_jobs = {
+		parent = planet_jobs
+		generate_mult_modifiers = {
+			produces
+			upkeep
+		}
+		generate_add_modifiers = {
+			produces
+			upkeep
+		}
+		modifier_category = colony
+	}
+
+####-------end 4.6.1 additions-------####

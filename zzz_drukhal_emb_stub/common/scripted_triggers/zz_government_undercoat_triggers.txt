@@ -1,0 +1,1163 @@
+#	Example:
+#
+#	example_trigger = {
+#		is_country_type = default
+#		num_communications > 0
+#	}
+#
+#
+#	In a script file:
+#
+#	trigger = {
+#		example_trigger = yes
+#	}
+#
+
+# ai personalities
+is_democratic_crusaders = {
+	has_valid_ai_personality = yes
+	OR = {
+		has_ai_personality = democratic_crusaders
+		#has_ai_personality = egalitarian_imperialists
+	}
+}
+
+is_erudite_explorers = {
+	has_valid_ai_personality = yes
+	OR = {
+		has_ai_personality = erudite_explorers
+		#has_ai_personality = knowledge_seekers
+		#has_ai_personality = decadent_technocracy
+		#has_ai_personality = technological_warriors
+		#has_ai_personality = vb_sneering_technocrats
+	}
+}
+
+is_honorbound_warriors = {
+	has_valid_ai_personality = yes
+	OR = {
+		has_ai_personality = honorbound_warriors
+		#has_ai_personality = technological_warriors
+		#has_ai_personality = vb_keepers_of_peace
+	}
+}
+
+is_spiritual_seekers = {
+	has_valid_ai_personality = yes
+	OR = {
+		has_ai_personality = spiritual_seekers
+		has_ai_personality = migrating_flock
+		#has_ai_personality = machine_acolyte
+	}
+}
+
+is_evangelising_zealots = {
+	has_valid_ai_personality = yes
+	OR = {
+		has_ai_personality = evangelising_zealots
+		#has_ai_personality = mechanical_zealots
+	}
+}
+
+is_hegemonic_imperialists = {
+	has_valid_ai_personality = yes
+	OR = {
+		has_ai_personality = hegemonic_imperialists
+		#has_ai_personality = egalitarian_imperialists
+		#has_ai_personality = vb_ambitious_unifiers
+	}
+}
+
+is_open_gestalt = {
+	has_valid_ai_personality = yes
+	OR = {
+		has_ai_personality = hive_mind_friend
+		#has_ai_personality = open_machine_intelligence
+	}
+}
+
+is_xenophobic_isolationists = {
+	has_valid_ai_personality = yes
+	OR = {
+		has_ai_personality = xenophobic_isolationists
+		#has_ai_personality = closed_hive_mind
+		#has_ai_personality = closed_machine_intelligence
+	}
+}
+
+# governments
+is_anti_corp = {
+	is_capitalist = no
+	OR = {
+		is_feudal_empire = yes
+		is_environmentalist_empire = yes
+		has_valid_civic = civic_inwards_perfection
+		is_agrarian_empire = yes
+		is_aristocratic_empire = yes
+		is_shared_burden_empire = yes
+		is_idyllic_bloom_empire = yes
+	}
+}
+
+is_civic_cutthroat_politics = {
+	OR = {
+		has_valid_civic = civic_cutthroat_politics
+		has_valid_civic = civic_ruthless_competition
+	}
+}
+
+is_civic_diplomatic_corps = {
+	OR = {
+		is_social_concord_empire = yes
+		has_valid_civic = civic_diplomatic_corps
+		has_valid_civic = civic_public_relations_specialists
+		has_valid_civic = civic_hive_empath
+		has_valid_civic = civic_machine_diplomatic_protocols
+		has_valid_civic = civic_machine_exploration_protocol
+		has_valid_civic = civic_hive_familiar_face
+		has_origin = origin_common_ground
+		has_origin = origin_common_ground_npc
+	}
+}
+
+is_civic_efficient_bureaucracy = {
+	OR = {
+		has_valid_civic = civic_efficient_bureaucracy
+		has_valid_civic = civic_private_prospectors
+		has_valid_civic = civic_hive_divided_attention
+		has_valid_civic = civic_hive_subsumed_will
+		has_valid_civic = civic_machine_ota_updates
+		has_valid_civic = civic_machine_efficient_administrators
+		has_valid_civic = civic_genetic_identification
+		has_valid_civic = civic_corporate_genetic_identification
+	}
+}
+
+is_civic_environmentalist = {
+	custom_tooltip = {
+		fail_text = is_civic_environmentalist_tooltip
+		is_environmental_architects_empire = no
+		is_relentless_industrialist_empire = no
+		is_world_forger_empire = no
+		is_genocidal_infernal = no
+		NOR = {
+			has_valid_civic = civic_pyrolatry
+		}
+		OR = {
+			is_anglers_empire = yes
+			is_environmentalist_empire = yes
+			has_valid_civic = civic_hive_ascetic
+			has_valid_civic = civic_hive_empath
+			has_valid_civic = eco_civic_scavenger
+			has_valid_civic = civic_machine_zero_waste_protocols
+			is_idyllic_bloom_empire = yes
+			has_origin = origin_life_seeded
+			is_tree_of_life_empire = yes
+			has_origin = origin_fruitful
+			has_origin = origin_wilderness
+			is_ocean_paradise_empire = yes
+			is_guided_sapience_empire = yes
+			is_astrometeorologist_empire = yes
+			AND = {
+				is_xenophobe = no
+				is_xenophobic_isolationists = no
+				is_materialist = no
+				OR = {
+					is_beastmasters_empire = yes
+					is_memorialist_empire = yes
+					has_origin = origin_primal_calling
+					has_origin = origin_amoeba
+				}
+			}
+		}
+	}
+}
+
+is_civic_terraformer = {
+	custom_tooltip = {
+		fail_text = is_civic_terraformer_tooltip
+		OR = {
+			is_idyllic_bloom_empire = yes
+			is_environmental_architects_empire = yes
+			is_genocidal_infernal = yes
+			is_world_forger_empire = yes
+			has_origin = origin_life_seeded
+			has_origin = origin_wilderness
+			is_resource_consolidator_empire = yes
+			has_ascension_perk = ap_hydrocentric
+			has_ascension_perk = ap_world_shaper
+			has_ascension_perk = ap_hive_worlds
+			has_ascension_perk = ap_machine_worlds
+		}
+	}
+}
+
+is_civic_free_haven = {
+	OR = {
+		is_open_stars_sovereignty_empire = yes
+		has_valid_civic = civic_beacon_of_liberty
+		has_valid_civic = civic_free_haven
+		has_valid_civic = civic_free_haven_corp
+		has_valid_civic = civic_idealistic_foundation
+	}
+}
+
+is_civic_free_traders = {
+	OR = {
+		has_valid_civic = civic_free_traders
+		has_valid_civic = civic_trading_posts
+		is_caravan_masters_empire = yes
+	}
+}
+
+is_civic_functional_architecture = {
+	OR = {
+		has_valid_civic = civic_functional_architecture
+		has_valid_civic = civic_functional_architecture_megacorp
+		has_valid_civic = civic_integrated_bioarchitecture
+		has_valid_civic = civic_machine_builder
+		is_civic_plant_organic = yes
+		is_civic_avian_construction = yes
+	}
+}
+
+is_civic_machine_servitor = {
+	OR = {
+		is_servitor_empire = yes
+		has_valid_civic = civic_harm_hive
+		has_valid_civic = civic_harm_machine
+		has_valid_civic = civic_machine_exploration_protocol
+	}
+}
+
+is_civic_mining_guilds = {
+	OR = {
+		is_relentless_industrialist_empire = yes
+		is_world_forger_empire = yes
+		is_galvanic_empire = yes
+		is_scavenger = yes
+		has_valid_civic = civic_mining_guilds
+		has_valid_civic = civic_machine_rockbreakers
+		has_valid_civic = civic_mining_company
+		has_valid_civic = civic_mineral_hoarders
+		has_valid_civic = civic_crafters
+		has_valid_civic = civic_corporate_crafters
+		has_valid_civic = civic_agrarian_idyll_lithoid
+		has_origin = origin_arc_welders
+		is_megacity_architects_empire = yes
+	}
+}
+
+is_civic_police_state = {
+	NOT = { has_valid_civic = civic_civil_education }
+	NOT = { has_valid_civic = civic_citizen_science }
+	OR = {
+		has_valid_civic = civic_police_state
+		has_valid_civic = civic_corp_security
+		has_valid_civic = civic_hive_one_mind
+		has_valid_civic = civic_machine_police
+		has_valid_civic = civic_dystopian_society
+		has_valid_civic = civic_genetic_identification
+		has_valid_civic = civic_corporate_genetic_identification
+	}
+}
+
+is_civic_parliamentary_system = {
+	OR = {
+		has_valid_civic = civic_parliamentary_system
+		has_valid_civic = civic_media_conglomerate
+	}
+}
+
+is_civic_machine_assimilator = {
+	OR = {
+		is_machine_assimilator = yes
+		has_valid_civic = civic_living_hosts
+		has_valid_civic = civic_hive_bodysnatcher
+		is_current_or_former_necrophage_empire = yes
+	}
+}
+
+is_civic_plant_organic = {
+	OR = {
+		has_valid_civic = civic_plant_organic
+		has_valid_civic = civic_corp_plant_organic
+		has_origin = origin_wilderness
+	}
+}
+
+is_civic_avian_construction = {
+	OR = {
+		has_valid_civic = civic_avian_construction
+		has_valid_civic = civic_corp_avian_construction
+		has_valid_civic = civic_hive_avian_construction
+	}
+}
+
+is_origin_syncretic_livestock = {
+	has_global_flag = expanded_pops_active
+	always = no  # DRA-STUB: emptied, was OR
+}
+
+is_civic_has_elite = {
+	custom_tooltip = {
+		fail_text = is_civic_has_elite_tooltip
+		OR = {
+			has_slaver_civic = yes
+			is_origin_syncretic_livestock = yes
+			is_aristocratic_empire = yes
+			has_dystopian_society = yes
+			has_valid_civic = civic_task_delegation_corporate
+			is_feudal_empire = yes
+			has_exalted_priesthood = yes
+			has_valid_civic = civic_imperial_cult
+			has_valid_civic = civic_technocracy
+			has_valid_civic = civic_distinguished_admiralty
+			has_valid_civic = civic_shadow_council
+			has_valid_civic = civic_mining_guilds
+			has_valid_civic = civic_criminal_heritage
+			has_valid_civic = civic_shadow_council_megacorp
+			has_valid_civic = civic_dystopian_society
+			is_current_or_former_necrophage_empire = yes
+			has_origin = origin_hegemon
+			has_origin = origin_forever_cruise
+			has_origin = origin_golden_generation
+			is_entropy_drinkers_empire = yes
+		}
+	}
+}
+
+is_civic_has_meritocracy = {
+	is_authoritarian = no
+	OR = {
+		is_civic_free_haven = yes
+		is_shared_burden_empire = yes
+		is_worker_coop_empire = yes
+		is_civic_free_traders = yes
+		is_civic_parliamentary_system = yes
+		has_valid_civic = civic_meritocracy
+		has_citizen_service = yes
+		is_agrarian_empire = yes
+		has_valid_civic = civic_crowdsourcing
+		has_valid_civic = civic_corporate_crowdsourcing
+		has_valid_civic = civic_public_informants
+		has_valid_civic = civic_corp_public_informants
+		has_origin = origin_great_mosaic
+	}
+}
+
+is_civic_health = {
+	OR = {
+		is_private_healthcare_empire = yes
+		is_natural_design_empire = yes
+		has_valid_civic = civic_biological_engineering
+		has_valid_civic = civic_biological_engineering_hive
+		has_valid_civic = civic_genetic_identification
+		is_servitor_empire = yes # cares about organic pops
+		has_origin = origin_overtuned
+	}
+}
+
+is_civic_authoritarian = {
+	custom_tooltip = {
+		fail_text = is_civic_authoritarian_tooltip
+		OR = {
+			is_twisted_experimenters_empire = yes
+			has_slaver_civic = yes
+			is_civic_police_state = yes
+			is_origin_syncretic_livestock = yes
+			is_aristocratic_empire = yes
+			is_despoiler_empire = yes
+			has_dystopian_society = yes
+			is_entropy_drinkers_empire = yes
+			has_valid_civic = civic_living_hosts
+			is_current_or_former_necrophage_empire = yes
+			is_feudal_empire = yes
+			has_valid_civic = civic_corvee_system
+			has_valid_civic = civic_corvee_system_megacorp
+			AND = {
+				has_valid_civic = civic_shadow_council
+				is_egalitarian = no
+			}
+		}
+	}
+}
+
+is_civic_militarist = {
+	custom_tooltip = {
+		fail_text = is_civic_militarist_tooltip
+		OR = {
+			is_homicidal = yes
+			is_warmongers_empire = yes
+			has_citizen_service = yes
+			has_valid_civic = civic_distinguished_admiralty
+			has_warrior_culture = yes
+			has_valid_civic = civic_nationalistic_zeal
+			is_sovereign_guardianship_empire = yes
+			is_reanimator = yes
+			has_valid_civic = civic_private_military_companies
+			has_valid_civic = civic_naval_contractors
+			is_despoiler_empire = yes
+			is_flight_schools_empire = yes
+			is_hired_guns_empire = yes
+			has_valid_civic = civic_living_hosts
+			has_valid_civic = civic_hive_subspace_ephapse
+			has_valid_civic = civic_hive_strength_of_legions
+			has_valid_civic = civic_machine_warbots
+			has_valid_civic = civic_individual_machine_warbots
+			has_valid_civic = civic_corp_machine_warbots
+			has_valid_civic = civic_machine_deepspace_networking
+			has_valid_civic = civic_machine_stalwart_network
+			has_origin = origin_heirs_of_the_khan
+			has_origin = origin_starlit_citadel
+		}
+	}
+}
+
+is_civic_materialist = {
+	custom_tooltip = {
+		fail_text = is_civic_materialist_tooltip
+		OR = {
+			is_spiritualist = no
+			has_origin = origin_cybernetic_creed
+			has_valid_civic = civic_machine_cult
+		}
+		OR = {
+			has_origin = origin_mechanists
+			has_origin = origin_cybernetic_creed
+			has_origin = origin_synthetic_fertility
+			is_technocracy = yes
+			is_galactic_curators_empire = yes
+			has_valid_civic = civic_crowdsourcing
+			has_valid_civic = civic_corporate_crowdsourcing
+			has_valid_civic = civic_public_informants
+			has_valid_civic = civic_corp_public_informants
+			has_valid_civic = civic_civil_education
+			has_valid_civic = civic_citizen_science
+			has_valid_civic = civic_hive_natural_neural_network
+			has_valid_civic = civic_hive_pooled_knowledge
+			has_valid_civic = civic_self_experimentation
+			has_valid_civic = civic_machine_predictive_analysis
+			has_valid_civic = civic_individual_machine_predictive_analysis
+			has_valid_civic = civic_corp_machine_predictive_analysis
+			has_valid_civic = civic_machine_introspective
+			has_valid_civic = civic_machine_factory_overclock
+			has_valid_civic = civic_machine_cult
+			has_valid_civic = civic_augmentation_bazaars
+			is_tankbound_empire = yes
+			is_megacity_architects_empire = yes
+		}
+	}
+}
+
+is_civic_spiritualist = {
+	custom_tooltip = {
+		fail_text = is_civic_spiritualist_tooltip
+		is_materialist = no
+		is_machine_empire = no
+		NOT = { has_origin = origin_cybernetic_creed }
+		NOT = { has_valid_civic = civic_machine_cult }
+		NOT = { has_government = gov_knowledge_driven_collective }
+		OR = {
+			is_shroudwalker_apprentice_empire = yes
+			is_path_of_the_self_empire = yes
+			has_valid_civic = civic_imperial_cult
+			has_exalted_priesthood = yes
+			is_death_cult_empire = yes
+			is_megachurch_empire = yes
+			is_dimensional_worship_empire = yes
+			is_superstitious_beliefs_empire = yes
+			is_chosen_empire = yes
+			has_valid_civic = civic_pyrolatry
+			# non-spiritualist civics
+			is_memorialist_empire = yes
+			is_storm_callers_empire = yes
+			is_tree_of_life_empire = yes
+			has_origin = origin_toxic_knights
+			has_origin = origin_endbringers
+			has_origin = origin_sacred_path
+			has_origin = origin_shroud_forged
+			AND = {
+				OR = {
+					is_agrarian_empire = yes
+					is_idyllic_bloom_empire = yes
+					is_star_seeker_empire = yes
+					has_origin = origin_life_seeded
+					has_origin = origin_doomsday
+				}
+				is_militarist = no
+				is_civic_militarist = no
+				is_xenophobe = no
+				is_xenophobic_isolationists = no
+			}
+		}
+	}
+}
+
+is_spy_empire = {
+	OR = {
+		is_civic_cutthroat_politics = yes
+		is_secret_societies_empire = yes
+		has_valid_civic = civic_shadow_council
+		has_valid_civic = civic_shadow_council_megacorp
+		has_valid_civic = civic_criminal_heritage
+		has_valid_civic = civic_machine_predictive_analysis
+		has_valid_civic = civic_individual_machine_predictive_analysis
+		has_valid_civic = civic_corp_machine_predictive_analysis
+		has_valid_civic = civic_self_experimentation
+		has_valid_civic = civic_genetic_identification
+		has_valid_civic = civic_corporate_genetic_identification
+		has_valid_civic = civic_hive_familiar_face
+		has_valid_civic = civic_hive_bodysnatcher
+		has_valid_civic = civic_machine_spybots
+		has_origin = origin_mindwardens
+	}
+}
+
+is_civic_expansionist = {
+	custom_tooltip = {
+		fail_text = is_civic_expansionist_tooltip
+		is_nomadic = no # no borders
+		OR = {
+			is_homicidal = yes
+			is_civic_efficient_bureaucracy = yes
+			is_civic_machine_assimilator = yes
+			is_toxic_baths_empire = yes
+			has_valid_civic = civic_corporate_dominion # private colony ship
+			has_valid_civic = civic_nationalistic_zeal
+			is_despoiler_empire = yes
+			is_feudal_empire = yes
+			has_valid_civic = civic_franchising
+			has_valid_civic = civic_hive_new_pops
+			has_valid_civic = civic_machine_new_pops
+			has_valid_civic = civic_individual_machine_new_pops
+			has_valid_civic = civic_corp_machine_new_pops
+			has_valid_civic = civic_machine_replication
+			has_valid_civic = civic_individual_machine_replication
+			has_valid_civic = civic_corp_machine_replication
+			has_valid_civic = civic_hive_bodysnatcher
+			is_calamitous_birth_empire = yes # asteroid colony ship
+			is_current_or_former_necrophage_empire = yes
+			has_origin = origin_doomsday
+			has_origin = origin_red_giant
+			has_origin = origin_star_slingshot
+			has_origin = origin_arc_welders
+			has_origin = origin_evolutionary_predators
+			is_ocean_paradise_empire = yes
+		}
+	}
+}
+
+is_slaver_empire = {
+	OR = {
+		has_slaver_civic = yes
+		is_origin_syncretic_livestock = yes
+		has_valid_civic = civic_dystopian_society
+		is_slaver = yes
+		has_ai_personality_behaviour = slaver
+	}
+}
+
+# empire
+from_has_antagonistic_ethics = {
+	custom_tooltip = has_antagonistic_ethics
+	hidden_trigger = {
+		OR = {
+			AND = {
+				OR = {
+					is_materialist = yes
+					has_valid_civic = civic_machine_cult
+					is_machine_empire = yes
+				}
+				FROM = {
+					AND = {
+						is_spiritualist = yes
+						NOT = { has_valid_civic = civic_machine_cult }
+					}
+				}
+			}
+			AND = {
+				FROM = {
+					OR = {
+						is_materialist = yes
+						has_valid_civic = civic_machine_cult
+						is_machine_empire = yes
+					}
+				}
+				AND = {
+					is_spiritualist = yes
+					NOT = { has_valid_civic = civic_machine_cult }
+				}
+			}
+			AND = {
+				FROM = { is_militarist = yes }
+				OR = {
+					is_pacifist = yes
+					has_ai_personality = hive_mind_friend
+				}
+			}
+			AND = {
+				is_militarist = yes
+				FROM = {
+					OR = {
+						is_pacifist = yes
+						has_ai_personality = hive_mind_friend
+					}
+				}
+			}
+			AND = {
+				OR = {
+					is_xenophobe = yes
+					has_valid_civic = civic_closed_collective
+					has_valid_civic = civic_closed_network
+					any_owned_species = {
+						has_citizenship_type = {
+							type = citizenship_purge
+							country = prev
+						}
+					}
+				}
+				FROM = {
+					OR = {
+						is_xenophile = yes
+						is_civic_machine_servitor = yes
+					}
+				}
+			}
+			AND = {
+				OR = {
+					is_xenophile = yes
+					is_civic_machine_servitor = yes
+				}
+				FROM = {
+					OR = {
+						is_xenophobe = yes
+						has_valid_civic = civic_closed_collective
+						has_valid_civic = civic_closed_network
+						any_owned_species = {
+							has_citizenship_type = {
+								type = citizenship_purge
+								country = prev
+							}
+						}
+					}
+				}
+			}
+			AND = {
+				OR = {
+					is_authoritarian = yes
+					AND = {
+						is_hive_empire = yes
+						NOT = { has_ai_personality = hive_mind_friend }
+					}
+					any_owned_species = {
+						has_citizenship_type = {
+							type = citizenship_slavery
+							country = prev
+						}
+					}
+				}
+				FROM = {
+					OR = {
+						is_egalitarian = yes
+						is_servitor_empire = yes
+					}
+				}
+			}
+			AND = {
+				OR = {
+					is_egalitarian = yes
+					is_servitor_empire = yes
+				}
+				FROM = {
+					OR = {
+						is_authoritarian = yes
+						AND = {
+							is_hive_empire = yes
+							NOT = { has_ai_personality = hive_mind_friend }
+						}
+						any_owned_species = {
+							has_citizenship_type = {
+								type = citizenship_slavery
+								country = prev
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+prev_has_antagonistic_ethics = {
+	custom_tooltip = has_antagonistic_ethics
+	hidden_trigger = {
+		OR = {
+			AND = {
+				OR = {
+					is_materialist = yes
+					has_valid_civic = civic_machine_cult
+					is_machine_empire = yes
+				}
+				PREV = {
+					AND = {
+						is_spiritualist = yes
+						NOT = { has_valid_civic = civic_machine_cult }
+					}
+				}
+			}
+			AND = {
+				PREV = {
+					OR = {
+						is_materialist = yes
+						has_valid_civic = civic_machine_cult
+						is_machine_empire = yes
+					}
+				}
+				AND = {
+					is_spiritualist = yes
+					NOT = { has_valid_civic = civic_machine_cult }
+				}
+			}
+			AND = {
+				PREV = { is_militarist = yes }
+				OR = {
+					is_pacifist = yes
+					has_ai_personality = hive_mind_friend
+				}
+			}
+			AND = {
+				is_militarist = yes
+				PREV = {
+					OR = {
+						is_pacifist = yes
+						has_ai_personality = hive_mind_friend
+					}
+				}
+			}
+			AND = {
+				OR = {
+					is_xenophobe = yes
+					has_valid_civic = civic_closed_collective
+					has_valid_civic = civic_closed_network
+					any_owned_species = {
+						has_citizenship_type = {
+							type = citizenship_purge
+							country = prev
+						}
+					}
+				}
+				PREV = {
+					OR = {
+						is_xenophile = yes
+						is_civic_machine_servitor = yes
+					}
+				}
+			}
+			AND = {
+				OR = {
+					is_xenophile = yes
+					is_civic_machine_servitor = yes
+				}
+				PREV = {
+					OR = {
+						is_xenophobe = yes
+						has_valid_civic = civic_closed_collective
+						has_valid_civic = civic_closed_network
+						any_owned_species = {
+							has_citizenship_type = {
+								type = citizenship_purge
+								country = prev
+							}
+						}
+					}
+				}
+			}
+			AND = {
+				OR = {
+					is_authoritarian = yes
+					AND = {
+						is_hive_empire = yes
+						NOT = { has_ai_personality = hive_mind_friend }
+					}
+					any_owned_species = {
+						has_citizenship_type = {
+							type = citizenship_slavery
+							country = prev
+						}
+					}
+				}
+				PREV = {
+					OR = {
+						is_egalitarian = yes
+						is_servitor_empire = yes
+					}
+				}
+			}
+			AND = {
+				OR = {
+					is_egalitarian = yes
+					is_servitor_empire = yes
+				}
+				PREV = {
+					OR = {
+						is_authoritarian = yes
+						AND = {
+							is_hive_empire = yes
+							NOT = { has_ai_personality = hive_mind_friend }
+						}
+						any_owned_species = {
+							has_citizenship_type = {
+								type = citizenship_slavery
+								country = prev
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+from_has_compatible_ethics = {
+	custom_tooltip = has_compatible_ethics
+	hidden_trigger = {
+		OR = {
+			AND = {
+				OR = {
+					is_materialist = yes
+					has_valid_civic = civic_machine_cult
+					is_machine_empire = yes
+				}
+				FROM = {
+					OR = {
+						is_materialist = yes
+						has_valid_civic = civic_machine_cult
+						is_machine_empire = yes
+					}
+				}
+			}
+			AND = {
+				FROM = {
+					AND = {
+						is_spiritualist = yes
+						NOT = { has_valid_civic = civic_machine_cult }
+					}
+				}
+				AND = {
+					is_spiritualist = yes
+					NOT = { has_valid_civic = civic_machine_cult }
+				}
+			}
+			AND = {
+				FROM = { is_militarist = yes }
+				is_militarist = yes
+			}
+			AND = {
+				OR = {
+					is_pacifist = yes
+					has_ai_personality = hive_mind_friend
+				}
+				FROM = {
+					OR = {
+						is_pacifist = yes
+						has_ai_personality = hive_mind_friend
+					}
+				}
+			}
+			AND = {
+				OR = {
+					is_xenophobe = yes
+					has_valid_civic = civic_closed_collective
+					has_valid_civic = civic_closed_network
+					any_owned_species = {
+						has_citizenship_type = {
+							type = citizenship_purge
+							country = prev
+						}
+					}
+				}
+				FROM = {
+					OR = {
+						is_xenophobe = yes
+						has_valid_civic = civic_closed_collective
+						has_valid_civic = civic_closed_network
+						any_owned_species = {
+							has_citizenship_type = {
+								type = citizenship_purge
+								country = prev
+							}
+						}
+					}
+				}
+			}
+			AND = {
+				OR = {
+					is_xenophile = yes
+					is_civic_machine_servitor = yes
+				}
+				FROM = {
+					OR = {
+						is_xenophile = yes
+						is_civic_machine_servitor = yes
+					}
+				}
+			}
+			AND = {
+				OR = {
+					is_authoritarian = yes
+					AND = {
+						is_hive_empire = yes
+						NOT = { has_ai_personality = hive_mind_friend }
+					}
+					any_owned_species = {
+						has_citizenship_type = {
+							type = citizenship_slavery
+							country = prev
+						}
+					}
+				}
+				FROM = {
+					OR = {
+						is_authoritarian = yes
+						AND = {
+							is_hive_empire = yes
+							NOT = { has_ai_personality = hive_mind_friend }
+						}
+						any_owned_species = {
+							has_citizenship_type = {
+								type = citizenship_slavery
+								country = prev
+							}
+						}
+					}
+				}
+			}
+			AND = {
+				OR = {
+					is_egalitarian = yes
+					is_servitor_empire = yes
+				}
+				FROM = {
+					OR = {
+						is_egalitarian = yes
+						is_servitor_empire = yes
+					}
+				}
+			}
+		}
+	}
+}
+
+prev_has_compatible_ethics = {
+	custom_tooltip = has_compatible_ethics
+	hidden_trigger = {
+		OR = {
+			AND = {
+				OR = {
+					is_materialist = yes
+					has_valid_civic = civic_machine_cult
+					is_machine_empire = yes
+				}
+				prev = {
+					OR = {
+						is_materialist = yes
+						has_valid_civic = civic_machine_cult
+						is_machine_empire = yes
+					}
+				}
+			}
+			AND = {
+				prev = {
+					AND = {
+						is_spiritualist = yes
+						NOT = { has_valid_civic = civic_machine_cult }
+					}
+				}
+				AND = {
+					is_spiritualist = yes
+					NOT = { has_valid_civic = civic_machine_cult }
+				}
+			}
+			AND = {
+				prev = { is_militarist = yes }
+				is_militarist = yes
+			}
+			AND = {
+				OR = {
+					is_pacifist = yes
+					has_ai_personality = hive_mind_friend
+				}
+				prev = {
+					OR = {
+						is_pacifist = yes
+						has_ai_personality = hive_mind_friend
+					}
+				}
+			}
+			AND = {
+				OR = {
+					is_xenophobe = yes
+					has_valid_civic = civic_closed_collective
+					has_valid_civic = civic_closed_network
+					any_owned_species = {
+						has_citizenship_type = {
+							type = citizenship_purge
+							country = prev
+						}
+					}
+				}
+				prev = {
+					OR = {
+						is_xenophobe = yes
+						has_valid_civic = civic_closed_collective
+						has_valid_civic = civic_closed_network
+						any_owned_species = {
+							has_citizenship_type = {
+								type = citizenship_purge
+								country = prev
+							}
+						}
+					}
+				}
+			}
+			AND = {
+				OR = {
+					is_xenophile = yes
+					is_civic_machine_servitor = yes
+				}
+				prev = {
+					OR = {
+						is_xenophile = yes
+						is_civic_machine_servitor = yes
+					}
+				}
+			}
+			AND = {
+				OR = {
+					is_authoritarian = yes
+					AND = {
+						is_hive_empire = yes
+						NOT = { has_ai_personality = hive_mind_friend }
+					}
+					any_owned_species = {
+						has_citizenship_type = {
+							type = citizenship_slavery
+							country = prev
+						}
+					}
+				}
+				prev = {
+					OR = {
+						is_authoritarian = yes
+						AND = {
+							is_hive_empire = yes
+							NOT = { has_ai_personality = hive_mind_friend }
+						}
+						any_owned_species = {
+							has_citizenship_type = {
+								type = citizenship_slavery
+								country = prev
+							}
+						}
+					}
+				}
+			}
+			AND = {
+				OR = {
+					is_egalitarian = yes
+					is_servitor_empire = yes
+				}
+				prev = {
+					OR = {
+						is_egalitarian = yes
+						is_servitor_empire = yes
+					}
+				}
+			}
+		}
+	}
+}
+
+is_sellable_enclave_system = {
+	NOR = {
+		has_any_megastructure = yes
+		any_system_planet = { colonizable_planet = yes }
+		has_star_flag = precursor_system
+		has_star_flag = enclave
+		any_neighbor_system = {
+			NAND = {
+				exists = space_owner
+				space_owner = { is_same_value = ROOT }
+			}
+		}
+	}
+}
+
+is_humanoid_empire = {
+	owner_species = { is_humanoid = yes }
+}
+
+is_mammalian_empire = {
+	owner_species = { is_mammalian = yes }
+}
+
+is_reptilian_empire = {
+	owner_species = { is_reptilian = yes }
+}
+
+is_avian_empire = {
+	owner_species = { is_avian = yes }
+}
+
+is_arthropoid_empire = {
+	owner_species = { is_arthropoid = yes }
+}
+
+is_moluscoid_empire = {
+	owner_species = { is_moluscoid = yes }
+}
+
+is_fungoid_empire = {
+	owner_species = { is_fungoid = yes }
+}
+
+is_plantoid_empire = {
+	owner_species = { is_plantoid = yes }
+}
+
+is_necroid_empire = {
+	owner_species = { is_necroid = yes }
+}
+
+is_toxoid_empire = {
+	owner_species = { is_toxoid = yes }
+}
+
+is_infernal_empire = {
+	owner_species = { is_infernal = yes }
+}
+
+has_psionic_ascension = {
+	OR = {
+		has_ascension_perk = ap_mind_over_matter						# Regular
+		has_origin = origin_shroudwalker_apprentice						# Early Access Origin
+		has_origin = origin_endbringers
+		is_chosen_empire = yes											# Early Access Civic
+		AND  = {														# Early Access Origin (must complete situation from right side)
+			has_origin = origin_shroud_forged
+			has_country_flag = finish_shroud_forged_liberation_flag
+		}
+		has_country_flag = ratling_country
+		has_country_flag = dead_god_psionics
+	}
+}
+
+has_food_building_cost = {
+	OR = {
+		is_hive_empire = yes
+		is_civic_plant_organic = yes
+	}
+	is_nomadic = no
+	is_lithoid_or_infernal_empire = no
+}

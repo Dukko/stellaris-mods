@@ -1,0 +1,129 @@
+##########################################################################
+# Decisions
+##########################################################################
+# decision_locate_arc_furnace_systems = {
+# 	owned_planets_only = yes
+# 	sound = event_administrative_work
+# 	icon = decision_satellite_in_orbit # decision_engineering_research
+
+# 	resources = {
+# 		category = decisions
+# 		cost = {
+# 		}
+# 	}
+
+# 	potential = {
+# 		is_capital = yes
+# 		owner = {
+# 			is_ai = no
+# 			has_technology = tech_orbital_arc_furnace
+# 		}
+# 	}
+
+# 	allow = {
+# 		owner = {
+# 			any_system_within_border = {
+# 				has_no_non_gate_megastructure = yes
+# 				any_system_planet = {
+# 					is_planet_class = pc_molten
+# 					NOR = {
+# 						has_planet_flag = megastructure
+# 						has_planet_flag = has_megastructure
+# 					}
+# 				}
+# 			}
+# 		}
+# 	}
+
+# 	effect = {
+# 		owner = {
+# 			country_event = { id = sba_system_search.21 }
+# 		}
+# 	}
+
+# 	ai_weight = {
+# 		weight = 0
+# 	}
+# }
+# decision_locate_dyson_swarm_systems = {
+# 	owned_planets_only = yes
+# 	sound = event_administrative_work
+# 	icon = decision_satellite_in_orbit # decision_engineering_research
+
+# 	resources = {
+# 		category = decisions
+# 		cost = {
+# 		}
+# 	}
+
+# 	potential = {
+# 		is_capital = yes
+# 		owner = {
+# 			is_ai = no
+# 			# has_technology = tech_orbital_arc_furnace
+# 		}
+# 	}
+
+# 	allow = {
+# 		# owner = {
+# 		# 	any_system_within_border = {
+# 		# 		has_no_non_gate_megastructure = yes
+# 		# 		any_system_planet = {
+# 		# 			is_planet_class = pc_molten
+# 		# 			NOR = {
+# 		# 				has_planet_flag = megastructure
+# 		# 				has_planet_flag = has_megastructure
+# 		# 			}
+# 		# 		}
+# 		# 	}
+# 		# }
+# 	}
+
+# 	effect = {
+# 		owner = {
+# 			country_event = { id = sba_system_search.31 }
+# 		}
+# 	}
+
+# 	ai_weight = {
+# 		weight = 0
+# 	}
+# }
+decision_system_search = {
+	owned_planets_only = yes
+	sound = event_administrative_work
+	icon = decision_prospect
+
+	resources = {
+		category = decisions
+		cost = {}
+	}
+
+	potential = {
+		is_capital = yes
+		owner = {
+			is_ai = no
+			# OR = {
+			# 	has_technology = "tech_orbital_arc_furnace"
+			# 	has_technology = "tech_dyson_swarm"
+			# 	has_technology = "tech_habitat_1"
+			# 	has_technology = "tech_quantum_catapult"
+			# 	has_technology = "tech_hyper_relays" # For enabling notifications
+			# 	has_tradition = tr_nanotech_adopt # Nanite Harvesters
+			# 	has_ascension_perk = ap_hydrocentric # Ice Mining
+			# }
+		}
+	}
+
+	allow = {}
+
+	effect = {
+		owner = {
+			country_event = { id = sba_system_search.10 }
+		}
+	}
+
+	ai_weight = {
+		weight = 0
+	}
+}
