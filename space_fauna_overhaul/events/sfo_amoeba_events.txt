@@ -1,0 +1,460 @@
+# Space Fauna Overhaul - Space Amoeba & Stellar Devourer Events
+
+namespace = sfo_amoeba
+
+# Initial Solar Clouding (-1 Energy on affected stars)
+country_event = {
+	id = sfo_amoeba.10
+	title = "sfo_amoeba.10.name"
+	desc = "sfo_amoeba.10.desc"
+	picture = GFX_evt_friendly_amoeba
+	show_sound = event_space_amoeba
+	location = event_target:sfo_amoeba_system
+
+	is_triggered_only = yes
+
+	immediate = {
+		set_country_flag = sfo_had_amoeba_situation
+		remove_country_flag = sfo_amoeba_resolved
+		sfo_ensure_fauna_country = {
+			TARGET = sfo_amoeba_country
+			TYPE = sfo_amoeba_swarm
+			NAME = NAME_SFO_Amoeba_Swarm
+		}
+		establish_communications_no_message = event_target:sfo_amoeba_country
+
+		while = {
+			count = 3
+			if = {
+				limit = {
+					any_system_within_border = {
+						any_system_planet = {
+							is_star = yes
+							NOT = { is_planet_class = pc_black_hole }
+							NOT = { has_planet_flag = sfo_amoeba_clouded_star_flag }
+							OR = {
+								has_deposit = d_energy_1
+								has_deposit = d_energy_2
+								has_deposit = d_energy_3
+								has_deposit = d_energy_4
+								has_deposit = d_energy_5
+								has_deposit = d_energy_6
+								has_deposit = d_energy_7
+								has_deposit = d_energy_8
+								has_deposit = d_energy_9
+								has_deposit = d_energy_10
+							}
+						}
+					}
+				}
+				random_system_within_border = {
+					limit = {
+						any_system_planet = {
+							is_star = yes
+							NOT = { is_planet_class = pc_black_hole }
+							NOT = { has_planet_flag = sfo_amoeba_clouded_star_flag }
+							OR = {
+								has_deposit = d_energy_1
+								has_deposit = d_energy_2
+								has_deposit = d_energy_3
+								has_deposit = d_energy_4
+								has_deposit = d_energy_5
+								has_deposit = d_energy_6
+								has_deposit = d_energy_7
+								has_deposit = d_energy_8
+								has_deposit = d_energy_9
+								has_deposit = d_energy_10
+							}
+						}
+					}
+					if = {
+						limit = { NOT = { exists = event_target:sfo_amoeba_system } }
+						save_event_target_as = sfo_amoeba_system
+					}
+					random_system_planet = {
+						limit = {
+							is_star = yes
+							NOT = { is_planet_class = pc_black_hole }
+							NOT = { has_planet_flag = sfo_amoeba_clouded_star_flag }
+						}
+						sfo_dim_star_energy_effect = yes
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					any_system_within_border = {
+						any_system_planet = {
+							is_star = yes
+							NOT = { is_planet_class = pc_black_hole }
+							NOT = { has_planet_flag = sfo_amoeba_clouded_star_flag }
+						}
+					}
+				}
+				random_system_within_border = {
+					limit = {
+						any_system_planet = {
+							is_star = yes
+							NOT = { is_planet_class = pc_black_hole }
+							NOT = { has_planet_flag = sfo_amoeba_clouded_star_flag }
+						}
+					}
+					if = {
+						limit = { NOT = { exists = event_target:sfo_amoeba_system } }
+						save_event_target_as = sfo_amoeba_system
+					}
+					random_system_planet = {
+						limit = {
+							is_star = yes
+							NOT = { is_planet_class = pc_black_hole }
+							NOT = { has_planet_flag = sfo_amoeba_clouded_star_flag }
+						}
+						sfo_dim_star_energy_effect = yes
+					}
+				}
+			}
+		}
+
+		if = {
+			limit = { exists = event_target:sfo_amoeba_system }
+			event_target:sfo_amoeba_system = {
+				star = {
+					sfo_spawn_amoeba_swarm_fleet = { LOCATION = this }
+				}
+			}
+		}
+
+		start_situation = {
+			type = situation_sfo_amoeba_dimming
+		}
+	}
+
+	option = {
+		name = sfo_amoeba.10.a
+	}
+}
+
+# Monthly situation pulse: cloud another star or spawn swarm fleet
+situation_event = {
+	id = sfo_amoeba.15
+	title = "sfo_amoeba.15.name"
+	desc = "sfo_amoeba.15.desc"
+	picture = GFX_evt_star_neutron
+	show_sound = event_space_amoeba
+	location = event_target:sfo_amoeba_system
+
+	is_triggered_only = yes
+
+	trigger = {
+		owner = {
+			OR = {
+				AND = {
+					count_system_within_border = {
+						limit = {
+							any_system_planet = { has_planet_flag = sfo_amoeba_clouded_star_flag }
+						}
+						count < 4
+					}
+					any_system_within_border = {
+						any_system_planet = {
+							is_star = yes
+							NOT = { is_planet_class = pc_black_hole }
+							NOT = { has_planet_flag = sfo_amoeba_clouded_star_flag }
+						}
+					}
+				}
+				count_system_within_border = {
+					limit = {
+						any_fleet_in_system = {
+							exists = owner
+							owner = { is_country_type = sfo_amoeba_swarm }
+						}
+					}
+					count < 2
+				}
+			}
+		}
+	}
+
+	immediate = {
+		owner = {
+			if = {
+				limit = {
+					count_system_within_border = {
+						limit = {
+							any_system_planet = { has_planet_flag = sfo_amoeba_clouded_star_flag }
+						}
+						count < 4
+					}
+					any_system_within_border = {
+						any_system_planet = {
+							is_star = yes
+							NOT = { is_planet_class = pc_black_hole }
+							NOT = { has_planet_flag = sfo_amoeba_clouded_star_flag }
+						}
+					}
+				}
+				random_system_within_border = {
+					limit = {
+						any_system_planet = {
+							is_star = yes
+							NOT = { is_planet_class = pc_black_hole }
+							NOT = { has_planet_flag = sfo_amoeba_clouded_star_flag }
+						}
+					}
+					save_event_target_as = sfo_amoeba_system
+					random_system_planet = {
+						limit = {
+							is_star = yes
+							NOT = { is_planet_class = pc_black_hole }
+							NOT = { has_planet_flag = sfo_amoeba_clouded_star_flag }
+						}
+						sfo_dim_star_energy_effect = yes
+					}
+				}
+			}
+			if = {
+				limit = {
+					count_system_within_border = {
+						limit = {
+							any_fleet_in_system = {
+								exists = owner
+								owner = { is_country_type = sfo_amoeba_swarm }
+							}
+						}
+						count < 2
+					}
+					any_system_within_border = {
+						any_system_planet = { has_planet_flag = sfo_amoeba_clouded_star_flag }
+					}
+				}
+				random_system_within_border = {
+					limit = {
+						any_system_planet = { has_planet_flag = sfo_amoeba_clouded_star_flag }
+					}
+					save_event_target_as = sfo_amoeba_system
+					star = {
+						sfo_spawn_amoeba_swarm_fleet = { LOCATION = this }
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = sfo_amoeba.15.a
+	}
+}
+
+# Stage 1 (Critical): Deepening Photosphere Occlusion
+country_event = {
+	id = sfo_amoeba.20
+	title = "sfo_amoeba.20.name"
+	desc = "sfo_amoeba.20.desc"
+	picture = GFX_evt_star_neutron
+	show_sound = event_red_alert
+	location = event_target:sfo_amoeba_system
+
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = {
+				any_system_within_border = {
+					any_system_planet = { has_planet_flag = sfo_amoeba_clouded_star_flag }
+				}
+			}
+			random_system_within_border = {
+				limit = {
+					any_system_planet = { has_planet_flag = sfo_amoeba_clouded_star_flag }
+				}
+				save_event_target_as = sfo_amoeba_system
+				star = {
+					sfo_spawn_amoeba_swarm_fleet = { LOCATION = this }
+				}
+			}
+		}
+	}
+
+	option = {
+		name = sfo_amoeba.20.a
+	}
+}
+
+# Stage 3 (Breakthrough): Discover Stellar Devourer Metamorphosis & Physics Project
+country_event = {
+	id = sfo_amoeba.30
+	title = "sfo_amoeba.30.name"
+	desc = "sfo_amoeba.30.desc"
+	picture = GFX_evt_physics_research
+	show_sound = event_laboratory_sound
+
+	is_triggered_only = yes
+
+	immediate = {
+		enable_special_project = {
+			name = "SFO_AMOEBA_STELLAR_PROJECT"
+			owner = this
+		}
+	}
+
+	option = {
+		name = sfo_amoeba.30.a
+	}
+}
+
+# Physics Special Project Complete: Reverse the process and complete situation
+country_event = {
+	id = sfo_amoeba.35
+	title = "sfo_amoeba.35.name"
+	desc = "sfo_amoeba.35.desc"
+	picture = GFX_evt_physics_cache
+	show_sound = event_scanner
+
+	is_triggered_only = yes
+
+	immediate = {
+		random_situation = {
+			limit = { is_situation_type = situation_sfo_amoeba_dimming }
+			add_situation_progress = 150
+		}
+	}
+
+	option = {
+		name = sfo_amoeba.35.a
+	}
+}
+
+# Situation Complete: Reverse Clouding, Seed Stars, Unlock Starbase Building
+country_event = {
+	id = sfo_amoeba.40
+	title = "sfo_amoeba.40.name"
+	desc = "sfo_amoeba.40.desc"
+	picture = GFX_evt_friendly_amoeba
+	show_sound = event_celebration
+
+	is_triggered_only = yes
+
+	immediate = {
+		set_country_flag = sfo_amoeba_resolved
+		set_country_flag = sfo_amoeba_seeder_unlocked
+		set_timed_country_flag = { flag = sfo_situation_cooldown days = 1800 }
+		sfo_cleanup_country_fauna_in_borders = { TYPE = sfo_amoeba_swarm }
+		every_system_within_border = {
+			every_system_planet = {
+				limit = {
+					is_star = yes
+					has_planet_flag = sfo_amoeba_clouded_star_flag
+				}
+				sfo_restore_star_energy_effect = yes
+			}
+		}
+	}
+
+	option = {
+		name = sfo_amoeba.40.a
+		custom_tooltip = sfo_amoeba_seeder_unlocked_tt
+	}
+}
+
+# Situation Fail: Clouded Stars Enter Multi-Century Stellar Devourer Incubation
+country_event = {
+	id = sfo_amoeba.50
+	title = "sfo_amoeba.50.name"
+	desc = "sfo_amoeba.50.desc"
+	picture = GFX_evt_star_neutron
+	show_sound = event_bad_omen
+
+	is_triggered_only = yes
+
+	immediate = {
+		set_country_flag = sfo_amoeba_resolved
+		set_timed_country_flag = { flag = sfo_situation_cooldown days = 1800 }
+		every_system_within_border = {
+			every_system_planet = {
+				limit = {
+					is_star = yes
+					has_planet_flag = sfo_amoeba_clouded_star_flag
+				}
+				set_planet_flag = sfo_amoeba_unchecked_incubation
+			}
+		}
+	}
+
+	option = {
+		name = sfo_amoeba.50.a
+		custom_tooltip = sfo_amoeba_fail_tt
+	}
+}
+
+# Global yearly pulse: multi-century Stellar Devourer incubation (150-200 years)
+event = {
+	id = sfo_amoeba.90
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		every_galaxy_planet = {
+			limit = {
+				is_star = yes
+				has_planet_flag = sfo_amoeba_unchecked_incubation
+			}
+			change_variable = { which = sfo_devourer_incubation_years value = 1 }
+			if = {
+				limit = { check_variable = { which = sfo_devourer_incubation_years value >= 200 } }
+				planet_event = { id = sfo_amoeba.95 }
+			}
+			else_if = {
+				limit = { check_variable = { which = sfo_devourer_incubation_years value >= 150 } }
+				random_list = {
+					95 = { }
+					5 = {
+						planet_event = { id = sfo_amoeba.95 }
+					}
+				}
+			}
+		}
+	}
+}
+
+# Hatching Stellar Devourer on star
+planet_event = {
+	id = sfo_amoeba.95
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		sfo_hatch_stellar_devourer_effect = yes
+		solar_system = {
+			if = {
+				limit = { exists = owner }
+				owner = {
+					country_event = { id = sfo_amoeba.96 scopes = { from = root } }
+				}
+			}
+		}
+	}
+}
+
+# Notify system owner of Stellar Devourer emergence
+country_event = {
+	id = sfo_amoeba.96
+	title = "sfo_amoeba.96.name"
+	desc = {
+		trigger = { has_leviathans = yes }
+		text = sfo_amoeba.96.desc.leviathan
+	}
+	desc = {
+		trigger = { has_leviathans = no }
+		text = sfo_amoeba.96.desc.fallback
+	}
+	picture = GFX_evt_star_neutron
+	show_sound = event_red_alert
+	location = from
+
+	is_triggered_only = yes
+
+	option = {
+		name = sfo_amoeba.96.a
+	}
+}

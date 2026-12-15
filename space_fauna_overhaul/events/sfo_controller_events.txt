@@ -1,0 +1,162 @@
+# Space Fauna Overhaul - Controller & Combat Progress Events
+
+namespace = sfo
+
+# Mid-game yearly country dispatcher (on_yearly_pulse_country)
+country_event = {
+	id = sfo.1
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_country_type = default
+		mid_game_years_passed >= 0
+		sfo_has_any_active_situation = no
+		NOT = { has_country_flag = sfo_situation_cooldown }
+		OR = {
+			sfo_can_trigger_tiyanki = yes
+			sfo_can_trigger_automata = yes
+			sfo_can_trigger_cutholoid = yes
+			sfo_can_trigger_amoeba = yes
+			sfo_can_trigger_crystal = yes
+			sfo_can_trigger_void_cloud = yes
+		}
+	}
+
+	immediate = {
+		random_list = {
+			75 = { }
+			25 = {
+				random_list = {
+					10 = {
+						modifier = {
+							factor = 0
+							sfo_can_trigger_tiyanki = no
+						}
+						set_country_flag = sfo_had_tiyanki_situation
+						country_event = { id = sfo_tiyanki.10 days = 5 random = 20 }
+					}
+					10 = {
+						modifier = {
+							factor = 0
+							sfo_can_trigger_automata = no
+						}
+						set_country_flag = sfo_had_automata_situation
+						country_event = { id = sfo_automata.10 days = 5 random = 20 }
+					}
+					10 = {
+						modifier = {
+							factor = 0
+							sfo_can_trigger_cutholoid = no
+						}
+						set_country_flag = sfo_had_cutholoid_situation
+						country_event = { id = sfo_cutholoid.10 days = 5 random = 20 }
+					}
+					10 = {
+						modifier = {
+							factor = 0
+							sfo_can_trigger_amoeba = no
+						}
+						set_country_flag = sfo_had_amoeba_situation
+						country_event = { id = sfo_amoeba.10 days = 5 random = 20 }
+					}
+					10 = {
+						modifier = {
+							factor = 0
+							sfo_can_trigger_crystal = no
+						}
+						set_country_flag = sfo_had_crystal_situation
+						country_event = { id = sfo_crystal.10 days = 5 random = 20 }
+					}
+					10 = {
+						modifier = {
+							factor = 0
+							sfo_can_trigger_void_cloud = no
+						}
+						set_country_flag = sfo_had_void_cloud_situation
+						country_event = { id = sfo_void_cloud.10 days = 5 random = 20 }
+					}
+				}
+			}
+		}
+	}
+}
+
+# Combat progress reward on destroying SFO fauna fleets (on_fleet_destroyed_victim)
+# This = owner of destroyed fleet
+# From = killer country
+country_event = {
+	id = sfo.100
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		exists = from
+		from = { is_country_type = default }
+		OR = {
+			is_country_type = sfo_tiyanki_crazed
+			is_country_type = sfo_automata_raiders
+			is_country_type = sfo_cutholoid_swarm
+			is_country_type = sfo_amoeba_swarm
+			is_country_type = sfo_crystal_brood
+			is_country_type = sfo_void_cloud_surge
+		}
+	}
+
+	immediate = {
+		if = {
+			limit = { is_country_type = sfo_tiyanki_crazed }
+			from = {
+				random_situation = {
+					limit = { is_situation_type = situation_sfo_tiyanki_blight }
+					add_situation_progress = 35
+				}
+			}
+		}
+		else_if = {
+			limit = { is_country_type = sfo_automata_raiders }
+			from = {
+				random_situation = {
+					limit = { is_situation_type = situation_sfo_space_automata }
+					add_situation_progress = 35
+				}
+			}
+		}
+		else_if = {
+			limit = { is_country_type = sfo_cutholoid_swarm }
+			from = {
+				random_situation = {
+					limit = { is_situation_type = situation_sfo_cutholoid_bloom }
+					add_situation_progress = 35
+				}
+			}
+		}
+		else_if = {
+			limit = { is_country_type = sfo_amoeba_swarm }
+			from = {
+				random_situation = {
+					limit = { is_situation_type = situation_sfo_amoeba_dimming }
+					add_situation_progress = 35
+				}
+			}
+		}
+		else_if = {
+			limit = { is_country_type = sfo_crystal_brood }
+			from = {
+				random_situation = {
+					limit = { is_situation_type = situation_sfo_crystal_clumps }
+					add_situation_progress = 35
+				}
+			}
+		}
+		else_if = {
+			limit = { is_country_type = sfo_void_cloud_surge }
+			from = {
+				random_situation = {
+					limit = { is_situation_type = situation_sfo_void_cloud_surge }
+					add_situation_progress = 35
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,58 @@
+# Space Fauna Overhaul - Technologies
+
+tech_sfo_automata_extraction = {
+	cost = @tier3cost2
+	area = engineering
+	tier = 3
+	category = { industry }
+	is_rare = yes
+	weight = 0
+	icon = tech_space_mining_5
+
+	modifier = {
+		station_gatherers_produces_mult = 0.50
+		station_researchers_produces_mult = 0.50
+	}
+
+	ai_weight = {
+		factor = 10
+	}
+}
+
+tech_sfo_cutholoid_carapace = {
+	cost = @tier3cost1
+	area = engineering
+	tier = 3
+	category = { materials }
+	is_rare = yes
+	weight = 0
+	icon = tech_crystal_armor_2
+
+	modifier = {
+		ship_armor_mult = 0.10
+		ship_sensor_range_add = 1
+	}
+
+	ai_weight = {
+		factor = 5
+	}
+}
+
+tech_sfo_void_cloud_capacitors = {
+	cost = @tier3cost1
+	area = physics
+	tier = 3
+	category = { field_manipulation }
+	is_rare = yes
+	weight = 0
+	icon = tech_space_cloud_weapon_1
+
+	modifier = {
+		ship_shield_mult = 0.15
+		weapon_type_energy_weapon_damage_mult = 0.10
+	}
+
+	ai_weight = {
+		factor = 8
+	}
+}

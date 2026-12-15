@@ -1,0 +1,327 @@
+# Space Fauna Overhaul - Cutholoid Events
+
+namespace = sfo_cutholoid
+
+# Initial Asteroid Belt Ambush
+country_event = {
+	id = sfo_cutholoid.10
+	title = "sfo_cutholoid.10.name"
+	desc = "sfo_cutholoid.10.desc"
+	picture = GFX_evt_cutholoids_first_contact
+	show_sound = ga_cutholoids_idle
+	location = event_target:sfo_cutholoid_system
+
+	is_triggered_only = yes
+
+	immediate = {
+		set_country_flag = sfo_had_cutholoid_situation
+		remove_country_flag = sfo_cutholoid_resolved
+		sfo_ensure_fauna_country = {
+			TARGET = sfo_cutholoid_country
+			TYPE = sfo_cutholoid_swarm
+			NAME = NAME_SFO_Cutholoid_Swarm
+		}
+		establish_communications_no_message = event_target:sfo_cutholoid_country
+
+		if = {
+			limit = {
+				any_system_within_border = { has_asteroid_belt = yes }
+			}
+			random_system_within_border = {
+				limit = { has_asteroid_belt = yes }
+				save_event_target_as = sfo_cutholoid_system
+				set_star_flag = sfo_cutholoid_threat_system
+				star = {
+					sfo_spawn_cutholoid_ambush_fleet = { LOCATION = this }
+				}
+			}
+		}
+		else_if = {
+			limit = { any_system_within_border = { exists = star } }
+			random_system_within_border = {
+				limit = { exists = star }
+				save_event_target_as = sfo_cutholoid_system
+				set_star_flag = sfo_cutholoid_threat_system
+				star = {
+					sfo_spawn_cutholoid_ambush_fleet = { LOCATION = this }
+				}
+			}
+		}
+		else_if = {
+			limit = { exists = capital_scope }
+			capital_scope.solar_system = {
+				save_event_target_as = sfo_cutholoid_system
+				set_star_flag = sfo_cutholoid_threat_system
+				star = {
+					sfo_spawn_cutholoid_ambush_fleet = { LOCATION = this }
+				}
+			}
+		}
+
+		start_situation = {
+			type = situation_sfo_cutholoid_bloom
+		}
+	}
+
+	option = {
+		name = sfo_cutholoid.10.a
+	}
+}
+
+# Monthly situation pulse: ambush swarm emerges from belt
+situation_event = {
+	id = sfo_cutholoid.15
+	title = "sfo_cutholoid.15.name"
+	desc = "sfo_cutholoid.15.desc"
+	picture = GFX_evt_cutholoids_attack
+	show_sound = ga_cutholoids_idle
+	location = event_target:sfo_cutholoid_system
+
+	is_triggered_only = yes
+
+	trigger = {
+		owner = {
+			count_system_within_border = {
+				limit = {
+					any_fleet_in_system = {
+						exists = owner
+						owner = { is_country_type = sfo_cutholoid_swarm }
+					}
+				}
+				count < 2
+			}
+		}
+	}
+
+	immediate = {
+		owner = {
+			if = {
+				limit = {
+					any_system_within_border = { has_asteroid_belt = yes }
+				}
+				random_system_within_border = {
+					limit = { has_asteroid_belt = yes }
+					save_event_target_as = sfo_cutholoid_system
+					set_star_flag = sfo_cutholoid_threat_system
+					star = {
+						sfo_spawn_cutholoid_ambush_fleet = { LOCATION = this }
+					}
+				}
+			}
+			else_if = {
+				limit = { any_system_within_border = { exists = star } }
+				random_system_within_border = {
+					limit = { exists = star }
+					save_event_target_as = sfo_cutholoid_system
+					star = {
+						sfo_spawn_cutholoid_ambush_fleet = { LOCATION = this }
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = sfo_cutholoid.15.a
+	}
+}
+
+# Stage 1 (Critical): Molting Swarm Escalation
+country_event = {
+	id = sfo_cutholoid.20
+	title = "sfo_cutholoid.20.name"
+	desc = "sfo_cutholoid.20.desc"
+	picture = GFX_evt_cutholoids_attack
+	show_sound = event_red_alert
+	location = event_target:sfo_cutholoid_system
+
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = { any_system_within_border = { has_asteroid_belt = yes } }
+			random_system_within_border = {
+				limit = { has_asteroid_belt = yes }
+				save_event_target_as = sfo_cutholoid_system
+				star = {
+					sfo_spawn_cutholoid_ambush_fleet = { LOCATION = this }
+				}
+			}
+		}
+		else_if = {
+			limit = { any_system_within_border = { exists = star } }
+			random_system_within_border = {
+				limit = { exists = star }
+				save_event_target_as = sfo_cutholoid_system
+				star = {
+					sfo_spawn_cutholoid_ambush_fleet = { LOCATION = this }
+				}
+			}
+		}
+	}
+
+	option = {
+		name = sfo_cutholoid.20.a
+	}
+}
+
+# Stage 3 (Breakthrough): Enable Gravimetric Tracking Special Project
+country_event = {
+	id = sfo_cutholoid.30
+	title = "sfo_cutholoid.30.name"
+	desc = "sfo_cutholoid.30.desc"
+	picture = GFX_evt_cutholoids_hidden
+	show_sound = event_laboratory_sound
+
+	is_triggered_only = yes
+
+	immediate = {
+		enable_special_project = {
+			name = "SFO_CUTHOLOID_GRAVIMETRIC_PROJECT"
+			owner = this
+		}
+	}
+
+	option = {
+		name = sfo_cutholoid.30.a
+	}
+}
+
+# Special Project Complete
+country_event = {
+	id = sfo_cutholoid.35
+	title = "sfo_cutholoid.35.name"
+	desc = "sfo_cutholoid.35.desc"
+	picture = GFX_evt_physics_cache
+	show_sound = event_scanner
+
+	is_triggered_only = yes
+
+	immediate = {
+		random_situation = {
+			limit = { is_situation_type = situation_sfo_cutholoid_bloom }
+			add_situation_progress = 75
+		}
+		add_modifier = {
+			modifier = sfo_cutholoid_hunting_telemetry
+			years = 5
+		}
+	}
+
+	option = {
+		name = sfo_cutholoid.35.a
+	}
+}
+
+# Situation Complete: Unlock Cutholoid Carapace Dock & Carapace Tech
+country_event = {
+	id = sfo_cutholoid.40
+	title = "sfo_cutholoid.40.name"
+	desc = "sfo_cutholoid.40.desc"
+	picture = GFX_evt_asteroid_field
+	show_sound = event_celebration
+
+	is_triggered_only = yes
+
+	immediate = {
+		set_country_flag = sfo_cutholoid_resolved
+		set_country_flag = sfo_cutholoid_dock_unlocked
+		set_timed_country_flag = { flag = sfo_situation_cooldown days = 1800 }
+		sfo_cleanup_country_fauna_in_borders = { TYPE = sfo_cutholoid_swarm }
+		every_system_within_border = {
+			remove_star_flag = sfo_cutholoid_threat_system
+		}
+		add_research_option = tech_sfo_cutholoid_carapace
+		add_tech_progress = {
+			tech = tech_sfo_cutholoid_carapace
+			progress = 0.25
+		}
+	}
+
+	option = {
+		name = sfo_cutholoid.40.a
+		custom_tooltip = sfo_cutholoid_rewards_unlocked_tt
+	}
+}
+
+# Situation Fail: Asteroid Belts Become Permanently Infested
+country_event = {
+	id = sfo_cutholoid.50
+	title = "sfo_cutholoid.50.name"
+	desc = "sfo_cutholoid.50.desc"
+	picture = GFX_evt_cutholoids_attack
+	show_sound = event_bad_omen
+
+	is_triggered_only = yes
+
+	immediate = {
+		set_country_flag = sfo_cutholoid_resolved
+		set_timed_country_flag = { flag = sfo_situation_cooldown days = 1800 }
+		while = {
+			count = 3
+			random_system_within_border = {
+				limit = {
+					has_asteroid_belt = yes
+					any_system_planet = {
+						is_asteroid = yes
+						NOT = { has_planet_flag = sfo_cutholoid_infested_flag }
+					}
+				}
+				random_system_planet = {
+					limit = {
+						is_asteroid = yes
+						NOT = { has_planet_flag = sfo_cutholoid_infested_flag }
+					}
+					set_planet_flag = sfo_cutholoid_infested_flag
+					set_variable = { which = sfo_cutholoid_spawn_timer value = 0 }
+					add_modifier = { modifier = sfo_cutholoid_infested_belt days = -1 }
+				}
+			}
+		}
+		every_system_within_border = {
+			remove_star_flag = sfo_cutholoid_threat_system
+		}
+	}
+
+	option = {
+		name = sfo_cutholoid.50.a
+		custom_tooltip = sfo_cutholoid_fail_tt
+	}
+}
+
+# Global yearly pulse: spawn Cutholoid ambush fleets from infested asteroid belts
+event = {
+	id = sfo_cutholoid.90
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		every_galaxy_planet = {
+			limit = { has_planet_flag = sfo_cutholoid_infested_flag }
+			change_variable = { which = sfo_cutholoid_spawn_timer value = 1 }
+			if = {
+				limit = { check_variable = { which = sfo_cutholoid_spawn_timer value >= 6 } }
+				set_variable = { which = sfo_cutholoid_spawn_timer value = 0 }
+				if = {
+					limit = {
+						solar_system = {
+							NOT = {
+								any_fleet_in_system = {
+									exists = owner
+									owner = { is_country_type = sfo_cutholoid_swarm }
+								}
+							}
+						}
+					}
+					sfo_spawn_cutholoid_ambush_fleet = { LOCATION = this }
+					solar_system = {
+						if = {
+							limit = { exists = owner }
+							owner = { establish_communications_no_message = event_target:sfo_cutholoid_country }
+						}
+					}
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,319 @@
+# Space Fauna Overhaul - Void Cloud Events
+
+namespace = sfo_void_cloud
+
+# Initial Quantum Discharge Surge
+country_event = {
+	id = sfo_void_cloud.10
+	title = "sfo_void_cloud.10.name"
+	desc = "sfo_void_cloud.10.desc"
+	picture = GFX_evt_black_hole
+	show_sound = event_space_cloud
+	location = event_target:sfo_void_cloud_system
+
+	is_triggered_only = yes
+
+	immediate = {
+		set_country_flag = sfo_had_void_cloud_situation
+		remove_country_flag = sfo_void_cloud_resolved
+		sfo_ensure_fauna_country = {
+			TARGET = sfo_void_cloud_country
+			TYPE = sfo_void_cloud_surge
+			NAME = NAME_SFO_Void_Cloud_Surge
+		}
+		establish_communications_no_message = event_target:sfo_void_cloud_country
+
+		if = {
+			limit = {
+				any_system_within_border = {
+					exists = star
+					OR = {
+						star = { is_planet_class = pc_black_hole }
+						star = { is_inside_nebula = yes }
+					}
+				}
+			}
+			random_system_within_border = {
+				limit = {
+					exists = star
+					OR = {
+						star = { is_planet_class = pc_black_hole }
+						star = { is_inside_nebula = yes }
+					}
+				}
+				save_event_target_as = sfo_void_cloud_system
+				star = {
+					sfo_spawn_void_cloud_fleet = { LOCATION = this }
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				any_system_within_border = {
+					is_capital_system = no
+					exists = star
+				}
+			}
+			random_system_within_border = {
+				limit = {
+					is_capital_system = no
+					exists = star
+				}
+				save_event_target_as = sfo_void_cloud_system
+				star = {
+					sfo_spawn_void_cloud_fleet = { LOCATION = this }
+				}
+			}
+		}
+		else_if = {
+			limit = { any_system_within_border = { exists = star } }
+			random_system_within_border = {
+				limit = { exists = star }
+				save_event_target_as = sfo_void_cloud_system
+				star = {
+					sfo_spawn_void_cloud_fleet = { LOCATION = this }
+				}
+			}
+		}
+		else_if = {
+			limit = { exists = capital_scope }
+			capital_scope.solar_system = {
+				save_event_target_as = sfo_void_cloud_system
+				star = {
+					sfo_spawn_void_cloud_fleet = { LOCATION = this }
+				}
+			}
+		}
+
+		start_situation = {
+			type = situation_sfo_void_cloud_surge
+		}
+	}
+
+	option = {
+		name = sfo_void_cloud.10.a
+	}
+}
+
+# Monthly situation pulse: plasma discharge spawns another pack
+situation_event = {
+	id = sfo_void_cloud.15
+	title = "sfo_void_cloud.15.name"
+	desc = "sfo_void_cloud.15.desc"
+	picture = GFX_evt_star_pulsar
+	show_sound = event_space_cloud
+	location = event_target:sfo_void_cloud_system
+
+	is_triggered_only = yes
+
+	trigger = {
+		owner = {
+			count_system_within_border = {
+				limit = {
+					any_fleet_in_system = {
+						exists = owner
+						owner = { is_country_type = sfo_void_cloud_surge }
+					}
+				}
+				count < 2
+			}
+		}
+	}
+
+	immediate = {
+		owner = {
+			if = {
+				limit = { any_system_within_border = { exists = star } }
+				random_system_within_border = {
+					limit = { exists = star }
+					save_event_target_as = sfo_void_cloud_system
+					star = {
+						sfo_spawn_void_cloud_fleet = { LOCATION = this }
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = sfo_void_cloud.15.a
+	}
+}
+
+# Stage 1 (Critical): Subspace Arc Cascade
+country_event = {
+	id = sfo_void_cloud.20
+	title = "sfo_void_cloud.20.name"
+	desc = "sfo_void_cloud.20.desc"
+	picture = GFX_evt_star_pulsar
+	show_sound = event_red_alert
+	location = event_target:sfo_void_cloud_system
+
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = { any_system_within_border = { exists = star } }
+			random_system_within_border = {
+				limit = { exists = star }
+				save_event_target_as = sfo_void_cloud_system
+				star = {
+					sfo_spawn_void_cloud_fleet = { LOCATION = this }
+				}
+			}
+		}
+	}
+
+	option = {
+		name = sfo_void_cloud.20.a
+	}
+}
+
+# Stage 3 (Breakthrough): Enable Harmonic Decoupling Special Project
+country_event = {
+	id = sfo_void_cloud.30
+	title = "sfo_void_cloud.30.name"
+	desc = "sfo_void_cloud.30.desc"
+	picture = GFX_evt_physics_research
+	show_sound = event_laboratory_sound
+
+	is_triggered_only = yes
+
+	immediate = {
+		enable_special_project = {
+			name = "SFO_VOID_CLOUD_HARMONICS_PROJECT"
+			owner = this
+		}
+	}
+
+	option = {
+		name = sfo_void_cloud.30.a
+	}
+}
+
+# Special Project Complete
+country_event = {
+	id = sfo_void_cloud.35
+	title = "sfo_void_cloud.35.name"
+	desc = "sfo_void_cloud.35.desc"
+	picture = GFX_evt_physics_cache
+	show_sound = event_scanner
+
+	is_triggered_only = yes
+
+	immediate = {
+		random_situation = {
+			limit = { is_situation_type = situation_sfo_void_cloud_surge }
+			add_situation_progress = 75
+		}
+	}
+
+	option = {
+		name = sfo_void_cloud.35.a
+	}
+}
+
+# Situation Complete: Unlock Void Cloud Conduit & Primordial Arc Capacitors Tech
+country_event = {
+	id = sfo_void_cloud.40
+	title = "sfo_void_cloud.40.name"
+	desc = "sfo_void_cloud.40.desc"
+	picture = GFX_evt_black_hole
+	show_sound = event_celebration
+
+	is_triggered_only = yes
+
+	immediate = {
+		set_country_flag = sfo_void_cloud_resolved
+		set_country_flag = sfo_void_cloud_condenser_unlocked
+		set_timed_country_flag = { flag = sfo_situation_cooldown days = 1800 }
+		sfo_cleanup_country_fauna_in_borders = { TYPE = sfo_void_cloud_surge }
+		add_research_option = tech_sfo_void_cloud_capacitors
+		add_tech_progress = {
+			tech = tech_sfo_void_cloud_capacitors
+			progress = 0.25
+		}
+	}
+
+	option = {
+		name = sfo_void_cloud.40.a
+		custom_tooltip = sfo_void_cloud_rewards_unlocked_tt
+	}
+}
+
+# Situation Fail: Stars Become Ionized Storm Wells
+country_event = {
+	id = sfo_void_cloud.50
+	title = "sfo_void_cloud.50.name"
+	desc = "sfo_void_cloud.50.desc"
+	picture = GFX_evt_star_pulsar
+	show_sound = event_bad_omen
+
+	is_triggered_only = yes
+
+	immediate = {
+		set_country_flag = sfo_void_cloud_resolved
+		set_timed_country_flag = { flag = sfo_situation_cooldown days = 1800 }
+		while = {
+			count = 2
+			random_system_within_border = {
+				limit = {
+					exists = star
+					star = { NOT = { has_planet_flag = sfo_void_cloud_storm_flag } }
+				}
+				star = {
+					set_planet_flag = sfo_void_cloud_storm_flag
+					set_variable = { which = sfo_void_cloud_spawn_timer value = 0 }
+					add_modifier = { modifier = sfo_void_cloud_storm_star days = -1 }
+					add_deposit = d_energy_3
+				}
+			}
+		}
+		add_modifier = {
+			modifier = sfo_void_cloud_grid_surge
+			years = 10
+		}
+	}
+
+	option = {
+		name = sfo_void_cloud.50.a
+		custom_tooltip = sfo_void_cloud_fail_tt
+	}
+}
+
+# Global yearly pulse: Ionized Storm Wells periodically birth Void Cloud packs
+event = {
+	id = sfo_void_cloud.90
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		every_galaxy_planet = {
+			limit = { has_planet_flag = sfo_void_cloud_storm_flag }
+			change_variable = { which = sfo_void_cloud_spawn_timer value = 1 }
+			if = {
+				limit = { check_variable = { which = sfo_void_cloud_spawn_timer value >= 6 } }
+				set_variable = { which = sfo_void_cloud_spawn_timer value = 0 }
+				if = {
+					limit = {
+						solar_system = {
+							NOT = {
+								any_fleet_in_system = {
+									exists = owner
+									owner = { is_country_type = sfo_void_cloud_surge }
+								}
+							}
+						}
+					}
+					sfo_spawn_void_cloud_fleet = { LOCATION = this }
+					solar_system = {
+						if = {
+							limit = { exists = owner }
+							owner = { establish_communications_no_message = event_target:sfo_void_cloud_country }
+						}
+					}
+				}
+			}
+		}
+	}
+}

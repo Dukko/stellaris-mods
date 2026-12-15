@@ -1,0 +1,1121 @@
+# Space Fauna Overhaul - Standardized Mid-Game Fauna Situations
+
+#########################################
+# 1. Tiyanki Neurological Blight
+#########################################
+situation_sfo_tiyanki_blight = {
+	picture = GFX_evt_ancient_tiyanki
+	complete_icon_frame = GFX_situation_outcome_frame_green
+	complete_icon = GFX_situation_outcome_positive
+	fail_icon_frame = GFX_situation_outcome_frame_red
+	fail_icon = GFX_situation_outcome_negative
+	category = neutral
+	situation_log_category = urgent_matters
+	progress_direction = bidirectional
+	complete_category = positive
+	fail_category = negative
+
+	start_value = 0
+	initial_progress = 100
+
+	abort_trigger = {
+		NOT = { exists = owner }
+	}
+
+	on_abort = {
+		owner = {
+			if = {
+				limit = { has_special_project = SFO_TIYANKI_PATHOGEN_PROJECT }
+				abort_special_project = { type = SFO_TIYANKI_PATHOGEN_PROJECT }
+			}
+		}
+	}
+
+	on_progress_complete = {
+		custom_tooltip = finisher_effects_sfo_tiyanki_complete
+		hidden_effect = {
+			owner = {
+				if = {
+					limit = { has_special_project = SFO_TIYANKI_PATHOGEN_PROJECT }
+					abort_special_project = { type = SFO_TIYANKI_PATHOGEN_PROJECT }
+				}
+				if = {
+					limit = { NOT = { has_country_flag = sfo_tiyanki_resolved } }
+					set_country_flag = sfo_tiyanki_resolved
+					country_event = { id = sfo_tiyanki.40 }
+				}
+			}
+			destroy_situation = this
+		}
+	}
+
+	on_fail = {
+		custom_tooltip = finisher_effects_sfo_tiyanki_fail
+		hidden_effect = {
+			owner = {
+				if = {
+					limit = { has_special_project = SFO_TIYANKI_PATHOGEN_PROJECT }
+					abort_special_project = { type = SFO_TIYANKI_PATHOGEN_PROJECT }
+				}
+				if = {
+					limit = { NOT = { has_country_flag = sfo_tiyanki_resolved } }
+					set_country_flag = sfo_tiyanki_resolved
+					country_event = { id = sfo_tiyanki.50 }
+				}
+			}
+			destroy_situation = this
+		}
+	}
+
+	stages = {
+		sfo_stage_critical = {
+			icon = GFX_situation_stage_1
+			icon_background = GFX_situation_stage_frame_red
+			end = 80
+			on_first_enter = {
+				owner = { country_event = { id = sfo_tiyanki.20 } }
+			}
+			custom_tooltip = sfo_stage_critical_tt
+		}
+		sfo_stage_investigate = {
+			icon = GFX_situation_stage_2
+			icon_background = GFX_situation_stage_frame_yellow
+			end = 180
+			custom_tooltip = sfo_stage_investigate_tt
+		}
+		sfo_stage_breakthrough = {
+			icon = GFX_situation_stage_3
+			icon_background = GFX_situation_stage_frame_green
+			end = 300
+			on_first_enter = {
+				owner = { country_event = { id = sfo_tiyanki.30 } }
+			}
+			custom_tooltip = sfo_stage_breakthrough_tt
+		}
+	}
+
+	approach = {
+		name = approach_sfo_tiyanki_monitor
+		icon = GFX_situation_approach_shrug
+		icon_background = GFX_situation_approach_bg_yellow
+		default = yes
+		on_select = {
+			custom_tooltip = approach_sfo_monitor_tt
+		}
+		ai_weight = {
+			base = 0
+		}
+	}
+
+	approach = {
+		name = approach_sfo_tiyanki_research
+		icon = GFX_situation_approach_society
+		icon_background = GFX_situation_approach_bg_green
+		on_select = {
+			custom_tooltip = approach_sfo_research_tt
+		}
+		resources = {
+			category = situations
+			upkeep = {
+				energy = 10
+			}
+		}
+		modifier = {
+			country_society_research_produces_mult = -0.10
+		}
+		ai_weight = {
+			base = 5
+			modifier = {
+				factor = 2
+				owner = {
+					OR = {
+						is_pacifist = yes
+						is_xenophile = yes
+					}
+				}
+			}
+		}
+	}
+
+	approach = {
+		name = approach_sfo_tiyanki_contain
+		icon = GFX_situation_approach_fleet
+		icon_background = GFX_situation_approach_bg_red
+		on_select = {
+			custom_tooltip = approach_sfo_contain_tt
+		}
+		resources = {
+			category = situations
+			upkeep = {
+				energy = 6
+				alloys = 3
+			}
+		}
+		modifier = {
+			damage_vs_country_type_sfo_tiyanki_crazed_mult = 0.20
+		}
+		ai_weight = {
+			base = 5
+			modifier = {
+				factor = 2
+				owner = {
+					OR = {
+						is_militarist = yes
+						is_xenophobe = yes
+					}
+				}
+			}
+		}
+	}
+
+	monthly_progress = {
+		base = 0
+		modifier = {
+			add = -0.5
+			desc = approach_sfo_tiyanki_monitor
+			current_situation_approach = approach_sfo_tiyanki_monitor
+		}
+		modifier = {
+			add = 2.5
+			desc = approach_sfo_tiyanki_research
+			current_situation_approach = approach_sfo_tiyanki_research
+		}
+		modifier = {
+			add = 1.5
+			desc = approach_sfo_tiyanki_contain
+			current_situation_approach = approach_sfo_tiyanki_contain
+		}
+	}
+
+	on_monthly = {
+		random_events = {
+			90 = 0
+			10 = sfo_tiyanki.15
+		}
+	}
+}
+
+#########################################
+# 2. Space Automata Checksum Dispute
+#########################################
+situation_sfo_space_automata = {
+	picture = GFX_evt_mining_station
+	complete_icon_frame = GFX_situation_outcome_frame_green
+	complete_icon = GFX_situation_outcome_positive
+	fail_icon_frame = GFX_situation_outcome_frame_red
+	fail_icon = GFX_situation_outcome_negative
+	category = neutral
+	situation_log_category = urgent_matters
+	progress_direction = bidirectional
+	complete_category = positive
+	fail_category = negative
+
+	start_value = 0
+	initial_progress = 100
+
+	abort_trigger = {
+		NOT = { exists = owner }
+	}
+
+	on_abort = {
+		owner = {
+			if = {
+				limit = { has_special_project = SFO_AUTOMATA_AUDIT_PROJECT }
+				abort_special_project = { type = SFO_AUTOMATA_AUDIT_PROJECT }
+			}
+		}
+	}
+
+	on_progress_complete = {
+		custom_tooltip = finisher_effects_sfo_automata_complete
+		hidden_effect = {
+			owner = {
+				if = {
+					limit = { has_special_project = SFO_AUTOMATA_AUDIT_PROJECT }
+					abort_special_project = { type = SFO_AUTOMATA_AUDIT_PROJECT }
+				}
+				if = {
+					limit = { NOT = { has_country_flag = sfo_automata_resolved } }
+					set_country_flag = sfo_automata_resolved
+					country_event = { id = sfo_automata.40 }
+				}
+			}
+			destroy_situation = this
+		}
+	}
+
+	on_fail = {
+		custom_tooltip = finisher_effects_sfo_automata_fail
+		hidden_effect = {
+			owner = {
+				if = {
+					limit = { has_special_project = SFO_AUTOMATA_AUDIT_PROJECT }
+					abort_special_project = { type = SFO_AUTOMATA_AUDIT_PROJECT }
+				}
+				if = {
+					limit = { NOT = { has_country_flag = sfo_automata_resolved } }
+					set_country_flag = sfo_automata_resolved
+					country_event = { id = sfo_automata.50 }
+				}
+			}
+			destroy_situation = this
+		}
+	}
+
+	stages = {
+		sfo_stage_critical = {
+			icon = GFX_situation_stage_1
+			icon_background = GFX_situation_stage_frame_red
+			end = 80
+			on_first_enter = {
+				owner = { country_event = { id = sfo_automata.20 } }
+			}
+			custom_tooltip = sfo_stage_critical_tt
+		}
+		sfo_stage_investigate = {
+			icon = GFX_situation_stage_2
+			icon_background = GFX_situation_stage_frame_yellow
+			end = 180
+			custom_tooltip = sfo_stage_investigate_tt
+		}
+		sfo_stage_breakthrough = {
+			icon = GFX_situation_stage_3
+			icon_background = GFX_situation_stage_frame_green
+			end = 300
+			on_first_enter = {
+				owner = { country_event = { id = sfo_automata.30 } }
+			}
+			custom_tooltip = sfo_stage_breakthrough_tt
+		}
+	}
+
+	approach = {
+		name = approach_sfo_automata_monitor
+		icon = GFX_situation_approach_shrug
+		icon_background = GFX_situation_approach_bg_yellow
+		default = yes
+		on_select = {
+			custom_tooltip = approach_sfo_monitor_tt
+		}
+		ai_weight = {
+			base = 0
+		}
+	}
+
+	approach = {
+		name = approach_sfo_automata_research
+		icon = GFX_situation_approach_engineering
+		icon_background = GFX_situation_approach_bg_green
+		on_select = {
+			custom_tooltip = approach_sfo_research_tt
+		}
+		resources = {
+			category = situations
+			upkeep = {
+				energy = 10
+			}
+		}
+		modifier = {
+			country_engineering_research_produces_mult = -0.10
+		}
+		ai_weight = {
+			base = 5
+			modifier = {
+				factor = 2
+				owner = { is_materialist = yes }
+			}
+		}
+	}
+
+	approach = {
+		name = approach_sfo_automata_contain
+		icon = GFX_situation_approach_fleet
+		icon_background = GFX_situation_approach_bg_red
+		on_select = {
+			custom_tooltip = approach_sfo_contain_tt
+		}
+		resources = {
+			category = situations
+			upkeep = {
+				energy = 6
+				alloys = 3
+			}
+		}
+		modifier = {
+			damage_vs_country_type_sfo_automata_raiders_mult = 0.20
+		}
+		ai_weight = {
+			base = 5
+			modifier = {
+				factor = 2
+				owner = { is_militarist = yes }
+			}
+		}
+	}
+
+	monthly_progress = {
+		base = 0
+		modifier = {
+			add = -0.5
+			desc = approach_sfo_automata_monitor
+			current_situation_approach = approach_sfo_automata_monitor
+		}
+		modifier = {
+			add = 2.5
+			desc = approach_sfo_automata_research
+			current_situation_approach = approach_sfo_automata_research
+		}
+		modifier = {
+			add = 1.5
+			desc = approach_sfo_automata_contain
+			current_situation_approach = approach_sfo_automata_contain
+		}
+	}
+
+	on_monthly = {
+		random_events = {
+			88 = 0
+			12 = sfo_automata.15
+		}
+	}
+}
+
+#########################################
+# 3. Cutholoid Molting Bloom
+#########################################
+situation_sfo_cutholoid_bloom = {
+	picture = GFX_evt_cutholoids_first_contact
+	complete_icon_frame = GFX_situation_outcome_frame_green
+	complete_icon = GFX_situation_outcome_positive
+	fail_icon_frame = GFX_situation_outcome_frame_red
+	fail_icon = GFX_situation_outcome_negative
+	category = neutral
+	situation_log_category = urgent_matters
+	progress_direction = bidirectional
+	complete_category = positive
+	fail_category = negative
+
+	start_value = 0
+	initial_progress = 100
+
+	abort_trigger = {
+		NOT = { exists = owner }
+	}
+
+	on_abort = {
+		owner = {
+			if = {
+				limit = { has_special_project = SFO_CUTHOLOID_GRAVIMETRIC_PROJECT }
+				abort_special_project = { type = SFO_CUTHOLOID_GRAVIMETRIC_PROJECT }
+			}
+		}
+	}
+
+	on_progress_complete = {
+		custom_tooltip = finisher_effects_sfo_cutholoid_complete
+		hidden_effect = {
+			owner = {
+				if = {
+					limit = { has_special_project = SFO_CUTHOLOID_GRAVIMETRIC_PROJECT }
+					abort_special_project = { type = SFO_CUTHOLOID_GRAVIMETRIC_PROJECT }
+				}
+				if = {
+					limit = { NOT = { has_country_flag = sfo_cutholoid_resolved } }
+					set_country_flag = sfo_cutholoid_resolved
+					country_event = { id = sfo_cutholoid.40 }
+				}
+			}
+			destroy_situation = this
+		}
+	}
+
+	on_fail = {
+		custom_tooltip = finisher_effects_sfo_cutholoid_fail
+		hidden_effect = {
+			owner = {
+				if = {
+					limit = { has_special_project = SFO_CUTHOLOID_GRAVIMETRIC_PROJECT }
+					abort_special_project = { type = SFO_CUTHOLOID_GRAVIMETRIC_PROJECT }
+				}
+				if = {
+					limit = { NOT = { has_country_flag = sfo_cutholoid_resolved } }
+					set_country_flag = sfo_cutholoid_resolved
+					country_event = { id = sfo_cutholoid.50 }
+				}
+			}
+			destroy_situation = this
+		}
+	}
+
+	stages = {
+		sfo_stage_critical = {
+			icon = GFX_situation_stage_1
+			icon_background = GFX_situation_stage_frame_red
+			end = 80
+			on_first_enter = {
+				owner = { country_event = { id = sfo_cutholoid.20 } }
+			}
+			custom_tooltip = sfo_stage_critical_tt
+		}
+		sfo_stage_investigate = {
+			icon = GFX_situation_stage_2
+			icon_background = GFX_situation_stage_frame_yellow
+			end = 180
+			custom_tooltip = sfo_stage_investigate_tt
+		}
+		sfo_stage_breakthrough = {
+			icon = GFX_situation_stage_3
+			icon_background = GFX_situation_stage_frame_green
+			end = 300
+			on_first_enter = {
+				owner = { country_event = { id = sfo_cutholoid.30 } }
+			}
+			custom_tooltip = sfo_stage_breakthrough_tt
+		}
+	}
+
+	approach = {
+		name = approach_sfo_cutholoid_monitor
+		icon = GFX_situation_approach_shrug
+		icon_background = GFX_situation_approach_bg_yellow
+		default = yes
+		on_select = {
+			custom_tooltip = approach_sfo_monitor_tt
+		}
+		ai_weight = {
+			base = 0
+		}
+	}
+
+	approach = {
+		name = approach_sfo_cutholoid_research
+		icon = GFX_situation_approach_physics
+		icon_background = GFX_situation_approach_bg_green
+		on_select = {
+			custom_tooltip = approach_sfo_research_tt
+		}
+		resources = {
+			category = situations
+			upkeep = {
+				energy = 10
+			}
+		}
+		modifier = {
+			country_physics_research_produces_mult = -0.10
+		}
+		ai_weight = {
+			base = 5
+			modifier = {
+				factor = 2
+				owner = { is_materialist = yes }
+			}
+		}
+	}
+
+	approach = {
+		name = approach_sfo_cutholoid_contain
+		icon = GFX_situation_approach_fleet
+		icon_background = GFX_situation_approach_bg_red
+		on_select = {
+			custom_tooltip = approach_sfo_contain_tt
+		}
+		resources = {
+			category = situations
+			upkeep = {
+				energy = 6
+				alloys = 3
+			}
+		}
+		modifier = {
+			damage_vs_country_type_sfo_cutholoid_swarm_mult = 0.20
+		}
+		ai_weight = {
+			base = 5
+			modifier = {
+				factor = 2
+				owner = { is_militarist = yes }
+			}
+		}
+	}
+
+	monthly_progress = {
+		base = 0
+		modifier = {
+			add = -0.5
+			desc = approach_sfo_cutholoid_monitor
+			current_situation_approach = approach_sfo_cutholoid_monitor
+		}
+		modifier = {
+			add = 2.5
+			desc = approach_sfo_cutholoid_research
+			current_situation_approach = approach_sfo_cutholoid_research
+		}
+		modifier = {
+			add = 1.5
+			desc = approach_sfo_cutholoid_contain
+			current_situation_approach = approach_sfo_cutholoid_contain
+		}
+	}
+
+	on_monthly = {
+		random_events = {
+			90 = 0
+			10 = sfo_cutholoid.15
+		}
+	}
+}
+
+#########################################
+# 4. Space Amoeba Solar Occlusion
+#########################################
+situation_sfo_amoeba_dimming = {
+	picture = GFX_evt_friendly_amoeba
+	complete_icon_frame = GFX_situation_outcome_frame_green
+	complete_icon = GFX_situation_outcome_positive
+	fail_icon_frame = GFX_situation_outcome_frame_red
+	fail_icon = GFX_situation_outcome_negative
+	category = neutral
+	situation_log_category = urgent_matters
+	progress_direction = bidirectional
+	complete_category = positive
+	fail_category = negative
+
+	start_value = 0
+	initial_progress = 100
+
+	abort_trigger = {
+		NOT = { exists = owner }
+	}
+
+	on_abort = {
+		owner = {
+			if = {
+				limit = { has_special_project = SFO_AMOEBA_STELLAR_PROJECT }
+				abort_special_project = { type = SFO_AMOEBA_STELLAR_PROJECT }
+			}
+		}
+	}
+
+	on_progress_complete = {
+		custom_tooltip = finisher_effects_sfo_amoeba_complete
+		hidden_effect = {
+			owner = {
+				if = {
+					limit = { has_special_project = SFO_AMOEBA_STELLAR_PROJECT }
+					abort_special_project = { type = SFO_AMOEBA_STELLAR_PROJECT }
+				}
+				if = {
+					limit = { NOT = { has_country_flag = sfo_amoeba_resolved } }
+					set_country_flag = sfo_amoeba_resolved
+					country_event = { id = sfo_amoeba.40 }
+				}
+			}
+			destroy_situation = this
+		}
+	}
+
+	on_fail = {
+		custom_tooltip = finisher_effects_sfo_amoeba_fail
+		hidden_effect = {
+			owner = {
+				if = {
+					limit = { has_special_project = SFO_AMOEBA_STELLAR_PROJECT }
+					abort_special_project = { type = SFO_AMOEBA_STELLAR_PROJECT }
+				}
+				if = {
+					limit = { NOT = { has_country_flag = sfo_amoeba_resolved } }
+					set_country_flag = sfo_amoeba_resolved
+					country_event = { id = sfo_amoeba.50 }
+				}
+			}
+			destroy_situation = this
+		}
+	}
+
+	stages = {
+		sfo_stage_critical = {
+			icon = GFX_situation_stage_1
+			icon_background = GFX_situation_stage_frame_red
+			end = 80
+			on_first_enter = {
+				owner = { country_event = { id = sfo_amoeba.20 } }
+			}
+			custom_tooltip = sfo_stage_critical_tt
+		}
+		sfo_stage_investigate = {
+			icon = GFX_situation_stage_2
+			icon_background = GFX_situation_stage_frame_yellow
+			end = 180
+			custom_tooltip = sfo_stage_investigate_tt
+		}
+		sfo_stage_breakthrough = {
+			icon = GFX_situation_stage_3
+			icon_background = GFX_situation_stage_frame_green
+			end = 300
+			on_first_enter = {
+				owner = { country_event = { id = sfo_amoeba.30 } }
+			}
+			custom_tooltip = sfo_stage_breakthrough_tt
+		}
+	}
+
+	approach = {
+		name = approach_sfo_amoeba_monitor
+		icon = GFX_situation_approach_shrug
+		icon_background = GFX_situation_approach_bg_yellow
+		default = yes
+		on_select = {
+			custom_tooltip = approach_sfo_monitor_tt
+		}
+		ai_weight = {
+			base = 0
+		}
+	}
+
+	approach = {
+		name = approach_sfo_amoeba_research
+		icon = GFX_situation_approach_physics
+		icon_background = GFX_situation_approach_bg_green
+		on_select = {
+			custom_tooltip = approach_sfo_research_tt
+		}
+		resources = {
+			category = situations
+			upkeep = {
+				energy = 10
+			}
+		}
+		modifier = {
+			country_physics_research_produces_mult = -0.10
+		}
+		ai_weight = {
+			base = 5
+			modifier = {
+				factor = 2
+				owner = { is_materialist = yes }
+			}
+		}
+	}
+
+	approach = {
+		name = approach_sfo_amoeba_contain
+		icon = GFX_situation_approach_fleet
+		icon_background = GFX_situation_approach_bg_red
+		on_select = {
+			custom_tooltip = approach_sfo_contain_tt
+		}
+		resources = {
+			category = situations
+			upkeep = {
+				energy = 6
+				alloys = 3
+			}
+		}
+		modifier = {
+			damage_vs_country_type_sfo_amoeba_swarm_mult = 0.20
+		}
+		ai_weight = {
+			base = 5
+			modifier = {
+				factor = 2
+				owner = { is_militarist = yes }
+			}
+		}
+	}
+
+	monthly_progress = {
+		base = 0
+		modifier = {
+			add = -0.5
+			desc = approach_sfo_amoeba_monitor
+			current_situation_approach = approach_sfo_amoeba_monitor
+		}
+		modifier = {
+			add = 2.5
+			desc = approach_sfo_amoeba_research
+			current_situation_approach = approach_sfo_amoeba_research
+		}
+		modifier = {
+			add = 1.5
+			desc = approach_sfo_amoeba_contain
+			current_situation_approach = approach_sfo_amoeba_contain
+		}
+	}
+
+	on_monthly = {
+		random_events = {
+			90 = 0
+			10 = sfo_amoeba.15
+		}
+	}
+}
+
+#########################################
+# 5. Living Crystal Accretion
+#########################################
+situation_sfo_crystal_clumps = {
+	picture = GFX_evt_space_crystals
+	complete_icon_frame = GFX_situation_outcome_frame_green
+	complete_icon = GFX_situation_outcome_positive
+	fail_icon_frame = GFX_situation_outcome_frame_red
+	fail_icon = GFX_situation_outcome_negative
+	category = neutral
+	situation_log_category = urgent_matters
+	progress_direction = bidirectional
+	complete_category = positive
+	fail_category = negative
+
+	start_value = 0
+	initial_progress = 100
+
+	abort_trigger = {
+		NOT = { exists = owner }
+	}
+
+	on_abort = {
+		owner = {
+			if = {
+				limit = { has_special_project = SFO_CRYSTAL_RESONANCE_PROJECT }
+				abort_special_project = { type = SFO_CRYSTAL_RESONANCE_PROJECT }
+			}
+		}
+	}
+
+	on_progress_complete = {
+		custom_tooltip = finisher_effects_sfo_crystal_complete
+		hidden_effect = {
+			owner = {
+				if = {
+					limit = { has_special_project = SFO_CRYSTAL_RESONANCE_PROJECT }
+					abort_special_project = { type = SFO_CRYSTAL_RESONANCE_PROJECT }
+				}
+				if = {
+					limit = { NOT = { has_country_flag = sfo_crystal_resolved } }
+					set_country_flag = sfo_crystal_resolved
+					country_event = { id = sfo_crystal.40 }
+				}
+			}
+			destroy_situation = this
+		}
+	}
+
+	on_fail = {
+		custom_tooltip = finisher_effects_sfo_crystal_fail
+		hidden_effect = {
+			owner = {
+				if = {
+					limit = { has_special_project = SFO_CRYSTAL_RESONANCE_PROJECT }
+					abort_special_project = { type = SFO_CRYSTAL_RESONANCE_PROJECT }
+				}
+				if = {
+					limit = { NOT = { has_country_flag = sfo_crystal_resolved } }
+					set_country_flag = sfo_crystal_resolved
+					country_event = { id = sfo_crystal.50 }
+				}
+			}
+			destroy_situation = this
+		}
+	}
+
+	stages = {
+		sfo_stage_critical = {
+			icon = GFX_situation_stage_1
+			icon_background = GFX_situation_stage_frame_red
+			end = 80
+			on_first_enter = {
+				owner = { country_event = { id = sfo_crystal.20 } }
+			}
+			custom_tooltip = sfo_stage_critical_tt
+		}
+		sfo_stage_investigate = {
+			icon = GFX_situation_stage_2
+			icon_background = GFX_situation_stage_frame_yellow
+			end = 180
+			custom_tooltip = sfo_stage_investigate_tt
+		}
+		sfo_stage_breakthrough = {
+			icon = GFX_situation_stage_3
+			icon_background = GFX_situation_stage_frame_green
+			end = 300
+			on_first_enter = {
+				owner = { country_event = { id = sfo_crystal.30 } }
+			}
+			custom_tooltip = sfo_stage_breakthrough_tt
+		}
+	}
+
+	approach = {
+		name = approach_sfo_crystal_monitor
+		icon = GFX_situation_approach_shrug
+		icon_background = GFX_situation_approach_bg_yellow
+		default = yes
+		on_select = {
+			custom_tooltip = approach_sfo_monitor_tt
+		}
+		ai_weight = {
+			base = 0
+		}
+	}
+
+	approach = {
+		name = approach_sfo_crystal_research
+		icon = GFX_situation_approach_engineering
+		icon_background = GFX_situation_approach_bg_green
+		on_select = {
+			custom_tooltip = approach_sfo_research_tt
+		}
+		resources = {
+			category = situations
+			upkeep = {
+				energy = 10
+			}
+		}
+		modifier = {
+			country_engineering_research_produces_mult = -0.10
+		}
+		ai_weight = {
+			base = 5
+			modifier = {
+				factor = 2
+				owner = { is_materialist = yes }
+			}
+		}
+	}
+
+	approach = {
+		name = approach_sfo_crystal_contain
+		icon = GFX_situation_approach_fleet
+		icon_background = GFX_situation_approach_bg_red
+		on_select = {
+			custom_tooltip = approach_sfo_contain_tt
+		}
+		resources = {
+			category = situations
+			upkeep = {
+				energy = 6
+				alloys = 3
+			}
+		}
+		modifier = {
+			damage_vs_country_type_sfo_crystal_brood_mult = 0.20
+		}
+		ai_weight = {
+			base = 5
+			modifier = {
+				factor = 2
+				owner = { is_militarist = yes }
+			}
+		}
+	}
+
+	monthly_progress = {
+		base = 0
+		modifier = {
+			add = -0.5
+			desc = approach_sfo_crystal_monitor
+			current_situation_approach = approach_sfo_crystal_monitor
+		}
+		modifier = {
+			add = 2.5
+			desc = approach_sfo_crystal_research
+			current_situation_approach = approach_sfo_crystal_research
+		}
+		modifier = {
+			add = 1.5
+			desc = approach_sfo_crystal_contain
+			current_situation_approach = approach_sfo_crystal_contain
+		}
+	}
+
+	on_monthly = {
+		random_events = {
+			90 = 0
+			10 = sfo_crystal.15
+		}
+	}
+}
+
+#########################################
+# 6. Void Cloud Quantum Discharge
+#########################################
+situation_sfo_void_cloud_surge = {
+	picture = GFX_evt_black_hole
+	complete_icon_frame = GFX_situation_outcome_frame_green
+	complete_icon = GFX_situation_outcome_positive
+	fail_icon_frame = GFX_situation_outcome_frame_red
+	fail_icon = GFX_situation_outcome_negative
+	category = neutral
+	situation_log_category = urgent_matters
+	progress_direction = bidirectional
+	complete_category = positive
+	fail_category = negative
+
+	start_value = 0
+	initial_progress = 100
+
+	abort_trigger = {
+		NOT = { exists = owner }
+	}
+
+	on_abort = {
+		owner = {
+			if = {
+				limit = { has_special_project = SFO_VOID_CLOUD_HARMONICS_PROJECT }
+				abort_special_project = { type = SFO_VOID_CLOUD_HARMONICS_PROJECT }
+			}
+		}
+	}
+
+	on_progress_complete = {
+		custom_tooltip = finisher_effects_sfo_void_cloud_complete
+		hidden_effect = {
+			owner = {
+				if = {
+					limit = { has_special_project = SFO_VOID_CLOUD_HARMONICS_PROJECT }
+					abort_special_project = { type = SFO_VOID_CLOUD_HARMONICS_PROJECT }
+				}
+				if = {
+					limit = { NOT = { has_country_flag = sfo_void_cloud_resolved } }
+					set_country_flag = sfo_void_cloud_resolved
+					country_event = { id = sfo_void_cloud.40 }
+				}
+			}
+			destroy_situation = this
+		}
+	}
+
+	on_fail = {
+		custom_tooltip = finisher_effects_sfo_void_cloud_fail
+		hidden_effect = {
+			owner = {
+				if = {
+					limit = { has_special_project = SFO_VOID_CLOUD_HARMONICS_PROJECT }
+					abort_special_project = { type = SFO_VOID_CLOUD_HARMONICS_PROJECT }
+				}
+				if = {
+					limit = { NOT = { has_country_flag = sfo_void_cloud_resolved } }
+					set_country_flag = sfo_void_cloud_resolved
+					country_event = { id = sfo_void_cloud.50 }
+				}
+			}
+			destroy_situation = this
+		}
+	}
+
+	stages = {
+		sfo_stage_critical = {
+			icon = GFX_situation_stage_1
+			icon_background = GFX_situation_stage_frame_red
+			end = 80
+			on_first_enter = {
+				owner = { country_event = { id = sfo_void_cloud.20 } }
+			}
+			custom_tooltip = sfo_stage_critical_tt
+		}
+		sfo_stage_investigate = {
+			icon = GFX_situation_stage_2
+			icon_background = GFX_situation_stage_frame_yellow
+			end = 180
+			custom_tooltip = sfo_stage_investigate_tt
+		}
+		sfo_stage_breakthrough = {
+			icon = GFX_situation_stage_3
+			icon_background = GFX_situation_stage_frame_green
+			end = 300
+			on_first_enter = {
+				owner = { country_event = { id = sfo_void_cloud.30 } }
+			}
+			custom_tooltip = sfo_stage_breakthrough_tt
+		}
+	}
+
+	approach = {
+		name = approach_sfo_void_cloud_monitor
+		icon = GFX_situation_approach_shrug
+		icon_background = GFX_situation_approach_bg_yellow
+		default = yes
+		on_select = {
+			custom_tooltip = approach_sfo_monitor_tt
+		}
+		ai_weight = {
+			base = 0
+		}
+	}
+
+	approach = {
+		name = approach_sfo_void_cloud_research
+		icon = GFX_situation_approach_physics
+		icon_background = GFX_situation_approach_bg_green
+		on_select = {
+			custom_tooltip = approach_sfo_research_tt
+		}
+		resources = {
+			category = situations
+			upkeep = {
+				energy = 10
+			}
+		}
+		modifier = {
+			country_physics_research_produces_mult = -0.10
+		}
+		ai_weight = {
+			base = 5
+			modifier = {
+				factor = 2
+				owner = { is_materialist = yes }
+			}
+		}
+	}
+
+	approach = {
+		name = approach_sfo_void_cloud_contain
+		icon = GFX_situation_approach_fleet
+		icon_background = GFX_situation_approach_bg_red
+		on_select = {
+			custom_tooltip = approach_sfo_contain_tt
+		}
+		resources = {
+			category = situations
+			upkeep = {
+				energy = 6
+				alloys = 3
+			}
+		}
+		modifier = {
+			damage_vs_country_type_sfo_void_cloud_surge_mult = 0.20
+		}
+		ai_weight = {
+			base = 5
+			modifier = {
+				factor = 2
+				owner = { is_militarist = yes }
+			}
+		}
+	}
+
+	monthly_progress = {
+		base = 0
+		modifier = {
+			add = -0.5
+			desc = approach_sfo_void_cloud_monitor
+			current_situation_approach = approach_sfo_void_cloud_monitor
+		}
+		modifier = {
+			add = 2.5
+			desc = approach_sfo_void_cloud_research
+			current_situation_approach = approach_sfo_void_cloud_research
+		}
+		modifier = {
+			add = 1.5
+			desc = approach_sfo_void_cloud_contain
+			current_situation_approach = approach_sfo_void_cloud_contain
+		}
+	}
+
+	on_monthly = {
+		random_events = {
+			90 = 0
+			10 = sfo_void_cloud.15
+		}
+	}
+}

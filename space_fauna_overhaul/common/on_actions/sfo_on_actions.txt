@@ -1,0 +1,28 @@
+# Space Fauna Overhaul - On Actions
+
+on_yearly_pulse_country = {
+	events = {
+		sfo.1
+	}
+}
+
+on_yearly_pulse = {
+	events = {
+		sfo_amoeba.90
+		sfo_crystal.90
+		sfo_cutholoid.90
+		sfo_void_cloud.90
+	}
+}
+
+on_fleet_destroyed_victim = {
+	events = {
+		sfo.100
+	}
+}
+
+on_planet_bombarded = {
+	events = {
+		sfo_automata.45
+	}
+}

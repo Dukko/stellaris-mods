@@ -1,0 +1,338 @@
+# Space Fauna Overhaul - Tiyanki Events
+
+namespace = sfo_tiyanki
+
+# Initial Crazed Herd Sighting
+country_event = {
+	id = sfo_tiyanki.10
+	title = "sfo_tiyanki.10.name"
+	desc = "sfo_tiyanki.10.desc"
+	picture = GFX_evt_ancient_tiyanki
+	show_sound = event_space_whale
+	location = event_target:sfo_tiyanki_system
+
+	is_triggered_only = yes
+
+	immediate = {
+		set_country_flag = sfo_had_tiyanki_situation
+		remove_country_flag = sfo_tiyanki_resolved
+		sfo_ensure_fauna_country = {
+			TARGET = sfo_tiyanki_country
+			TYPE = sfo_tiyanki_crazed
+			NAME = NAME_SFO_Tiyanki_Crazed
+		}
+		establish_communications_no_message = event_target:sfo_tiyanki_country
+
+		if = {
+			limit = {
+				any_system_within_border = {
+					is_capital_system = no
+					exists = star
+				}
+			}
+			random_system_within_border = {
+				limit = {
+					is_capital_system = no
+					exists = star
+				}
+				save_event_target_as = sfo_tiyanki_system
+				star = {
+					sfo_spawn_crazed_tiyanki_fleet = { LOCATION = this }
+				}
+			}
+		}
+		else_if = {
+			limit = { any_system_within_border = { exists = star } }
+			random_system_within_border = {
+				limit = { exists = star }
+				save_event_target_as = sfo_tiyanki_system
+				star = {
+					sfo_spawn_crazed_tiyanki_fleet = { LOCATION = this }
+				}
+			}
+		}
+		else_if = {
+			limit = { exists = capital_scope }
+			capital_scope.solar_system = {
+				save_event_target_as = sfo_tiyanki_system
+				star = {
+					sfo_spawn_crazed_tiyanki_fleet = { LOCATION = this }
+				}
+			}
+		}
+
+		start_situation = {
+			type = situation_sfo_tiyanki_blight
+		}
+	}
+
+	option = {
+		name = sfo_tiyanki.10.a
+	}
+}
+
+# Monthly situation pulse: crazed herd incursion
+situation_event = {
+	id = sfo_tiyanki.15
+	title = "sfo_tiyanki.15.name"
+	desc = "sfo_tiyanki.15.desc"
+	picture = GFX_evt_ancient_tiyanki
+	show_sound = event_space_whale
+	location = event_target:sfo_tiyanki_system
+
+	is_triggered_only = yes
+
+	trigger = {
+		owner = {
+			count_system_within_border = {
+				limit = {
+					any_fleet_in_system = {
+						exists = owner
+						owner = { is_country_type = sfo_tiyanki_crazed }
+					}
+				}
+				count < 2
+			}
+		}
+	}
+
+	immediate = {
+		owner = {
+			if = {
+				limit = { any_system_within_border = { exists = star } }
+				random_system_within_border = {
+					limit = { exists = star }
+					save_event_target_as = sfo_tiyanki_system
+					star = {
+						sfo_spawn_crazed_tiyanki_fleet = { LOCATION = this }
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = sfo_tiyanki.15.a
+	}
+}
+
+# Stage 1 (Critical): Herd Rampage
+country_event = {
+	id = sfo_tiyanki.20
+	title = "sfo_tiyanki.20.name"
+	desc = "sfo_tiyanki.20.desc"
+	picture = GFX_evt_ancient_tiyanki
+	show_sound = event_red_alert
+	location = event_target:sfo_tiyanki_system
+
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = { any_system_within_border = { exists = star } }
+			random_system_within_border = {
+				limit = { exists = star }
+				save_event_target_as = sfo_tiyanki_system
+				star = {
+					sfo_spawn_crazed_tiyanki_fleet = { LOCATION = this }
+				}
+			}
+		}
+	}
+
+	option = {
+		name = sfo_tiyanki.20.a
+	}
+}
+
+# Stage 3 (Breakthrough): Pathogen Identified, Enable Cure Project
+country_event = {
+	id = sfo_tiyanki.30
+	title = "sfo_tiyanki.30.name"
+	desc = "sfo_tiyanki.30.desc"
+	picture = GFX_evt_society_research
+	show_sound = event_laboratory_sound
+
+	is_triggered_only = yes
+
+	immediate = {
+		enable_special_project = {
+			name = "SFO_TIYANKI_PATHOGEN_PROJECT"
+			owner = this
+		}
+	}
+
+	option = {
+		name = sfo_tiyanki.30.a
+	}
+}
+
+# Special Project Complete
+country_event = {
+	id = sfo_tiyanki.35
+	title = "sfo_tiyanki.35.name"
+	desc = "sfo_tiyanki.35.desc"
+	picture = GFX_evt_society_cache
+	show_sound = event_scanner
+
+	is_triggered_only = yes
+
+	immediate = {
+		random_situation = {
+			limit = { is_situation_type = situation_sfo_tiyanki_blight }
+			add_situation_progress = 75
+		}
+	}
+
+	option = {
+		name = sfo_tiyanki.35.a
+	}
+}
+
+# Situation Complete: Cure Synthesized, Unlock Observation Deck & Vitality Trait
+country_event = {
+	id = sfo_tiyanki.40
+	title = "sfo_tiyanki.40.name"
+	desc = "sfo_tiyanki.40.desc"
+	picture = GFX_evt_ancient_tiyanki
+	show_sound = event_celebration
+
+	is_triggered_only = yes
+
+	immediate = {
+		set_country_flag = sfo_tiyanki_resolved
+		set_country_flag = sfo_tiyanki_deck_unlocked
+		set_country_flag = sfo_tiyanki_trait_unlocked
+		set_timed_country_flag = { flag = sfo_situation_cooldown days = 1800 }
+		sfo_cleanup_country_fauna_in_borders = { TYPE = sfo_tiyanki_crazed }
+	}
+
+	# Option A: Apply trait directly to organic/lithoid founder species
+	option = {
+		name = sfo_tiyanki.40.a
+		trigger = {
+			owner_main_species = {
+				NOR = {
+					has_trait = trait_mechanical
+					has_trait = trait_machine_unit
+					has_trait = trait_sfo_tiyanki_vitality
+					is_species_class = ROBOT
+					is_species_class = AI
+				}
+			}
+		}
+		custom_tooltip = sfo_tiyanki_deck_and_apply_trait_tt
+		hidden_effect = {
+			owner_main_species = {
+				modify_species = {
+					species = this
+					change_scoped_species = no
+					add_trait = trait_sfo_tiyanki_vitality
+					add_traits_at_start_of_list = yes
+					effect = {
+						save_event_target_as = sfo_tiyanki_vital_species
+					}
+				}
+			}
+			if = {
+				limit = { exists = event_target:sfo_tiyanki_vital_species }
+				every_owned_pop_group = {
+					limit = { is_same_species = root.owner_main_species }
+					change_species = event_target:sfo_tiyanki_vital_species
+				}
+				every_owned_leader = {
+					limit = { is_same_species = root.owner_main_species }
+					change_species = event_target:sfo_tiyanki_vital_species
+				}
+				every_pool_leader = {
+					limit = { is_same_species = root.owner_main_species }
+					change_species = event_target:sfo_tiyanki_vital_species
+				}
+				change_dominant_species = {
+					species = event_target:sfo_tiyanki_vital_species
+				}
+			}
+		}
+		ai_chance = {
+			factor = 10
+		}
+	}
+
+	# Option B: Unlock trait for gene-modification only (bio/lithoid)
+	option = {
+		name = sfo_tiyanki.40.b
+		trigger = {
+			owner_main_species = {
+				NOR = {
+					has_trait = trait_mechanical
+					has_trait = trait_machine_unit
+					is_species_class = ROBOT
+					is_species_class = AI
+				}
+			}
+		}
+		custom_tooltip = sfo_tiyanki_deck_and_trait_unlocked_tt
+		ai_chance = {
+			factor = 2
+		}
+	}
+
+	# Option C: Machine / Synthetic fallback (permanent research/unity protocols + trait unlocked for organic pops)
+	option = {
+		name = sfo_tiyanki.40.c
+		trigger = {
+			owner_main_species = {
+				OR = {
+					has_trait = trait_mechanical
+					has_trait = trait_machine_unit
+					is_species_class = ROBOT
+					is_species_class = AI
+				}
+			}
+		}
+		custom_tooltip = sfo_tiyanki_deck_and_bio_protocols_tt
+		add_modifier = {
+			modifier = sfo_tiyanki_bio_protocols
+			days = -1
+		}
+		ai_chance = {
+			factor = 10
+		}
+	}
+}
+
+# Situation Fail: Unchecked Herds Rampage & Blight Lingers
+country_event = {
+	id = sfo_tiyanki.50
+	title = "sfo_tiyanki.50.name"
+	desc = "sfo_tiyanki.50.desc"
+	picture = GFX_evt_ancient_tiyanki
+	show_sound = event_bad_omen
+
+	is_triggered_only = yes
+
+	immediate = {
+		set_country_flag = sfo_tiyanki_resolved
+		set_timed_country_flag = { flag = sfo_situation_cooldown days = 1800 }
+		while = {
+			count = 2
+			if = {
+				limit = { any_system_within_border = { exists = star } }
+				random_system_within_border = {
+					limit = { exists = star }
+					star = {
+						sfo_spawn_crazed_tiyanki_fleet = { LOCATION = this }
+					}
+				}
+			}
+		}
+		add_modifier = {
+			modifier = sfo_tiyanki_blight_neglect
+			years = 10
+		}
+	}
+
+	option = {
+		name = sfo_tiyanki.50.a
+	}
+}

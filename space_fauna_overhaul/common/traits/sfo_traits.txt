@@ -1,0 +1,38 @@
+# Space Fauna Overhaul - Species Traits
+
+trait_sfo_tiyanki_vitality = {
+	cost = 1
+	category = normal
+	icon = "gfx/interface/icons/traits/trait_bioadaptability.dds"
+	initial = no
+	randomized = no
+
+	allowed_archetypes = { BIOLOGICAL LITHOID }
+	tags = { organic positive habitability research }
+
+	species_potential_add = {
+		exists = from
+		from = {
+			has_country_flag = sfo_tiyanki_trait_unlocked
+		}
+	}
+	species_possible_add = {
+		can_add_genetic_traits = yes
+	}
+	species_possible_remove = {
+		can_remove_beneficial_genetic_traits = yes
+	}
+	species_possible_merge_remove = {
+		always = yes
+	}
+
+	modifier = {
+		pop_environment_tolerance = 0.10
+		leader_lifespan_add = 20
+		biologist_jobs_bonus_workforce_mult = 0.10
+	}
+
+	slave_cost = {
+		energy = 100
+	}
+}

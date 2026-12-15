@@ -1,0 +1,97 @@
+# Space Fauna Overhaul - Special Projects
+
+special_project = {
+	key = "SFO_TIYANKI_PATHOGEN_PROJECT"
+	cost = 2000
+	tech_department = society_technology
+	timelimit = -1
+	picture = GFX_evt_ancient_tiyanki
+	icon = "gfx/interface/icons/situation_log/situation_log_society.dds"
+	location = no
+
+	event_scope = country_event
+
+	on_success = {
+		country_event = { id = sfo_tiyanki.35 }
+	}
+}
+
+special_project = {
+	key = "SFO_AUTOMATA_AUDIT_PROJECT"
+	cost = 2000
+	tech_department = engineering_technology
+	timelimit = -1
+	picture = GFX_evt_mining_station
+	icon = "gfx/interface/icons/situation_log/situation_log_engineering.dds"
+	location = no
+
+	event_scope = country_event
+
+	on_success = {
+		country_event = { id = sfo_automata.35 }
+	}
+}
+
+special_project = {
+	key = "SFO_CUTHOLOID_GRAVIMETRIC_PROJECT"
+	cost = 2000
+	tech_department = physics_technology
+	timelimit = -1
+	picture = GFX_evt_cutholoids_hidden
+	icon = "gfx/interface/icons/situation_log/situation_log_physics.dds"
+	location = no
+
+	event_scope = country_event
+
+	on_success = {
+		country_event = { id = sfo_cutholoid.35 }
+	}
+}
+
+special_project = {
+	key = "SFO_AMOEBA_STELLAR_PROJECT"
+	cost = 2000
+	tech_department = physics_technology
+	timelimit = -1
+	picture = GFX_evt_friendly_amoeba
+	icon = "gfx/interface/icons/situation_log/situation_log_physics.dds"
+	location = no
+
+	event_scope = country_event
+
+	on_success = {
+		country_event = { id = sfo_amoeba.35 }
+	}
+}
+
+special_project = {
+	key = "SFO_CRYSTAL_RESONANCE_PROJECT"
+	cost = 2000
+	tech_department = engineering_technology
+	timelimit = -1
+	picture = GFX_evt_space_crystals
+	icon = "gfx/interface/icons/situation_log/situation_log_engineering.dds"
+	location = no
+
+	event_scope = country_event
+
+	on_success = {
+		country_event = { id = sfo_crystal.35 }
+	}
+}
+
+special_project = {
+	key = "SFO_VOID_CLOUD_HARMONICS_PROJECT"
+	cost = 2000
+	tech_department = physics_technology
+	timelimit = -1
+	picture = GFX_evt_star_pulsar
+	icon = "gfx/interface/icons/situation_log/situation_log_physics.dds"
+	location = no
+
+	event_scope = country_event
+
+	on_success = {
+		country_event = { id = sfo_void_cloud.35 }
+	}
+}

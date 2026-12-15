@@ -1,0 +1,360 @@
+# Space Fauna Overhaul - Living Crystal Events
+
+namespace = sfo_crystal
+
+# Initial Living Crystal Clumps on Uninhabitable Worlds
+country_event = {
+	id = sfo_crystal.10
+	title = "sfo_crystal.10.name"
+	desc = "sfo_crystal.10.desc"
+	picture = GFX_evt_space_crystals
+	show_sound = event_energy_field
+	location = event_target:sfo_crystal_planet
+
+	is_triggered_only = yes
+
+	immediate = {
+		set_country_flag = sfo_had_crystal_situation
+		remove_country_flag = sfo_crystal_resolved
+		sfo_ensure_fauna_country = {
+			TARGET = sfo_crystal_country
+			TYPE = sfo_crystal_brood
+			NAME = NAME_SFO_Crystal_Brood
+		}
+		establish_communications_no_message = event_target:sfo_crystal_country
+
+		while = {
+			count = 3
+			if = {
+				limit = {
+					any_system_within_border = {
+						any_system_planet = { sfo_is_valid_crystal_clump_planet = yes }
+					}
+				}
+				random_system_within_border = {
+					limit = {
+						any_system_planet = { sfo_is_valid_crystal_clump_planet = yes }
+					}
+					random_system_planet = {
+						limit = { sfo_is_valid_crystal_clump_planet = yes }
+						set_planet_flag = sfo_crystal_clump_flag
+						add_modifier = { modifier = sfo_crystal_clump_planet days = -1 }
+						if = {
+							limit = { NOT = { exists = event_target:sfo_crystal_planet } }
+							save_event_target_as = sfo_crystal_planet
+						}
+					}
+				}
+			}
+		}
+
+		if = {
+			limit = { exists = event_target:sfo_crystal_planet }
+			event_target:sfo_crystal_planet = {
+				sfo_spawn_crystal_brood_fleet = { LOCATION = this }
+			}
+		}
+
+		start_situation = {
+			type = situation_sfo_crystal_clumps
+		}
+	}
+
+	option = {
+		name = sfo_crystal.10.a
+	}
+}
+
+# Monthly situation pulse: crystal clumps spread or brood spawns
+situation_event = {
+	id = sfo_crystal.15
+	title = "sfo_crystal.15.name"
+	desc = "sfo_crystal.15.desc"
+	picture = GFX_evt_crystal_asteroids
+	show_sound = event_energy_field
+	location = event_target:sfo_crystal_planet
+
+	is_triggered_only = yes
+
+	trigger = {
+		owner = {
+			OR = {
+				AND = {
+					count_system_within_border = {
+						limit = {
+							any_system_planet = { has_planet_flag = sfo_crystal_clump_flag }
+						}
+						count < 4
+					}
+					any_system_within_border = {
+						any_system_planet = { sfo_is_valid_crystal_clump_planet = yes }
+					}
+				}
+				count_system_within_border = {
+					limit = {
+						any_fleet_in_system = {
+							exists = owner
+							owner = { is_country_type = sfo_crystal_brood }
+						}
+					}
+					count < 2
+				}
+			}
+		}
+	}
+
+	immediate = {
+		owner = {
+			if = {
+				limit = {
+					count_system_within_border = {
+						limit = {
+							any_system_planet = { has_planet_flag = sfo_crystal_clump_flag }
+						}
+						count < 4
+					}
+					any_system_within_border = {
+						any_system_planet = { sfo_is_valid_crystal_clump_planet = yes }
+					}
+				}
+				random_system_within_border = {
+					limit = {
+						any_system_planet = { sfo_is_valid_crystal_clump_planet = yes }
+					}
+					random_system_planet = {
+						limit = { sfo_is_valid_crystal_clump_planet = yes }
+						set_planet_flag = sfo_crystal_clump_flag
+						add_modifier = { modifier = sfo_crystal_clump_planet days = -1 }
+						save_event_target_as = sfo_crystal_planet
+					}
+				}
+			}
+			if = {
+				limit = {
+					count_system_within_border = {
+						limit = {
+							any_fleet_in_system = {
+								exists = owner
+								owner = { is_country_type = sfo_crystal_brood }
+							}
+						}
+						count < 2
+					}
+					any_system_within_border = {
+						any_system_planet = { has_planet_flag = sfo_crystal_clump_flag }
+					}
+				}
+				random_system_within_border = {
+					limit = {
+						any_system_planet = { has_planet_flag = sfo_crystal_clump_flag }
+					}
+					random_system_planet = {
+						limit = { has_planet_flag = sfo_crystal_clump_flag }
+						save_event_target_as = sfo_crystal_planet
+						sfo_spawn_crystal_brood_fleet = { LOCATION = this }
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = sfo_crystal.15.a
+	}
+}
+
+# Stage 1 (Critical): Harmonic Fracturing
+country_event = {
+	id = sfo_crystal.20
+	title = "sfo_crystal.20.name"
+	desc = "sfo_crystal.20.desc"
+	picture = GFX_evt_crystal_asteroids
+	show_sound = event_red_alert
+	location = event_target:sfo_crystal_planet
+
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = {
+				any_system_within_border = {
+					any_system_planet = { has_planet_flag = sfo_crystal_clump_flag }
+				}
+			}
+			random_system_within_border = {
+				limit = {
+					any_system_planet = { has_planet_flag = sfo_crystal_clump_flag }
+				}
+				random_system_planet = {
+					limit = { has_planet_flag = sfo_crystal_clump_flag }
+					save_event_target_as = sfo_crystal_planet
+					sfo_spawn_crystal_brood_fleet = { LOCATION = this }
+				}
+			}
+		}
+	}
+
+	option = {
+		name = sfo_crystal.20.a
+	}
+}
+
+# Stage 3 (Breakthrough): Enable Crystal Resonance Special Project
+country_event = {
+	id = sfo_crystal.30
+	title = "sfo_crystal.30.name"
+	desc = "sfo_crystal.30.desc"
+	picture = GFX_evt_crystal_mining
+	show_sound = event_laboratory_sound
+
+	is_triggered_only = yes
+
+	immediate = {
+		enable_special_project = {
+			name = "SFO_CRYSTAL_RESONANCE_PROJECT"
+			owner = this
+		}
+	}
+
+	option = {
+		name = sfo_crystal.30.a
+	}
+}
+
+# Special Project Complete
+country_event = {
+	id = sfo_crystal.35
+	title = "sfo_crystal.35.name"
+	desc = "sfo_crystal.35.desc"
+	picture = GFX_evt_crystal_mining
+	show_sound = event_scanner
+
+	is_triggered_only = yes
+
+	immediate = {
+		random_situation = {
+			limit = { is_situation_type = situation_sfo_crystal_clumps }
+			add_situation_progress = 75
+		}
+	}
+
+	option = {
+		name = sfo_crystal.35.a
+	}
+}
+
+# Situation Complete: Unlock Low-Orbit Crystal Breeders Building
+country_event = {
+	id = sfo_crystal.40
+	title = "sfo_crystal.40.name"
+	desc = "sfo_crystal.40.desc"
+	picture = GFX_evt_crystal_mining
+	show_sound = event_celebration
+
+	is_triggered_only = yes
+
+	immediate = {
+		set_country_flag = sfo_crystal_resolved
+		set_country_flag = sfo_crystal_breeder_unlocked
+		set_timed_country_flag = { flag = sfo_situation_cooldown days = 1800 }
+		sfo_cleanup_country_fauna_in_borders = { TYPE = sfo_crystal_brood }
+		every_system_within_border = {
+			every_system_planet = {
+				limit = { has_planet_flag = sfo_crystal_clump_flag }
+				remove_planet_flag = sfo_crystal_clump_flag
+				if = {
+					limit = { has_modifier = sfo_crystal_clump_planet }
+					remove_modifier = sfo_crystal_clump_planet
+				}
+			}
+		}
+		add_resource = { rare_crystals = 100 }
+	}
+
+	option = {
+		name = sfo_crystal.40.a
+		custom_tooltip = sfo_crystal_breeder_unlocked_tt
+	}
+}
+
+# Situation Fail: Clumps Mature into Crystal Breeding Grounds (+1 Crystal Deposit, Constant Fleet Spawns)
+country_event = {
+	id = sfo_crystal.50
+	title = "sfo_crystal.50.name"
+	desc = "sfo_crystal.50.desc"
+	picture = GFX_evt_cold_barren
+	show_sound = event_bad_omen
+
+	is_triggered_only = yes
+
+	immediate = {
+		set_country_flag = sfo_crystal_resolved
+		set_timed_country_flag = { flag = sfo_situation_cooldown days = 1800 }
+		every_system_within_border = {
+			every_system_planet = {
+				limit = { has_planet_flag = sfo_crystal_clump_flag }
+				remove_planet_flag = sfo_crystal_clump_flag
+				if = {
+					limit = { has_modifier = sfo_crystal_clump_planet }
+					remove_modifier = sfo_crystal_clump_planet
+				}
+				set_planet_flag = sfo_crystal_breeding_ground_flag
+				set_variable = { which = sfo_crystal_spawn_timer value = 0 }
+				add_modifier = { modifier = sfo_crystal_breeding_ground days = -1 }
+				add_deposit = d_rare_crystals_1
+				if = {
+					limit = { NOT = { exists = event_target:sfo_crystal_breeding_planet } }
+					save_event_target_as = sfo_crystal_breeding_planet
+				}
+			}
+		}
+		if = {
+			limit = { exists = event_target:sfo_crystal_breeding_planet }
+			event_target:sfo_crystal_breeding_planet = {
+				sfo_spawn_crystal_brood_fleet = { LOCATION = this }
+			}
+		}
+	}
+
+	option = {
+		name = sfo_crystal.50.a
+		custom_tooltip = sfo_crystal_fail_tt
+	}
+}
+
+# Global yearly pulse: Crystal Breeding Grounds periodically spawn hostile crystal fleets
+event = {
+	id = sfo_crystal.90
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		every_galaxy_planet = {
+			limit = { has_planet_flag = sfo_crystal_breeding_ground_flag }
+			change_variable = { which = sfo_crystal_spawn_timer value = 1 }
+			if = {
+				limit = { check_variable = { which = sfo_crystal_spawn_timer value >= 5 } }
+				set_variable = { which = sfo_crystal_spawn_timer value = 0 }
+				if = {
+					limit = {
+						solar_system = {
+							NOT = {
+								any_fleet_in_system = {
+									exists = owner
+									owner = { is_country_type = sfo_crystal_brood }
+								}
+							}
+						}
+					}
+					sfo_spawn_crystal_brood_fleet = { LOCATION = this }
+					solar_system = {
+						if = {
+							limit = { exists = owner }
+							owner = { establish_communications_no_message = event_target:sfo_crystal_country }
+						}
+					}
+				}
+			}
+		}
+	}
+}

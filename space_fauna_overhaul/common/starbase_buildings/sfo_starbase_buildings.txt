@@ -1,0 +1,224 @@
+# Space Fauna Overhaul - Starbase Buildings
+
+# Tiyanki Observation Deck (Society + Unity, bonus inside Nebulae)
+sfo_tiyanki_observation_deck = {
+	icon = "GFX_starbase_voidlure_tiyanki"
+	construction_days = 360
+	category = sm_economy_cat
+
+	potential = {
+		exists = owner
+		owner = { has_country_flag = sfo_tiyanki_deck_unlocked }
+		OR = {
+			is_normal_starbase = yes
+			is_orbital_ring = yes
+		}
+	}
+
+	possible = {
+		custom_tooltip = {
+			fail_text = "requires_starport_or_ring"
+			OR = {
+				is_scope_valid = no
+				has_starbase_size >= starbase_starport
+				is_orbital_ring = yes
+			}
+		}
+	}
+
+	resources = {
+		category = starbase_buildings
+		cost = {
+			alloys = 150
+		}
+		produces = {
+			society_research = 6
+			unity = 4
+		}
+		produces = {
+			trigger = {
+				star = { is_inside_nebula = yes }
+			}
+			society_research = 4
+			unity = 2
+		}
+		upkeep = {
+			energy = 2
+		}
+	}
+
+	ai_weight = {
+		weight = 100
+	}
+}
+
+# Stellar Amoeba Seeder (Physics + Unity, bonus on Amoeba-seeded stars)
+sfo_amoeba_star_seeder = {
+	icon = "GFX_starbase_voidlure_space_amoeba"
+	construction_days = 360
+	category = sm_economy_cat
+
+	potential = {
+		exists = owner
+		owner = { has_country_flag = sfo_amoeba_seeder_unlocked }
+		is_normal_starbase = yes
+	}
+
+	possible = {
+		custom_tooltip = {
+			fail_text = "requires_starport"
+			OR = {
+				is_scope_valid = no
+				has_starbase_size >= starbase_starport
+			}
+		}
+		custom_tooltip = {
+			fail_text = "sfo_requires_non_black_hole_star"
+			OR = {
+				is_scope_valid = no
+				star = {
+					is_star = yes
+					NOT = { is_planet_class = pc_black_hole }
+				}
+			}
+		}
+	}
+
+	resources = {
+		category = starbase_buildings
+		cost = {
+			alloys = 150
+		}
+		produces = {
+			physics_research = 8
+			unity = 6
+		}
+		produces = {
+			trigger = {
+				star = { has_modifier = sfo_amoeba_seeded_star }
+			}
+			physics_research = 4
+			unity = 2
+		}
+		upkeep = {
+			energy = 2
+		}
+	}
+
+	ai_weight = {
+		weight = 100
+	}
+}
+
+# Cutholoid Carapace Dock (Engineering + Alloys + Defense, bonus in asteroid belt systems)
+sfo_cutholoid_carapace_dock = {
+	icon = "GFX_starbase_voidlure_cutholoid"
+	construction_days = 360
+	category = sm_economy_cat
+
+	potential = {
+		exists = owner
+		owner = { has_country_flag = sfo_cutholoid_dock_unlocked }
+		OR = {
+			is_normal_starbase = yes
+			is_orbital_ring = yes
+		}
+	}
+
+	possible = {
+		custom_tooltip = {
+			fail_text = "requires_starport_or_ring"
+			OR = {
+				is_scope_valid = no
+				has_starbase_size >= starbase_starport
+				is_orbital_ring = yes
+			}
+		}
+	}
+
+	station_modifier = {
+		ship_hull_mult = 0.10
+		ship_sensor_range_add = 1
+	}
+
+	resources = {
+		category = starbase_buildings
+		cost = {
+			alloys = 150
+		}
+		produces = {
+			alloys = 6
+			engineering_research = 6
+		}
+		produces = {
+			trigger = {
+				solar_system = { has_asteroid_belt = yes }
+			}
+			minerals = 4
+			engineering_research = 4
+		}
+		upkeep = {
+			energy = 2
+		}
+	}
+
+	ai_weight = {
+		weight = 100
+	}
+}
+
+# Void Cloud Conduit (Energy + Physics, bonus & Dark Matter in Black Holes or Nebulae)
+sfo_void_cloud_condenser = {
+	icon = "GFX_starbase_dark_matter_detector"
+	construction_days = 360
+	category = sm_economy_cat
+
+	potential = {
+		exists = owner
+		owner = { has_country_flag = sfo_void_cloud_condenser_unlocked }
+		OR = {
+			is_normal_starbase = yes
+			is_orbital_ring = yes
+		}
+	}
+
+	possible = {
+		custom_tooltip = {
+			fail_text = "requires_starport_or_ring"
+			OR = {
+				is_scope_valid = no
+				has_starbase_size >= starbase_starport
+				is_orbital_ring = yes
+			}
+		}
+	}
+
+	resources = {
+		category = starbase_buildings
+		cost = {
+			alloys = 150
+		}
+		produces = {
+			energy = 12
+			physics_research = 6
+		}
+		produces = {
+			trigger = {
+				OR = {
+					star = { is_planet_class = pc_black_hole }
+					star = { is_inside_nebula = yes }
+				}
+			}
+			energy = 6
+			physics_research = 4
+			sr_dark_matter = 1
+		}
+		upkeep = {
+			alloys = 1
+		}
+	}
+
+	ai_weight = {
+		weight = 100
+	}
+}

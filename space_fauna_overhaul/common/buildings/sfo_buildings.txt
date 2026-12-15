@@ -1,0 +1,77 @@
+# Space Fauna Overhaul - Planetary Buildings
+
+# Low-Orbit Crystal Breeders (Unity + Rare Crystals + Engineering Research)
+building_sfo_orbital_crystal_breeder = {
+	base_buildtime = @b2_time
+	planet_limit = 1
+	icon = building_crystal_plant
+	category = resource
+
+	building_sets = {
+		government
+		urban
+		research
+		unity
+		industrial
+	}
+
+	potential = {
+		exists = owner
+		owner = {
+			has_country_flag = sfo_crystal_breeder_unlocked
+		}
+		NOR = {
+			has_modifier = resort_colony
+			has_modifier = slave_colony
+			has_modifier = penal_colony
+		}
+	}
+
+	destroy_trigger = {
+		OR = {
+			has_modifier = resort_colony
+			has_modifier = slave_colony
+			has_modifier = penal_colony
+		}
+	}
+
+	resources = {
+		category = planet_buildings
+		inline_script = {
+			script = buildings/nomadic_cost_switcher
+			REGULAR_RESOURCE = minerals
+			NOMADIC_RESOURCE = alloys
+			COST = 500
+			NOMADIC_COST_MULT = @nomadic_minerals_to_strategic_ratio
+		}
+		cost = {
+			trigger = {
+				owner = { is_wilderness_empire = yes }
+			}
+			biomass = @b2_biomass
+		}
+		produces = {
+			unity = 4
+			rare_crystals = 1
+			engineering_research = 6
+		}
+		upkeep = {
+			energy = 4
+			minerals = 4
+		}
+	}
+
+	inline_script = {
+		script = buildings/on_all_wilderness_buildings_districts
+	}
+
+	inline_script = {
+		script = jobs/engineers_add
+		AMOUNT = @building_static_jobs_low
+	}
+
+	inline_script = {
+		script = jobs/unity_jobs_add
+		AMOUNT = @building_static_jobs_low
+	}
+}

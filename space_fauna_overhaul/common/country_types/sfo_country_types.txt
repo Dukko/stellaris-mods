@@ -1,0 +1,201 @@
+# Space Fauna Overhaul - Isolated Crisis/Event Country Types
+# Kept separate from vanilla fauna countries so pacifist pacification or vanilla scripts are unaffected.
+
+sfo_tiyanki_crazed = {
+	playable = no
+	share_communications = no
+	show_in_contacts_list = no
+	is_space_critter = yes
+	government = no
+	observable = no
+	has_plural_name = yes
+	enforces_borders = no
+	needs_survey = no
+	has_complete_sensor = yes
+	uses_origins = no
+	always_valid_target_aggressive = yes
+	attack_unarmed_orbital_stations = yes
+
+	ai = {
+		enabled = no
+	}
+	faction = {
+		hostile = yes
+		needs_border_access = no
+		generate_borders = no
+		needs_colony = no
+		space_creatures = yes
+		auto_delete = no
+	}
+	modules = {
+		exclusive_diplomacy_module = {}
+		basic_technology_module = {}
+		standard_event_module = {}
+	}
+}
+
+sfo_automata_raiders = {
+	playable = no
+	share_communications = no
+	show_in_contacts_list = no
+	is_space_critter = yes
+	government = no
+	observable = no
+	has_plural_name = yes
+	orbital_bombardment = yes
+	enforces_borders = no
+	needs_survey = no
+	has_complete_sensor = yes
+	uses_origins = no
+	always_valid_target_aggressive = yes
+	attack_unarmed_orbital_stations = yes
+
+	ai = {
+		enabled = no
+	}
+	faction = {
+		hostile = yes
+		needs_border_access = no
+		generate_borders = no
+		needs_colony = no
+		space_creatures = yes
+		auto_delete = no
+	}
+	modules = {
+		exclusive_diplomacy_module = {}
+		basic_technology_module = {}
+		standard_event_module = {}
+	}
+}
+
+sfo_cutholoid_swarm = {
+	playable = no
+	share_communications = no
+	show_in_contacts_list = no
+	is_space_critter = yes
+	government = no
+	observable = no
+	has_plural_name = yes
+	enforces_borders = no
+	needs_survey = no
+	has_complete_sensor = yes
+	uses_origins = no
+	always_valid_target_aggressive = yes
+	attack_unarmed_orbital_stations = yes
+
+	ai = {
+		enabled = no
+	}
+	faction = {
+		hostile = yes
+		needs_border_access = no
+		generate_borders = no
+		needs_colony = no
+		space_creatures = yes
+		auto_delete = no
+	}
+	modules = {
+		exclusive_diplomacy_module = {}
+		basic_technology_module = {}
+		standard_event_module = {}
+	}
+}
+
+sfo_amoeba_swarm = {
+	playable = no
+	share_communications = no
+	show_in_contacts_list = no
+	is_space_critter = yes
+	government = no
+	observable = no
+	has_plural_name = yes
+	enforces_borders = no
+	needs_survey = no
+	has_complete_sensor = yes
+	uses_origins = no
+	always_valid_target_aggressive = yes
+	attack_unarmed_orbital_stations = yes
+
+	ai = {
+		enabled = no
+	}
+	faction = {
+		hostile = yes
+		needs_border_access = no
+		generate_borders = no
+		needs_colony = no
+		space_creatures = yes
+		auto_delete = no
+	}
+	modules = {
+		exclusive_diplomacy_module = {}
+		basic_technology_module = {}
+		standard_event_module = {}
+	}
+}
+
+sfo_crystal_brood = {
+	playable = no
+	share_communications = no
+	show_in_contacts_list = no
+	is_space_critter = yes
+	government = no
+	observable = no
+	has_plural_name = yes
+	enforces_borders = no
+	needs_survey = no
+	has_complete_sensor = yes
+	uses_origins = no
+	always_valid_target_aggressive = yes
+	attack_unarmed_orbital_stations = yes
+
+	ai = {
+		enabled = no
+	}
+	faction = {
+		hostile = yes
+		needs_border_access = no
+		generate_borders = no
+		needs_colony = no
+		space_creatures = yes
+		auto_delete = no
+	}
+	modules = {
+		exclusive_diplomacy_module = {}
+		basic_technology_module = {}
+		standard_event_module = {}
+	}
+}
+
+sfo_void_cloud_surge = {
+	playable = no
+	share_communications = no
+	show_in_contacts_list = no
+	is_space_critter = yes
+	government = no
+	observable = no
+	has_plural_name = yes
+	enforces_borders = no
+	needs_survey = no
+	has_complete_sensor = yes
+	uses_origins = no
+	always_valid_target_aggressive = yes
+	attack_unarmed_orbital_stations = yes
+
+	ai = {
+		enabled = no
+	}
+	faction = {
+		hostile = yes
+		needs_border_access = no
+		generate_borders = no
+		needs_colony = no
+		space_creatures = yes
+		auto_delete = no
+	}
+	modules = {
+		exclusive_diplomacy_module = {}
+		basic_technology_module = {}
+		standard_event_module = {}
+	}
+}

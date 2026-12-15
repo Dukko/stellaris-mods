@@ -1,0 +1,65 @@
+# Space Fauna Overhaul - Static Modifiers
+
+### Planetary & Stellar Modifiers ###
+
+sfo_amoeba_clouded_star = {
+	icon = "gfx/interface/icons/planet_modifiers/pm_star_red.dds"
+	icon_frame = 3
+}
+
+sfo_amoeba_seeded_star = {
+	icon = "gfx/interface/icons/planet_modifiers/pm_star.dds"
+	icon_frame = 1
+}
+
+sfo_devourer_born_star = {
+	icon = "gfx/interface/icons/planet_modifiers/pm_star_red.dds"
+	icon_frame = 3
+}
+
+sfo_crystal_clump_planet = {
+	icon = "gfx/interface/icons/planet_modifiers/pm_volcanic_crystal_lake.dds"
+	icon_frame = 2
+}
+
+sfo_crystal_breeding_ground = {
+	icon = "gfx/interface/icons/planet_modifiers/pm_volcanic_crystal_lake.dds"
+	icon_frame = 3
+}
+
+sfo_cutholoid_infested_belt = {
+	icon = "gfx/interface/icons/planet_modifiers/pm_asteroid_belt.dds"
+	icon_frame = 3
+	station_gatherers_minerals_produces_mult = -0.25
+}
+
+sfo_void_cloud_storm_star = {
+	icon = "gfx/interface/icons/planet_modifiers/pm_strong_magnetic_field.dds"
+	icon_frame = 3
+}
+
+### Country Modifiers ###
+
+sfo_tiyanki_blight_neglect = {
+	country_society_research_produces_mult = -0.05
+	pop_happiness = -0.05
+}
+
+sfo_tiyanki_bio_protocols = {
+	country_society_research_produces_mult = 0.05
+	country_unity_produces_mult = 0.05
+}
+
+sfo_automata_recalibration_reboot = {
+	country_energy_produces_mult = -0.10
+	all_technology_research_speed = -0.10
+}
+
+sfo_cutholoid_hunting_telemetry = {
+	ship_sensor_range_add = 1
+}
+
+sfo_void_cloud_grid_surge = {
+	ship_shield_mult = -0.10
+	country_energy_produces_mult = -0.05
+}

@@ -1,0 +1,358 @@
+# Space Fauna Overhaul - Space Automata Events
+
+namespace = sfo_automata
+
+# Initial Broadcast & Assault Fleet
+country_event = {
+	id = sfo_automata.10
+	title = "sfo_automata.10.name"
+	desc = "sfo_automata.10.desc"
+	picture = GFX_evt_mining_station
+	show_sound = event_radio_chatter
+	location = event_target:sfo_automata_system
+
+	is_triggered_only = yes
+
+	immediate = {
+		set_country_flag = sfo_had_automata_situation
+		remove_country_flag = sfo_automata_resolved
+		remove_country_flag = sfo_automata_bombarded_capital
+		save_event_target_as = sfo_automata_target_empire
+
+		if = {
+			limit = { exists = capital_scope }
+			capital_scope = {
+				clear_variable = sfo_automata_bombard_days
+				save_event_target_as = sfo_automata_target_capital
+			}
+		}
+
+		sfo_ensure_fauna_country = {
+			TARGET = sfo_automata_country
+			TYPE = sfo_automata_raiders
+			NAME = NAME_SFO_Automata_Raiders
+		}
+		establish_communications_no_message = event_target:sfo_automata_country
+
+		if = {
+			limit = {
+				any_system_within_border = {
+					is_capital_system = no
+					exists = star
+				}
+			}
+			random_system_within_border = {
+				limit = {
+					is_capital_system = no
+					exists = star
+				}
+				save_event_target_as = sfo_automata_system
+				star = {
+					sfo_spawn_automata_assault_fleet = { LOCATION = this }
+				}
+			}
+		}
+		else_if = {
+			limit = { any_system_within_border = { exists = star } }
+			random_system_within_border = {
+				limit = { exists = star }
+				save_event_target_as = sfo_automata_system
+				star = {
+					sfo_spawn_automata_assault_fleet = { LOCATION = this }
+				}
+			}
+		}
+		else_if = {
+			limit = { exists = capital_scope }
+			capital_scope.solar_system = {
+				save_event_target_as = sfo_automata_system
+				star = {
+					sfo_spawn_automata_assault_fleet = { LOCATION = this }
+				}
+			}
+		}
+
+		start_situation = {
+			type = situation_sfo_space_automata
+		}
+	}
+
+	option = {
+		name = sfo_automata.10.a
+	}
+}
+
+# Monthly situation pulse: reinforcement wave or re-routing toward capital
+situation_event = {
+	id = sfo_automata.15
+	title = "sfo_automata.15.name"
+	desc = "sfo_automata.15.desc"
+	picture = GFX_evt_fleet_evil
+	show_sound = event_sensor_ping
+	location = event_target:sfo_automata_system
+
+	is_triggered_only = yes
+
+	trigger = {
+		owner = {
+			NOT = { has_country_flag = sfo_automata_resolved }
+			count_system_within_border = {
+				limit = {
+					any_fleet_in_system = {
+						exists = owner
+						owner = { is_country_type = sfo_automata_raiders }
+					}
+				}
+				count < 2
+			}
+		}
+	}
+
+	immediate = {
+		owner = {
+			save_event_target_as = sfo_automata_target_empire
+			if = {
+				limit = { exists = capital_scope }
+				capital_scope = { save_event_target_as = sfo_automata_target_capital }
+			}
+			if = {
+				limit = {
+					any_system_within_border = {
+						is_capital_system = no
+						exists = star
+					}
+				}
+				random_system_within_border = {
+					limit = {
+						is_capital_system = no
+						exists = star
+					}
+					save_event_target_as = sfo_automata_system
+					star = {
+						sfo_spawn_automata_assault_fleet = { LOCATION = this }
+					}
+				}
+			}
+			else_if = {
+				limit = { any_system_within_border = { exists = star } }
+				random_system_within_border = {
+					limit = { exists = star }
+					save_event_target_as = sfo_automata_system
+					star = {
+						sfo_spawn_automata_assault_fleet = { LOCATION = this }
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = sfo_automata.15.a
+	}
+}
+
+# Stage 1 (Critical): Priority Override Assault Wave
+country_event = {
+	id = sfo_automata.20
+	title = "sfo_automata.20.name"
+	desc = "sfo_automata.20.desc"
+	picture = GFX_evt_fleet_evil
+	show_sound = event_red_alert
+	location = event_target:sfo_automata_system
+
+	is_triggered_only = yes
+
+	immediate = {
+		save_event_target_as = sfo_automata_target_empire
+		if = {
+			limit = { exists = capital_scope }
+			capital_scope = { save_event_target_as = sfo_automata_target_capital }
+		}
+		if = {
+			limit = { any_system_within_border = { exists = star } }
+			random_system_within_border = {
+				limit = { exists = star }
+				save_event_target_as = sfo_automata_system
+				star = {
+					sfo_spawn_automata_assault_fleet = { LOCATION = this }
+				}
+			}
+		}
+	}
+
+	option = {
+		name = sfo_automata.20.a
+	}
+}
+
+# Stage 3 (Breakthrough): Enable Engineering Audit Special Project
+country_event = {
+	id = sfo_automata.30
+	title = "sfo_automata.30.name"
+	desc = "sfo_automata.30.desc"
+	picture = GFX_evt_engineering_research
+	show_sound = event_laboratory_sound
+
+	is_triggered_only = yes
+
+	immediate = {
+		enable_special_project = {
+			name = "SFO_AUTOMATA_AUDIT_PROJECT"
+			owner = this
+		}
+	}
+
+	option = {
+		name = sfo_automata.30.a
+	}
+}
+
+# Special Project Complete
+country_event = {
+	id = sfo_automata.35
+	title = "sfo_automata.35.name"
+	desc = "sfo_automata.35.desc"
+	picture = GFX_evt_engineering_cache
+	show_sound = event_scanner
+
+	is_triggered_only = yes
+
+	immediate = {
+		random_situation = {
+			limit = { is_situation_type = situation_sfo_space_automata }
+			add_situation_progress = 75
+		}
+	}
+
+	option = {
+		name = sfo_automata.35.a
+	}
+}
+
+# Engineering Resolution (Situation Complete)
+country_event = {
+	id = sfo_automata.40
+	title = "sfo_automata.40.name"
+	desc = "sfo_automata.40.desc"
+	picture = GFX_evt_engineering_bay
+	show_sound = event_celebration
+
+	is_triggered_only = yes
+
+	immediate = {
+		set_country_flag = sfo_automata_resolved
+		set_timed_country_flag = { flag = sfo_situation_cooldown days = 1800 }
+		if = {
+			limit = { exists = event_target:sfo_automata_country }
+			event_target:sfo_automata_country = {
+				every_owned_fleet = {
+					limit = { has_fleet_flag = sfo_automata_target@root }
+					delete_fleet = this
+				}
+			}
+		}
+		sfo_cleanup_country_fauna_in_borders = { TYPE = sfo_automata_raiders }
+		add_research_option = tech_sfo_automata_extraction
+		add_tech_progress = {
+			tech = tech_sfo_automata_extraction
+			progress = 0.25
+		}
+	}
+
+	option = {
+		name = sfo_automata.40.a
+		custom_tooltip = sfo_automata_tech_unlocked_tt
+	}
+}
+
+# Hidden on_planet_bombarded tracker for Automata capital bombardment
+# This = Planet/Carrier, From = Bombarder country
+carrier_event = {
+	id = sfo_automata.45
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		exists = owner
+		exists = from
+		is_capital = yes
+		from = { is_country_type = sfo_automata_raiders }
+		owner = {
+			NOT = { has_country_flag = sfo_automata_resolved }
+			any_situation = { is_situation_type = situation_sfo_space_automata }
+		}
+	}
+
+	immediate = {
+		change_variable = { which = sfo_automata_bombard_days value = 1 }
+		if = {
+			limit = {
+				OR = {
+					check_variable = { which = sfo_automata_bombard_days value >= 15 }
+					planet_devastation >= 15
+				}
+			}
+			clear_variable = sfo_automata_bombard_days
+			owner = {
+				set_country_flag = sfo_automata_resolved
+				set_country_flag = sfo_automata_bombarded_capital
+				if = {
+					limit = { has_special_project = SFO_AUTOMATA_AUDIT_PROJECT }
+					abort_special_project = { type = SFO_AUTOMATA_AUDIT_PROJECT }
+				}
+				random_situation = {
+					limit = { is_situation_type = situation_sfo_space_automata }
+					destroy_situation = this
+				}
+				country_event = { id = sfo_automata.50 }
+			}
+		}
+	}
+}
+
+# Recalibration Bombardment / Fail Resolution: unlocks +50% space yield tech with reboot cost
+country_event = {
+	id = sfo_automata.50
+	title = "sfo_automata.50.name"
+	desc = "sfo_automata.50.desc"
+	picture = GFX_evt_nuclear_explosion
+	show_sound = event_air_raid_siren
+
+	is_triggered_only = yes
+
+	immediate = {
+		set_country_flag = sfo_automata_resolved
+		set_timed_country_flag = { flag = sfo_situation_cooldown days = 1800 }
+		if = {
+			limit = { exists = event_target:sfo_automata_country }
+			event_target:sfo_automata_country = {
+				every_owned_fleet = {
+					limit = { has_fleet_flag = sfo_automata_target@root }
+					delete_fleet = this
+				}
+			}
+		}
+		sfo_cleanup_country_fauna_in_borders = { TYPE = sfo_automata_raiders }
+
+		if = {
+			limit = {
+				NOT = { has_country_flag = sfo_automata_bombarded_capital }
+				exists = capital_scope
+				is_nomadic = no
+			}
+			capital_scope = {
+				add_planet_devastation = 15
+			}
+		}
+		add_modifier = {
+			modifier = sfo_automata_recalibration_reboot
+			years = 5
+		}
+		add_research_option = tech_sfo_automata_extraction
+	}
+
+	option = {
+		name = sfo_automata.50.a
+		custom_tooltip = sfo_automata_tech_unlocked_tt
+	}
+}

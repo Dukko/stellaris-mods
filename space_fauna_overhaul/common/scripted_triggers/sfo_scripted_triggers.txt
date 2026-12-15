@@ -1,0 +1,83 @@
+# Space Fauna Overhaul - Scripted Triggers
+
+sfo_has_any_active_situation = {
+	OR = {
+		any_situation = { is_situation_type = situation_sfo_tiyanki_blight }
+		any_situation = { is_situation_type = situation_sfo_space_automata }
+		any_situation = { is_situation_type = situation_sfo_cutholoid_bloom }
+		any_situation = { is_situation_type = situation_sfo_amoeba_dimming }
+		any_situation = { is_situation_type = situation_sfo_crystal_clumps }
+		any_situation = { is_situation_type = situation_sfo_void_cloud_surge }
+	}
+}
+
+# Planet scope
+sfo_is_valid_crystal_clump_planet = {
+	is_colonizable = no
+	is_star = no
+	is_asteroid = no
+	OR = {
+		is_planet_class = pc_barren
+		is_planet_class = pc_barren_cold
+		is_planet_class = pc_frozen
+		is_planet_class = pc_molten
+		is_planet_class = pc_toxic
+		is_planet_class = pc_broken
+		is_planet_class = pc_shattered
+	}
+	NOR = {
+		has_planet_flag = sfo_crystal_clump_flag
+		has_planet_flag = sfo_crystal_breeding_ground_flag
+	}
+}
+
+# Country scope eligibility triggers
+sfo_can_trigger_tiyanki = {
+	NOT = { has_country_flag = sfo_had_tiyanki_situation }
+	any_system_within_border = {
+		exists = star
+	}
+}
+
+sfo_can_trigger_automata = {
+	NOT = { has_country_flag = sfo_had_automata_situation }
+	any_system_within_border = {
+		exists = star
+	}
+}
+
+sfo_can_trigger_cutholoid = {
+	NOT = { has_country_flag = sfo_had_cutholoid_situation }
+	has_grand_archive_dlc = yes
+	cutholoids_enabled = yes
+	any_system_within_border = {
+		has_asteroid_belt = yes
+	}
+}
+
+sfo_can_trigger_amoeba = {
+	NOT = { has_country_flag = sfo_had_amoeba_situation }
+	any_system_within_border = {
+		any_system_planet = {
+			is_star = yes
+			NOT = { is_planet_class = pc_black_hole }
+			NOT = { has_planet_flag = sfo_amoeba_clouded_star_flag }
+		}
+	}
+}
+
+sfo_can_trigger_crystal = {
+	NOT = { has_country_flag = sfo_had_crystal_situation }
+	any_system_within_border = {
+		any_system_planet = {
+			sfo_is_valid_crystal_clump_planet = yes
+		}
+	}
+}
+
+sfo_can_trigger_void_cloud = {
+	NOT = { has_country_flag = sfo_had_void_cloud_situation }
+	any_system_within_border = {
+		exists = star
+	}
+}
