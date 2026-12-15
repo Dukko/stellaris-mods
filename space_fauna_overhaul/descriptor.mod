@@ -8,3 +8,4 @@ tags={
 name="Space Fauna Overhaul"
 picture="thumbnail.png"
 supported_version="v4.6.*"
+remote_file_id="3856730203"
