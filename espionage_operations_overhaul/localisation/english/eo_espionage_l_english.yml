@@ -32,9 +32,9 @@
 
  # Events - Siphon Resources
  eo_op.100.name:0 "Auditing the Ledger"
- eo_op.100.desc:0 "Our operatives have embedded themselves inside [Root.Target.GetAdj] commercial clearinghouses, mapping the routing codes used for state energy transfers and alloy procurement."
+ eo_op.100.desc:0 "Our operatives have embedded themselves inside [target.GetAdj] commercial clearinghouses, mapping the routing codes used for state energy transfers and alloy procurement."
  eo_op.105.name:0 "Shell Accounts Established"
- eo_op.105.desc:0 "Ghost freighters and encrypted relay proxies are now in place across [Root.Target.GetAdj] frontier sectors. Once triggered, automated diversions will drain their reserves straight into our coffers."
+ eo_op.105.desc:0 "Ghost freighters and encrypted relay proxies are now in place across [target.GetAdj] frontier sectors. Once triggered, automated diversions will drain their reserves straight into our coffers."
  eo_op.110.name:0 "Ready to Siphon"
  eo_op.110.desc:0 "All clandestine transfer conduits inside the [eo_target_country.GetName] are primed. Give the signal and our cells will execute the heist."
  eo_op.115.name:0 "Treasury Siphoned"
@@ -47,9 +47,9 @@
 
  # Events - Sabotage Fleet Readiness
  eo_op.200.name:0 "Infiltrating Naval Depots"
- eo_op.200.desc:0 "Agents posing as logistics contractors have gained access to [Root.Target.GetAdj] fleet maintenance manifests and munitions supply chains."
+ eo_op.200.desc:0 "Agents posing as logistics contractors have gained access to [target.GetAdj] fleet maintenance manifests and munitions supply chains."
  eo_op.205.name:0 "Corrupting Fire-Control Firmware"
- eo_op.205.desc:0 "Flawed diagnostic patches and contaminated fuel additives are quietly entering [Root.Target.GetAdj] naval arsenals, ready to degrade performance across active squadrons."
+ eo_op.205.desc:0 "Flawed diagnostic patches and contaminated fuel additives are quietly entering [target.GetAdj] naval arsenals, ready to degrade performance across active squadrons."
  eo_op.210.name:0 "Sabotage Charges Primed"
  eo_op.210.desc:0 "Our cells inside [eo_target_country.GetAdj] orbital shipyards and supply hubs are awaiting final authorization to trigger system-wide disruptions."
  eo_op.215.name:0 "Fleet Readiness Compromised"
@@ -62,7 +62,7 @@
 
  # Events - Incite Planetary Unrest
  eo_op.300.name:0 "Identifying Fracture Lines"
- eo_op.300.desc:0 "Our intelligence network has pinpointed simmering grievances and vulnerable infrastructure hubs across [Root.Target.GetAdj] population centers."
+ eo_op.300.desc:0 "Our intelligence network has pinpointed simmering grievances and vulnerable infrastructure hubs across [target.GetAdj] population centers."
  eo_op.305.name:0 "Arming Insurgent Cells"
  eo_op.305.desc:0 "Untraceable weapons caches, forged propaganda feeds, and industrial explosives have been smuggled planetside to local agitators."
  eo_op.310.name:0 "Powder Keg Ready"
@@ -78,9 +78,9 @@
 
  # Events - Subvert Subject
  eo_op.400.name:0 "Courting Dissident Factions"
- eo_op.400.desc:0 "Our envoys in the shadows have made quiet contact with [Root.Target.GetAdj] officials resentful of their subordinate status."
+ eo_op.400.desc:0 "Our envoys in the shadows have made quiet contact with [target.GetAdj] officials resentful of their subordinate status."
  eo_op.405.name:0 "Leaking Overlord Concessions"
- eo_op.405.desc:0 "Fabricated and genuine diplomatic cables detailing their overlord's most exploitative demands are now circulating widely among [Root.Target.GetAdj] leadership."
+ eo_op.405.desc:0 "Fabricated and genuine diplomatic cables detailing their overlord's most exploitative demands are now circulating widely among [target.GetAdj] leadership."
  eo_op.410.name:0 "Wedge Driven"
  eo_op.410.desc:0 "Tensions between the [eo_target_country.GetName] and their overlord are at a boiling point. One final push will shatter their loyalty."
  eo_op.415.name:0 "Subject Loyalty Undermined"
@@ -113,9 +113,9 @@
 
  # Events - Assassinate Leader
  eo_op.500.name:0 "Shadowing Key Figures"
- eo_op.500.desc:0 "Our surveillance teams are tracking travel manifests, security rotations, and personal routines of senior [Root.Target.GetAdj] officials."
+ eo_op.500.desc:0 "Our surveillance teams are tracking travel manifests, security rotations, and personal routines of senior [target.GetAdj] officials."
  eo_op.505.name:0 "Breaching the Inner Perimeter"
- eo_op.505.desc:0 "Compromised bodyguards and falsified biometric credentials have opened a narrow window to strike a high-value [Root.Target.GetAdj] leader."
+ eo_op.505.desc:0 "Compromised bodyguards and falsified biometric credentials have opened a narrow window to strike a high-value [target.GetAdj] leader."
  eo_op.510.name:0 "Kill Team in Position"
  eo_op.510.desc:0 "Snipers and neural-toxin specialists are in place inside [eo_target_country.GetAdj] territory. Awaiting authorization to execute the strike."
  eo_op.515.name:0 "Target Eliminated"
