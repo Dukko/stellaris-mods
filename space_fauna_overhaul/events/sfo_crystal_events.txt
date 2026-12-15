@@ -301,7 +301,10 @@ country_event = {
 				set_planet_flag = sfo_crystal_breeding_ground_flag
 				set_variable = { which = sfo_crystal_spawn_timer value = 0 }
 				add_modifier = { modifier = sfo_crystal_breeding_ground days = -1 }
-				add_deposit = d_rare_crystals_1
+				if = {
+					limit = { NOT = { has_deposit_for = shipclass_research_station } }
+					add_deposit = d_rare_crystals_1
+				}
 				if = {
 					limit = { NOT = { exists = event_target:sfo_crystal_breeding_planet } }
 					save_event_target_as = sfo_crystal_breeding_planet

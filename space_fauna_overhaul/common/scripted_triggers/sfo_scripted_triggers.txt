@@ -28,6 +28,7 @@ sfo_is_valid_crystal_clump_planet = {
 	NOR = {
 		has_planet_flag = sfo_crystal_clump_flag
 		has_planet_flag = sfo_crystal_breeding_ground_flag
+		has_deposit_for = shipclass_research_station
 	}
 }
 

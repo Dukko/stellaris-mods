@@ -5,7 +5,7 @@ sfo_ensure_fauna_country = {
 	if = {
 		limit = { NOT = { exists = event_target:$TARGET$ } }
 		create_country = {
-			name = "$NAME$"
+			name = $NAME$
 			type = $TYPE$
 			auto_delete = no
 			flag = {
@@ -32,6 +32,7 @@ sfo_ensure_fauna_country = {
 }
 
 sfo_spawn_crazed_tiyanki_fleet = {
+	$LOCATION$ = { save_event_target_as = sfo_spawn_location }
 	sfo_ensure_fauna_country = {
 		TARGET = sfo_tiyanki_country
 		TYPE = sfo_tiyanki_crazed
@@ -60,7 +61,7 @@ sfo_spawn_crazed_tiyanki_fleet = {
 				count = 3
 				create_ship = { name = random design = "NAME_Tiyanki_Cow" upgradable = no }
 			}
-			set_location = $LOCATION$
+			set_location = event_target:sfo_spawn_location
 			set_fleet_stance = aggressive
 			set_aggro_range_measure_from = self
 			set_aggro_range = 500
@@ -69,6 +70,7 @@ sfo_spawn_crazed_tiyanki_fleet = {
 }
 
 sfo_spawn_automata_assault_fleet = {
+	$LOCATION$ = { save_event_target_as = sfo_spawn_location }
 	sfo_ensure_fauna_country = {
 		TARGET = sfo_automata_country
 		TYPE = sfo_automata_raiders
@@ -91,17 +93,17 @@ sfo_spawn_automata_assault_fleet = {
 			}
 			while = {
 				count = 4
-				create_ship = { name = random design = "NAME_Ancient_Destroyer" upgradable = no }
+				create_ship = { name = "" design = "NAME_Ancient_Destroyer" upgradable = no }
 			}
 			while = {
 				count = 8
-				create_ship = { name = random design = "NAME_Ancient_Combat_Drone" upgradable = no }
+				create_ship = { name = "" design = "NAME_Ancient_Combat_Drone" upgradable = no }
 			}
 			while = {
 				count = 6
-				create_ship = { name = random design = "NAME_Ancient_Mining_Drone" upgradable = no }
+				create_ship = { name = "" design = "NAME_Ancient_Mining_Drone" upgradable = no }
 			}
-			set_location = $LOCATION$
+			set_location = event_target:sfo_spawn_location
 			set_fleet_stance = aggressive
 			set_aggro_range_measure_from = self
 			set_aggro_range = 500
@@ -117,6 +119,7 @@ sfo_spawn_automata_assault_fleet = {
 }
 
 sfo_spawn_cutholoid_ambush_fleet = {
+	$LOCATION$ = { save_event_target_as = sfo_spawn_location }
 	sfo_ensure_fauna_country = {
 		TARGET = sfo_cutholoid_country
 		TYPE = sfo_cutholoid_swarm
@@ -141,7 +144,7 @@ sfo_spawn_cutholoid_ambush_fleet = {
 				count = 3
 				create_ship = { name = random design = "NAME_Cutholoids_Juvenile" upgradable = no }
 			}
-			set_location = $LOCATION$
+			set_location = event_target:sfo_spawn_location
 			set_fleet_stance = aggressive
 			set_aggro_range_measure_from = self
 			set_aggro_range = 500
@@ -150,6 +153,7 @@ sfo_spawn_cutholoid_ambush_fleet = {
 }
 
 sfo_spawn_amoeba_swarm_fleet = {
+	$LOCATION$ = { save_event_target_as = sfo_spawn_location }
 	sfo_ensure_fauna_country = {
 		TARGET = sfo_amoeba_country
 		TYPE = sfo_amoeba_swarm
@@ -174,7 +178,7 @@ sfo_spawn_amoeba_swarm_fleet = {
 				count = 6
 				create_ship = { name = random design = "NAME_Small_Space_Organism_Blue" upgradable = no }
 			}
-			set_location = $LOCATION$
+			set_location = event_target:sfo_spawn_location
 			set_fleet_stance = aggressive
 			set_aggro_range_measure_from = self
 			set_aggro_range = 500
@@ -183,6 +187,7 @@ sfo_spawn_amoeba_swarm_fleet = {
 }
 
 sfo_spawn_crystal_brood_fleet = {
+	$LOCATION$ = { save_event_target_as = sfo_spawn_location }
 	sfo_ensure_fauna_country = {
 		TARGET = sfo_crystal_country
 		TYPE = sfo_crystal_brood
@@ -211,7 +216,7 @@ sfo_spawn_crystal_brood_fleet = {
 				count = 5
 				create_ship = { name = random design = "NAME_Small_Crystal_Entity_Blue" upgradable = no }
 			}
-			set_location = $LOCATION$
+			set_location = event_target:sfo_spawn_location
 			set_fleet_stance = aggressive
 			set_aggro_range_measure_from = self
 			set_aggro_range = 500
@@ -220,6 +225,7 @@ sfo_spawn_crystal_brood_fleet = {
 }
 
 sfo_spawn_void_cloud_fleet = {
+	$LOCATION$ = { save_event_target_as = sfo_spawn_location }
 	sfo_ensure_fauna_country = {
 		TARGET = sfo_void_cloud_country
 		TYPE = sfo_void_cloud_surge
@@ -244,7 +250,7 @@ sfo_spawn_void_cloud_fleet = {
 				count = 2
 				create_ship = { name = random design = "NAME_Lesser_Cloud_Entity" upgradable = no }
 			}
-			set_location = $LOCATION$
+			set_location = event_target:sfo_spawn_location
 			set_fleet_stance = aggressive
 			set_aggro_range_measure_from = self
 			set_aggro_range = 500
@@ -387,7 +393,13 @@ sfo_restore_star_energy_effect = {
 	if = {
 		limit = { NOT = { has_modifier = sfo_amoeba_seeded_star } }
 		add_modifier = { modifier = sfo_amoeba_seeded_star days = -1 }
-		add_deposit = d_physics_2
+		if = {
+			limit = { has_deposit_for = shipclass_mining_station }
+			add_deposit = d_energy_2
+		}
+		else = {
+			add_deposit = d_physics_2
+		}
 	}
 }
 
@@ -457,11 +469,11 @@ sfo_hatch_stellar_devourer_effect = {
 				set_owner = event_target:sfo_amoeba_country
 				while = {
 					count = 6
-					create_ship = { name = random design = "NAME_Great_Space_Organism" upgradable = no }
+					create_ship = { name = "" design = "NAME_Great_Space_Organism" upgradable = no }
 				}
 				while = {
 					count = 12
-					create_ship = { name = random design = "NAME_Small_Space_Organism_Orange" upgradable = no }
+					create_ship = { name = "" design = "NAME_Small_Space_Organism_Orange" upgradable = no }
 				}
 				set_location = event_target:sfo_hatch_star
 				set_fleet_stance = aggressive

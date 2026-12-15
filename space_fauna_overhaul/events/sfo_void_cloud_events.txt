@@ -265,7 +265,13 @@ country_event = {
 					set_planet_flag = sfo_void_cloud_storm_flag
 					set_variable = { which = sfo_void_cloud_spawn_timer value = 0 }
 					add_modifier = { modifier = sfo_void_cloud_storm_star days = -1 }
-					add_deposit = d_energy_3
+					if = {
+						limit = { has_deposit_for = shipclass_research_station }
+						add_deposit = d_physics_3
+					}
+					else = {
+						add_deposit = d_energy_3
+					}
 				}
 			}
 		}
