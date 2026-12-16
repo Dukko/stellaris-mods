@@ -116,20 +116,6 @@ eo_default_empire = {
 			}
 		}
 
-		operation_eo_sabotage_fleets = {
-			operation_policy = eo_sabotage_fleets_policy
-			target_value = {
-				min = 1
-			}
-		}
-
-		operation_eo_incite_unrest = {
-			operation_policy = eo_incite_unrest_policy
-			target_value = {
-				min = 1
-			}
-		}
-
 		operation_eo_subvert_subject = {
 			operation_policy = eo_subvert_subject_policy
 			target_value = {
@@ -137,8 +123,86 @@ eo_default_empire = {
 			}
 		}
 
-		operation_eo_assassinate_leader = {
-			operation_policy = eo_assassinate_leader_policy
+		# Chris' Covert Operations AI operations
+		corporate_purge_operations_ai = {
+			operation_policy = corporate_purge_policy
+			target_value = {
+				min = 1
+			}
+		}
+
+		operation_discredit_envoy_ai = {
+			operation_policy = discredit_envoy_policy
+			target_value = {
+				min = 1
+			}
+		}
+
+		operation_infiltrate_fleet_command_ai = {
+			operation_policy = infiltrate_fleet_command_policy
+			target_value = {
+				min = 1
+			}
+		}
+
+		operation_smuggle_predators_ai = {
+			operation_policy = smuggle_predators_policy
+			target_value = {
+				min = 1
+			}
+		}
+
+		operation_undermine_central_control_ai = {
+			operation_policy = undermine_central_control_policy
+			target_value = {
+				min = 1
+			}
+		}
+
+		operation_covert_indoctrination_ai = {
+			operation_policy = covert_indoctrination_policy
+			target_value = {
+				min = 1
+			}
+		}
+
+		operation_covert_shield_protocol_ai = {
+			operation_policy = covert_shield_protocol_policy
+			target_value = {
+				min = 1
+			}
+		}
+
+		operation_eliminate_key_figure_ai = {
+			operation_policy = eliminate_key_figure_policy
+			target_value = {
+				min = 1
+			}
+		}
+
+		operation_covert_fleet_support_ai = {
+			operation_policy = covert_fleet_support_policy
+			target_value = {
+				min = 1
+			}
+		}
+
+		operation_suppress_insurgency_ai = {
+			operation_policy = suppress_insurgency_policy
+			target_value = {
+				min = 1
+			}
+		}
+
+		operation_fractured_chains_ai = {
+			operation_policy = fractured_chains_policy
+			target_value = {
+				min = 1
+			}
+		}
+
+		operation_shifting_allegiance_ai = {
+			operation_policy = shifting_allegiance_policy
 			target_value = {
 				min = 1
 			}
@@ -267,20 +331,6 @@ eo_federation_empire = {
 			}
 		}
 
-		operation_eo_sabotage_fleets = {
-			operation_policy = eo_sabotage_fleets_policy
-			target_value = {
-				min = 1
-			}
-		}
-
-		operation_eo_incite_unrest = {
-			operation_policy = eo_incite_unrest_policy
-			target_value = {
-				min = 1
-			}
-		}
-
 		operation_eo_subvert_subject = {
 			operation_policy = eo_subvert_subject_policy
 			target_value = {
@@ -288,8 +338,86 @@ eo_federation_empire = {
 			}
 		}
 
-		operation_eo_assassinate_leader = {
-			operation_policy = eo_assassinate_leader_policy
+		# Chris' Covert Operations AI operations
+		corporate_purge_operations_ai = {
+			operation_policy = corporate_purge_policy
+			target_value = {
+				min = 1
+			}
+		}
+
+		operation_discredit_envoy_ai = {
+			operation_policy = discredit_envoy_policy
+			target_value = {
+				min = 1
+			}
+		}
+
+		operation_infiltrate_fleet_command_ai = {
+			operation_policy = infiltrate_fleet_command_policy
+			target_value = {
+				min = 1
+			}
+		}
+
+		operation_smuggle_predators_ai = {
+			operation_policy = smuggle_predators_policy
+			target_value = {
+				min = 1
+			}
+		}
+
+		operation_undermine_central_control_ai = {
+			operation_policy = undermine_central_control_policy
+			target_value = {
+				min = 1
+			}
+		}
+
+		operation_covert_indoctrination_ai = {
+			operation_policy = covert_indoctrination_policy
+			target_value = {
+				min = 1
+			}
+		}
+
+		operation_covert_shield_protocol_ai = {
+			operation_policy = covert_shield_protocol_policy
+			target_value = {
+				min = 1
+			}
+		}
+
+		operation_eliminate_key_figure_ai = {
+			operation_policy = eliminate_key_figure_policy
+			target_value = {
+				min = 1
+			}
+		}
+
+		operation_covert_fleet_support_ai = {
+			operation_policy = covert_fleet_support_policy
+			target_value = {
+				min = 1
+			}
+		}
+
+		operation_suppress_insurgency_ai = {
+			operation_policy = suppress_insurgency_policy
+			target_value = {
+				min = 1
+			}
+		}
+
+		operation_fractured_chains_ai = {
+			operation_policy = fractured_chains_policy
+			target_value = {
+				min = 1
+			}
+		}
+
+		operation_shifting_allegiance_ai = {
+			operation_policy = shifting_allegiance_policy
 			target_value = {
 				min = 1
 			}

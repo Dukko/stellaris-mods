@@ -37,61 +37,6 @@ eo_siphon_resources_policy = {
 	}
 }
 
-eo_sabotage_fleets_policy = {
-	weight = {
-		base = 0
-		modifier = {
-			owner = {
-				is_at_war_with = root.target
-			}
-			add = 25
-		}
-		modifier = {
-			owner = {
-				is_rival = root.target
-				is_neighbor_of = root.target
-			}
-			add = 10
-		}
-		modifier = {
-			owner = {
-				OR = {
-					has_defensive_pact = root.target
-					is_in_federation_with = root.target
-				}
-			}
-			factor = 0
-		}
-	}
-}
-
-eo_incite_unrest_policy = {
-	weight = {
-		base = 0
-		modifier = {
-			owner = {
-				is_rival = root.target
-			}
-			add = 12
-		}
-		modifier = {
-			owner = {
-				is_at_war_with = root.target
-			}
-			add = 15
-		}
-		modifier = {
-			owner = {
-				OR = {
-					has_defensive_pact = root.target
-					is_in_federation_with = root.target
-				}
-			}
-			factor = 0
-		}
-	}
-}
-
 eo_subvert_subject_policy = {
 	weight = {
 		base = 0
@@ -122,30 +67,6 @@ eo_subvert_subject_policy = {
 						is_in_federation_with = root.owner
 						has_defensive_pact = root.owner
 					}
-				}
-			}
-			factor = 0
-		}
-	}
-}
-
-eo_assassinate_leader_policy = {
-	weight = {
-		base = 0
-		modifier = {
-			owner = {
-				OR = {
-					is_rival = root.target
-					is_at_war_with = root.target
-				}
-			}
-			add = 8
-		}
-		modifier = {
-			owner = {
-				OR = {
-					has_defensive_pact = root.target
-					is_in_federation_with = root.target
 				}
 			}
 			factor = 0

@@ -60,18 +60,6 @@ opinion_eo_sympathetic_benefactor = {
 	}
 }
 
-opinion_eo_assassination_exposed = {
-	opinion = {
-		base = -150
-	}
-	decay = {
-		base = 0.5
-		modifier = {
-			factor = value:negative_opinion_decay_rate
-		}
-	}
-}
-
 opinion_eo_backed_defection = {
 	opinion = {
 		base = 100

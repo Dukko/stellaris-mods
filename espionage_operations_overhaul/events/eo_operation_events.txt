@@ -229,412 +229,6 @@ country_event = {
 }
 
 ############################
-# 2. SABOTAGE FLEET READINESS
-############################
-
-espionage_operation_event = {
-	id = eo_op.200
-	title = eo_op.200.name
-	desc = eo_op.200.desc
-	picture = GFX_evt_fleet_evil
-	show_sound = event_default
-	espionage_operation = yes
-	is_triggered_only = yes
-
-	option = { name = ACKNOWLEDGED }
-}
-
-espionage_operation_event = {
-	id = eo_op.205
-	title = eo_op.205.name
-	desc = eo_op.205.desc
-	picture = GFX_evt_ship_in_orbit
-	show_sound = event_spymaster
-	espionage_operation = yes
-	is_triggered_only = yes
-
-	option = { name = ACKNOWLEDGED }
-}
-
-espionage_operation_event = {
-	id = eo_op.210
-	title = eo_op.210.name
-	desc = eo_op.210.desc
-	picture = GFX_evt_synth_sabotage
-	show_sound = event_spymaster
-	espionage_operation = yes
-	is_triggered_only = yes
-
-	immediate = {
-		set_espionage_operation_progress_locked = yes
-		target = { save_event_target_as = eo_target_country }
-	}
-
-	option = {
-		name = LAUNCH_OPERATION
-		hidden_effect = {
-			owner = { country_event = { id = eo_op.215 days = 1 scopes = { from = prev } } }
-		}
-	}
-
-	after = {
-		set_espionage_operation_progress_locked = no
-	}
-}
-
-country_event = {
-	id = eo_op.215
-	title = eo_op.215.name
-	desc = eo_op.215.desc
-	picture = GFX_evt_exploding_ship
-	show_sound = event_espionage_concluded
-	is_triggered_only = yes
-
-	trigger = {
-		exists = from
-		exists = from.target
-	}
-
-	immediate = {
-		from.target = { save_event_target_as = eo_target_country }
-	}
-
-	option = {
-		name = eo_op.215.a
-		ai_chance = { factor = 10 }
-		from.target = {
-			add_modifier = {
-				modifier = eo_fleet_readiness_sabotaged
-				days = 1440
-			}
-			hidden_effect = {
-				country_event = { id = eo_op.216 }
-			}
-		}
-		from.spynetwork = {
-			add_spy_network_level_on_success_effect = { VALUE = -30 }
-		}
-	}
-
-	option = {
-		name = eo_op.215.b
-		icon = {
-			icon = GFX_espionage_asset_icon
-			text = ESPIONAGE_OPERATION_ASSET_EVENT_OPTION
-		}
-		trigger = {
-			from = {
-				OR = {
-					has_espionage_asset_military = yes
-					has_espionage_asset_sabotage = yes
-				}
-			}
-		}
-		ai_chance = { factor = 25 }
-		from.target = {
-			add_modifier = {
-				modifier = eo_fleet_readiness_sabotaged_severe
-				days = 2160
-			}
-			hidden_effect = {
-				country_event = { id = eo_op.216 }
-			}
-		}
-		from = {
-			if = {
-				limit = { has_espionage_asset_military = yes }
-				destroy_espionage_asset_military = yes
-			}
-			else = {
-				destroy_espionage_asset_sabotage = yes
-			}
-			spynetwork = {
-				add_spy_network_level_on_success_effect = { VALUE = -40 }
-			}
-		}
-	}
-
-	after = {
-		custom_tooltip = eo_op.215.cooldown
-		hidden_effect = {
-			from.spynetwork = {
-				set_saved_date = {
-					key = eo_sabotage_fleets_cooldown
-					days_from_present = 2880
-					expires = 2880
-				}
-			}
-			if = {
-				limit = { has_ascension_perk = ap_become_the_crisis }
-				complete_crisis_objective = crisobj_perform_upsetting_operations
-			}
-			destroy_espionage_operation = from
-		}
-	}
-}
-
-country_event = {
-	id = eo_op.216
-	title = eo_op.216.name
-	desc = eo_op.216.desc
-	picture = GFX_evt_synth_sabotage
-	show_sound = event_red_alert
-	is_triggered_only = yes
-
-	option = { name = CURSES }
-}
-
-############################
-# 3. INCITE PLANETARY UNREST
-############################
-
-espionage_operation_event = {
-	id = eo_op.300
-	title = eo_op.300.name
-	desc = eo_op.300.desc
-	picture = GFX_evt_spy_network
-	show_sound = event_default
-	espionage_operation = yes
-	is_triggered_only = yes
-
-	option = { name = ACKNOWLEDGED }
-}
-
-espionage_operation_event = {
-	id = eo_op.305
-	title = eo_op.305.name
-	desc = eo_op.305.desc
-	picture = GFX_evt_civil_action
-	show_sound = event_spymaster
-	espionage_operation = yes
-	is_triggered_only = yes
-
-	option = { name = ACKNOWLEDGED }
-}
-
-espionage_operation_event = {
-	id = eo_op.310
-	title = eo_op.310.name
-	desc = eo_op.310.desc
-	picture = GFX_evt_open_revolt
-	show_sound = event_spymaster
-	espionage_operation = yes
-	is_triggered_only = yes
-
-	immediate = {
-		set_espionage_operation_progress_locked = yes
-		target = { save_event_target_as = eo_target_country }
-	}
-
-	option = {
-		name = LAUNCH_OPERATION
-		hidden_effect = {
-			owner = { country_event = { id = eo_op.315 days = 1 scopes = { from = prev } } }
-		}
-	}
-
-	after = {
-		set_espionage_operation_progress_locked = no
-	}
-}
-
-country_event = {
-	id = eo_op.315
-	title = eo_op.315.name
-	desc = {
-		trigger = { exists = event_target:eo_unrest_planet }
-		text = eo_op.315.desc
-	}
-	desc = {
-		trigger = { NOT = { exists = event_target:eo_unrest_planet } }
-		text = eo_op.315.desc.no_target
-	}
-	picture = GFX_evt_open_revolt
-	show_sound = event_espionage_concluded
-	is_triggered_only = yes
-
-	trigger = {
-		exists = from
-		exists = from.target
-	}
-
-	immediate = {
-		from.target = {
-			save_event_target_as = eo_target_country
-			ordered_owned_planet = {
-				limit = {
-					is_colony = yes
-					is_capital = no
-					NOR = {
-						has_modifier = eo_incited_unrest
-						has_modifier = eo_incited_unrest_gestalt
-					}
-				}
-				position = 0
-				order_by = trigger:pop_amount
-				save_event_target_as = eo_unrest_planet
-			}
-			if = {
-				limit = { NOT = { exists = event_target:eo_unrest_planet } }
-				ordered_owned_planet = {
-					limit = {
-						is_colony = yes
-						NOR = {
-							has_modifier = eo_incited_unrest
-							has_modifier = eo_incited_unrest_gestalt
-						}
-					}
-					position = 0
-					order_by = trigger:pop_amount
-					save_event_target_as = eo_unrest_planet
-				}
-			}
-		}
-	}
-
-	option = {
-		name = eo_op.315.a
-		trigger = { exists = event_target:eo_unrest_planet }
-		ai_chance = { factor = 10 }
-		event_target:eo_unrest_planet = {
-			add_planet_devastation = 20
-			if = {
-				limit = { owner = { is_gestalt = yes } }
-				add_modifier = { modifier = eo_incited_unrest_gestalt days = 2160 }
-			}
-			else = {
-				add_modifier = { modifier = eo_incited_unrest days = 2160 }
-			}
-		}
-		from.spynetwork = {
-			add_spy_network_level_on_success_effect = { VALUE = -30 }
-		}
-		hidden_effect = {
-			from.target = { country_event = { id = eo_op.316 } }
-		}
-	}
-
-	option = {
-		name = eo_op.315.b
-		icon = {
-			icon = GFX_espionage_asset_icon
-			text = ESPIONAGE_OPERATION_ASSET_EVENT_OPTION
-		}
-		trigger = {
-			exists = event_target:eo_unrest_planet
-			from = {
-				OR = {
-					has_espionage_asset_government = yes
-					has_espionage_asset_manipulation = yes
-				}
-			}
-		}
-		ai_chance = { factor = 25 }
-		event_target:eo_unrest_planet = {
-			add_planet_devastation = 35
-			if = {
-				limit = { owner = { is_gestalt = yes } }
-				add_modifier = { modifier = eo_incited_unrest_gestalt days = 2880 }
-			}
-			else = {
-				add_modifier = { modifier = eo_incited_unrest days = 2880 }
-			}
-		}
-		if = {
-			limit = {
-				from.target = {
-					any_owned_planet = {
-						is_colony = yes
-						NOT = { is_same_value = event_target:eo_unrest_planet }
-						NOR = {
-							has_modifier = eo_incited_unrest
-							has_modifier = eo_incited_unrest_gestalt
-						}
-					}
-				}
-			}
-			from.target = {
-				ordered_owned_planet = {
-					limit = {
-						is_colony = yes
-						NOT = { is_same_value = event_target:eo_unrest_planet }
-						NOR = {
-							has_modifier = eo_incited_unrest
-							has_modifier = eo_incited_unrest_gestalt
-						}
-					}
-					position = 0
-					order_by = trigger:pop_amount
-					add_planet_devastation = 15
-					if = {
-						limit = { owner = { is_gestalt = yes } }
-						add_modifier = { modifier = eo_incited_unrest_gestalt days = 2160 }
-					}
-					else = {
-						add_modifier = { modifier = eo_incited_unrest days = 2160 }
-					}
-				}
-			}
-		}
-		from = {
-			if = {
-				limit = { has_espionage_asset_government = yes }
-				destroy_espionage_asset_government = yes
-			}
-			else = {
-				destroy_espionage_asset_manipulation = yes
-			}
-			spynetwork = {
-				add_spy_network_level_on_success_effect = { VALUE = -40 }
-			}
-		}
-		hidden_effect = {
-			from.target = { country_event = { id = eo_op.316 } }
-		}
-	}
-
-	option = {
-		name = UNFORTUNATE
-		trigger = { NOT = { exists = event_target:eo_unrest_planet } }
-	}
-
-	after = {
-		if = {
-			limit = { exists = event_target:eo_unrest_planet }
-			custom_tooltip = eo_op.315.cooldown
-			hidden_effect = {
-				from.spynetwork = {
-					set_saved_date = {
-						key = eo_incite_unrest_cooldown
-						days_from_present = 2160
-						expires = 2160
-					}
-				}
-				if = {
-					limit = { has_ascension_perk = ap_become_the_crisis }
-					complete_crisis_objective = crisobj_perform_upsetting_operations
-				}
-			}
-		}
-		hidden_effect = {
-			destroy_espionage_operation = from
-		}
-	}
-}
-
-country_event = {
-	id = eo_op.316
-	title = eo_op.316.name
-	desc = eo_op.316.desc
-	picture = GFX_evt_open_revolt
-	location = event_target:eo_unrest_planet
-	show_sound = event_red_alert
-	is_triggered_only = yes
-
-	option = { name = CURSES }
-}
-
-############################
 # 4. SUBVERT SUBJECT
 ############################
 
@@ -1117,270 +711,28 @@ country_event = {
 }
 
 ############################
-# 5. ASSASSINATE LEADER
+# 5. SPARED ORPHAN PRODIGY CHAIN (HOOKED ONTO CCO'S ELIMINATE KEY FIGURE)
 ############################
 
-espionage_operation_event = {
-	id = eo_op.500
-	title = eo_op.500.name
-	desc = eo_op.500.desc
-	picture = GFX_evt_spymaster
-	show_sound = event_default
-	espionage_operation = yes
-	is_triggered_only = yes
-
-	option = { name = ACKNOWLEDGED }
-}
-
-espionage_operation_event = {
-	id = eo_op.505
-	title = eo_op.505.name
-	desc = eo_op.505.desc
-	picture = GFX_evt_dark_alley
-	show_sound = event_spymaster
-	espionage_operation = yes
-	is_triggered_only = yes
-
-	option = { name = ACKNOWLEDGED }
-}
-
-espionage_operation_event = {
-	id = eo_op.510
-	title = eo_op.510.name
-	desc = eo_op.510.desc
-	picture = GFX_evt_dark_alley
-	show_sound = event_spymaster
-	espionage_operation = yes
-	is_triggered_only = yes
-
-	immediate = {
-		set_espionage_operation_progress_locked = yes
-		target = { save_event_target_as = eo_target_country }
-	}
-
-	option = {
-		name = LAUNCH_OPERATION
-		hidden_effect = {
-			owner = { country_event = { id = eo_op.515 days = 1 scopes = { from = prev } } }
-		}
-	}
-
-	after = {
-		set_espionage_operation_progress_locked = no
-	}
-}
-
 country_event = {
-	id = eo_op.515
-	title = eo_op.515.name
-	desc = {
-		trigger = { exists = event_target:eo_victim_leader }
-		text = eo_op.515.desc
-	}
-	desc = {
-		trigger = { NOT = { exists = event_target:eo_victim_leader } }
-		text = eo_op.515.desc.no_target
-	}
-	picture = GFX_evt_dark_alley
-	show_sound = event_espionage_concluded
+	id = eo_op.518
+	hide_window = yes
 	is_triggered_only = yes
 
 	trigger = {
-		exists = from
-		exists = from.target
+		is_gestalt = no
+		is_homicidal = no
+		NOT = { has_country_flag = eo_orphan_chain_active }
+		exists = event_target:eo_orphan_origin
+		exists = event_target:eo_orphan_species
+		event_target:eo_orphan_origin = {
+			is_gestalt = no
+			has_modifier = eliminate_key_figure_target_penalty
+		}
 	}
 
 	immediate = {
-		save_event_target_as = eo_assassin_country
-		from.target = {
-			save_event_target_as = eo_target_country
-			ordered_owned_leader = {
-				limit = {
-					is_ruler = no
-					is_heir = no
-					is_gestalt_node = no
-					is_councilor = yes
-					NOT = { has_leader_flag = leader_death_events_blocked }
-				}
-				position = 0
-				order_by = trigger:has_base_skill
-				save_event_target_as = eo_victim_leader
-			}
-			if = {
-				limit = { NOT = { exists = event_target:eo_victim_leader } }
-				ordered_owned_leader = {
-					limit = {
-						is_ruler = no
-						is_heir = no
-						is_gestalt_node = no
-						NOT = { has_leader_flag = leader_death_events_blocked }
-					}
-					position = 0
-					order_by = trigger:has_base_skill
-					save_event_target_as = eo_victim_leader
-				}
-			}
-		}
-	}
-
-	option = {
-		name = eo_op.515.a
-		trigger = { exists = event_target:eo_victim_leader }
-		ai_chance = { factor = 10 }
-		custom_tooltip = eo_op.515.kill.tooltip
-		from.target = {
-			add_modifier = {
-				modifier = eo_leadership_shaken
-				days = 1800
-			}
-		}
-		from.spynetwork = {
-			add_spy_network_level_on_success_effect = { VALUE = -45 }
-		}
-		hidden_effect = {
-			eo_try_start_orphan_chain = yes
-			event_target:eo_victim_leader = {
-				exile_leader_as = eo_victim_leader
-			}
-			if = {
-				limit = {
-					relative_encryption_decryption = {
-						target = from.target
-						value < 1.0
-					}
-				}
-				random = {
-					chance = 35
-					from.target = {
-						set_timed_country_flag = {
-							flag = eo_assassination_traced
-							days = 30
-						}
-						add_opinion_modifier = {
-							who = root
-							modifier = opinion_eo_assassination_exposed
-						}
-					}
-				}
-			}
-			from.target = {
-				set_saved_date = {
-					key = eo_recent_assassination_victim
-					days_from_present = 1800
-					expires = 1800
-				}
-				country_event = { id = eo_op.516 }
-			}
-		}
-	}
-
-	option = {
-		name = eo_op.515.b
-		icon = {
-			icon = GFX_espionage_asset_icon
-			text = ESPIONAGE_OPERATION_ASSET_EVENT_OPTION
-		}
-		trigger = {
-			exists = event_target:eo_victim_leader
-			from = {
-				OR = {
-					has_espionage_asset_subterfuge = yes
-					has_espionage_asset_government = yes
-				}
-			}
-		}
-		ai_chance = { factor = 25 }
-		custom_tooltip = eo_op.515.kill.tooltip
-		from.target = {
-			add_modifier = {
-				modifier = eo_leadership_shaken
-				days = 1800
-			}
-		}
-		from = {
-			if = {
-				limit = { has_espionage_asset_subterfuge = yes }
-				destroy_espionage_asset_subterfuge = yes
-			}
-			else = {
-				destroy_espionage_asset_government = yes
-			}
-			spynetwork = {
-				add_spy_network_level_on_success_effect = { VALUE = -25 }
-			}
-		}
-		hidden_effect = {
-			eo_try_start_orphan_chain = yes
-			event_target:eo_victim_leader = {
-				exile_leader_as = eo_victim_leader
-			}
-			from.target = {
-				set_saved_date = {
-					key = eo_recent_assassination_victim
-					days_from_present = 1800
-					expires = 1800
-				}
-				country_event = { id = eo_op.516 }
-			}
-		}
-	}
-
-	option = {
-		name = UNFORTUNATE
-		trigger = { NOT = { exists = event_target:eo_victim_leader } }
-	}
-
-	after = {
-		if = {
-			limit = { exists = event_target:eo_victim_leader }
-			custom_tooltip = eo_op.515.cooldown
-			hidden_effect = {
-				from.spynetwork = {
-					set_saved_date = {
-						key = eo_assassinate_leader_cooldown
-						days_from_present = 3600
-						expires = 3600
-					}
-				}
-				if = {
-					limit = { has_ascension_perk = ap_become_the_crisis }
-					complete_crisis_objective = crisobj_perform_upsetting_operations
-				}
-			}
-		}
-		hidden_effect = {
-			destroy_espionage_operation = from
-		}
-	}
-}
-
-country_event = {
-	id = eo_op.516
-	title = eo_op.516.name
-	desc = {
-		trigger = { has_country_flag = eo_assassination_traced }
-		text = eo_op.516.desc.traced
-	}
-	desc = {
-		trigger = { NOT = { has_country_flag = eo_assassination_traced } }
-		text = eo_op.516.desc.covert
-	}
-	picture = GFX_evt_dark_alley
-	show_sound = event_red_alert
-	is_triggered_only = yes
-
-	option = { name = CURSES }
-
-	after = {
-		hidden_effect = {
-			remove_country_flag = eo_assassination_traced
-			if = {
-				limit = { exists = event_target:eo_victim_leader }
-				event_target:eo_victim_leader = {
-					kill_leader = { show_notification = no }
-				}
-			}
-		}
+		eo_try_start_orphan_chain = yes
 	}
 }
 
@@ -1637,6 +989,50 @@ espionage_operation_event = {
 							}
 						}
 					}
+				}
+			}
+		}
+
+		# Hook CCO's Eliminate Key Figure completion into the Spared Orphan Prodigy chain
+		if = {
+			limit = {
+				OR = {
+					has_espionage_type = operation_eliminate_key_figure
+					has_espionage_type = operation_eliminate_key_figure_ai
+				}
+				owner = {
+					is_gestalt = no
+					is_homicidal = no
+					NOT = { has_country_flag = eo_orphan_chain_active }
+				}
+				target = { is_gestalt = no }
+			}
+			target = {
+				save_event_target_as = eo_orphan_origin
+				if = {
+					limit = {
+						exists = ruler
+						ruler = {
+							exists = species
+							species = { is_robotic = no }
+						}
+					}
+					ruler = {
+						species = { save_event_target_as = eo_orphan_species }
+					}
+				}
+				else_if = {
+					limit = {
+						exists = owner_main_species
+						owner_main_species = { is_robotic = no }
+					}
+					owner_main_species = { save_event_target_as = eo_orphan_species }
+				}
+			}
+			if = {
+				limit = { exists = event_target:eo_orphan_species }
+				owner = {
+					country_event = { id = eo_op.518 days = 1 }
 				}
 			}
 		}

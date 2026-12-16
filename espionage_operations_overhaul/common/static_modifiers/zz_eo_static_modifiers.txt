@@ -55,49 +55,9 @@ eo_resources_siphoned = {
 	planet_jobs_trade_produces_mult = -0.15
 }
 
-eo_fleet_readiness_sabotaged = {
-	icon = "gfx/interface/icons/modifiers/mod_cat_sabotage_small.dds"
-	ship_fire_rate_mult = -0.15
-	ship_speed_mult = -0.15
-	ships_upkeep_mult = 0.25
-	starbase_shipyard_build_speed_mult = -0.25
-}
-
-eo_fleet_readiness_sabotaged_severe = {
-	icon = "gfx/interface/icons/modifiers/mod_cat_sabotage_small.dds"
-	ship_fire_rate_mult = -0.20
-	ship_speed_mult = -0.20
-	ships_upkeep_mult = 0.35
-	starbase_shipyard_build_speed_mult = -0.35
-	ship_disengage_chance_mult = -0.20
-}
-
-eo_incited_unrest = {
-	icon = "gfx/interface/icons/planet_modifiers/pm_unrest.dds"
-	icon_frame = 3
-	planet_stability_add = -20
-	planet_crime_add = 35
-	pop_happiness = -0.15
-	planet_jobs_produces_mult = -0.20
-}
-
-eo_incited_unrest_gestalt = {
-	icon = "gfx/interface/icons/planet_modifiers/pm_unrest.dds"
-	icon_frame = 3
-	planet_stability_add = -20
-	planet_crime_add = 35
-	planet_jobs_produces_mult = -0.25
-}
-
 eo_subject_subverted = {
 	icon = "gfx/interface/icons/modifiers/mod_monthly_loyalty_gain.dds"
 	monthly_loyalty = -2.5
-}
-
-eo_leadership_shaken = {
-	icon = "gfx/interface/icons/modifiers/mod_country_leader_cap.dds"
-	country_unity_produces_mult = -0.10
-	leaders_upkeep_mult = 0.25
 }
 
 eo_defection_fervor = {

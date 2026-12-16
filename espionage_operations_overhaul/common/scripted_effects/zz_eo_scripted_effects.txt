@@ -189,29 +189,23 @@ eo_try_start_defection_chain = {
 	}
 }
 
-# Roll small chance to spare target's child during Assassinate Leader (eo_op.515)
+# Roll small chance to spare target's child after CCO's Eliminate Key Figure succeeds (called from eo_op.518)
 eo_try_start_orphan_chain = {
 	if = {
 		limit = {
 			is_gestalt = no
 			is_homicidal = no
 			NOT = { has_country_flag = eo_orphan_chain_active }
-			exists = event_target:eo_victim_leader
-			from.target = { is_gestalt = no }
-			event_target:eo_victim_leader = {
-				exists = species
-				species = { is_robotic = no }
-			}
+			exists = event_target:eo_orphan_origin
+			exists = event_target:eo_orphan_species
+			event_target:eo_orphan_origin = { is_gestalt = no }
+			event_target:eo_orphan_species = { is_robotic = no }
 		}
 		random = {
 			chance = 15
 			set_timed_country_flag = {
 				flag = eo_orphan_chain_active
 				days = 720
-			}
-			from.target = { save_event_target_as = eo_orphan_origin }
-			event_target:eo_victim_leader = {
-				species = { save_event_target_as = eo_orphan_species }
 			}
 			country_event = { id = eo_op.520 days = 20 random = 15 }
 		}
