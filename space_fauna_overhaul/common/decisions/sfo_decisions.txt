@@ -1,0 +1,173 @@
+# Space Fauna Overhaul - Late-Game Counterplay Decisions
+
+decision_sfo_sterilize_breeding_ground = {
+	icon = decision_planet_beam
+	owned_planets_only = no
+	enactment_time = 360
+
+	resources = {
+		category = decisions
+		cost = {
+			energy = 2000
+			alloys = 500
+		}
+	}
+
+	potential = {
+		has_planet_flag = sfo_crystal_breeding_ground_flag
+		exists = solar_system
+		solar_system = {
+			exists = owner
+			owner = { is_same_value = from }
+		}
+	}
+
+	effect = {
+		remove_planet_flag = sfo_crystal_breeding_ground_flag
+		clear_variable = sfo_crystal_spawn_timer
+		if = {
+			limit = { has_modifier = sfo_crystal_breeding_ground }
+			remove_modifier = sfo_crystal_breeding_ground
+		}
+		if = {
+			limit = { has_deposit = d_rare_crystals_1 }
+			remove_deposit = d_rare_crystals_1
+		}
+		from = {
+			add_resource = { rare_crystals = 250 }
+		}
+	}
+
+	ai_weight = {
+		weight = 5
+	}
+}
+
+decision_sfo_purge_cutholoid_belt = {
+	icon = decision_shattered_planet
+	owned_planets_only = no
+	enactment_time = 360
+
+	resources = {
+		category = decisions
+		cost = {
+			energy = 1500
+			alloys = 400
+		}
+	}
+
+	potential = {
+		has_planet_flag = sfo_cutholoid_infested_flag
+		exists = solar_system
+		solar_system = {
+			exists = owner
+			owner = { is_same_value = from }
+		}
+	}
+
+	effect = {
+		remove_planet_flag = sfo_cutholoid_infested_flag
+		clear_variable = sfo_cutholoid_spawn_timer
+		if = {
+			limit = { has_modifier = sfo_cutholoid_infested_belt }
+			remove_modifier = sfo_cutholoid_infested_belt
+		}
+		from = {
+			add_resource = { minerals = 500 }
+		}
+	}
+
+	ai_weight = {
+		weight = 5
+	}
+}
+
+decision_sfo_ground_storm_well = {
+	icon = decision_star_pulsar
+	owned_planets_only = no
+	enactment_time = 360
+
+	resources = {
+		category = decisions
+		cost = {
+			energy = 2000
+			alloys = 400
+		}
+	}
+
+	potential = {
+		has_planet_flag = sfo_void_cloud_storm_flag
+		exists = solar_system
+		solar_system = {
+			exists = owner
+			owner = { is_same_value = from }
+		}
+	}
+
+	effect = {
+		remove_planet_flag = sfo_void_cloud_storm_flag
+		clear_variable = sfo_void_cloud_spawn_timer
+		if = {
+			limit = { has_modifier = sfo_void_cloud_storm_star }
+			remove_modifier = sfo_void_cloud_storm_star
+		}
+		if = {
+			limit = { has_deposit = d_energy_3 }
+			remove_deposit = d_energy_3
+		}
+		from = {
+			add_resource = { physics_research = 1500 }
+		}
+	}
+
+	ai_weight = {
+		weight = 5
+	}
+}
+
+decision_sfo_abort_devourer_star = {
+	icon = decision_binary_stars
+	owned_planets_only = no
+	enactment_time = 720
+
+	resources = {
+		category = decisions
+		cost = {
+			energy = 3000
+			alloys = 500
+		}
+	}
+
+	potential = {
+		has_planet_flag = sfo_amoeba_unchecked_incubation
+		exists = solar_system
+		solar_system = {
+			exists = owner
+			owner = { is_same_value = from }
+		}
+	}
+
+	effect = {
+		remove_planet_flag = sfo_amoeba_warned_flag
+		sfo_restore_star_energy_effect = yes
+		if = {
+			limit = {
+				from = {
+					has_special_project = SFO_AMOEBA_ABORT_DEVOURER_PROJECT
+					NOT = {
+						any_system_within_border = {
+							any_system_planet = { has_planet_flag = sfo_amoeba_unchecked_incubation }
+						}
+					}
+				}
+			}
+			from = {
+				abort_special_project = { type = SFO_AMOEBA_ABORT_DEVOURER_PROJECT }
+			}
+		}
+	}
+
+	ai_weight = {
+		weight = 10
+	}
+}

@@ -6,7 +6,14 @@ namespace = sfo_amoeba
 country_event = {
 	id = sfo_amoeba.10
 	title = "sfo_amoeba.10.name"
-	desc = "sfo_amoeba.10.desc"
+	desc = {
+		trigger = { is_spiritualist = yes }
+		text = sfo_amoeba.10.desc.spiritualist
+	}
+	desc = {
+		trigger = { is_spiritualist = no }
+		text = sfo_amoeba.10.desc
+	}
 	picture = GFX_evt_friendly_amoeba
 	show_sound = event_space_amoeba
 	location = event_target:sfo_amoeba_system
@@ -16,6 +23,8 @@ country_event = {
 	immediate = {
 		set_country_flag = sfo_had_amoeba_situation
 		remove_country_flag = sfo_amoeba_resolved
+		remove_country_flag = sfo_received_neighbor_aid
+		sfo_try_trigger_neighbor_aid_effect = { MASTERED_FLAG = sfo_amoeba_mastered }
 		sfo_ensure_fauna_country = {
 			TARGET = sfo_amoeba_country
 			TYPE = sfo_amoeba_swarm
@@ -281,6 +290,102 @@ country_event = {
 	}
 }
 
+# Mid-chain Dilemma 1: Dimmed Skies
+situation_event = {
+	id = sfo_amoeba.25
+	title = "sfo_amoeba.25.name"
+	desc = "sfo_amoeba.25.desc"
+	picture = GFX_evt_star_neutron
+	show_sound = event_space_amoeba
+
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = { has_situation_flag = sfo_had_dilemma_1 }
+	}
+
+	immediate = {
+		set_situation_flag = sfo_had_dilemma_1
+	}
+
+	option = {
+		name = sfo_amoeba.25.a
+		add_situation_progress = 35
+		owner = {
+			add_modifier = { modifier = sfo_amoeba_solar_rationing years = 3 }
+		}
+		ai_chance = { base = 5 }
+	}
+
+	option = {
+		name = sfo_amoeba.25.b
+		allow = {
+			owner = { resource_stockpile_compare = { resource = unity value >= 300 } }
+		}
+		owner = { add_resource = { unity = -300 } }
+		add_situation_progress = 30
+		ai_chance = { base = 4 }
+	}
+
+	option = {
+		name = sfo_amoeba.25.c
+		trigger = {
+			owner = { is_spiritualist = yes }
+		}
+		add_situation_progress = 40
+		owner = { add_resource = { unity = 300 } }
+		ai_chance = { base = 10 }
+	}
+}
+
+# Mid-chain Dilemma 2: Coronal Gap
+situation_event = {
+	id = sfo_amoeba.26
+	title = "sfo_amoeba.26.name"
+	desc = "sfo_amoeba.26.desc"
+	picture = GFX_evt_friendly_amoeba
+	show_sound = event_scanner
+
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = { has_situation_flag = sfo_had_dilemma_2 }
+	}
+
+	immediate = {
+		set_situation_flag = sfo_had_dilemma_2
+	}
+
+	option = {
+		name = sfo_amoeba.26.a
+		allow = {
+			owner = { resource_stockpile_compare = { resource = alloys value >= 200 } }
+		}
+		owner = { add_resource = { alloys = -200 } }
+		add_situation_progress = 45
+		ai_chance = { base = 6 }
+	}
+
+	option = {
+		name = sfo_amoeba.26.b
+		trigger = {
+			owner = { is_reanimator = yes }
+		}
+		add_situation_progress = 35
+		owner = {
+			sfo_spawn_reanimated_amoeba_fleet = yes
+		}
+		ai_chance = { base = 10 }
+	}
+
+	option = {
+		name = sfo_amoeba.26.c
+		add_situation_progress = 20
+		owner = { add_resource = { physics_research = 200 } }
+		ai_chance = { base = 3 }
+	}
+}
+
 # Stage 3 (Breakthrough): Discover Stellar Devourer Metamorphosis & Physics Project
 country_event = {
 	id = sfo_amoeba.30
@@ -337,6 +442,7 @@ country_event = {
 
 	immediate = {
 		set_country_flag = sfo_amoeba_resolved
+		set_country_flag = sfo_amoeba_mastered
 		set_country_flag = sfo_amoeba_seeder_unlocked
 		set_timed_country_flag = { flag = sfo_situation_cooldown days = 1800 }
 		sfo_cleanup_country_fauna_in_borders = { TYPE = sfo_amoeba_swarm }
@@ -349,11 +455,28 @@ country_event = {
 				sfo_restore_star_energy_effect = yes
 			}
 		}
+		sfo_grant_fauna_specimen_effect = {
+			SPECIMEN = sfo_specimen_amoeba_culture
+			ORIGIN = sfo_origin_amoeba
+		}
+		sfo_grant_vivarium_bonus_effect = {
+			DESIGN = NAME_Large_Space_Organism_Blue
+		}
+		sfo_record_fauna_mastery_effect = yes
 	}
 
 	option = {
 		name = sfo_amoeba.40.a
 		custom_tooltip = sfo_amoeba_seeder_unlocked_tt
+	}
+
+	option = {
+		name = sfo_amoeba.40.b
+		trigger = {
+			is_reanimator = yes
+		}
+		custom_tooltip = sfo_amoeba_seeder_and_reanimate_tt
+		sfo_spawn_reanimated_amoeba_fleet = yes
 	}
 }
 
@@ -413,7 +536,78 @@ event = {
 					}
 				}
 			}
+			else_if = {
+				limit = {
+					check_variable = { which = sfo_devourer_incubation_years value >= 135 }
+					NOT = { has_planet_flag = sfo_amoeba_warned_flag }
+					solar_system = { exists = owner }
+				}
+				set_planet_flag = sfo_amoeba_warned_flag
+				save_event_target_as = sfo_warning_star
+				solar_system = {
+					owner = {
+						country_event = { id = sfo_amoeba.92 scopes = { from = event_target:sfo_warning_star } }
+					}
+				}
+			}
 		}
+	}
+}
+
+# Pre-hatch Warning: Last-Minute Abort Opportunity
+country_event = {
+	id = sfo_amoeba.92
+	title = "sfo_amoeba.92.name"
+	desc = "sfo_amoeba.92.desc"
+	picture = GFX_evt_star_neutron
+	show_sound = event_red_alert
+	location = from
+
+	is_triggered_only = yes
+
+	option = {
+		name = sfo_amoeba.92.a
+		if = {
+			limit = { NOT = { has_special_project = SFO_AMOEBA_ABORT_DEVOURER_PROJECT } }
+			enable_special_project = {
+				name = "SFO_AMOEBA_ABORT_DEVOURER_PROJECT"
+				owner = this
+			}
+		}
+		ai_chance = { base = 10 }
+	}
+
+	option = {
+		name = sfo_amoeba.92.b
+		ai_chance = { base = 0 }
+	}
+}
+
+# Late-Game Abort Project Complete: Cleanse Incubating Stars
+country_event = {
+	id = sfo_amoeba.94
+	title = "sfo_amoeba.94.name"
+	desc = "sfo_amoeba.94.desc"
+	picture = GFX_evt_physics_cache
+	show_sound = event_celebration
+
+	is_triggered_only = yes
+
+	immediate = {
+		every_system_within_border = {
+			every_system_planet = {
+				limit = {
+					is_star = yes
+					has_planet_flag = sfo_amoeba_unchecked_incubation
+				}
+				remove_planet_flag = sfo_amoeba_warned_flag
+				sfo_restore_star_energy_effect = yes
+			}
+		}
+	}
+
+	option = {
+		name = sfo_amoeba.94.a
 	}
 }
 
@@ -424,14 +618,36 @@ planet_event = {
 	is_triggered_only = yes
 
 	immediate = {
+		remove_planet_flag = sfo_amoeba_warned_flag
 		sfo_hatch_stellar_devourer_effect = yes
 		solar_system = {
 			if = {
 				limit = { exists = owner }
 				owner = {
+					save_event_target_as = sfo_devourer_victim_owner
+					if = {
+						limit = {
+							has_special_project = SFO_AMOEBA_ABORT_DEVOURER_PROJECT
+							NOT = {
+								any_system_within_border = {
+									any_system_planet = { has_planet_flag = sfo_amoeba_unchecked_incubation }
+								}
+							}
+						}
+						abort_special_project = { type = SFO_AMOEBA_ABORT_DEVOURER_PROJECT }
+					}
 					country_event = { id = sfo_amoeba.96 scopes = { from = root } }
 				}
 			}
+		}
+		every_playable_country = {
+			limit = {
+				OR = {
+					NOT = { exists = event_target:sfo_devourer_victim_owner }
+					NOT = { is_same_value = event_target:sfo_devourer_victim_owner }
+				}
+			}
+			country_event = { id = sfo_amoeba.97 scopes = { from = root } }
 		}
 	}
 }
@@ -456,5 +672,21 @@ country_event = {
 
 	option = {
 		name = sfo_amoeba.96.a
+	}
+}
+
+# Galaxy-wide Stellar Devourer sighting
+country_event = {
+	id = sfo_amoeba.97
+	title = "sfo_amoeba.97.name"
+	desc = "sfo_amoeba.97.desc"
+	picture = GFX_evt_star_neutron
+	show_sound = event_sensor_ping
+	location = from
+
+	is_triggered_only = yes
+
+	option = {
+		name = sfo_amoeba.97.a
 	}
 }

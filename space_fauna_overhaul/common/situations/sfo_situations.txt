@@ -185,12 +185,39 @@ situation_sfo_tiyanki_blight = {
 			desc = approach_sfo_tiyanki_contain
 			current_situation_approach = approach_sfo_tiyanki_contain
 		}
+		modifier = {
+			add = 0.5
+			desc = resolution_tiyanki_conservation_act
+			current_situation_approach = approach_sfo_tiyanki_research
+			owner = { is_galactic_community_member = yes }
+			is_active_resolution = "resolution_tiyanki_conservation_act"
+		}
+		modifier = {
+			add = 0.5
+			desc = resolution_tiyanki_pest_control
+			current_situation_approach = approach_sfo_tiyanki_contain
+			owner = { is_galactic_community_member = yes }
+			is_active_resolution = "resolution_tiyanki_pest_control"
+		}
+		modifier = {
+			add = 0.35
+			desc = sfo_beastmaster_insight_tt
+			current_situation_approach = approach_sfo_tiyanki_research
+			owner = {
+				OR = {
+					has_origin = origin_primal_calling
+					has_valid_civic = civic_beastmasters
+				}
+			}
+		}
 	}
 
 	on_monthly = {
 		random_events = {
 			90 = 0
 			10 = sfo_tiyanki.15
+			8 = sfo_tiyanki.25
+			8 = sfo_tiyanki.26
 		}
 	}
 }
@@ -370,12 +397,20 @@ situation_sfo_space_automata = {
 			desc = approach_sfo_automata_contain
 			current_situation_approach = approach_sfo_automata_contain
 		}
+		modifier = {
+			add = 0.35
+			desc = sfo_machine_dialect_tt
+			current_situation_approach = approach_sfo_automata_research
+			owner = { is_machine_empire = yes }
+		}
 	}
 
 	on_monthly = {
 		random_events = {
 			88 = 0
 			12 = sfo_automata.15
+			8 = sfo_automata.25
+			8 = sfo_automata.26
 		}
 	}
 }
@@ -561,6 +596,8 @@ situation_sfo_cutholoid_bloom = {
 		random_events = {
 			90 = 0
 			10 = sfo_cutholoid.15
+			8 = sfo_cutholoid.25
+			8 = sfo_cutholoid.26
 		}
 	}
 }
@@ -746,6 +783,8 @@ situation_sfo_amoeba_dimming = {
 		random_events = {
 			90 = 0
 			10 = sfo_amoeba.15
+			8 = sfo_amoeba.25
+			8 = sfo_amoeba.26
 		}
 	}
 }
@@ -931,6 +970,8 @@ situation_sfo_crystal_clumps = {
 		random_events = {
 			90 = 0
 			10 = sfo_crystal.15
+			8 = sfo_crystal.25
+			8 = sfo_crystal.26
 		}
 	}
 }
@@ -1116,6 +1157,8 @@ situation_sfo_void_cloud_surge = {
 		random_events = {
 			90 = 0
 			10 = sfo_void_cloud.15
+			8 = sfo_void_cloud.25
+			8 = sfo_void_cloud.26
 		}
 	}
 }

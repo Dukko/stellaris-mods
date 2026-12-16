@@ -160,3 +160,213 @@ country_event = {
 		}
 	}
 }
+
+# Neighbor Outbreak Aid Offer (fired on a friendly empire that already mastered this fauna)
+# Root/This = solver country, From = neighbor country experiencing outbreak
+country_event = {
+	id = sfo.120
+	title = "sfo.120.name"
+	desc = "sfo.120.desc"
+	picture = GFX_evt_interstellar_assembly
+	show_sound = event_radio_chatter
+
+	is_triggered_only = yes
+
+	trigger = {
+		exists = from
+		NOT = { is_at_war_with = from }
+		from = {
+			sfo_has_any_active_situation = yes
+			NOT = { has_country_flag = sfo_received_neighbor_aid }
+		}
+	}
+
+	option = {
+		name = sfo.120.a
+		add_favors = {
+			target = from
+			value = 1
+		}
+		custom_tooltip = sfo_neighbor_share_free_tt
+		hidden_effect = {
+			from = {
+				set_country_flag = sfo_received_neighbor_aid
+				add_opinion_modifier = {
+					who = root
+					modifier = opinion_sfo_shared_fauna_cure
+				}
+				country_event = {
+					id = sfo.121
+					days = 2
+					scopes = { from = root }
+				}
+			}
+		}
+		ai_chance = {
+			base = 5
+			modifier = {
+				factor = 3
+				OR = {
+					is_xenophile = yes
+					is_pacifist = yes
+					is_in_federation_with = from
+				}
+			}
+		}
+	}
+
+	option = {
+		name = sfo.120.b
+		custom_tooltip = sfo_neighbor_sell_tt
+		hidden_effect = {
+			from = {
+				country_event = {
+					id = sfo.122
+					days = 2
+					scopes = { from = root }
+				}
+			}
+		}
+		ai_chance = {
+			base = 5
+			modifier = {
+				factor = 3
+				is_megacorp = yes
+			}
+		}
+	}
+
+	option = {
+		name = sfo.120.c
+		from = {
+			add_opinion_modifier = {
+				who = root
+				modifier = opinion_sfo_declined_fauna_help
+			}
+		}
+		ai_chance = {
+			base = 2
+			modifier = {
+				factor = 5
+				OR = {
+					is_xenophobe = yes
+					is_rival = from
+				}
+			}
+		}
+	}
+}
+
+# Recipient receives free telemetry/cure from neighbor
+country_event = {
+	id = sfo.121
+	title = "sfo.121.name"
+	desc = "sfo.121.desc"
+	picture = GFX_evt_interstellar_assembly
+	show_sound = event_celebration
+
+	is_triggered_only = yes
+
+	trigger = {
+		sfo_has_any_active_situation = yes
+	}
+
+	immediate = {
+		random_situation = {
+			limit = {
+				OR = {
+					is_situation_type = situation_sfo_tiyanki_blight
+					is_situation_type = situation_sfo_space_automata
+					is_situation_type = situation_sfo_cutholoid_bloom
+					is_situation_type = situation_sfo_amoeba_dimming
+					is_situation_type = situation_sfo_crystal_clumps
+					is_situation_type = situation_sfo_void_cloud_surge
+				}
+			}
+			add_situation_progress = 100
+		}
+	}
+
+	option = {
+		name = sfo.121.a
+		custom_tooltip = sfo_neighbor_aid_progress_tt
+	}
+}
+
+# Recipient receives offer to buy telemetry/cure for 750 Energy
+country_event = {
+	id = sfo.122
+	title = "sfo.122.name"
+	desc = "sfo.122.desc"
+	picture = GFX_evt_interstellar_assembly
+	show_sound = event_radio_chatter
+
+	is_triggered_only = yes
+
+	trigger = {
+		exists = from
+		sfo_has_any_active_situation = yes
+		NOT = { has_country_flag = sfo_received_neighbor_aid }
+	}
+
+	option = {
+		name = sfo.122.a
+		allow = {
+			resource_stockpile_compare = { resource = energy value >= 750 }
+		}
+		add_resource = { energy = -750 }
+		from = { add_resource = { energy = 750 } }
+		add_opinion_modifier = {
+			who = from
+			modifier = opinion_sfo_shared_fauna_cure
+		}
+		set_country_flag = sfo_received_neighbor_aid
+		random_situation = {
+			limit = {
+				OR = {
+					is_situation_type = situation_sfo_tiyanki_blight
+					is_situation_type = situation_sfo_space_automata
+					is_situation_type = situation_sfo_cutholoid_bloom
+					is_situation_type = situation_sfo_amoeba_dimming
+					is_situation_type = situation_sfo_crystal_clumps
+					is_situation_type = situation_sfo_void_cloud_surge
+				}
+			}
+			add_situation_progress = 100
+		}
+		ai_chance = {
+			base = 8
+		}
+	}
+
+	option = {
+		name = sfo.122.b
+		set_country_flag = sfo_received_neighbor_aid
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+# Capstone Relic Reward (4+ mastered space fauna situations)
+country_event = {
+	id = sfo.150
+	title = "sfo.150.name"
+	desc = "sfo.150.desc"
+	picture = GFX_evt_grand_archive
+	show_sound = event_celebration
+
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = { NOT = { has_relic = r_sfo_void_astrolabe } }
+			add_relic = r_sfo_void_astrolabe
+		}
+		add_resource = { unity = 500 }
+	}
+
+	option = {
+		name = sfo.150.a
+	}
+}

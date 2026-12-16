@@ -1,0 +1,683 @@
+# Space Fauna Overhaul - Console-Only In-Game QA Harness
+# Invoke in-game via console command: event sfo_debug.1
+# Never triggered by gameplay, pulses, or on_actions.
+
+namespace = sfo_debug
+
+# QA Main Menu
+country_event = {
+	id = sfo_debug.1
+	title = "sfo_debug.1.name"
+	desc = "sfo_debug.1.desc"
+	picture = GFX_evt_ship_in_orbit
+	show_sound = event_administrative_work
+
+	is_triggered_only = yes
+
+	option = {
+		name = sfo_debug.1.a
+		hidden_effect = { country_event = { id = sfo_debug.10 } }
+	}
+	option = {
+		name = sfo_debug.1.b
+		hidden_effect = { country_event = { id = sfo_debug.20 } }
+	}
+	option = {
+		name = sfo_debug.1.c
+		hidden_effect = { country_event = { id = sfo_debug.30 } }
+	}
+	option = {
+		name = sfo_debug.1.d
+		hidden_effect = { country_event = { id = sfo_debug.40 } }
+	}
+	option = {
+		name = sfo_debug.1.e
+		hidden_effect = { country_event = { id = sfo_debug.50 } }
+	}
+	option = {
+		name = sfo_debug.1.f
+	}
+}
+
+# Submenu 1: Start Situations
+country_event = {
+	id = sfo_debug.10
+	title = "sfo_debug.10.name"
+	desc = "sfo_debug.10.desc"
+	picture = GFX_evt_ancient_tiyanki
+	show_sound = event_administrative_work
+
+	is_triggered_only = yes
+
+	option = {
+		name = sfo_debug.10.a
+		hidden_effect = {
+			remove_country_flag = sfo_situation_cooldown
+			remove_country_flag = sfo_had_tiyanki_situation
+			country_event = { id = sfo_tiyanki.10 }
+		}
+	}
+	option = {
+		name = sfo_debug.10.b
+		hidden_effect = {
+			remove_country_flag = sfo_situation_cooldown
+			remove_country_flag = sfo_had_automata_situation
+			country_event = { id = sfo_automata.10 }
+		}
+	}
+	option = {
+		name = sfo_debug.10.c
+		hidden_effect = {
+			remove_country_flag = sfo_situation_cooldown
+			remove_country_flag = sfo_had_cutholoid_situation
+			country_event = { id = sfo_cutholoid.10 }
+		}
+	}
+	option = {
+		name = sfo_debug.10.d
+		hidden_effect = {
+			remove_country_flag = sfo_situation_cooldown
+			remove_country_flag = sfo_had_amoeba_situation
+			country_event = { id = sfo_amoeba.10 }
+		}
+	}
+	option = {
+		name = sfo_debug.10.e
+		hidden_effect = {
+			remove_country_flag = sfo_situation_cooldown
+			remove_country_flag = sfo_had_crystal_situation
+			country_event = { id = sfo_crystal.10 }
+		}
+	}
+	option = {
+		name = sfo_debug.10.f
+		hidden_effect = {
+			remove_country_flag = sfo_situation_cooldown
+			remove_country_flag = sfo_had_void_cloud_situation
+			country_event = { id = sfo_void_cloud.10 }
+		}
+	}
+	option = {
+		name = sfo_debug.10.g
+		hidden_effect = {
+			every_situation = {
+				limit = {
+					OR = {
+						is_situation_type = situation_sfo_tiyanki_blight
+						is_situation_type = situation_sfo_space_automata
+						is_situation_type = situation_sfo_cutholoid_bloom
+						is_situation_type = situation_sfo_amoeba_dimming
+						is_situation_type = situation_sfo_crystal_clumps
+						is_situation_type = situation_sfo_void_cloud_surge
+					}
+				}
+				abort_situation = this
+			}
+			remove_country_flag = sfo_situation_cooldown
+			remove_country_flag = sfo_had_tiyanki_situation
+			remove_country_flag = sfo_had_automata_situation
+			remove_country_flag = sfo_had_cutholoid_situation
+			remove_country_flag = sfo_had_amoeba_situation
+			remove_country_flag = sfo_had_crystal_situation
+			remove_country_flag = sfo_had_void_cloud_situation
+		}
+	}
+	option = {
+		name = sfo_debug.10.h
+		hidden_effect = { country_event = { id = sfo_debug.1 } }
+	}
+}
+
+# Submenu 2: Mid-Chain Dilemmas & Progress
+country_event = {
+	id = sfo_debug.20
+	title = "sfo_debug.20.name"
+	desc = "sfo_debug.20.desc"
+	picture = GFX_evt_physics_research
+	show_sound = event_administrative_work
+
+	is_triggered_only = yes
+
+	option = {
+		name = sfo_debug.20.a
+		hidden_effect = {
+			every_situation = {
+				limit = { is_situation_type = situation_sfo_tiyanki_blight }
+				remove_situation_flag = sfo_had_dilemma_1
+				situation_event = { id = sfo_tiyanki.25 }
+			}
+			every_situation = {
+				limit = { is_situation_type = situation_sfo_space_automata }
+				remove_situation_flag = sfo_had_dilemma_1
+				situation_event = { id = sfo_automata.25 }
+			}
+			every_situation = {
+				limit = { is_situation_type = situation_sfo_cutholoid_bloom }
+				remove_situation_flag = sfo_had_dilemma_1
+				situation_event = { id = sfo_cutholoid.25 }
+			}
+			every_situation = {
+				limit = { is_situation_type = situation_sfo_amoeba_dimming }
+				remove_situation_flag = sfo_had_dilemma_1
+				situation_event = { id = sfo_amoeba.25 }
+			}
+			every_situation = {
+				limit = { is_situation_type = situation_sfo_crystal_clumps }
+				remove_situation_flag = sfo_had_dilemma_1
+				situation_event = { id = sfo_crystal.25 }
+			}
+			every_situation = {
+				limit = { is_situation_type = situation_sfo_void_cloud_surge }
+				remove_situation_flag = sfo_had_dilemma_1
+				situation_event = { id = sfo_void_cloud.25 }
+			}
+		}
+	}
+	option = {
+		name = sfo_debug.20.b
+		hidden_effect = {
+			every_situation = {
+				limit = { is_situation_type = situation_sfo_tiyanki_blight }
+				remove_situation_flag = sfo_had_dilemma_2
+				situation_event = { id = sfo_tiyanki.26 }
+			}
+			every_situation = {
+				limit = { is_situation_type = situation_sfo_space_automata }
+				remove_situation_flag = sfo_had_dilemma_2
+				situation_event = { id = sfo_automata.26 }
+			}
+			every_situation = {
+				limit = { is_situation_type = situation_sfo_cutholoid_bloom }
+				remove_situation_flag = sfo_had_dilemma_2
+				situation_event = { id = sfo_cutholoid.26 }
+			}
+			every_situation = {
+				limit = { is_situation_type = situation_sfo_amoeba_dimming }
+				remove_situation_flag = sfo_had_dilemma_2
+				situation_event = { id = sfo_amoeba.26 }
+			}
+			every_situation = {
+				limit = { is_situation_type = situation_sfo_crystal_clumps }
+				remove_situation_flag = sfo_had_dilemma_2
+				situation_event = { id = sfo_crystal.26 }
+			}
+			every_situation = {
+				limit = { is_situation_type = situation_sfo_void_cloud_surge }
+				remove_situation_flag = sfo_had_dilemma_2
+				situation_event = { id = sfo_void_cloud.26 }
+			}
+		}
+	}
+	option = {
+		name = sfo_debug.20.c
+		hidden_effect = {
+			every_situation = {
+				limit = {
+					OR = {
+						is_situation_type = situation_sfo_tiyanki_blight
+						is_situation_type = situation_sfo_space_automata
+						is_situation_type = situation_sfo_cutholoid_bloom
+						is_situation_type = situation_sfo_amoeba_dimming
+						is_situation_type = situation_sfo_crystal_clumps
+						is_situation_type = situation_sfo_void_cloud_surge
+					}
+				}
+				add_situation_progress = 100
+			}
+		}
+	}
+	option = {
+		name = sfo_debug.20.d
+		hidden_effect = {
+			every_situation = {
+				limit = {
+					OR = {
+						is_situation_type = situation_sfo_tiyanki_blight
+						is_situation_type = situation_sfo_space_automata
+						is_situation_type = situation_sfo_cutholoid_bloom
+						is_situation_type = situation_sfo_amoeba_dimming
+						is_situation_type = situation_sfo_crystal_clumps
+						is_situation_type = situation_sfo_void_cloud_surge
+					}
+				}
+				add_situation_progress = -80
+			}
+		}
+	}
+	option = {
+		name = sfo_debug.20.e
+		hidden_effect = { country_event = { id = sfo_debug.1 } }
+	}
+}
+
+# Submenu 3: Mastery, Specimens, Relic & Reanimator
+country_event = {
+	id = sfo_debug.30
+	title = "sfo_debug.30.name"
+	desc = "sfo_debug.30.desc"
+	picture = GFX_evt_grand_archive
+	show_sound = event_administrative_work
+
+	is_triggered_only = yes
+
+	option = {
+		name = sfo_debug.30.a
+		hidden_effect = {
+			every_situation = {
+				limit = {
+					OR = {
+						is_situation_type = situation_sfo_tiyanki_blight
+						is_situation_type = situation_sfo_space_automata
+						is_situation_type = situation_sfo_cutholoid_bloom
+						is_situation_type = situation_sfo_amoeba_dimming
+						is_situation_type = situation_sfo_crystal_clumps
+						is_situation_type = situation_sfo_void_cloud_surge
+					}
+				}
+				add_situation_progress = 300
+			}
+		}
+	}
+	option = {
+		name = sfo_debug.30.b
+		hidden_effect = {
+			set_country_flag = sfo_tiyanki_mastered
+			set_country_flag = sfo_automata_mastered
+			set_country_flag = sfo_cutholoid_mastered
+			set_country_flag = sfo_amoeba_mastered
+			set_country_flag = sfo_crystal_mastered
+			set_country_flag = sfo_void_cloud_mastered
+			sfo_grant_fauna_specimen_effect = {
+				SPECIMEN = sfo_specimen_tiyanki_prion
+				ORIGIN = sfo_origin_tiyanki
+			}
+			sfo_grant_fauna_specimen_effect = {
+				SPECIMEN = sfo_specimen_automata_ledger
+				ORIGIN = sfo_origin_automata
+			}
+			sfo_grant_fauna_specimen_effect = {
+				SPECIMEN = sfo_specimen_cutholoid_plate
+				ORIGIN = sfo_origin_cutholoid
+			}
+			sfo_grant_fauna_specimen_effect = {
+				SPECIMEN = sfo_specimen_amoeba_culture
+				ORIGIN = sfo_origin_amoeba
+			}
+			sfo_grant_fauna_specimen_effect = {
+				SPECIMEN = sfo_specimen_crystal_geode
+				ORIGIN = sfo_origin_crystal
+			}
+			sfo_grant_fauna_specimen_effect = {
+				SPECIMEN = sfo_specimen_void_prism
+				ORIGIN = sfo_origin_void_cloud
+			}
+			set_variable = { which = sfo_resolved_fauna_count value = 4 }
+			remove_country_flag = sfo_earned_void_astrolabe
+			set_country_flag = sfo_earned_void_astrolabe
+			country_event = { id = sfo.150 }
+		}
+	}
+	option = {
+		name = sfo_debug.30.c
+		add_resource = {
+			energy = 10000
+			alloys = 5000
+			physics_research = 10000
+			society_research = 10000
+			engineering_research = 10000
+			unity = 5000
+		}
+	}
+	option = {
+		name = sfo_debug.30.d
+		hidden_effect = {
+			sfo_spawn_reanimated_tiyanki_fleet = yes
+			sfo_spawn_reanimated_cutholoid_fleet = yes
+			sfo_spawn_reanimated_amoeba_fleet = yes
+		}
+	}
+	option = {
+		name = sfo_debug.30.e
+		hidden_effect = { country_event = { id = sfo_debug.1 } }
+	}
+}
+
+# Submenu 4: Failure States & Late-Game Counterplay
+country_event = {
+	id = sfo_debug.40
+	title = "sfo_debug.40.name"
+	desc = "sfo_debug.40.desc"
+	picture = GFX_evt_star_neutron
+	show_sound = event_administrative_work
+
+	is_triggered_only = yes
+
+	option = {
+		name = sfo_debug.40.a
+		hidden_effect = {
+			every_situation = {
+				limit = {
+					OR = {
+						is_situation_type = situation_sfo_tiyanki_blight
+						is_situation_type = situation_sfo_space_automata
+						is_situation_type = situation_sfo_cutholoid_bloom
+						is_situation_type = situation_sfo_amoeba_dimming
+						is_situation_type = situation_sfo_crystal_clumps
+						is_situation_type = situation_sfo_void_cloud_surge
+					}
+				}
+				add_situation_progress = -300
+			}
+		}
+	}
+	option = {
+		name = sfo_debug.40.b
+		hidden_effect = {
+			random_system_within_border = {
+				limit = {
+					any_system_planet = {
+						is_colonizable = no
+						is_colony = no
+						is_star = no
+						is_asteroid = no
+						NOT = { has_planet_flag = sfo_crystal_breeding_ground_flag }
+					}
+				}
+				random_system_planet = {
+					limit = {
+						is_colonizable = no
+						is_colony = no
+						is_star = no
+						is_asteroid = no
+						NOT = { has_planet_flag = sfo_crystal_breeding_ground_flag }
+					}
+					set_planet_flag = sfo_crystal_breeding_ground_flag
+					add_modifier = { modifier = sfo_crystal_breeding_ground days = -1 }
+					add_deposit = d_rare_crystals_1
+				}
+			}
+			random_system_within_border = {
+				limit = {
+					any_system_planet = {
+						is_asteroid = yes
+						NOT = { has_planet_flag = sfo_cutholoid_infested_flag }
+					}
+				}
+				random_system_planet = {
+					limit = {
+						is_asteroid = yes
+						NOT = { has_planet_flag = sfo_cutholoid_infested_flag }
+					}
+					set_planet_flag = sfo_cutholoid_infested_flag
+					add_modifier = { modifier = sfo_cutholoid_infested_belt days = -1 }
+				}
+			}
+			random_system_within_border = {
+				limit = {
+					any_system_planet = {
+						is_star = yes
+						NOT = { has_planet_flag = sfo_void_cloud_storm_flag }
+					}
+				}
+				random_system_planet = {
+					limit = {
+						is_star = yes
+						NOT = { has_planet_flag = sfo_void_cloud_storm_flag }
+					}
+					set_planet_flag = sfo_void_cloud_storm_flag
+					add_modifier = { modifier = sfo_void_cloud_storm_star days = -1 }
+					add_deposit = d_energy_3
+				}
+			}
+			random_system_within_border = {
+				limit = {
+					any_system_planet = {
+						is_star = yes
+						NOT = { has_planet_flag = sfo_amoeba_unchecked_incubation }
+						NOT = { has_planet_flag = sfo_void_cloud_storm_flag }
+					}
+				}
+				random_system_planet = {
+					limit = {
+						is_star = yes
+						NOT = { has_planet_flag = sfo_amoeba_unchecked_incubation }
+						NOT = { has_planet_flag = sfo_void_cloud_storm_flag }
+					}
+					sfo_dim_star_energy_effect = yes
+					set_planet_flag = sfo_amoeba_unchecked_incubation
+					set_variable = { which = sfo_devourer_incubation_years value = 134 }
+				}
+			}
+		}
+	}
+	option = {
+		name = sfo_debug.40.c
+		hidden_effect = {
+			if = {
+				limit = {
+					any_system_within_border = {
+						any_system_planet = {
+							is_star = yes
+							has_planet_flag = sfo_amoeba_unchecked_incubation
+						}
+					}
+				}
+				random_system_within_border = {
+					limit = {
+						any_system_planet = {
+							is_star = yes
+							has_planet_flag = sfo_amoeba_unchecked_incubation
+						}
+					}
+					random_system_planet = {
+						limit = {
+							is_star = yes
+							has_planet_flag = sfo_amoeba_unchecked_incubation
+						}
+						set_planet_flag = sfo_amoeba_warned_flag
+						set_variable = { which = sfo_devourer_incubation_years value = 135 }
+						save_event_target_as = sfo_debug_warn_star
+					}
+				}
+			}
+			else_if = {
+				limit = { any_system_within_border = { exists = star } }
+				random_system_within_border = {
+					limit = { exists = star }
+					star = {
+						sfo_dim_star_energy_effect = yes
+						set_planet_flag = sfo_amoeba_unchecked_incubation
+						set_planet_flag = sfo_amoeba_warned_flag
+						set_variable = { which = sfo_devourer_incubation_years value = 135 }
+						save_event_target_as = sfo_debug_warn_star
+					}
+				}
+			}
+			if = {
+				limit = { exists = event_target:sfo_debug_warn_star }
+				country_event = {
+					id = sfo_amoeba.92
+					scopes = { from = event_target:sfo_debug_warn_star }
+				}
+			}
+		}
+	}
+	option = {
+		name = sfo_debug.40.d
+		hidden_effect = {
+			if = {
+				limit = {
+					any_system_within_border = {
+						exists = star
+						NOT = { any_system_planet = { is_capital = yes } }
+					}
+				}
+				random_system_within_border = {
+					limit = {
+						exists = star
+						NOT = { any_system_planet = { is_capital = yes } }
+					}
+					star = {
+						planet_event = { id = sfo_amoeba.95 }
+					}
+				}
+			}
+			else_if = {
+				limit = { any_system_within_border = { exists = star } }
+				random_system_within_border = {
+					limit = { exists = star }
+					star = {
+						planet_event = { id = sfo_amoeba.95 }
+					}
+				}
+			}
+		}
+	}
+	option = {
+		name = sfo_debug.40.e
+		hidden_effect = { country_event = { id = sfo_debug.1 } }
+	}
+}
+
+# Submenu 5: Neighbor Aid Diplomacy
+country_event = {
+	id = sfo_debug.50
+	title = "sfo_debug.50.name"
+	desc = "sfo_debug.50.desc"
+	picture = GFX_evt_interstellar_assembly
+	show_sound = event_administrative_work
+
+	is_triggered_only = yes
+
+	option = {
+		name = sfo_debug.50.a
+		hidden_effect = {
+			if = {
+				limit = {
+					any_country = {
+						is_country_type = default
+						NOT = { is_same_value = root }
+						NOT = { is_at_war_with = root }
+						has_communications = root
+					}
+				}
+				random_country = {
+					limit = {
+						is_country_type = default
+						NOT = { is_same_value = root }
+						NOT = { is_at_war_with = root }
+						has_communications = root
+					}
+					save_event_target_as = sfo_debug_neighbor
+				}
+			}
+			else_if = {
+				limit = {
+					any_country = {
+						is_country_type = default
+						NOT = { is_same_value = root }
+						NOT = { is_at_war_with = root }
+					}
+				}
+				random_country = {
+					limit = {
+						is_country_type = default
+						NOT = { is_same_value = root }
+						NOT = { is_at_war_with = root }
+					}
+					save_event_target_as = sfo_debug_neighbor
+				}
+			}
+			if = {
+				limit = { exists = event_target:sfo_debug_neighbor }
+				event_target:sfo_debug_neighbor = {
+					if = {
+						limit = { sfo_has_any_active_situation = no }
+						start_situation = {
+							type = situation_sfo_tiyanki_blight
+							target = this
+						}
+					}
+					remove_country_flag = sfo_received_neighbor_aid
+				}
+				country_event = {
+					id = sfo.120
+					scopes = { from = event_target:sfo_debug_neighbor }
+				}
+			}
+		}
+	}
+	option = {
+		name = sfo_debug.50.b
+		hidden_effect = {
+			if = {
+				limit = { sfo_has_any_active_situation = no }
+				start_situation = {
+					type = situation_sfo_tiyanki_blight
+					target = this
+				}
+			}
+			if = {
+				limit = {
+					any_country = {
+						is_country_type = default
+						NOT = { is_same_value = root }
+					}
+				}
+				random_country = {
+					limit = {
+						is_country_type = default
+						NOT = { is_same_value = root }
+					}
+					save_event_target_as = sfo_debug_neighbor
+				}
+			}
+			else = {
+				save_event_target_as = sfo_debug_neighbor
+			}
+			country_event = {
+				id = sfo.121
+				scopes = { from = event_target:sfo_debug_neighbor }
+			}
+		}
+	}
+	option = {
+		name = sfo_debug.50.c
+		hidden_effect = {
+			if = {
+				limit = { sfo_has_any_active_situation = no }
+				start_situation = {
+					type = situation_sfo_tiyanki_blight
+					target = this
+				}
+			}
+			remove_country_flag = sfo_received_neighbor_aid
+			if = {
+				limit = {
+					any_country = {
+						is_country_type = default
+						NOT = { is_same_value = root }
+					}
+				}
+				random_country = {
+					limit = {
+						is_country_type = default
+						NOT = { is_same_value = root }
+					}
+					save_event_target_as = sfo_debug_neighbor
+				}
+			}
+			else = {
+				save_event_target_as = sfo_debug_neighbor
+			}
+			country_event = {
+				id = sfo.122
+				scopes = { from = event_target:sfo_debug_neighbor }
+			}
+		}
+	}
+	option = {
+		name = sfo_debug.50.d
+		hidden_effect = { country_event = { id = sfo_debug.1 } }
+	}
+}

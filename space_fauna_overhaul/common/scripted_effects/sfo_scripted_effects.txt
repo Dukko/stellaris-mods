@@ -484,6 +484,188 @@ sfo_hatch_stellar_devourer_effect = {
 	}
 }
 
+# Country scope: records mastered situations and awards capstone relic at 4+.
+sfo_record_fauna_mastery_effect = {
+	change_variable = { which = sfo_resolved_fauna_count value = 1 }
+	if = {
+		limit = {
+			check_variable = { which = sfo_resolved_fauna_count value >= 4 }
+			NOT = { has_country_flag = sfo_earned_void_astrolabe }
+		}
+		set_country_flag = sfo_earned_void_astrolabe
+		country_event = { id = sfo.150 days = 15 }
+	}
+}
+
+# Country scope: grants a Grand Archive Specimen if DLC is active and unowned.
+sfo_grant_fauna_specimen_effect = {
+	if = {
+		limit = {
+			has_grand_archive_dlc = yes
+			NOT = { has_specimen = $SPECIMEN$ }
+		}
+		give_specimen = {
+			key = $SPECIMEN$
+			origin = $ORIGIN$
+		}
+	}
+}
+
+# Country scope: grants an exceptional Vivarium specimen for Primal Calling / Beastmasters.
+sfo_grant_vivarium_bonus_effect = {
+	if = {
+		limit = {
+			has_grand_archive_dlc = yes
+			has_grand_archive = yes
+			OR = {
+				has_origin = origin_primal_calling
+				has_valid_civic = civic_beastmasters
+			}
+		}
+		add_to_vivarium = {
+			design = $DESIGN$
+			rarity = exceptional
+			amount = 1
+		}
+	}
+}
+
+# Country scope: spawns Reanimated space fauna fleets for Reanimator / Cordyceptic empires.
+sfo_spawn_reanimated_tiyanki_fleet = {
+	save_event_target_as = sfo_reanim_owner
+	if = {
+		limit = { exists = capital_scope }
+		capital_scope = { save_event_target_as = sfo_reanim_loc }
+	}
+	else_if = {
+		limit = { any_owned_starbase = { exists = solar_system } }
+		random_owned_starbase = { save_event_target_as = sfo_reanim_loc }
+	}
+	if = {
+		limit = { exists = event_target:sfo_reanim_loc }
+		create_fleet = {
+			name = "NAME_SFO_Reanimated_Tiyanki_Pod"
+			settings = {
+				can_upgrade = no
+				can_change_composition = no
+				uses_naval_capacity = no
+			}
+			effect = {
+				set_owner = event_target:sfo_reanim_owner
+				while = {
+					count = 1
+					create_ship = { name = NAME_Reanimated_Tiyanki_Bull design = NAME_Reanimated_Tiyanki_Bull prefix = yes upgradable = no }
+				}
+				while = {
+					count = 2
+					create_ship = { name = NAME_Reanimated_Tiyanki_Cow design = NAME_Reanimated_Tiyanki_Cow prefix = yes upgradable = no }
+				}
+				set_location = event_target:sfo_reanim_loc
+			}
+		}
+	}
+}
+
+sfo_spawn_reanimated_cutholoid_fleet = {
+	if = {
+		limit = { has_grand_archive_dlc = yes }
+		save_event_target_as = sfo_reanim_owner
+		if = {
+			limit = { exists = capital_scope }
+			capital_scope = { save_event_target_as = sfo_reanim_loc }
+		}
+		else_if = {
+			limit = { any_owned_starbase = { exists = solar_system } }
+			random_owned_starbase = { save_event_target_as = sfo_reanim_loc }
+		}
+		if = {
+			limit = { exists = event_target:sfo_reanim_loc }
+			create_fleet = {
+				name = "NAME_SFO_Reanimated_Cutholoid_Pod"
+				settings = {
+					can_upgrade = no
+					can_change_composition = no
+					uses_naval_capacity = no
+				}
+				effect = {
+					set_owner = event_target:sfo_reanim_owner
+					create_ship = { name = NAME_Reanimated_Cutholoids design = NAME_Reanimated_Cutholoids prefix = yes upgradable = no }
+					create_ship = { name = NAME_Reanimated_Cutholoids_Juvenile design = NAME_Reanimated_Cutholoids_Juvenile prefix = yes upgradable = no }
+					set_location = event_target:sfo_reanim_loc
+				}
+			}
+		}
+	}
+}
+
+sfo_spawn_reanimated_amoeba_fleet = {
+	save_event_target_as = sfo_reanim_owner
+	if = {
+		limit = { exists = capital_scope }
+		capital_scope = { save_event_target_as = sfo_reanim_loc }
+	}
+	else_if = {
+		limit = { any_owned_starbase = { exists = solar_system } }
+		random_owned_starbase = { save_event_target_as = sfo_reanim_loc }
+	}
+	if = {
+		limit = { exists = event_target:sfo_reanim_loc }
+		create_fleet = {
+			name = "NAME_SFO_Reanimated_Amoeba_Pod"
+			settings = {
+				can_upgrade = no
+				can_change_composition = no
+				uses_naval_capacity = no
+			}
+			effect = {
+				set_owner = event_target:sfo_reanim_owner
+				while = {
+					count = 1
+					create_ship = { name = NAME_Reanimated_Great_Space_Organism design = NAME_Reanimated_Great_Space_Organism prefix = yes upgradable = no }
+				}
+				while = {
+					count = 3
+					create_ship = { name = NAME_Reanimated_Small_Space_Organism design = NAME_Reanimated_Small_Space_Organism prefix = yes upgradable = no }
+				}
+				set_location = event_target:sfo_reanim_loc
+			}
+		}
+	}
+}
+
+# Country scope: notifies a friendly contacted empire that already mastered this fauna.
+sfo_try_trigger_neighbor_aid_effect = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = sfo_received_neighbor_aid }
+			any_country = {
+				is_country_type = default
+				NOT = { is_same_value = root }
+				has_communications = root
+				NOT = { is_at_war_with = root }
+				is_homicidal = no
+				has_country_flag = $MASTERED_FLAG$
+			}
+		}
+		random_country = {
+			limit = {
+				is_country_type = default
+				NOT = { is_same_value = root }
+				has_communications = root
+				NOT = { is_at_war_with = root }
+				is_homicidal = no
+				has_country_flag = $MASTERED_FLAG$
+			}
+			country_event = {
+				id = sfo.120
+				days = 180
+				random = 180
+				scopes = { from = root }
+			}
+		}
+	}
+}
+
 # Country scope: removes hostile event fleets of TYPE inside owned borders.
 sfo_cleanup_country_fauna_in_borders = {
 	every_system_within_border = {

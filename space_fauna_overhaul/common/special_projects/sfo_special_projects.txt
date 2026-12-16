@@ -95,3 +95,19 @@ special_project = {
 		country_event = { id = sfo_void_cloud.35 }
 	}
 }
+
+special_project = {
+	key = "SFO_AMOEBA_ABORT_DEVOURER_PROJECT"
+	cost = 6000
+	tech_department = physics_technology
+	timelimit = 3600
+	picture = GFX_evt_star_neutron
+	icon = "gfx/interface/icons/situation_log/situation_log_physics.dds"
+	location = no
+
+	event_scope = country_event
+
+	on_success = {
+		country_event = { id = sfo_amoeba.94 }
+	}
+}

@@ -1,0 +1,96 @@
+# Space Fauna Overhaul - Grand Archive Specimens
+
+sfo_specimen_tiyanki_prion = {
+	icon = "GFX_specimen_tiyanki_radioactive_sac"
+	type = xeno_geology
+
+	inline_script = {
+		script = "grand_archive/set_specimen_rarity"
+		RARITY = rare
+	}
+
+	triggered_country_modifier = {
+		mult = value:xeno_geology_specimens_modifiers_mult
+		planet_jobs_society_research_produces_mult = 0.03
+		pop_environment_tolerance = 0.02
+	}
+}
+
+sfo_specimen_automata_ledger = {
+	icon = "GFX_specimen_mining_transmitter"
+	type = historical_item
+
+	inline_script = {
+		script = "grand_archive/set_specimen_rarity"
+		RARITY = rare
+	}
+
+	triggered_country_modifier = {
+		mult = value:historical_item_specimens_modifiers_mult
+		station_gatherers_produces_mult = 0.05
+	}
+}
+
+sfo_specimen_cutholoid_plate = {
+	icon = "GFX_specimen_crystallized_cutholoid_eye"
+	type = xeno_geology
+
+	inline_script = {
+		script = "grand_archive/set_specimen_rarity"
+		RARITY = rare
+	}
+
+	triggered_country_modifier = {
+		mult = value:xeno_geology_specimens_modifiers_mult
+		ship_armor_mult = 0.03
+		station_gatherers_minerals_produces_mult = 0.05
+	}
+}
+
+sfo_specimen_amoeba_culture = {
+	icon = "GFX_specimen_amoeba_flagella_gland"
+	type = aesthetic_wonder
+
+	inline_script = {
+		script = "grand_archive/set_specimen_rarity"
+		RARITY = rare
+	}
+
+	triggered_country_modifier = {
+		mult = value:aesthetic_wonder_specimens_modifiers_mult
+		planet_jobs_physics_research_produces_mult = 0.03
+		country_unity_produces_mult = 0.02
+	}
+}
+
+sfo_specimen_crystal_geode = {
+	icon = "GFX_specimen_resonant_diffusion_crystal"
+	type = xeno_geology
+
+	inline_script = {
+		script = "grand_archive/set_specimen_rarity"
+		RARITY = rare
+	}
+
+	triggered_country_modifier = {
+		mult = value:xeno_geology_specimens_modifiers_mult
+		planet_jobs_engineering_research_produces_mult = 0.03
+		planet_jobs_rare_crystals_produces_mult = 0.05
+	}
+}
+
+sfo_specimen_void_prism = {
+	icon = "GFX_specimen_sonic_reflective_prism"
+	type = aesthetic_wonder
+
+	inline_script = {
+		script = "grand_archive/set_specimen_rarity"
+		RARITY = rare
+	}
+
+	triggered_country_modifier = {
+		mult = value:aesthetic_wonder_specimens_modifiers_mult
+		ship_shield_mult = 0.03
+		country_energy_produces_mult = 0.03
+	}
+}

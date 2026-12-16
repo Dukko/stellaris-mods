@@ -6,7 +6,14 @@ namespace = sfo_void_cloud
 country_event = {
 	id = sfo_void_cloud.10
 	title = "sfo_void_cloud.10.name"
-	desc = "sfo_void_cloud.10.desc"
+	desc = {
+		trigger = { is_spiritualist = yes }
+		text = sfo_void_cloud.10.desc.spiritualist
+	}
+	desc = {
+		trigger = { is_spiritualist = no }
+		text = sfo_void_cloud.10.desc
+	}
 	picture = GFX_evt_black_hole
 	show_sound = event_space_cloud
 	location = event_target:sfo_void_cloud_system
@@ -16,6 +23,8 @@ country_event = {
 	immediate = {
 		set_country_flag = sfo_had_void_cloud_situation
 		remove_country_flag = sfo_void_cloud_resolved
+		remove_country_flag = sfo_received_neighbor_aid
+		sfo_try_trigger_neighbor_aid_effect = { MASTERED_FLAG = sfo_void_cloud_mastered }
 		sfo_ensure_fauna_country = {
 			TARGET = sfo_void_cloud_country
 			TYPE = sfo_void_cloud_surge
@@ -169,6 +178,74 @@ country_event = {
 	}
 }
 
+# Mid-chain Dilemma 1: The VLUUR Cadence
+situation_event = {
+	id = sfo_void_cloud.25
+	title = "sfo_void_cloud.25.name"
+	desc = "sfo_void_cloud.25.desc"
+	picture = GFX_evt_star_pulsar
+	show_sound = event_space_cloud
+
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = { has_situation_flag = sfo_had_dilemma_1 }
+	}
+
+	immediate = {
+		set_situation_flag = sfo_had_dilemma_1
+	}
+
+	option = {
+		name = sfo_void_cloud.25.a
+		add_situation_progress = 35
+		owner = {
+			add_modifier = { modifier = sfo_void_cloud_vluur_echo years = 5 }
+		}
+		ai_chance = { base = 5 }
+	}
+
+	option = {
+		name = sfo_void_cloud.25.b
+		add_situation_progress = 45
+		owner = { add_resource = { physics_research = 400 } }
+		ai_chance = { base = 5 }
+	}
+}
+
+# Mid-chain Dilemma 2: Overcharged Listening Post
+situation_event = {
+	id = sfo_void_cloud.26
+	title = "sfo_void_cloud.26.name"
+	desc = "sfo_void_cloud.26.desc"
+	picture = GFX_evt_outpost
+	show_sound = event_energy_field
+
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = { has_situation_flag = sfo_had_dilemma_2 }
+	}
+
+	immediate = {
+		set_situation_flag = sfo_had_dilemma_2
+	}
+
+	option = {
+		name = sfo_void_cloud.26.a
+		add_situation_progress = 40
+		owner = { add_resource = { physics_research = 350 } }
+		ai_chance = { base = 6 }
+	}
+
+	option = {
+		name = sfo_void_cloud.26.b
+		add_situation_progress = 20
+		owner = { add_resource = { energy = 600 } }
+		ai_chance = { base = 4 }
+	}
+}
+
 # Stage 3 (Breakthrough): Enable Harmonic Decoupling Special Project
 country_event = {
 	id = sfo_void_cloud.30
@@ -225,6 +302,7 @@ country_event = {
 
 	immediate = {
 		set_country_flag = sfo_void_cloud_resolved
+		set_country_flag = sfo_void_cloud_mastered
 		set_country_flag = sfo_void_cloud_condenser_unlocked
 		set_timed_country_flag = { flag = sfo_situation_cooldown days = 1800 }
 		sfo_cleanup_country_fauna_in_borders = { TYPE = sfo_void_cloud_surge }
@@ -233,6 +311,11 @@ country_event = {
 			tech = tech_sfo_void_cloud_capacitors
 			progress = 0.25
 		}
+		sfo_grant_fauna_specimen_effect = {
+			SPECIMEN = sfo_specimen_void_prism
+			ORIGIN = sfo_origin_void_cloud
+		}
+		sfo_record_fauna_mastery_effect = yes
 	}
 
 	option = {

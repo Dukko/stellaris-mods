@@ -16,6 +16,8 @@ country_event = {
 	immediate = {
 		set_country_flag = sfo_had_cutholoid_situation
 		remove_country_flag = sfo_cutholoid_resolved
+		remove_country_flag = sfo_received_neighbor_aid
+		sfo_try_trigger_neighbor_aid_effect = { MASTERED_FLAG = sfo_cutholoid_mastered }
 		sfo_ensure_fauna_country = {
 			TARGET = sfo_cutholoid_country
 			TYPE = sfo_cutholoid_swarm
@@ -165,6 +167,99 @@ country_event = {
 	}
 }
 
+# Mid-chain Dilemma 1: Signal Inside the Rock
+situation_event = {
+	id = sfo_cutholoid.25
+	title = "sfo_cutholoid.25.name"
+	desc = "sfo_cutholoid.25.desc"
+	picture = GFX_evt_cutholoids_hidden
+	show_sound = event_sensor_ping
+
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = { has_situation_flag = sfo_had_dilemma_1 }
+	}
+
+	immediate = {
+		set_situation_flag = sfo_had_dilemma_1
+	}
+
+	option = {
+		name = sfo_cutholoid.25.a
+		allow = {
+			owner = { resource_stockpile_compare = { resource = energy value >= 300 } }
+		}
+		owner = {
+			add_resource = { energy = -300 }
+			create_leader = {
+				class = scientist
+				species = owner_main_species
+				name = random
+				skill = 4
+				traits = {
+					0 = leader_trait_resilient
+					1 = leader_trait_meticulous
+				}
+			}
+		}
+		add_situation_progress = 25
+		ai_chance = { base = 6 }
+	}
+
+	option = {
+		name = sfo_cutholoid.25.b
+		add_situation_progress = 45
+		owner = { add_resource = { physics_research = 400 } }
+		ai_chance = { base = 4 }
+	}
+
+	option = {
+		name = sfo_cutholoid.25.c
+		trigger = {
+			owner = { is_reanimator = yes }
+		}
+		add_situation_progress = 30
+		owner = {
+			sfo_spawn_reanimated_cutholoid_fleet = yes
+		}
+		ai_chance = { base = 10 }
+	}
+}
+
+# Mid-chain Dilemma 2: Shed Carapace Drift
+situation_event = {
+	id = sfo_cutholoid.26
+	title = "sfo_cutholoid.26.name"
+	desc = "sfo_cutholoid.26.desc"
+	picture = GFX_evt_asteroid_field
+	show_sound = ga_cutholoids_idle
+
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = { has_situation_flag = sfo_had_dilemma_2 }
+	}
+
+	immediate = {
+		set_situation_flag = sfo_had_dilemma_2
+	}
+
+	option = {
+		name = sfo_cutholoid.26.a
+		add_situation_progress = 30
+		owner = { add_resource = { alloys = 350 } }
+		ai_chance = { base = 5 }
+	}
+
+	option = {
+		name = sfo_cutholoid.26.b
+		add_situation_progress = 40
+		owner = { add_resource = { physics_research = 350 } }
+		ai_chance = { base = 5 }
+	}
+}
+
 # Stage 3 (Breakthrough): Enable Gravimetric Tracking Special Project
 country_event = {
 	id = sfo_cutholoid.30
@@ -225,6 +320,7 @@ country_event = {
 
 	immediate = {
 		set_country_flag = sfo_cutholoid_resolved
+		set_country_flag = sfo_cutholoid_mastered
 		set_country_flag = sfo_cutholoid_dock_unlocked
 		set_timed_country_flag = { flag = sfo_situation_cooldown days = 1800 }
 		sfo_cleanup_country_fauna_in_borders = { TYPE = sfo_cutholoid_swarm }
@@ -236,11 +332,28 @@ country_event = {
 			tech = tech_sfo_cutholoid_carapace
 			progress = 0.25
 		}
+		sfo_grant_fauna_specimen_effect = {
+			SPECIMEN = sfo_specimen_cutholoid_plate
+			ORIGIN = sfo_origin_cutholoid
+		}
+		sfo_grant_vivarium_bonus_effect = {
+			DESIGN = NAME_Cutholoids
+		}
+		sfo_record_fauna_mastery_effect = yes
 	}
 
 	option = {
 		name = sfo_cutholoid.40.a
 		custom_tooltip = sfo_cutholoid_rewards_unlocked_tt
+	}
+
+	option = {
+		name = sfo_cutholoid.40.b
+		trigger = {
+			is_reanimator = yes
+		}
+		custom_tooltip = sfo_cutholoid_rewards_and_reanimate_tt
+		sfo_spawn_reanimated_cutholoid_fleet = yes
 	}
 }
 

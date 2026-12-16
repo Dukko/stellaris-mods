@@ -1,0 +1,55 @@
+# Space Fauna Overhaul - Capstone Relic
+
+r_sfo_void_astrolabe = {
+	activation_duration = @triumph_duration
+	portrait = "GFX_relic_surveyor"
+	sound = "relic_activation_ether_drake_trophy"
+
+	resources = {
+		category = relics
+		cost = {
+			unity = @activation_cost
+		}
+	}
+
+	ai_weight = {
+		weight = 100
+	}
+
+	triggered_country_modifier = {
+		potential = { always = yes }
+		station_gatherers_produces_mult = 0.10
+		station_researchers_produces_mult = 0.10
+		ship_sensor_range_add = 1
+	}
+
+	triggered_country_modifier = {
+		potential = { has_grand_archive_dlc = yes }
+		country_vivarium_max_capacity_add = 15
+		starbase_shipyard_space_fauna_build_speed_mult = 0.25
+		space_fauna_ship_damage_mult = 0.10
+	}
+
+	score = 2000
+
+	active_effect = {
+		add_modifier = {
+			modifier = "sfo_void_astrolabe_triumph"
+			days = @triumph_duration
+		}
+		custom_tooltip = relic_triumph_cooldown
+		hidden_effect = {
+			add_modifier = {
+				modifier = "relic_activation_cooldown"
+				days = @triumph_duration
+			}
+		}
+	}
+
+	possible = {
+		inline_script = {
+			script = relics/activation_checks
+			RELIC = r_sfo_void_astrolabe
+		}
+	}
+}

@@ -6,7 +6,14 @@ namespace = sfo_tiyanki
 country_event = {
 	id = sfo_tiyanki.10
 	title = "sfo_tiyanki.10.name"
-	desc = "sfo_tiyanki.10.desc"
+	desc = {
+		trigger = { is_hive_empire = yes }
+		text = sfo_tiyanki.10.desc.hive
+	}
+	desc = {
+		trigger = { is_hive_empire = no }
+		text = sfo_tiyanki.10.desc
+	}
 	picture = GFX_evt_ancient_tiyanki
 	show_sound = event_space_whale
 	location = event_target:sfo_tiyanki_system
@@ -16,6 +23,8 @@ country_event = {
 	immediate = {
 		set_country_flag = sfo_had_tiyanki_situation
 		remove_country_flag = sfo_tiyanki_resolved
+		remove_country_flag = sfo_received_neighbor_aid
+		sfo_try_trigger_neighbor_aid_effect = { MASTERED_FLAG = sfo_tiyanki_mastered }
 		sfo_ensure_fauna_country = {
 			TARGET = sfo_tiyanki_country
 			TYPE = sfo_tiyanki_crazed
@@ -145,6 +154,112 @@ country_event = {
 	}
 }
 
+# Mid-chain Dilemma 1: Stricken Matriarch
+situation_event = {
+	id = sfo_tiyanki.25
+	title = "sfo_tiyanki.25.name"
+	desc = "sfo_tiyanki.25.desc"
+	picture = GFX_evt_ancient_tiyanki
+	show_sound = event_space_whale
+
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = { has_situation_flag = sfo_had_dilemma_1 }
+	}
+
+	immediate = {
+		set_situation_flag = sfo_had_dilemma_1
+	}
+
+	option = {
+		name = sfo_tiyanki.25.a
+		add_situation_progress = 40
+		owner = {
+			add_modifier = { modifier = sfo_tiyanki_quarantine_strain years = 3 }
+			add_resource = { society_research = 300 }
+		}
+		ai_chance = { base = 6 }
+	}
+
+	option = {
+		name = sfo_tiyanki.25.b
+		add_situation_progress = -10
+		owner = {
+			add_resource = { alloys = 200 }
+		}
+		ai_chance = { base = 2 }
+	}
+
+	option = {
+		name = sfo_tiyanki.25.c
+		trigger = {
+			owner = { is_reanimator = yes }
+		}
+		add_situation_progress = 25
+		owner = {
+			sfo_spawn_reanimated_tiyanki_fleet = yes
+		}
+		ai_chance = { base = 10 }
+	}
+}
+
+# Mid-chain Dilemma 2: Fringe Poachers
+situation_event = {
+	id = sfo_tiyanki.26
+	title = "sfo_tiyanki.26.name"
+	desc = "sfo_tiyanki.26.desc"
+	picture = GFX_evt_ship_in_orbit
+	show_sound = event_radio_chatter
+
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = { has_situation_flag = sfo_had_dilemma_2 }
+	}
+
+	immediate = {
+		set_situation_flag = sfo_had_dilemma_2
+	}
+
+	option = {
+		name = sfo_tiyanki.26.a
+		allow = {
+			owner = { resource_stockpile_compare = { resource = energy value >= 200 } }
+		}
+		owner = { add_resource = { energy = -200 } }
+		add_situation_progress = 35
+		ai_chance = { base = 5 }
+	}
+
+	option = {
+		name = sfo_tiyanki.26.b
+		allow = {
+			owner = { resource_stockpile_compare = { resource = energy value >= 300 } }
+		}
+		owner = {
+			add_resource = { energy = -300 society_research = 400 }
+		}
+		add_situation_progress = 25
+		ai_chance = { base = 5 }
+	}
+
+	option = {
+		name = sfo_tiyanki.26.c
+		trigger = {
+			owner = {
+				OR = {
+					is_xenophobe = yes
+					is_militarist = yes
+				}
+			}
+		}
+		add_situation_progress = 15
+		owner = { add_resource = { energy = 250 } }
+		ai_chance = { base = 3 }
+	}
+}
+
 # Stage 3 (Breakthrough): Pathogen Identified, Enable Cure Project
 country_event = {
 	id = sfo_tiyanki.30
@@ -201,10 +316,19 @@ country_event = {
 
 	immediate = {
 		set_country_flag = sfo_tiyanki_resolved
+		set_country_flag = sfo_tiyanki_mastered
 		set_country_flag = sfo_tiyanki_deck_unlocked
 		set_country_flag = sfo_tiyanki_trait_unlocked
 		set_timed_country_flag = { flag = sfo_situation_cooldown days = 1800 }
 		sfo_cleanup_country_fauna_in_borders = { TYPE = sfo_tiyanki_crazed }
+		sfo_grant_fauna_specimen_effect = {
+			SPECIMEN = sfo_specimen_tiyanki_prion
+			ORIGIN = sfo_origin_tiyanki
+		}
+		sfo_grant_vivarium_bonus_effect = {
+			DESIGN = NAME_Tiyanki_Ox_Clonable
+		}
+		sfo_record_fauna_mastery_effect = yes
 	}
 
 	# Option A: Apply trait directly to organic/lithoid founder species
@@ -297,6 +421,19 @@ country_event = {
 		}
 		ai_chance = {
 			factor = 10
+		}
+	}
+
+	# Option D: Reanimator dark harvest
+	option = {
+		name = sfo_tiyanki.40.d
+		trigger = {
+			is_reanimator = yes
+		}
+		custom_tooltip = sfo_tiyanki_deck_and_reanimate_tt
+		sfo_spawn_reanimated_tiyanki_fleet = yes
+		ai_chance = {
+			factor = 12
 		}
 	}
 }

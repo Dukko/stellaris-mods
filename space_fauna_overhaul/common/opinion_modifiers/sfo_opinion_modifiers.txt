@@ -1,0 +1,19 @@
+# Space Fauna Overhaul - Opinion Modifiers
+
+opinion_sfo_shared_fauna_cure = {
+	opinion = {
+		base = 40
+	}
+	decay = {
+		base = 2
+	}
+}
+
+opinion_sfo_declined_fauna_help = {
+	opinion = {
+		base = -15
+	}
+	decay = {
+		base = 2
+	}
+}

@@ -6,7 +6,14 @@ namespace = sfo_automata
 country_event = {
 	id = sfo_automata.10
 	title = "sfo_automata.10.name"
-	desc = "sfo_automata.10.desc"
+	desc = {
+		trigger = { is_machine_empire = yes }
+		text = sfo_automata.10.desc.machine
+	}
+	desc = {
+		trigger = { is_machine_empire = no }
+		text = sfo_automata.10.desc
+	}
 	picture = GFX_evt_mining_station
 	show_sound = event_radio_chatter
 	location = event_target:sfo_automata_system
@@ -17,6 +24,8 @@ country_event = {
 		set_country_flag = sfo_had_automata_situation
 		remove_country_flag = sfo_automata_resolved
 		remove_country_flag = sfo_automata_bombarded_capital
+		remove_country_flag = sfo_received_neighbor_aid
+		sfo_try_trigger_neighbor_aid_effect = { MASTERED_FLAG = sfo_automata_mastered }
 		save_event_target_as = sfo_automata_target_empire
 
 		if = {
@@ -185,6 +194,88 @@ country_event = {
 	}
 }
 
+# Mid-chain Dilemma 1: Citation 44-B: Orbital Variance
+situation_event = {
+	id = sfo_automata.25
+	title = "sfo_automata.25.name"
+	desc = "sfo_automata.25.desc"
+	picture = GFX_evt_mining_operations
+	show_sound = event_radio_chatter
+
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = { has_situation_flag = sfo_had_dilemma_1 }
+	}
+
+	immediate = {
+		set_situation_flag = sfo_had_dilemma_1
+	}
+
+	option = {
+		name = sfo_automata.25.a
+		add_situation_progress = 35
+		owner = {
+			add_modifier = { modifier = sfo_automata_bureaucratic_stall years = 3 }
+		}
+		ai_chance = { base = 6 }
+	}
+
+	option = {
+		name = sfo_automata.25.b
+		trigger = {
+			owner = { is_machine_empire = yes }
+		}
+		add_situation_progress = 50
+		ai_chance = { base = 12 }
+	}
+
+	option = {
+		name = sfo_automata.25.c
+		add_situation_progress = -15
+		owner = {
+			add_resource = { energy = 300 }
+		}
+		ai_chance = { base = 2 }
+	}
+}
+
+# Mid-chain Dilemma 2: Adrift Ledger Buoy
+situation_event = {
+	id = sfo_automata.26
+	title = "sfo_automata.26.name"
+	desc = "sfo_automata.26.desc"
+	picture = GFX_evt_deserted_mining_facility
+	show_sound = event_sensor_ping
+
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = { has_situation_flag = sfo_had_dilemma_2 }
+	}
+
+	immediate = {
+		set_situation_flag = sfo_had_dilemma_2
+	}
+
+	option = {
+		name = sfo_automata.26.a
+		add_situation_progress = 40
+		owner = { add_resource = { engineering_research = 400 } }
+		ai_chance = { base = 6 }
+	}
+
+	option = {
+		name = sfo_automata.26.b
+		allow = {
+			owner = { resource_stockpile_compare = { resource = minerals value >= 400 } }
+		}
+		owner = { add_resource = { minerals = -400 } }
+		add_situation_progress = 25
+		ai_chance = { base = 4 }
+	}
+}
+
 # Stage 3 (Breakthrough): Enable Engineering Audit Special Project
 country_event = {
 	id = sfo_automata.30
@@ -241,6 +332,7 @@ country_event = {
 
 	immediate = {
 		set_country_flag = sfo_automata_resolved
+		set_country_flag = sfo_automata_mastered
 		set_timed_country_flag = { flag = sfo_situation_cooldown days = 1800 }
 		if = {
 			limit = { exists = event_target:sfo_automata_country }
@@ -257,6 +349,11 @@ country_event = {
 			tech = tech_sfo_automata_extraction
 			progress = 0.25
 		}
+		sfo_grant_fauna_specimen_effect = {
+			SPECIMEN = sfo_specimen_automata_ledger
+			ORIGIN = sfo_origin_automata
+		}
+		sfo_record_fauna_mastery_effect = yes
 	}
 
 	option = {
@@ -349,6 +446,10 @@ country_event = {
 			years = 5
 		}
 		add_research_option = tech_sfo_automata_extraction
+		sfo_grant_fauna_specimen_effect = {
+			SPECIMEN = sfo_specimen_automata_ledger
+			ORIGIN = sfo_origin_automata
+		}
 	}
 
 	option = {
