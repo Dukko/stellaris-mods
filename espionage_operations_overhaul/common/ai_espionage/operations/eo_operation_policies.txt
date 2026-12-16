@@ -100,3 +100,149 @@ eo_offensive_vanilla_policy = {
 		}
 	}
 }
+
+eo_poach_leader_policy = {
+	weight = {
+		base = 0
+		modifier = {
+			owner = {
+				OR = {
+					is_rival = root.target
+					is_at_war_with = root.target
+				}
+			}
+			add = 8
+		}
+		modifier = {
+			owner = {
+				OR = {
+					has_defensive_pact = root.target
+					is_in_federation_with = root.target
+					is_overlord_to = root.target
+				}
+			}
+			factor = 0
+		}
+		modifier = {
+			target = { is_overlord_to = root.owner }
+			factor = 0
+		}
+	}
+}
+
+eo_sabotage_federation_policy = {
+	weight = {
+		base = 0
+		modifier = {
+			target = { has_federation = yes }
+			owner = {
+				OR = {
+					is_rival = root.target
+					is_at_war_with = root.target
+				}
+			}
+			add = 12
+		}
+		modifier = {
+			owner = {
+				OR = {
+					has_defensive_pact = root.target
+					is_in_federation_with = root.target
+					is_overlord_to = root.target
+				}
+			}
+			factor = 0
+		}
+		modifier = {
+			target = { is_overlord_to = root.owner }
+			factor = 0
+		}
+	}
+}
+
+eo_false_flag_policy = {
+	weight = {
+		base = 0
+		modifier = {
+			owner = {
+				OR = {
+					is_rival = root.target
+					is_at_war_with = root.target
+				}
+			}
+			add = 9
+		}
+		modifier = {
+			owner = {
+				OR = {
+					has_defensive_pact = root.target
+					is_in_federation_with = root.target
+					is_overlord_to = root.target
+				}
+			}
+			factor = 0
+		}
+		modifier = {
+			target = { is_overlord_to = root.owner }
+			factor = 0
+		}
+	}
+}
+
+eo_relic_heist_policy = {
+	weight = {
+		base = 0
+		modifier = {
+			owner = {
+				OR = {
+					is_rival = root.target
+					is_at_war_with = root.target
+				}
+			}
+			add = 4
+		}
+		modifier = {
+			owner = {
+				OR = {
+					has_defensive_pact = root.target
+					is_in_federation_with = root.target
+					is_overlord_to = root.target
+				}
+			}
+			factor = 0
+		}
+		modifier = {
+			target = { is_overlord_to = root.owner }
+			factor = 0
+		}
+	}
+}
+
+eo_sabotage_megastructure_policy = {
+	weight = {
+		base = 0
+		modifier = {
+			owner = {
+				OR = {
+					is_rival = root.target
+					is_at_war_with = root.target
+				}
+			}
+			add = 12
+		}
+		modifier = {
+			owner = {
+				OR = {
+					has_defensive_pact = root.target
+					is_in_federation_with = root.target
+					is_overlord_to = root.target
+				}
+			}
+			factor = 0
+		}
+		modifier = {
+			target = { is_overlord_to = root.owner }
+			factor = 0
+		}
+	}
+}

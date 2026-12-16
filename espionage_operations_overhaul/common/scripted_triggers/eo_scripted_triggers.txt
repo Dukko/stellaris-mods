@@ -1,0 +1,22 @@
+eo_has_stealable_relic = {
+	OR = {
+		num_owned_relics >= 2
+		AND = {
+			num_owned_relics = 1
+			NOR = {
+				has_relic = r_the_rulerchip
+				has_relic = r_pyroglyphic_codex
+				has_relic = r_crystallized_singularity
+				has_relic = r_cfl_trophy
+			}
+		}
+	}
+}
+
+eo_is_valid_poach_leader = {
+	is_ruler = no
+	is_heir = no
+	is_gestalt_node = no
+	is_event_leader = no
+	NOT = { has_leader_flag = leader_death_events_blocked }
+}

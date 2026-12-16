@@ -1,0 +1,455 @@
+# Execute via Stellaris console (~): run eo_mass_test.txt (or: effect_file eo_mass_test_setup.txt)
+
+if = {
+	limit = { is_scope_type = country }
+	save_event_target_as = eo_t_player
+}
+else_if = {
+	limit = { exists = owner }
+	owner = { save_event_target_as = eo_t_player }
+}
+else_if = {
+	limit = {
+		exists = solar_system
+		solar_system = { exists = owner }
+	}
+	solar_system = { owner = { save_event_target_as = eo_t_player } }
+}
+else_if = {
+	limit = { any_playable_country = { is_ai = no } }
+	random_playable_country = {
+		limit = { is_ai = no }
+		save_event_target_as = eo_t_player
+	}
+}
+
+if = {
+	limit = { NOT = { exists = event_target:eo_t_player } }
+	log = "EO_MASS_TEST: FAIL: Could not resolve player country scope"
+}
+else = {
+	event_target:eo_t_player = {
+		log = "EO_MASS_TEST: === SETUP START ==="
+
+		# 1. QA Resources & Galactic Comms
+		add_resource = {
+			influence = 5000
+			energy = 50000
+			alloys = 50000
+			unity = 10000
+		}
+		every_playable_country = {
+			if = {
+				limit = { NOT = { is_same_value = event_target:eo_t_player } }
+				establish_communications_no_message = event_target:eo_t_player
+			}
+			every_playable_country = {
+				limit = { NOT = { is_same_value = prev } }
+				establish_communications_no_message = prev
+			}
+		}
+		log = "EO_MASS_TEST: PASS: Granted QA resources and established galactic comms"
+
+		# 2. Seed Subject / Overlord Pair
+		random_country = {
+			limit = {
+				is_country_type = default
+				is_ai = yes
+				is_gestalt = no
+				is_homicidal = no
+				is_subject = no
+				NOT = { is_same_value = event_target:eo_t_player }
+			}
+			save_event_target_as = eo_t_overlord
+		}
+		if = {
+			limit = { NOT = { exists = event_target:eo_t_overlord } }
+			random_country = {
+				limit = {
+					is_country_type = default
+					is_ai = yes
+					is_subject = no
+					NOT = { is_same_value = event_target:eo_t_player }
+				}
+				save_event_target_as = eo_t_overlord
+			}
+		}
+		if = {
+			limit = { NOT = { exists = event_target:eo_t_overlord } }
+			random_country = {
+				limit = {
+					is_country_type = default
+					is_ai = yes
+					NOT = { is_same_value = event_target:eo_t_player }
+				}
+				save_event_target_as = eo_t_overlord
+			}
+		}
+
+		random_country = {
+			limit = {
+				is_country_type = default
+				is_ai = yes
+				is_gestalt = no
+				is_homicidal = no
+				NOR = {
+					is_same_value = event_target:eo_t_player
+					AND = {
+						exists = event_target:eo_t_overlord
+						is_same_value = event_target:eo_t_overlord
+					}
+				}
+			}
+			save_event_target_as = eo_t_subject
+		}
+		if = {
+			limit = { NOT = { exists = event_target:eo_t_subject } }
+			random_country = {
+				limit = {
+					is_country_type = default
+					is_ai = yes
+					NOR = {
+						is_same_value = event_target:eo_t_player
+						AND = {
+							exists = event_target:eo_t_overlord
+							is_same_value = event_target:eo_t_overlord
+						}
+					}
+				}
+				save_event_target_as = eo_t_subject
+			}
+		}
+
+		if = {
+			limit = {
+				exists = event_target:eo_t_overlord
+				exists = event_target:eo_t_subject
+			}
+			event_target:eo_t_subject = {
+				set_subject_of = { who = event_target:eo_t_overlord }
+			}
+			if = {
+				limit = {
+					event_target:eo_t_subject = {
+						is_subject = yes
+						exists = overlord
+						overlord = { is_same_value = event_target:eo_t_overlord }
+					}
+				}
+				log = "EO_MASS_TEST: PASS: Seeded subject/overlord pair ([eo_t_subject.GetName] -> [eo_t_overlord.GetName])"
+			}
+			else = {
+				log = "EO_MASS_TEST: FAIL: Subject/overlord seeding failed"
+			}
+		}
+		else = {
+			log = "EO_MASS_TEST: SKIP: Fewer than 2 AI empires for subject/overlord setup"
+		}
+
+		# 3. Ensure 2+ Member AI Federation
+		if = {
+			limit = {
+				any_country = {
+					is_country_type = default
+					is_ai = yes
+					has_federation = yes
+					NOT = { is_in_federation_with = event_target:eo_t_player }
+					federation = { count_member = { count >= 2 } }
+				}
+			}
+			random_country = {
+				limit = {
+					is_country_type = default
+					is_ai = yes
+					has_federation = yes
+					NOT = { is_in_federation_with = event_target:eo_t_player }
+					federation = { count_member = { count >= 2 } }
+				}
+				save_event_target_as = eo_t_fed_1
+			}
+			log = "EO_MASS_TEST: PASS: Found existing AI federation ([eo_t_fed_1.GetName])"
+		}
+		else = {
+			random_country = {
+				limit = {
+					is_country_type = default
+					is_ai = yes
+					is_gestalt = no
+					is_homicidal = no
+					is_subject = no
+					has_federation = no
+					NOR = {
+						is_same_value = event_target:eo_t_player
+						AND = {
+							exists = event_target:eo_t_overlord
+							is_same_value = event_target:eo_t_overlord
+						}
+						AND = {
+							exists = event_target:eo_t_subject
+							is_same_value = event_target:eo_t_subject
+						}
+					}
+				}
+				save_event_target_as = eo_t_fed_1
+			}
+			random_country = {
+				limit = {
+					is_country_type = default
+					is_ai = yes
+					is_gestalt = no
+					is_homicidal = no
+					is_subject = no
+					has_federation = no
+					NOR = {
+						is_same_value = event_target:eo_t_player
+						AND = {
+							exists = event_target:eo_t_overlord
+							is_same_value = event_target:eo_t_overlord
+						}
+						AND = {
+							exists = event_target:eo_t_subject
+							is_same_value = event_target:eo_t_subject
+						}
+						AND = {
+							exists = event_target:eo_t_fed_1
+							is_same_value = event_target:eo_t_fed_1
+						}
+					}
+				}
+				save_event_target_as = eo_t_fed_2
+			}
+			if = {
+				limit = {
+					exists = event_target:eo_t_fed_1
+					exists = event_target:eo_t_fed_2
+				}
+				event_target:eo_t_fed_2 = {
+					join_alliance = {
+						who = event_target:eo_t_fed_1
+						override_requirements = yes
+					}
+				}
+				if = {
+					limit = {
+						event_target:eo_t_fed_1 = {
+							has_federation = yes
+							is_in_federation_with = event_target:eo_t_fed_2
+						}
+					}
+					log = "EO_MASS_TEST: PASS: Seeded AI federation ([eo_t_fed_1.GetName] + [eo_t_fed_2.GetName])"
+				}
+				else = {
+					log = "EO_MASS_TEST: FAIL: AI federation join_alliance failed"
+				}
+			}
+			else = {
+				log = "EO_MASS_TEST: SKIP: Fewer than 2 free independent AI empires for federation setup"
+			}
+		}
+
+		# 4. Seed Stealable Relics
+		if = {
+			limit = { exists = event_target:eo_t_overlord }
+			event_target:eo_t_overlord = {
+				if = {
+					limit = { NOT = { has_relic = r_rubricator } }
+					add_relic = r_rubricator
+				}
+			}
+			if = {
+				limit = { exists = event_target:eo_t_fed_1 }
+				event_target:eo_t_fed_1 = {
+					if = {
+						limit = { NOT = { has_relic = r_severed_head } }
+						add_relic = r_severed_head
+					}
+				}
+			}
+			if = {
+				limit = { event_target:eo_t_overlord = { eo_has_stealable_relic = yes } }
+				log = "EO_MASS_TEST: PASS: Seeded stealable relic(s) verified via eo_has_stealable_relic"
+			}
+			else = {
+				log = "EO_MASS_TEST: FAIL: Stealable relic missing after seeding"
+			}
+		}
+		else = {
+			log = "EO_MASS_TEST: SKIP: No AI empire available for relic seeding"
+		}
+
+		# 5. Seed Upgrading Megastructure
+		if = {
+			limit = { NOT = { exists = event_target:eo_t_overlord } }
+			log = "EO_MASS_TEST: SKIP: No AI empire available for megastructure seeding"
+		}
+		else_if = {
+			limit = { event_target:eo_t_overlord = { any_owned_megastructure = { is_upgrading = yes } } }
+			log = "EO_MASS_TEST: PASS: AI overlord already has an upgrading megastructure"
+		}
+		else_if = {
+			limit = {
+				event_target:eo_t_overlord = {
+					exists = capital_scope
+					capital_scope = {
+						exists = solar_system
+						solar_system = { exists = star }
+					}
+				}
+			}
+			event_target:eo_t_overlord = {
+				capital_scope.solar_system = {
+					star = { save_event_target_as = eo_t_mega_star }
+					spawn_megastructure = {
+						type = "think_tank_0"
+						planet = event_target:eo_t_mega_star
+						owner = event_target:eo_t_overlord
+						init_effect = {
+							upgrade_megastructure_to = think_tank_1
+						}
+					}
+				}
+			}
+			if = {
+				limit = { event_target:eo_t_overlord = { any_owned_megastructure = { is_upgrading = yes } } }
+				log = "EO_MASS_TEST: PASS: Seeded upgrading megastructure in [eo_t_overlord.GetName]"
+			}
+			else = {
+				log = "EO_MASS_TEST: FAIL: Upgrading megastructure not detected after spawn"
+			}
+		}
+		else = {
+			log = "EO_MASS_TEST: SKIP: AI overlord lacks capital star for megastructure spawn"
+		}
+
+		# 6. Clear Cooldowns & Boost Active Spy Networks
+		every_playable_country = {
+			remove_country_flag = eo_recent_relic_heist_victim
+		}
+		if = {
+			limit = { any_spynetwork = { always = yes } }
+			every_spynetwork = {
+				add_spy_network_level = 100
+				remove_spynetwork_flag = eo_siphon_resources_cooldown
+				remove_spynetwork_flag = eo_subvert_subject_cooldown
+				remove_spynetwork_flag = eo_poach_leader_cooldown
+				remove_spynetwork_flag = eo_sabotage_federation_cooldown
+				remove_spynetwork_flag = eo_false_flag_cooldown
+				remove_spynetwork_flag = eo_relic_heist_cooldown
+				remove_spynetwork_flag = eo_sabotage_megastructure_cooldown
+				create_espionage_asset = { type = asset_bureaucrat }
+				create_espionage_asset = { type = asset_economist }
+				create_espionage_asset = { type = asset_scientist }
+				create_espionage_asset = { type = asset_junior_officer }
+				create_espionage_asset = { type = asset_attache }
+				create_espionage_asset = { type = asset_criminal_underling }
+			}
+			log = "EO_MASS_TEST: PASS: Boosted player spy networks, cleared cooldowns, and seeded 6 assets"
+		}
+		else = {
+			log = "EO_MASS_TEST: SKIP: No active player spy networks yet (assign an envoy first to boost networks)"
+		}
+
+		# 7. Smoke-Test All 15 Custom Static Modifiers
+		add_modifier = { modifier = eo_stolen_research_insights days = 30 }
+		add_modifier = { modifier = eo_starbase_logistics_disrupted days = 30 }
+		add_modifier = { modifier = eo_diplomatic_scandal days = 30 }
+		add_modifier = { modifier = eo_resources_siphoned days = 30 }
+		add_modifier = { modifier = eo_subject_subverted days = 30 }
+		add_modifier = { modifier = eo_defection_fervor days = 30 }
+		add_modifier = { modifier = eo_counterintel_sweep days = 30 }
+		add_modifier = { modifier = eo_fed_false_intel days = 30 }
+		add_modifier = { modifier = eo_turned_double_agent days = 30 }
+		add_modifier = { modifier = eo_federation_discord days = 30 }
+		add_modifier = { modifier = eo_heist_exposed days = 30 }
+		add_modifier = { modifier = eo_relic_humiliation days = 30 }
+		add_modifier = { modifier = eo_megastructure_sabotaged days = 30 }
+		add_modifier = { modifier = eo_megastructure_sabotaged_severe days = 30 }
+		add_modifier = { modifier = eo_megastructure_repairing days = 30 }
+		if = {
+			limit = {
+				has_modifier = eo_stolen_research_insights
+				has_modifier = eo_starbase_logistics_disrupted
+				has_modifier = eo_diplomatic_scandal
+				has_modifier = eo_resources_siphoned
+				has_modifier = eo_subject_subverted
+				has_modifier = eo_defection_fervor
+				has_modifier = eo_counterintel_sweep
+				has_modifier = eo_fed_false_intel
+				has_modifier = eo_turned_double_agent
+				has_modifier = eo_federation_discord
+				has_modifier = eo_heist_exposed
+				has_modifier = eo_relic_humiliation
+				has_modifier = eo_megastructure_sabotaged
+				has_modifier = eo_megastructure_sabotaged_severe
+				has_modifier = eo_megastructure_repairing
+			}
+			log = "EO_MASS_TEST: PASS: All 15 custom static modifiers applied & verified"
+		}
+		else = {
+			log = "EO_MASS_TEST: FAIL: One or more custom static modifiers failed to apply"
+		}
+		remove_modifier = eo_stolen_research_insights
+		remove_modifier = eo_starbase_logistics_disrupted
+		remove_modifier = eo_diplomatic_scandal
+		remove_modifier = eo_resources_siphoned
+		remove_modifier = eo_subject_subverted
+		remove_modifier = eo_defection_fervor
+		remove_modifier = eo_counterintel_sweep
+		remove_modifier = eo_fed_false_intel
+		remove_modifier = eo_turned_double_agent
+		remove_modifier = eo_federation_discord
+		remove_modifier = eo_heist_exposed
+		remove_modifier = eo_relic_humiliation
+		remove_modifier = eo_megastructure_sabotaged
+		remove_modifier = eo_megastructure_sabotaged_severe
+		remove_modifier = eo_megastructure_repairing
+
+		# 8. Smoke-Test All 10 Custom Opinion Modifiers
+		if = {
+			limit = { exists = event_target:eo_t_overlord }
+			add_opinion_modifier = { who = event_target:eo_t_overlord modifier = opinion_eo_subverted_subject }
+			add_opinion_modifier = { who = event_target:eo_t_overlord modifier = opinion_eo_sympathetic_benefactor }
+			add_opinion_modifier = { who = event_target:eo_t_overlord modifier = opinion_eo_backed_defection }
+			add_opinion_modifier = { who = event_target:eo_t_overlord modifier = opinion_eo_stole_subject }
+			add_opinion_modifier = { who = event_target:eo_t_overlord modifier = opinion_eo_poached_leader }
+			add_opinion_modifier = { who = event_target:eo_t_overlord modifier = opinion_eo_federation_sabotage }
+			add_opinion_modifier = { who = event_target:eo_t_overlord modifier = opinion_eo_secret_clause_betrayal }
+			add_opinion_modifier = { who = event_target:eo_t_overlord modifier = opinion_eo_false_flag_attack }
+			add_opinion_modifier = { who = event_target:eo_t_overlord modifier = opinion_eo_false_flag_severe }
+			add_opinion_modifier = { who = event_target:eo_t_overlord modifier = opinion_eo_relic_stolen }
+			if = {
+				limit = {
+					has_opinion_modifier = { who = event_target:eo_t_overlord modifier = opinion_eo_subverted_subject }
+					has_opinion_modifier = { who = event_target:eo_t_overlord modifier = opinion_eo_sympathetic_benefactor }
+					has_opinion_modifier = { who = event_target:eo_t_overlord modifier = opinion_eo_backed_defection }
+					has_opinion_modifier = { who = event_target:eo_t_overlord modifier = opinion_eo_stole_subject }
+					has_opinion_modifier = { who = event_target:eo_t_overlord modifier = opinion_eo_poached_leader }
+					has_opinion_modifier = { who = event_target:eo_t_overlord modifier = opinion_eo_federation_sabotage }
+					has_opinion_modifier = { who = event_target:eo_t_overlord modifier = opinion_eo_secret_clause_betrayal }
+					has_opinion_modifier = { who = event_target:eo_t_overlord modifier = opinion_eo_false_flag_attack }
+					has_opinion_modifier = { who = event_target:eo_t_overlord modifier = opinion_eo_false_flag_severe }
+					has_opinion_modifier = { who = event_target:eo_t_overlord modifier = opinion_eo_relic_stolen }
+				}
+				log = "EO_MASS_TEST: PASS: All 10 custom opinion modifiers applied & verified"
+			}
+			else = {
+				log = "EO_MASS_TEST: FAIL: One or more custom opinion modifiers failed to apply"
+			}
+			remove_opinion_modifier = { modifier = opinion_eo_subverted_subject who = event_target:eo_t_overlord }
+			remove_opinion_modifier = { modifier = opinion_eo_sympathetic_benefactor who = event_target:eo_t_overlord }
+			remove_opinion_modifier = { modifier = opinion_eo_backed_defection who = event_target:eo_t_overlord }
+			remove_opinion_modifier = { modifier = opinion_eo_stole_subject who = event_target:eo_t_overlord }
+			remove_opinion_modifier = { modifier = opinion_eo_poached_leader who = event_target:eo_t_overlord }
+			remove_opinion_modifier = { modifier = opinion_eo_federation_sabotage who = event_target:eo_t_overlord }
+			remove_opinion_modifier = { modifier = opinion_eo_secret_clause_betrayal who = event_target:eo_t_overlord }
+			remove_opinion_modifier = { modifier = opinion_eo_false_flag_attack who = event_target:eo_t_overlord }
+			remove_opinion_modifier = { modifier = opinion_eo_false_flag_severe who = event_target:eo_t_overlord }
+			remove_opinion_modifier = { modifier = opinion_eo_relic_stolen who = event_target:eo_t_overlord }
+		}
+		else = {
+			log = "EO_MASS_TEST: SKIP: No AI empire available for opinion modifier check"
+		}
+
+		log = "EO_MASS_TEST: === SETUP COMPLETE ==="
+	}
+}

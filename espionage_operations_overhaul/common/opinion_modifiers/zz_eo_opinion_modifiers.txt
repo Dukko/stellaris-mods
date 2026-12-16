@@ -83,3 +83,75 @@ opinion_eo_stole_subject = {
 		}
 	}
 }
+
+opinion_eo_poached_leader = {
+	opinion = {
+		base = -80
+	}
+	decay = {
+		base = 0.5
+		modifier = {
+			factor = value:negative_opinion_decay_rate
+		}
+	}
+}
+
+opinion_eo_federation_sabotage = {
+	opinion = {
+		base = -60
+	}
+	decay = {
+		base = 0.5
+		modifier = {
+			factor = value:negative_opinion_decay_rate
+		}
+	}
+}
+
+opinion_eo_secret_clause_betrayal = {
+	opinion = {
+		base = -100
+	}
+	decay = {
+		base = 0.5
+		modifier = {
+			factor = value:negative_opinion_decay_rate
+		}
+	}
+}
+
+opinion_eo_false_flag_attack = {
+	opinion = {
+		base = -120
+	}
+	decay = {
+		base = 0.5
+		modifier = {
+			factor = value:negative_opinion_decay_rate
+		}
+	}
+}
+
+opinion_eo_false_flag_severe = {
+	opinion = {
+		base = -200
+	}
+	decay = {
+		base = 0.5
+		modifier = {
+			factor = value:negative_opinion_decay_rate
+		}
+	}
+}
+
+opinion_eo_relic_stolen = {
+	opinion = {
+		base = -200
+	}
+	decay = {
+		base = 0.5
+		modifier = {
+			factor = value:negative_opinion_decay_rate
+		}
+	}
+}

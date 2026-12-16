@@ -65,3 +65,58 @@ eo_defection_fervor = {
 	ship_fire_rate_mult = 0.15
 	starbase_shipyard_build_speed_mult = 0.25
 }
+
+eo_counterintel_sweep = {
+	icon = "gfx/interface/icons/modifiers/mod_found_encryption_key.dds"
+	country_counter_espionage_add = 2
+	intel_encryption_add = 1
+}
+
+eo_fed_false_intel = {
+	icon = "gfx/interface/icons/modifiers/mod_lost_encryption_key.dds"
+	intel_decryption_add = -2
+	espionage_operation_difficulty_add = 2
+}
+
+eo_turned_double_agent = {
+	icon = "gfx/interface/icons/modifiers/mod_intel_decryption_add.dds"
+	espionage_operation_skill_add = 1
+	intel_decryption_add = 1
+}
+
+eo_federation_discord = {
+	icon = "gfx/interface/icons/modifiers/mod_envoy_improve_relations_mult.dds"
+	envoy_improve_relations_mult = -0.30
+	diplo_weight_mult = -0.10
+}
+
+eo_heist_exposed = {
+	icon = "gfx/interface/icons/modifiers/mod_diplo_weight_mult.dds"
+	diplo_weight_mult = -0.15
+	country_trust_growth = -0.25
+}
+
+eo_relic_humiliation = {
+	icon = "gfx/interface/icons/modifiers/mod_unity_produces_mult.dds"
+	country_unity_produces_mult = -0.10
+	diplo_weight_mult = -0.10
+}
+
+eo_megastructure_sabotaged = {
+	icon = "gfx/interface/icons/modifiers/mod_megastructure_build_speed_mult.dds"
+	megastructure_build_speed_mult = -0.50
+	megastructures_upkeep_mult = 0.25
+	megastructures_cost_mult = 0.25
+}
+
+eo_megastructure_sabotaged_severe = {
+	icon = "gfx/interface/icons/modifiers/mod_megastructure_build_speed_mult.dds"
+	megastructure_build_speed_mult = -0.75
+	megastructures_upkeep_mult = 0.40
+	megastructures_cost_mult = 0.35
+}
+
+eo_megastructure_repairing = {
+	icon = "gfx/interface/icons/modifiers/mod_megastructure_build_speed_mult.dds"
+	megastructure_build_speed_mult = -0.20
+}

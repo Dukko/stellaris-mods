@@ -856,6 +856,1591 @@ country_event = {
 }
 
 ############################
+# 6. POACH LEADER & DOUBLE AGENT CHAIN
+############################
+
+espionage_operation_event = {
+	id = eo_op.600
+	title = eo_op.600.name
+	desc = eo_op.600.desc
+	picture = GFX_evt_spymaster
+	show_sound = event_default
+	espionage_operation = yes
+	is_triggered_only = yes
+
+	option = { name = ACKNOWLEDGED }
+}
+
+espionage_operation_event = {
+	id = eo_op.605
+	title = eo_op.605.name
+	desc = eo_op.605.desc
+	picture = GFX_evt_acquire_asset
+	show_sound = event_spymaster
+	espionage_operation = yes
+	is_triggered_only = yes
+
+	option = { name = ACKNOWLEDGED }
+}
+
+espionage_operation_event = {
+	id = eo_op.610
+	title = eo_op.610.name
+	desc = eo_op.610.desc
+	picture = GFX_evt_acquire_asset
+	show_sound = event_spymaster
+	espionage_operation = yes
+	is_triggered_only = yes
+
+	immediate = {
+		set_espionage_operation_progress_locked = yes
+		target = { save_event_target_as = eo_target_country }
+	}
+
+	option = {
+		name = LAUNCH_OPERATION
+		hidden_effect = {
+			owner = { country_event = { id = eo_op.615 days = 1 scopes = { from = prev } } }
+		}
+	}
+
+	after = {
+		set_espionage_operation_progress_locked = no
+	}
+}
+
+country_event = {
+	id = eo_op.615
+	title = eo_op.615.name
+	desc = {
+		trigger = { exists = event_target:eo_poach_target }
+		text = eo_op.615.desc
+	}
+	desc = {
+		trigger = { NOT = { exists = event_target:eo_poach_target } }
+		text = eo_op.615.desc.no_target
+	}
+	picture = GFX_evt_acquire_asset
+	show_sound = event_espionage_concluded
+	is_triggered_only = yes
+
+	trigger = {
+		exists = from
+		exists = from.target
+	}
+
+	immediate = {
+		from.target = {
+			save_event_target_as = eo_target_country
+			save_event_target_as = eo_poach_origin
+			ordered_owned_leader = {
+				limit = {
+					eo_is_valid_poach_leader = yes
+					is_councilor = yes
+				}
+				position = 0
+				order_by = trigger:has_base_skill
+				save_event_target_as = eo_poach_target
+			}
+			if = {
+				limit = { NOT = { exists = event_target:eo_poach_target } }
+				ordered_owned_leader = {
+					limit = {
+						eo_is_valid_poach_leader = yes
+					}
+					position = 0
+					order_by = trigger:has_base_skill
+					save_event_target_as = eo_poach_target
+				}
+			}
+		}
+	}
+
+	option = {
+		name = eo_op.615.a
+		trigger = { exists = event_target:eo_poach_target }
+		ai_chance = { factor = 10 }
+		custom_tooltip = eo_op.615.poach.tooltip
+		hidden_effect = {
+			clone_leader = {
+				target = event_target:eo_poach_target
+				skip_background_generation = yes
+				effect = {
+					save_event_target_as = eo_poached_leader
+				}
+			}
+			event_target:eo_poach_target = {
+				kill_leader = { show_notification = no }
+			}
+			from.target = {
+				add_opinion_modifier = {
+					who = root
+					modifier = opinion_eo_poached_leader
+				}
+				country_event = { id = eo_op.616 }
+			}
+			random = {
+				chance = 20
+				country_event = { id = eo_op.620 days = 90 random = 90 }
+			}
+		}
+		from.spynetwork = {
+			add_spy_network_level_on_success_effect = { VALUE = -35 }
+		}
+	}
+
+	option = {
+		name = eo_op.615.b
+		icon = {
+			icon = GFX_espionage_asset_icon
+			text = ESPIONAGE_OPERATION_ASSET_EVENT_OPTION
+		}
+		trigger = {
+			exists = event_target:eo_poach_target
+			from = {
+				OR = {
+					has_espionage_asset_subterfuge = yes
+					has_espionage_asset_government = yes
+				}
+			}
+		}
+		ai_chance = { factor = 25 }
+		custom_tooltip = eo_op.615.poach.bonus.tooltip
+		hidden_effect = {
+			clone_leader = {
+				target = event_target:eo_poach_target
+				skip_background_generation = yes
+				effect = {
+					add_experience = 1500
+					save_event_target_as = eo_poached_leader
+				}
+			}
+			event_target:eo_poach_target = {
+				kill_leader = { show_notification = no }
+			}
+			random = {
+				chance = 5
+				country_event = { id = eo_op.620 days = 90 random = 90 }
+			}
+		}
+		from = {
+			if = {
+				limit = { has_espionage_asset_subterfuge = yes }
+				destroy_espionage_asset_subterfuge = yes
+			}
+			else = {
+				destroy_espionage_asset_government = yes
+			}
+			spynetwork = {
+				add_spy_network_level_on_success_effect = { VALUE = -20 }
+			}
+		}
+	}
+
+	option = {
+		name = UNFORTUNATE
+		trigger = { NOT = { exists = event_target:eo_poach_target } }
+	}
+
+	after = {
+		if = {
+			limit = { exists = event_target:eo_poach_target }
+			custom_tooltip = eo_op.615.cooldown
+			hidden_effect = {
+				from.spynetwork = {
+					set_saved_date = {
+						key = eo_poach_leader_cooldown
+						days_from_present = 3600
+						expires = 3600
+					}
+				}
+				if = {
+					limit = { has_ascension_perk = ap_become_the_crisis }
+					complete_crisis_objective = crisobj_perform_upsetting_operations
+				}
+			}
+		}
+		hidden_effect = {
+			destroy_espionage_operation = from
+		}
+	}
+}
+
+country_event = {
+	id = eo_op.616
+	title = eo_op.616.name
+	desc = eo_op.616.desc
+	picture = GFX_evt_acquire_asset
+	show_sound = event_red_alert
+	is_triggered_only = yes
+
+	option = { name = CURSES }
+}
+
+country_event = {
+	id = eo_op.620
+	title = eo_op.620.name
+	desc = eo_op.620.desc
+	picture = GFX_evt_decryption
+	show_sound = event_red_alert
+	is_triggered_only = yes
+
+	trigger = {
+		exists = event_target:eo_poached_leader
+		event_target:eo_poached_leader = { is_owned_by = root }
+		exists = event_target:eo_poach_origin
+	}
+
+	option = {
+		name = eo_op.620.a
+		custom_tooltip = eo_op.620.a.tooltip
+		add_resource = { unity = 300 }
+		add_modifier = {
+			modifier = eo_counterintel_sweep
+			days = 1800
+		}
+		hidden_effect = {
+			event_target:eo_poached_leader = {
+				kill_leader = { show_notification = no }
+			}
+		}
+		ai_chance = {
+			factor = 10
+			modifier = {
+				factor = 2
+				is_xenophobe = yes
+			}
+		}
+	}
+
+	option = {
+		name = eo_op.620.b
+		allow = {
+			resource_stockpile_compare = { resource = energy value >= 250 }
+			resource_stockpile_compare = { resource = influence value >= 25 }
+		}
+		add_resource = {
+			energy = -250
+			influence = -25
+		}
+		add_intel = {
+			amount = 15
+			who = event_target:eo_poach_origin
+		}
+		event_target:eo_poach_origin = {
+			add_modifier = {
+				modifier = eo_fed_false_intel
+				days = 1800
+			}
+		}
+		ai_chance = { factor = 15 }
+	}
+
+	option = {
+		name = eo_op.620.c
+		allow = {
+			resource_stockpile_compare = { resource = energy value >= 300 }
+			resource_stockpile_compare = { resource = unity value >= 150 }
+		}
+		add_resource = {
+			energy = -300
+			unity = -150
+		}
+		custom_tooltip = eo_op.620.c.tooltip
+		add_modifier = {
+			modifier = eo_turned_double_agent
+			days = 1800
+		}
+		hidden_effect = {
+			random_spynetwork = {
+				limit = {
+					target = { is_same_value = event_target:eo_poach_origin }
+				}
+				add_spy_network_level = 15
+			}
+		}
+		ai_chance = { factor = 15 }
+	}
+}
+
+############################
+# 7. SABOTAGE FEDERATION & LEAKED SECRET CLAUSE CHAIN
+############################
+
+espionage_operation_event = {
+	id = eo_op.650
+	title = eo_op.650.name
+	desc = eo_op.650.desc
+	picture = GFX_evt_galactic_senate
+	show_sound = event_default
+	espionage_operation = yes
+	is_triggered_only = yes
+
+	option = { name = ACKNOWLEDGED }
+}
+
+espionage_operation_event = {
+	id = eo_op.655
+	title = eo_op.655.name
+	desc = eo_op.655.desc
+	picture = GFX_evt_decryption
+	show_sound = event_spymaster
+	espionage_operation = yes
+	is_triggered_only = yes
+
+	option = { name = ACKNOWLEDGED }
+}
+
+espionage_operation_event = {
+	id = eo_op.660
+	title = eo_op.660.name
+	desc = eo_op.660.desc
+	picture = GFX_evt_galactic_senate
+	show_sound = event_spymaster
+	espionage_operation = yes
+	is_triggered_only = yes
+
+	immediate = {
+		set_espionage_operation_progress_locked = yes
+		target = { save_event_target_as = eo_target_country }
+	}
+
+	option = {
+		name = LAUNCH_OPERATION
+		hidden_effect = {
+			owner = { country_event = { id = eo_op.665 days = 1 scopes = { from = prev } } }
+		}
+	}
+
+	after = {
+		set_espionage_operation_progress_locked = no
+	}
+}
+
+country_event = {
+	id = eo_op.665
+	title = eo_op.665.name
+	desc = {
+		trigger = {
+			from.target = { has_federation = yes }
+			exists = event_target:eo_fed_rival_member
+		}
+		text = eo_op.665.desc
+	}
+	desc = {
+		trigger = {
+			OR = {
+				from.target = { has_federation = no }
+				NOT = { exists = event_target:eo_fed_rival_member }
+			}
+		}
+		text = eo_op.665.desc.no_federation
+	}
+	picture = GFX_evt_galactic_senate
+	show_sound = event_espionage_concluded
+	is_triggered_only = yes
+
+	trigger = {
+		exists = from
+		exists = from.target
+	}
+
+	immediate = {
+		save_event_target_as = eo_fed_sponsor
+		from.target = {
+			save_event_target_as = eo_target_country
+			save_event_target_as = eo_fed_target
+			if = {
+				limit = { has_federation = yes }
+				federation = {
+					random_member = {
+						limit = {
+							NOT = { is_same_value = event_target:eo_fed_target }
+							is_subject = no
+							is_federation_leader = no
+						}
+						save_event_target_as = eo_fed_rival_member
+					}
+					if = {
+						limit = { NOT = { exists = event_target:eo_fed_rival_member } }
+						random_member = {
+							limit = {
+								NOT = { is_same_value = event_target:eo_fed_target }
+							}
+							save_event_target_as = eo_fed_rival_member
+						}
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = eo_op.665.a
+		trigger = {
+			from.target = { has_federation = yes }
+			exists = event_target:eo_fed_rival_member
+		}
+		ai_chance = { factor = 10 }
+		from.target = {
+			federation = {
+				add_cohesion = -35
+				add_federation_experience = -300
+			}
+			add_modifier = {
+				modifier = eo_federation_discord
+				days = 1800
+			}
+			add_opinion_modifier = {
+				who = event_target:eo_fed_rival_member
+				modifier = opinion_eo_federation_sabotage
+			}
+			hidden_effect = {
+				country_event = { id = eo_op.666 }
+			}
+		}
+		event_target:eo_fed_rival_member = {
+			add_opinion_modifier = {
+				who = from.target
+				modifier = opinion_eo_federation_sabotage
+			}
+			hidden_effect = {
+				root = {
+					random = {
+						chance = 20
+						event_target:eo_fed_rival_member = {
+							country_event = { id = eo_op.670 days = 45 random = 30 }
+						}
+					}
+				}
+			}
+		}
+		from.spynetwork = {
+			add_spy_network_level_on_success_effect = { VALUE = -30 }
+		}
+	}
+
+	option = {
+		name = eo_op.665.b
+		icon = {
+			icon = GFX_espionage_asset_icon
+			text = ESPIONAGE_OPERATION_ASSET_EVENT_OPTION
+		}
+		trigger = {
+			from.target = { has_federation = yes }
+			exists = event_target:eo_fed_rival_member
+			from = {
+				OR = {
+					has_espionage_asset_diplomacy = yes
+					has_espionage_asset_manipulation = yes
+				}
+			}
+		}
+		ai_chance = { factor = 25 }
+		from.target = {
+			federation = {
+				add_cohesion = -60
+				add_federation_experience = -600
+				every_member = {
+					limit = { NOT = { is_same_value = event_target:eo_fed_target } }
+					add_opinion_modifier = {
+						who = event_target:eo_fed_target
+						modifier = opinion_eo_federation_sabotage
+					}
+					event_target:eo_fed_target = {
+						add_opinion_modifier = {
+							who = prev
+							modifier = opinion_eo_federation_sabotage
+						}
+					}
+				}
+			}
+			add_modifier = {
+				modifier = eo_federation_discord
+				days = 1800
+			}
+			hidden_effect = {
+				country_event = { id = eo_op.666 }
+			}
+		}
+		from = {
+			if = {
+				limit = { has_espionage_asset_diplomacy = yes }
+				destroy_espionage_asset_diplomacy = yes
+			}
+			else = {
+				destroy_espionage_asset_manipulation = yes
+			}
+			spynetwork = {
+				add_spy_network_level_on_success_effect = { VALUE = -40 }
+			}
+		}
+		hidden_effect = {
+			random = {
+				chance = 40
+				event_target:eo_fed_rival_member = {
+					country_event = { id = eo_op.670 days = 45 random = 30 }
+				}
+			}
+		}
+	}
+
+	option = {
+		name = UNFORTUNATE
+		trigger = {
+			OR = {
+				from.target = { has_federation = no }
+				NOT = { exists = event_target:eo_fed_rival_member }
+			}
+		}
+	}
+
+	after = {
+		if = {
+			limit = {
+				from.target = { has_federation = yes }
+				exists = event_target:eo_fed_rival_member
+			}
+			custom_tooltip = eo_op.665.cooldown
+			hidden_effect = {
+				from.spynetwork = {
+					set_saved_date = {
+						key = eo_sabotage_federation_cooldown
+						days_from_present = 2880
+						expires = 2880
+					}
+				}
+				if = {
+					limit = { has_ascension_perk = ap_become_the_crisis }
+					complete_crisis_objective = crisobj_perform_upsetting_operations
+				}
+			}
+		}
+		hidden_effect = {
+			destroy_espionage_operation = from
+		}
+	}
+}
+
+country_event = {
+	id = eo_op.666
+	title = eo_op.666.name
+	desc = eo_op.666.desc
+	picture = GFX_evt_galactic_senate
+	show_sound = event_red_alert
+	is_triggered_only = yes
+
+	option = { name = CURSES }
+}
+
+country_event = {
+	id = eo_op.670
+	title = eo_op.670.name
+	desc = eo_op.670.desc
+	picture = GFX_evt_decryption
+	show_sound = event_red_alert
+	is_triggered_only = yes
+
+	trigger = {
+		exists = event_target:eo_fed_target
+		exists = event_target:eo_fed_sponsor
+		has_federation = yes
+		is_in_federation_with = event_target:eo_fed_target
+	}
+
+	option = {
+		name = eo_op.670.a
+		trigger = { is_subject = no }
+		leave_alliance = {
+			override_requirements = yes
+			apply_opinion_penalty = yes
+		}
+		add_opinion_modifier = {
+			who = event_target:eo_fed_target
+			modifier = opinion_eo_secret_clause_betrayal
+		}
+		event_target:eo_fed_target = {
+			add_opinion_modifier = {
+				who = root
+				modifier = opinion_eo_secret_clause_betrayal
+			}
+		}
+		hidden_effect = {
+			event_target:eo_fed_sponsor = {
+				country_event = { id = eo_op.671 days = 2 }
+			}
+		}
+		ai_chance = {
+			factor = 10
+			modifier = {
+				factor = 2
+				federation = { federation_cohesion < 0 }
+			}
+		}
+	}
+
+	option = {
+		name = eo_op.670.b
+		federation = {
+			add_cohesion = -30
+		}
+		add_opinion_modifier = {
+			who = event_target:eo_fed_target
+			modifier = opinion_eo_federation_sabotage
+		}
+		hidden_effect = {
+			event_target:eo_fed_sponsor = {
+				country_event = { id = eo_op.672 days = 2 }
+			}
+		}
+		ai_chance = { factor = 15 }
+	}
+}
+
+country_event = {
+	id = eo_op.671
+	title = eo_op.671.name
+	desc = eo_op.671.desc
+	picture = GFX_evt_galactic_senate
+	show_sound = event_espionage_concluded
+	is_triggered_only = yes
+
+	option = { name = EXCELLENT }
+}
+
+country_event = {
+	id = eo_op.672
+	title = eo_op.672.name
+	desc = eo_op.672.desc
+	picture = GFX_evt_galactic_senate
+	show_sound = event_spymaster
+	is_triggered_only = yes
+
+	option = { name = OK }
+}
+
+############################
+# 8. FALSE FLAG PROVOCATION
+############################
+
+espionage_operation_event = {
+	id = eo_op.700
+	title = eo_op.700.name
+	desc = eo_op.700.desc
+	picture = GFX_evt_fleet_evil
+	show_sound = event_default
+	espionage_operation = yes
+	is_triggered_only = yes
+
+	option = { name = ACKNOWLEDGED }
+}
+
+espionage_operation_event = {
+	id = eo_op.705
+	title = eo_op.705.name
+	desc = eo_op.705.desc
+	picture = GFX_evt_exploding_ship
+	show_sound = event_spymaster
+	espionage_operation = yes
+	is_triggered_only = yes
+
+	option = { name = ACKNOWLEDGED }
+}
+
+espionage_operation_event = {
+	id = eo_op.710
+	title = eo_op.710.name
+	desc = eo_op.710.desc
+	picture = GFX_evt_exploding_ship
+	show_sound = event_spymaster
+	espionage_operation = yes
+	is_triggered_only = yes
+
+	immediate = {
+		set_espionage_operation_progress_locked = yes
+		target = { save_event_target_as = eo_target_country }
+	}
+
+	option = {
+		name = LAUNCH_OPERATION
+		hidden_effect = {
+			owner = { country_event = { id = eo_op.715 days = 1 scopes = { from = prev } } }
+		}
+	}
+
+	after = {
+		set_espionage_operation_progress_locked = no
+	}
+}
+
+country_event = {
+	id = eo_op.715
+	title = eo_op.715.name
+	desc = {
+		trigger = { exists = event_target:eo_scapegoat }
+		text = eo_op.715.desc
+	}
+	desc = {
+		trigger = { NOT = { exists = event_target:eo_scapegoat } }
+		text = eo_op.715.desc.no_target
+	}
+	picture = GFX_evt_exploding_ship
+	show_sound = event_espionage_concluded
+	is_triggered_only = yes
+
+	trigger = {
+		exists = from
+		exists = from.target
+	}
+
+	immediate = {
+		from.target = {
+			save_event_target_as = eo_target_country
+			save_event_target_as = eo_ff_victim
+			random_relation = {
+				limit = {
+					is_country_type = default
+					is_homicidal = no
+					NOT = { is_same_value = root }
+					NOT = { is_at_war_with = event_target:eo_ff_victim }
+					NOT = { is_overlord_to = event_target:eo_ff_victim }
+					NOT = { event_target:eo_ff_victim = { is_overlord_to = prev } }
+					OR = {
+						has_defensive_pact = event_target:eo_ff_victim
+						has_non_aggression_pact = event_target:eo_ff_victim
+						has_commercial_pact = event_target:eo_ff_victim
+						is_in_federation_with = event_target:eo_ff_victim
+					}
+				}
+				save_event_target_as = eo_scapegoat
+			}
+			if = {
+				limit = { NOT = { exists = event_target:eo_scapegoat } }
+				random_relation = {
+					limit = {
+						is_country_type = default
+						is_homicidal = no
+						NOT = { is_same_value = root }
+						NOT = { is_at_war_with = event_target:eo_ff_victim }
+						NOT = { is_overlord_to = event_target:eo_ff_victim }
+						NOT = { event_target:eo_ff_victim = { is_overlord_to = prev } }
+						is_neighbor_of = event_target:eo_ff_victim
+					}
+					save_event_target_as = eo_scapegoat
+				}
+			}
+			if = {
+				limit = { NOT = { exists = event_target:eo_scapegoat } }
+				random_relation = {
+					limit = {
+						is_country_type = default
+						is_homicidal = no
+						NOT = { is_same_value = root }
+						NOT = { is_at_war_with = event_target:eo_ff_victim }
+						NOT = { is_overlord_to = event_target:eo_ff_victim }
+						NOT = { event_target:eo_ff_victim = { is_overlord_to = prev } }
+					}
+					save_event_target_as = eo_scapegoat
+				}
+			}
+		}
+	}
+
+	option = {
+		name = eo_op.715.a
+		trigger = { exists = event_target:eo_scapegoat }
+		ai_chance = { factor = 10 }
+		from.target = {
+			add_opinion_modifier = {
+				who = event_target:eo_scapegoat
+				modifier = opinion_eo_false_flag_attack
+			}
+			add_casus_belli = {
+				type = cb_humiliation
+				who = event_target:eo_scapegoat
+				days = 1800
+			}
+			hidden_effect = {
+				country_event = { id = eo_op.716 }
+			}
+		}
+		event_target:eo_scapegoat = {
+			add_opinion_modifier = {
+				who = from.target
+				modifier = opinion_eo_false_flag_attack
+			}
+			hidden_effect = {
+				country_event = { id = eo_op.717 }
+			}
+		}
+		from.spynetwork = {
+			add_spy_network_level_on_success_effect = { VALUE = -35 }
+		}
+	}
+
+	option = {
+		name = eo_op.715.b
+		icon = {
+			icon = GFX_espionage_asset_icon
+			text = ESPIONAGE_OPERATION_ASSET_EVENT_OPTION
+		}
+		trigger = {
+			exists = event_target:eo_scapegoat
+			from = {
+				OR = {
+					has_espionage_asset_manipulation = yes
+					has_espionage_asset_military = yes
+				}
+			}
+		}
+		ai_chance = { factor = 25 }
+		from.target = {
+			add_opinion_modifier = {
+				who = event_target:eo_scapegoat
+				modifier = opinion_eo_false_flag_severe
+			}
+			add_casus_belli = {
+				type = cb_humiliation
+				who = event_target:eo_scapegoat
+				days = 3600
+			}
+			if = {
+				limit = {
+					has_federation = yes
+					is_in_federation_with = event_target:eo_scapegoat
+				}
+				federation = { add_cohesion = -30 }
+			}
+			hidden_effect = {
+				set_timed_country_flag = {
+					flag = eo_false_flag_escalated
+					days = 30
+				}
+				country_event = { id = eo_op.716 }
+			}
+		}
+		event_target:eo_scapegoat = {
+			add_opinion_modifier = {
+				who = from.target
+				modifier = opinion_eo_false_flag_severe
+			}
+			add_casus_belli = {
+				type = cb_humiliation
+				who = from.target
+				days = 3600
+			}
+			hidden_effect = {
+				country_event = { id = eo_op.717 }
+			}
+		}
+		from = {
+			if = {
+				limit = { has_espionage_asset_manipulation = yes }
+				destroy_espionage_asset_manipulation = yes
+			}
+			else = {
+				destroy_espionage_asset_military = yes
+			}
+			spynetwork = {
+				add_spy_network_level_on_success_effect = { VALUE = -45 }
+			}
+		}
+	}
+
+	option = {
+		name = UNFORTUNATE
+		trigger = { NOT = { exists = event_target:eo_scapegoat } }
+	}
+
+	after = {
+		if = {
+			limit = { exists = event_target:eo_scapegoat }
+			custom_tooltip = eo_op.715.cooldown
+			hidden_effect = {
+				from.spynetwork = {
+					set_saved_date = {
+						key = eo_false_flag_cooldown
+						days_from_present = 2880
+						expires = 2880
+					}
+				}
+				if = {
+					limit = { has_ascension_perk = ap_become_the_crisis }
+					complete_crisis_objective = crisobj_perform_upsetting_operations
+				}
+			}
+		}
+		hidden_effect = {
+			destroy_espionage_operation = from
+		}
+	}
+}
+
+country_event = {
+	id = eo_op.716
+	title = eo_op.716.name
+	desc = eo_op.716.desc
+	picture = GFX_evt_exploding_ship
+	show_sound = event_red_alert
+	is_triggered_only = yes
+
+	trigger = {
+		exists = event_target:eo_scapegoat
+	}
+
+	option = {
+		name = CURSES
+		ai_chance = { factor = 15 }
+	}
+
+	option = {
+		name = eo_op.716.b
+		trigger = {
+			has_country_flag = eo_false_flag_escalated
+			NOT = { has_truce = event_target:eo_scapegoat }
+			NOT = { is_in_federation_with = event_target:eo_scapegoat }
+			can_declare_war = {
+				target = event_target:eo_scapegoat
+				attacker_war_goal = wg_humiliation
+			}
+		}
+		declare_war = {
+			target = event_target:eo_scapegoat
+			attacker_war_goal = wg_humiliation
+		}
+		ai_chance = {
+			factor = 5
+			modifier = {
+				factor = 2
+				is_militarist = yes
+			}
+			modifier = {
+				factor = 0
+				relative_power = {
+					who = event_target:eo_scapegoat
+					category = fleet
+					value <= inferior
+				}
+			}
+		}
+	}
+
+	after = {
+		hidden_effect = {
+			remove_country_flag = eo_false_flag_escalated
+		}
+	}
+}
+
+country_event = {
+	id = eo_op.717
+	title = eo_op.717.name
+	desc = eo_op.717.desc
+	picture = GFX_evt_smear_campaign
+	show_sound = event_red_alert
+	is_triggered_only = yes
+
+	trigger = {
+		exists = event_target:eo_ff_victim
+	}
+
+	option = { name = CURSES }
+}
+
+############################
+# 9. GRAND RELIC HEIST & COUNTERFEIT SWAP CHAIN
+############################
+
+espionage_operation_event = {
+	id = eo_op.750
+	title = eo_op.750.name
+	desc = eo_op.750.desc
+	picture = GFX_evt_spymaster
+	show_sound = event_default
+	espionage_operation = yes
+	is_triggered_only = yes
+
+	option = { name = ACKNOWLEDGED }
+}
+
+espionage_operation_event = {
+	id = eo_op.755
+	title = eo_op.755.name
+	desc = eo_op.755.desc
+	picture = GFX_evt_treasure_pile
+	show_sound = event_spymaster
+	espionage_operation = yes
+	is_triggered_only = yes
+
+	option = { name = ACKNOWLEDGED }
+}
+
+espionage_operation_event = {
+	id = eo_op.760
+	title = eo_op.760.name
+	desc = eo_op.760.desc
+	picture = GFX_evt_treasure_pile
+	show_sound = event_spymaster
+	espionage_operation = yes
+	is_triggered_only = yes
+
+	immediate = {
+		set_espionage_operation_progress_locked = yes
+		target = { save_event_target_as = eo_target_country }
+	}
+
+	option = {
+		name = LAUNCH_OPERATION
+		hidden_effect = {
+			owner = { country_event = { id = eo_op.765 days = 1 scopes = { from = prev } } }
+		}
+	}
+
+	after = {
+		set_espionage_operation_progress_locked = no
+	}
+}
+
+country_event = {
+	id = eo_op.765
+	title = eo_op.765.name
+	desc = {
+		trigger = { from.target = { eo_has_stealable_relic = yes } }
+		text = eo_op.765.desc
+	}
+	desc = {
+		trigger = { from.target = { eo_has_stealable_relic = no } }
+		text = eo_op.765.desc.no_relic
+	}
+	picture = GFX_evt_treasure_pile
+	show_sound = event_espionage_concluded
+	is_triggered_only = yes
+
+	trigger = {
+		exists = from
+		exists = from.target
+	}
+
+	immediate = {
+		save_event_target_as = eo_heist_attacker
+		from.target = {
+			save_event_target_as = eo_target_country
+			save_event_target_as = eo_heist_victim
+		}
+	}
+
+	option = {
+		name = eo_op.765.a
+		trigger = { from.target = { eo_has_stealable_relic = yes } }
+		ai_chance = { factor = 10 }
+		steal_relic = {
+			target = from.target
+			relic = random
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_relic = r_war_forge
+					NOT = { is_variable_set = cybrex_count }
+				}
+				set_variable = {
+					which = cybrex_count
+					value = 1
+				}
+			}
+			from.target = {
+				set_saved_date = {
+					key = eo_recent_relic_heist_victim
+					days_from_present = 5400
+					expires = 5400
+				}
+			}
+			random_list = {
+				30 = {
+					modifier = {
+						add = 20
+						relative_encryption_decryption = {
+							target = from.target
+							value < 1.0
+						}
+					}
+					add_modifier = {
+						modifier = eo_heist_exposed
+						days = 1800
+					}
+					from.target = {
+						set_timed_country_flag = {
+							flag = eo_heist_traced
+							days = 30
+						}
+						add_opinion_modifier = {
+							who = root
+							modifier = opinion_eo_relic_stolen
+						}
+						add_casus_belli = {
+							type = cb_humiliation
+							who = root
+							days = 3600
+						}
+						country_event = { id = eo_op.766 }
+					}
+				}
+				70 = {
+					modifier = {
+						add = -20
+						relative_encryption_decryption = {
+							target = from.target
+							value < 1.0
+						}
+					}
+					random_list = {
+						25 = {
+							from.target = {
+								country_event = { id = eo_op.767 days = 180 random = 180 }
+							}
+							country_event = { id = eo_op.768 days = 180 random = 180 }
+						}
+						75 = {
+							from.target = {
+								country_event = { id = eo_op.766 }
+							}
+						}
+					}
+				}
+			}
+		}
+		from.spynetwork = {
+			add_spy_network_level_on_success_effect = { VALUE = -50 }
+		}
+	}
+
+	option = {
+		name = eo_op.765.b
+		icon = {
+			icon = GFX_espionage_asset_icon
+			text = ESPIONAGE_OPERATION_ASSET_EVENT_OPTION
+		}
+		trigger = {
+			from.target = { eo_has_stealable_relic = yes }
+			from = {
+				OR = {
+					has_espionage_asset_subterfuge = yes
+					has_espionage_asset_economy = yes
+				}
+			}
+		}
+		ai_chance = { factor = 25 }
+		custom_tooltip = eo_op.765.b.tooltip
+		steal_relic = {
+			target = from.target
+			relic = random
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_relic = r_war_forge
+					NOT = { is_variable_set = cybrex_count }
+				}
+				set_variable = {
+					which = cybrex_count
+					value = 1
+				}
+			}
+			from.target = {
+				set_saved_date = {
+					key = eo_recent_relic_heist_victim
+					days_from_present = 5400
+					expires = 5400
+				}
+				country_event = { id = eo_op.767 days = 180 random = 180 }
+			}
+			country_event = { id = eo_op.768 days = 180 random = 180 }
+		}
+		from = {
+			if = {
+				limit = { has_espionage_asset_subterfuge = yes }
+				destroy_espionage_asset_subterfuge = yes
+			}
+			else = {
+				destroy_espionage_asset_economy = yes
+			}
+			spynetwork = {
+				add_spy_network_level_on_success_effect = { VALUE = -35 }
+			}
+		}
+	}
+
+	option = {
+		name = UNFORTUNATE
+		trigger = { from.target = { eo_has_stealable_relic = no } }
+	}
+
+	after = {
+		if = {
+			limit = { from.target = { has_country_flag = eo_recent_relic_heist_victim } }
+			custom_tooltip = eo_op.765.cooldown
+			hidden_effect = {
+				from.spynetwork = {
+					set_saved_date = {
+						key = eo_relic_heist_cooldown
+						days_from_present = 7200
+						expires = 7200
+					}
+				}
+				if = {
+					limit = { has_ascension_perk = ap_become_the_crisis }
+					complete_crisis_objective = crisobj_perform_upsetting_operations
+				}
+			}
+		}
+		hidden_effect = {
+			destroy_espionage_operation = from
+		}
+	}
+}
+
+country_event = {
+	id = eo_op.766
+	title = eo_op.766.name
+	desc = {
+		trigger = { has_country_flag = eo_heist_traced }
+		text = eo_op.766.desc.traced
+	}
+	desc = {
+		trigger = { NOT = { has_country_flag = eo_heist_traced } }
+		text = eo_op.766.desc.covert
+	}
+	picture = GFX_evt_treasure_pile
+	show_sound = event_red_alert
+	is_triggered_only = yes
+
+	option = { name = CURSES }
+
+	after = {
+		hidden_effect = {
+			remove_country_flag = eo_heist_traced
+		}
+	}
+}
+
+country_event = {
+	id = eo_op.767
+	title = eo_op.767.name
+	desc = eo_op.767.desc
+	picture = GFX_evt_treasure_pile
+	show_sound = event_bad_omen
+	is_triggered_only = yes
+
+	trigger = {
+		exists = event_target:eo_heist_attacker
+	}
+
+	option = {
+		name = CURSES
+		add_modifier = {
+			modifier = eo_relic_humiliation
+			days = 1800
+		}
+	}
+}
+
+country_event = {
+	id = eo_op.768
+	title = eo_op.768.name
+	desc = eo_op.768.desc
+	picture = GFX_evt_treasure_pile
+	show_sound = event_espionage_concluded
+	is_triggered_only = yes
+
+	trigger = {
+		exists = event_target:eo_heist_victim
+	}
+
+	option = {
+		name = eo_op.768.a
+		add_monthly_resource_mult = {
+			resource = unity
+			value = 12
+			min = 500
+			max = 10000
+		}
+	}
+}
+
+############################
+# 10. SABOTAGE MEGASTRUCTURE
+############################
+
+espionage_operation_event = {
+	id = eo_op.800
+	title = eo_op.800.name
+	desc = eo_op.800.desc
+	picture = GFX_evt_ringworld
+	show_sound = event_default
+	espionage_operation = yes
+	is_triggered_only = yes
+
+	option = { name = ACKNOWLEDGED }
+}
+
+espionage_operation_event = {
+	id = eo_op.805
+	title = eo_op.805.name
+	desc = eo_op.805.desc
+	picture = GFX_evt_synth_sabotage
+	show_sound = event_spymaster
+	espionage_operation = yes
+	is_triggered_only = yes
+
+	option = { name = ACKNOWLEDGED }
+}
+
+espionage_operation_event = {
+	id = eo_op.810
+	title = eo_op.810.name
+	desc = eo_op.810.desc
+	picture = GFX_evt_ringworld
+	show_sound = event_spymaster
+	espionage_operation = yes
+	is_triggered_only = yes
+
+	immediate = {
+		set_espionage_operation_progress_locked = yes
+		target = { save_event_target_as = eo_target_country }
+	}
+
+	option = {
+		name = LAUNCH_OPERATION
+		hidden_effect = {
+			owner = { country_event = { id = eo_op.815 days = 1 scopes = { from = prev } } }
+		}
+	}
+
+	after = {
+		set_espionage_operation_progress_locked = no
+	}
+}
+
+country_event = {
+	id = eo_op.815
+	title = eo_op.815.name
+	desc = {
+		trigger = { exists = event_target:eo_sabotaged_mega }
+		text = eo_op.815.desc
+	}
+	desc = {
+		trigger = { NOT = { exists = event_target:eo_sabotaged_mega } }
+		text = eo_op.815.desc.no_target
+	}
+	picture = GFX_evt_ringworld
+	show_sound = event_espionage_concluded
+	is_triggered_only = yes
+
+	trigger = {
+		exists = from
+		exists = from.target
+	}
+
+	immediate = {
+		from.target = {
+			save_event_target_as = eo_target_country
+			random_owned_megastructure = {
+				limit = { is_upgrading = yes }
+				save_event_target_as = eo_sabotaged_mega
+				solar_system = { save_event_target_as = eo_mega_system }
+			}
+		}
+	}
+
+	option = {
+		name = eo_op.815.a
+		trigger = { exists = event_target:eo_sabotaged_mega }
+		ai_chance = { factor = 10 }
+		from.target = {
+			add_modifier = {
+				modifier = eo_megastructure_sabotaged
+				days = 1800
+			}
+			if = {
+				limit = { has_monthly_income = { resource = alloys value > 0 } }
+				add_monthly_resource_mult = {
+					resource = alloys
+					value = -10
+					min = -1000
+					max = -4000
+				}
+			}
+			else = {
+				add_resource = { alloys = -1000 }
+			}
+			hidden_effect = {
+				country_event = { id = eo_op.816 }
+			}
+		}
+		from.spynetwork = {
+			add_spy_network_level_on_success_effect = { VALUE = -30 }
+		}
+	}
+
+	option = {
+		name = eo_op.815.b
+		icon = {
+			icon = GFX_espionage_asset_icon
+			text = ESPIONAGE_OPERATION_ASSET_EVENT_OPTION
+		}
+		trigger = {
+			exists = event_target:eo_sabotaged_mega
+			from = {
+				OR = {
+					has_espionage_asset_technology = yes
+					has_espionage_asset_sabotage = yes
+				}
+			}
+		}
+		ai_chance = { factor = 25 }
+		add_monthly_resource_mult = {
+			resource = engineering_research
+			value = 12
+			min = 1500
+			max = 30000
+		}
+		from.target = {
+			add_modifier = {
+				modifier = eo_megastructure_sabotaged_severe
+				days = 2520
+			}
+			if = {
+				limit = { has_monthly_income = { resource = alloys value > 0 } }
+				add_monthly_resource_mult = {
+					resource = alloys
+					value = -15
+					min = -1500
+					max = -6000
+				}
+			}
+			else = {
+				add_resource = { alloys = -1500 }
+			}
+			hidden_effect = {
+				set_timed_country_flag = {
+					flag = eo_mega_sabotage_severe
+					days = 30
+				}
+				country_event = { id = eo_op.816 }
+			}
+		}
+		from = {
+			if = {
+				limit = { has_espionage_asset_technology = yes }
+				destroy_espionage_asset_technology = yes
+			}
+			else = {
+				destroy_espionage_asset_sabotage = yes
+			}
+			spynetwork = {
+				add_spy_network_level_on_success_effect = { VALUE = -40 }
+			}
+		}
+	}
+
+	option = {
+		name = UNFORTUNATE
+		trigger = { NOT = { exists = event_target:eo_sabotaged_mega } }
+	}
+
+	after = {
+		if = {
+			limit = { exists = event_target:eo_sabotaged_mega }
+			custom_tooltip = eo_op.815.cooldown
+			hidden_effect = {
+				from.spynetwork = {
+					set_saved_date = {
+						key = eo_sabotage_megastructure_cooldown
+						days_from_present = 2880
+						expires = 2880
+					}
+				}
+				if = {
+					limit = { has_ascension_perk = ap_become_the_crisis }
+					complete_crisis_objective = crisobj_perform_upsetting_operations
+				}
+			}
+		}
+		hidden_effect = {
+			destroy_espionage_operation = from
+		}
+	}
+}
+
+country_event = {
+	id = eo_op.816
+	title = eo_op.816.name
+	desc = {
+		trigger = { has_country_flag = eo_mega_sabotage_severe }
+		text = eo_op.816.desc.severe
+	}
+	desc = {
+		trigger = { NOT = { has_country_flag = eo_mega_sabotage_severe } }
+		text = eo_op.816.desc
+	}
+	picture = GFX_evt_ringworld
+	location = event_target:eo_sabotaged_mega
+	show_sound = event_red_alert
+	is_triggered_only = yes
+
+	trigger = {
+		exists = event_target:eo_sabotaged_mega
+	}
+
+	option = {
+		name = eo_op.816.a
+		allow = {
+			OR = {
+				AND = {
+					NOT = { has_country_flag = eo_mega_sabotage_severe }
+					resource_stockpile_compare = { resource = alloys value >= 2500 }
+				}
+				AND = {
+					has_country_flag = eo_mega_sabotage_severe
+					resource_stockpile_compare = { resource = alloys value >= 4000 }
+				}
+			}
+		}
+		if = {
+			limit = { has_country_flag = eo_mega_sabotage_severe }
+			add_resource = { alloys = -4000 }
+			remove_modifier = eo_megastructure_sabotaged_severe
+		}
+		else = {
+			add_resource = { alloys = -2500 }
+			remove_modifier = eo_megastructure_sabotaged
+		}
+		add_modifier = {
+			modifier = eo_megastructure_repairing
+			days = 720
+		}
+		ai_chance = {
+			factor = 10
+			modifier = {
+				factor = 0
+				has_deficit = alloys
+			}
+		}
+	}
+
+	option = {
+		name = eo_op.816.b
+		ai_chance = { factor = 5 }
+	}
+
+	after = {
+		hidden_effect = {
+			remove_country_flag = eo_mega_sabotage_severe
+		}
+	}
+}
+
+############################
 # 900. VANILLA OPERATION PAYOFF BUFFS
 ############################
 

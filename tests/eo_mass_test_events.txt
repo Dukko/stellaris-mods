@@ -1,0 +1,323 @@
+# Execute via Stellaris console (~): run eo_mass_test.txt (or: effect_file eo_mass_test_events.txt)
+
+if = {
+	limit = { is_scope_type = country }
+	save_event_target_as = eo_t_player
+}
+else_if = {
+	limit = { exists = owner }
+	owner = { save_event_target_as = eo_t_player }
+}
+else_if = {
+	limit = {
+		exists = solar_system
+		solar_system = { exists = owner }
+	}
+	solar_system = { owner = { save_event_target_as = eo_t_player } }
+}
+else_if = {
+	limit = { any_playable_country = { is_ai = no } }
+	random_playable_country = {
+		limit = { is_ai = no }
+		save_event_target_as = eo_t_player
+	}
+}
+
+if = {
+	limit = { NOT = { exists = event_target:eo_t_player } }
+	log = "EO_MASS_TEST: FAIL: Could not resolve player country scope"
+}
+else = {
+	event_target:eo_t_player = {
+		log = "EO_MASS_TEST: === EVENTS START ==="
+
+		# 1. Defection Civil War (eo_op.420)
+		random_country = {
+			limit = {
+				is_country_type = default
+				is_subject = yes
+				is_homicidal = no
+				exists = overlord
+				overlord = {
+					is_country_type = default
+					is_homicidal = no
+					NOT = { is_same_value = event_target:eo_t_player }
+				}
+			}
+			save_event_target_as = eo_defector
+			remove_country_flag = eo_defection_chain_active
+			overlord = { save_event_target_as = eo_old_overlord }
+		}
+		if = {
+			limit = {
+				is_subject = no
+				is_homicidal = no
+				exists = event_target:eo_defector
+				exists = event_target:eo_old_overlord
+				NOR = {
+					is_in_federation_with = event_target:eo_old_overlord
+					has_defensive_pact = event_target:eo_old_overlord
+				}
+			}
+			save_event_target_as = eo_sponsor
+			country_event = { id = eo_op.420 }
+			log = "EO_MASS_TEST: PASS: Fired eo_op.420 (Defection Civil War)"
+		}
+		else = {
+			log = "EO_MASS_TEST: SKIP: eo_op.420 preconditions not met (subject/overlord unavailable or player treaty/subject/homicidal)"
+		}
+
+		# 2. CCO EKF -> Spared Orphan Prodigy (eo_op.518 + eo_op.520)
+		if = {
+			limit = {
+				is_gestalt = no
+				is_homicidal = no
+			}
+			random_country = {
+				limit = {
+					is_country_type = default
+					is_ai = yes
+					is_gestalt = no
+					NOT = { is_same_value = event_target:eo_t_player }
+					exists = owner_main_species
+					owner_main_species = { is_robotic = no }
+				}
+				save_event_target_as = eo_orphan_origin
+				owner_main_species = { save_event_target_as = eo_orphan_species }
+				add_modifier = {
+					modifier = eliminate_key_figure_target_penalty
+					days = 3600
+				}
+			}
+			if = {
+				limit = {
+					exists = event_target:eo_orphan_origin
+					exists = event_target:eo_orphan_species
+				}
+				remove_country_flag = eo_orphan_chain_active
+				country_event = { id = eo_op.518 }
+				country_event = { id = eo_op.520 }
+				log = "EO_MASS_TEST: PASS: Fired eo_op.518+520 (CCO EKF -> Spared Orphan Prodigy)"
+			}
+			else = {
+				log = "EO_MASS_TEST: SKIP: eo_op.518+520 preconditions not met (no eligible non-gestalt organic AI)"
+			}
+		}
+		else = {
+			log = "EO_MASS_TEST: SKIP: eo_op.518+520 skipped (player is gestalt or homicidal)"
+		}
+
+		# 3. Poach Leader -> Double Agent (eo_op.620)
+		if = {
+			limit = { is_gestalt = no }
+			random_country = {
+				limit = {
+					is_country_type = default
+					is_ai = yes
+					is_gestalt = no
+					NOT = { is_same_value = event_target:eo_t_player }
+					any_owned_leader = { eo_is_valid_poach_leader = yes }
+				}
+				save_event_target_as = eo_poach_origin
+				random_owned_leader = {
+					limit = { eo_is_valid_poach_leader = yes }
+					save_event_target_as = eo_poach_target
+				}
+			}
+			if = {
+				limit = {
+					exists = event_target:eo_poach_origin
+					exists = event_target:eo_poach_target
+				}
+				clone_leader = {
+					target = event_target:eo_poach_target
+					skip_background_generation = yes
+					effect = { save_event_target_as = eo_poached_leader }
+				}
+				country_event = { id = eo_op.620 }
+				log = "EO_MASS_TEST: PASS: Fired eo_op.620 (Poach Leader -> Double Agent)"
+			}
+			else = {
+				log = "EO_MASS_TEST: SKIP: eo_op.620 preconditions not met (no eligible AI leader to poach)"
+			}
+		}
+		else = {
+			log = "EO_MASS_TEST: SKIP: eo_op.620 skipped (player is gestalt)"
+		}
+
+		# 4. Sabotage Federation -> Leaked Secret Clause (eo_op.670)
+		random_country = {
+			limit = {
+				is_country_type = default
+				is_ai = yes
+				has_federation = yes
+				NOT = { is_in_federation_with = event_target:eo_t_player }
+				federation = {
+					count_member = { count >= 2 }
+				}
+			}
+			save_event_target_as = eo_fed_target
+			federation = {
+				add_cohesion = -35
+				random_member = {
+					limit = {
+						NOT = { is_same_value = event_target:eo_fed_target }
+						is_subject = no
+					}
+					save_event_target_as = eo_fed_rival_member
+				}
+				if = {
+					limit = { NOT = { exists = event_target:eo_fed_rival_member } }
+					random_member = {
+						limit = { NOT = { is_same_value = event_target:eo_fed_target } }
+						save_event_target_as = eo_fed_rival_member
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				exists = event_target:eo_fed_target
+				exists = event_target:eo_fed_rival_member
+			}
+			save_event_target_as = eo_fed_sponsor
+			event_target:eo_fed_rival_member = {
+				country_event = { id = eo_op.670 }
+			}
+			log = "EO_MASS_TEST: PASS: Fired eo_op.670 (Sabotage Federation -> Leaked Secret Clause)"
+		}
+		else = {
+			log = "EO_MASS_TEST: SKIP: eo_op.670 preconditions not met (no 2+ member AI federation)"
+		}
+
+		# 5. False Flag Provocation (eo_op.716 + eo_op.717)
+		random_country = {
+			limit = {
+				is_country_type = default
+				is_ai = yes
+				is_homicidal = no
+				NOT = { is_same_value = event_target:eo_t_player }
+				any_relation = {
+					is_country_type = default
+					is_homicidal = no
+					is_subject = no
+					NOT = { is_same_value = event_target:eo_t_player }
+					NOT = { is_at_war_with = prev }
+					NOT = { is_overlord_to = prev }
+				}
+			}
+			save_event_target_as = eo_ff_victim
+			random_relation = {
+				limit = {
+					is_country_type = default
+					is_homicidal = no
+					is_subject = no
+					NOT = { is_same_value = event_target:eo_t_player }
+					NOT = { is_at_war_with = event_target:eo_ff_victim }
+					NOT = { is_overlord_to = event_target:eo_ff_victim }
+					NOT = { event_target:eo_ff_victim = { is_overlord_to = prev } }
+				}
+				save_event_target_as = eo_scapegoat
+			}
+		}
+		if = {
+			limit = {
+				exists = event_target:eo_ff_victim
+				exists = event_target:eo_scapegoat
+			}
+			event_target:eo_ff_victim = {
+				add_opinion_modifier = {
+					who = event_target:eo_scapegoat
+					modifier = opinion_eo_false_flag_severe
+				}
+				add_casus_belli = {
+					type = cb_humiliation
+					who = event_target:eo_scapegoat
+					days = 3600
+				}
+				set_timed_country_flag = {
+					flag = eo_false_flag_escalated
+					days = 30
+				}
+				country_event = { id = eo_op.716 }
+			}
+			event_target:eo_scapegoat = {
+				add_opinion_modifier = {
+					who = event_target:eo_ff_victim
+					modifier = opinion_eo_false_flag_severe
+				}
+				country_event = { id = eo_op.717 }
+			}
+			log = "EO_MASS_TEST: PASS: Fired eo_op.716+717 (False Flag Provocation)"
+		}
+		else = {
+			log = "EO_MASS_TEST: SKIP: eo_op.716+717 preconditions not met (no eligible AI victim/scapegoat pair)"
+		}
+
+		# 6. Grand Relic Heist -> Counterfeit Swap (eo_op.767 + eo_op.768)
+		random_country = {
+			limit = {
+				is_country_type = default
+				is_ai = yes
+				NOT = { is_same_value = event_target:eo_t_player }
+				eo_has_stealable_relic = yes
+			}
+			save_event_target_as = eo_heist_victim
+		}
+		if = {
+			limit = { exists = event_target:eo_heist_victim }
+			save_event_target_as = eo_heist_attacker
+			steal_relic = {
+				target = event_target:eo_heist_victim
+				relic = random
+			}
+			event_target:eo_heist_victim = {
+				country_event = { id = eo_op.767 }
+			}
+			country_event = { id = eo_op.768 }
+			log = "EO_MASS_TEST: PASS: Fired eo_op.767+768 (Grand Relic Heist)"
+		}
+		else = {
+			log = "EO_MASS_TEST: SKIP: eo_op.767+768 preconditions not met (no AI with stealable relic)"
+		}
+
+		# 7. Sabotage Megastructure (eo_op.816)
+		random_country = {
+			limit = {
+				is_country_type = default
+				is_ai = yes
+				NOT = { is_same_value = event_target:eo_t_player }
+				any_owned_megastructure = { is_upgrading = yes }
+			}
+			save_event_target_as = eo_t_mega_victim
+			random_owned_megastructure = {
+				limit = { is_upgrading = yes }
+				save_event_target_as = eo_sabotaged_mega
+				solar_system = { save_event_target_as = eo_mega_system }
+			}
+		}
+		if = {
+			limit = {
+				exists = event_target:eo_t_mega_victim
+				exists = event_target:eo_sabotaged_mega
+			}
+			event_target:eo_t_mega_victim = {
+				add_modifier = {
+					modifier = eo_megastructure_sabotaged_severe
+					days = 2520
+				}
+				set_timed_country_flag = {
+					flag = eo_mega_sabotage_severe
+					days = 30
+				}
+				country_event = { id = eo_op.816 }
+			}
+			log = "EO_MASS_TEST: PASS: Fired eo_op.816 (Sabotage Megastructure)"
+		}
+		else = {
+			log = "EO_MASS_TEST: SKIP: eo_op.816 preconditions not met (no AI with upgrading megastructure)"
+		}
+
+		log = "EO_MASS_TEST: === COMPLETE ==="
+	}
+}

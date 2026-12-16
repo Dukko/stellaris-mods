@@ -1,0 +1,2 @@
+effect_file eo_mass_test_setup.txt
+effect_file eo_mass_test_events.txt

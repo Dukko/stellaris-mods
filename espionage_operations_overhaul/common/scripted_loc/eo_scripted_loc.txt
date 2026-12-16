@@ -239,3 +239,95 @@ defined_text = {
 	text = { trigger = { is_pacifist = yes } localization_key = eo_loc_overlord_fold_pac }
 	default = eo_loc_overlord_fold_default
 }
+
+defined_text = {
+	name = GetEODoubleAgentCatchFlavor
+	random = no
+	text = { trigger = { is_megacorp = yes } localization_key = eo_loc_da_catch_megacorp }
+	text = { trigger = { is_fanatic_authoritarian = yes } localization_key = eo_loc_da_catch_auth }
+	text = { trigger = { is_fanatic_egalitarian = yes } localization_key = eo_loc_da_catch_egal }
+	text = { trigger = { is_fanatic_xenophobe = yes } localization_key = eo_loc_da_catch_phobe }
+	text = { trigger = { is_fanatic_xenophile = yes } localization_key = eo_loc_da_catch_phile }
+	text = { trigger = { is_fanatic_spiritualist = yes } localization_key = eo_loc_da_catch_spir }
+	text = { trigger = { is_fanatic_materialist = yes } localization_key = eo_loc_da_catch_mat }
+	text = { trigger = { is_fanatic_militarist = yes } localization_key = eo_loc_da_catch_mil }
+	text = { trigger = { is_fanatic_pacifist = yes } localization_key = eo_loc_da_catch_pac }
+	text = { trigger = { is_authoritarian = yes } localization_key = eo_loc_da_catch_auth }
+	text = { trigger = { is_egalitarian = yes } localization_key = eo_loc_da_catch_egal }
+	text = { trigger = { is_xenophobe = yes } localization_key = eo_loc_da_catch_phobe }
+	text = { trigger = { is_xenophile = yes } localization_key = eo_loc_da_catch_phile }
+	text = { trigger = { is_spiritualist = yes } localization_key = eo_loc_da_catch_spir }
+	text = { trigger = { is_materialist = yes } localization_key = eo_loc_da_catch_mat }
+	text = { trigger = { is_militarist = yes } localization_key = eo_loc_da_catch_mil }
+	text = { trigger = { is_pacifist = yes } localization_key = eo_loc_da_catch_pac }
+	default = eo_loc_da_catch_default
+}
+
+defined_text = {
+	name = GetEODoubleAgentExecuteOption
+	random = no
+	text = { trigger = { is_megacorp = yes } localization_key = eo_loc_da_exec_megacorp }
+	text = { trigger = { is_fanatic_authoritarian = yes } localization_key = eo_loc_da_exec_auth }
+	text = { trigger = { is_fanatic_egalitarian = yes } localization_key = eo_loc_da_exec_egal }
+	text = { trigger = { is_fanatic_xenophobe = yes } localization_key = eo_loc_da_exec_phobe }
+	text = { trigger = { is_fanatic_xenophile = yes } localization_key = eo_loc_da_exec_phile }
+	text = { trigger = { is_fanatic_spiritualist = yes } localization_key = eo_loc_da_exec_spir }
+	text = { trigger = { is_fanatic_materialist = yes } localization_key = eo_loc_da_exec_mat }
+	text = { trigger = { is_fanatic_militarist = yes } localization_key = eo_loc_da_exec_mil }
+	text = { trigger = { is_fanatic_pacifist = yes } localization_key = eo_loc_da_exec_pac }
+	text = { trigger = { is_authoritarian = yes } localization_key = eo_loc_da_exec_auth }
+	text = { trigger = { is_egalitarian = yes } localization_key = eo_loc_da_exec_egal }
+	text = { trigger = { is_xenophobe = yes } localization_key = eo_loc_da_exec_phobe }
+	text = { trigger = { is_xenophile = yes } localization_key = eo_loc_da_exec_phile }
+	text = { trigger = { is_spiritualist = yes } localization_key = eo_loc_da_exec_spir }
+	text = { trigger = { is_materialist = yes } localization_key = eo_loc_da_exec_mat }
+	text = { trigger = { is_militarist = yes } localization_key = eo_loc_da_exec_mil }
+	text = { trigger = { is_pacifist = yes } localization_key = eo_loc_da_exec_pac }
+	default = eo_loc_da_exec_default
+}
+
+defined_text = {
+	name = GetEODoubleAgentFeedOption
+	random = no
+	text = { trigger = { is_megacorp = yes } localization_key = eo_loc_da_feed_megacorp }
+	text = { trigger = { is_fanatic_authoritarian = yes } localization_key = eo_loc_da_feed_auth }
+	text = { trigger = { is_fanatic_egalitarian = yes } localization_key = eo_loc_da_feed_egal }
+	text = { trigger = { is_fanatic_xenophobe = yes } localization_key = eo_loc_da_feed_phobe }
+	text = { trigger = { is_fanatic_xenophile = yes } localization_key = eo_loc_da_feed_phile }
+	text = { trigger = { is_fanatic_spiritualist = yes } localization_key = eo_loc_da_feed_spir }
+	text = { trigger = { is_fanatic_materialist = yes } localization_key = eo_loc_da_feed_mat }
+	text = { trigger = { is_fanatic_militarist = yes } localization_key = eo_loc_da_feed_mil }
+	text = { trigger = { is_fanatic_pacifist = yes } localization_key = eo_loc_da_feed_pac }
+	text = { trigger = { is_authoritarian = yes } localization_key = eo_loc_da_feed_auth }
+	text = { trigger = { is_egalitarian = yes } localization_key = eo_loc_da_feed_egal }
+	text = { trigger = { is_xenophobe = yes } localization_key = eo_loc_da_feed_phobe }
+	text = { trigger = { is_xenophile = yes } localization_key = eo_loc_da_feed_phile }
+	text = { trigger = { is_spiritualist = yes } localization_key = eo_loc_da_feed_spir }
+	text = { trigger = { is_materialist = yes } localization_key = eo_loc_da_feed_mat }
+	text = { trigger = { is_militarist = yes } localization_key = eo_loc_da_feed_mil }
+	text = { trigger = { is_pacifist = yes } localization_key = eo_loc_da_feed_pac }
+	default = eo_loc_da_feed_default
+}
+
+defined_text = {
+	name = GetEODoubleAgentFlipOption
+	random = no
+	text = { trigger = { is_megacorp = yes } localization_key = eo_loc_da_flip_megacorp }
+	text = { trigger = { is_fanatic_authoritarian = yes } localization_key = eo_loc_da_flip_auth }
+	text = { trigger = { is_fanatic_egalitarian = yes } localization_key = eo_loc_da_flip_egal }
+	text = { trigger = { is_fanatic_xenophobe = yes } localization_key = eo_loc_da_flip_phobe }
+	text = { trigger = { is_fanatic_xenophile = yes } localization_key = eo_loc_da_flip_phile }
+	text = { trigger = { is_fanatic_spiritualist = yes } localization_key = eo_loc_da_flip_spir }
+	text = { trigger = { is_fanatic_materialist = yes } localization_key = eo_loc_da_flip_mat }
+	text = { trigger = { is_fanatic_militarist = yes } localization_key = eo_loc_da_flip_mil }
+	text = { trigger = { is_fanatic_pacifist = yes } localization_key = eo_loc_da_flip_pac }
+	text = { trigger = { is_authoritarian = yes } localization_key = eo_loc_da_flip_auth }
+	text = { trigger = { is_egalitarian = yes } localization_key = eo_loc_da_flip_egal }
+	text = { trigger = { is_xenophobe = yes } localization_key = eo_loc_da_flip_phobe }
+	text = { trigger = { is_xenophile = yes } localization_key = eo_loc_da_flip_phile }
+	text = { trigger = { is_spiritualist = yes } localization_key = eo_loc_da_flip_spir }
+	text = { trigger = { is_materialist = yes } localization_key = eo_loc_da_flip_mat }
+	text = { trigger = { is_militarist = yes } localization_key = eo_loc_da_flip_mil }
+	text = { trigger = { is_pacifist = yes } localization_key = eo_loc_da_flip_pac }
+	default = eo_loc_da_flip_default
+}

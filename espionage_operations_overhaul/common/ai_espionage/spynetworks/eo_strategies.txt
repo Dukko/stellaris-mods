@@ -207,6 +207,41 @@ eo_default_empire = {
 				min = 1
 			}
 		}
+
+		operation_eo_poach_leader = {
+			operation_policy = eo_poach_leader_policy
+			target_value = {
+				min = 1
+			}
+		}
+
+		operation_eo_sabotage_federation = {
+			operation_policy = eo_sabotage_federation_policy
+			target_value = {
+				min = 1
+			}
+		}
+
+		operation_eo_false_flag = {
+			operation_policy = eo_false_flag_policy
+			target_value = {
+				min = 1
+			}
+		}
+
+		operation_eo_relic_heist = {
+			operation_policy = eo_relic_heist_policy
+			target_value = {
+				min = 1
+			}
+		}
+
+		operation_eo_sabotage_megastructure = {
+			operation_policy = eo_sabotage_megastructure_policy
+			target_value = {
+				min = 1
+			}
+		}
 	}
 }
 
@@ -418,6 +453,41 @@ eo_federation_empire = {
 
 		operation_shifting_allegiance_ai = {
 			operation_policy = shifting_allegiance_policy
+			target_value = {
+				min = 1
+			}
+		}
+
+		operation_eo_poach_leader = {
+			operation_policy = eo_poach_leader_policy
+			target_value = {
+				min = 1
+			}
+		}
+
+		operation_eo_sabotage_federation = {
+			operation_policy = eo_sabotage_federation_policy
+			target_value = {
+				min = 1
+			}
+		}
+
+		operation_eo_false_flag = {
+			operation_policy = eo_false_flag_policy
+			target_value = {
+				min = 1
+			}
+		}
+
+		operation_eo_relic_heist = {
+			operation_policy = eo_relic_heist_policy
+			target_value = {
+				min = 1
+			}
+		}
+
+		operation_eo_sabotage_megastructure = {
+			operation_policy = eo_sabotage_megastructure_policy
 			target_value = {
 				min = 1
 			}

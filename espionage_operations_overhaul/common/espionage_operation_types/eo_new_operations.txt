@@ -1,5 +1,9 @@
 @diff_t3 = 7
 @diff_t4 = 8
+@diff_t5 = 9
+@diff_t6 = 10
+@diff_t7 = 11
+@diff_t8 = 12
 
 @operationTargetedByTimer = 10800
 
@@ -140,6 +144,409 @@ operation_eo_subvert_subject = {
 		difficulty = @diff_t4
 		icon = GFX_espionage_chapter_icon_motion
 		event = eo_op.410
+	}
+
+	on_roll_failed = {
+		standard_espionage_operation_on_roll_failed = { RANDOM_EVENTS = operation_random_events_generic }
+	}
+	on_create = {
+		target = {
+			set_timed_country_flag = {
+				flag = espionage_operation_targeted_by@root.owner
+				days = @operationTargetedByTimer
+			}
+		}
+	}
+}
+
+operation_eo_poach_leader = {
+	target = none
+	categories = { op_cat_manipulation op_cat_government }
+	picture = GFX_evt_acquire_asset
+	desc = operation_eo_poach_leader_desc
+	stages = 3
+
+	resources = {
+		category = operations
+		cost = {
+			influence = 65
+		}
+		upkeep = {
+			energy = 8
+		}
+	}
+
+	spy_power_cost = 55
+
+	potential = {
+		has_nemesis = yes
+		owner = {
+			is_gestalt = no
+			is_homicidal = no
+		}
+		target = {
+			is_country_type = default
+			is_gestalt = no
+		}
+	}
+	allow = {
+		custom_tooltip = {
+			fail_text = eo_poach_leader_no_target_fail
+			target = {
+				any_owned_leader = {
+					eo_is_valid_poach_leader = yes
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = eo_poach_leader_cooldown_fail
+			NOT = { has_spynetwork_flag = eo_poach_leader_cooldown }
+		}
+		custom_tooltip = {
+			is_running_espionage_operation = no
+			fail_text = operation_one_at_a_time
+		}
+	}
+
+	stage = {
+		difficulty = @diff_t4
+		icon = GFX_espionage_chapter_icon_surveillance
+		event = eo_op.600
+	}
+	stage = {
+		difficulty = @diff_t5
+		icon = GFX_espionage_chapter_icon_target
+		event = eo_op.605
+	}
+	stage = {
+		difficulty = @diff_t5
+		icon = GFX_espionage_chapter_icon_motion
+		event = eo_op.610
+	}
+
+	on_roll_failed = {
+		standard_espionage_operation_on_roll_failed = { RANDOM_EVENTS = operation_random_events_generic }
+	}
+	on_create = {
+		target = {
+			set_timed_country_flag = {
+				flag = espionage_operation_targeted_by@root.owner
+				days = @operationTargetedByTimer
+			}
+		}
+	}
+}
+
+operation_eo_sabotage_federation = {
+	target = none
+	categories = { op_cat_provocation op_cat_diplomacy }
+	picture = GFX_evt_galactic_senate
+	desc = operation_eo_sabotage_federation_desc
+	stages = 3
+
+	resources = {
+		category = operations
+		cost = {
+			influence = 55
+		}
+		upkeep = {
+			energy = 7
+		}
+	}
+
+	spy_power_cost = 45
+
+	potential = {
+		has_nemesis = yes
+		target = {
+			is_country_type = default
+			has_federation = yes
+			NOT = { is_in_federation_with = root.owner }
+		}
+	}
+	allow = {
+		custom_tooltip = {
+			fail_text = eo_sabotage_federation_not_member_fail
+			target = {
+				has_federation = yes
+				NOT = { is_in_federation_with = root.owner }
+			}
+		}
+		custom_tooltip = {
+			fail_text = eo_sabotage_federation_cooldown_fail
+			NOT = { has_spynetwork_flag = eo_sabotage_federation_cooldown }
+		}
+		custom_tooltip = {
+			is_running_espionage_operation = no
+			fail_text = operation_one_at_a_time
+		}
+	}
+	abort = {
+		target = {
+			OR = {
+				has_federation = no
+				is_in_federation_with = root.owner
+			}
+		}
+	}
+
+	stage = {
+		difficulty = @diff_t4
+		icon = GFX_espionage_chapter_icon_surveillance
+		event = eo_op.650
+	}
+	stage = {
+		difficulty = @diff_t4
+		icon = GFX_espionage_chapter_icon_document
+		event = eo_op.655
+	}
+	stage = {
+		difficulty = @diff_t5
+		icon = GFX_espionage_chapter_icon_motion
+		event = eo_op.660
+	}
+
+	on_roll_failed = {
+		standard_espionage_operation_on_roll_failed = { RANDOM_EVENTS = operation_random_events_generic }
+	}
+	on_create = {
+		target = {
+			set_timed_country_flag = {
+				flag = espionage_operation_targeted_by@root.owner
+				days = @operationTargetedByTimer
+			}
+		}
+	}
+}
+
+operation_eo_false_flag = {
+	target = none
+	categories = { op_cat_provocation op_cat_diplomacy }
+	picture = GFX_evt_exploding_ship
+	desc = operation_eo_false_flag_desc
+	stages = 3
+
+	resources = {
+		category = operations
+		cost = {
+			influence = 60
+		}
+		upkeep = {
+			energy = 8
+		}
+	}
+
+	spy_power_cost = 50
+
+	potential = {
+		has_nemesis = yes
+		target = {
+			is_country_type = default
+			is_homicidal = no
+		}
+	}
+	allow = {
+		custom_tooltip = {
+			fail_text = eo_false_flag_no_target_fail
+			target = {
+				any_relation = {
+					is_country_type = default
+					is_homicidal = no
+					NOT = { is_same_value = root.owner }
+					NOT = { is_at_war_with = root.target }
+					NOT = { is_overlord_to = root.target }
+					NOT = { root.target = { is_overlord_to = prev } }
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = eo_false_flag_cooldown_fail
+			NOT = { has_spynetwork_flag = eo_false_flag_cooldown }
+		}
+		custom_tooltip = {
+			is_running_espionage_operation = no
+			fail_text = operation_one_at_a_time
+		}
+	}
+
+	stage = {
+		difficulty = @diff_t4
+		icon = GFX_espionage_chapter_icon_surveillance
+		event = eo_op.700
+	}
+	stage = {
+		difficulty = @diff_t4
+		icon = GFX_espionage_chapter_icon_target
+		event = eo_op.705
+	}
+	stage = {
+		difficulty = @diff_t5
+		icon = GFX_espionage_chapter_icon_motion
+		event = eo_op.710
+	}
+
+	on_roll_failed = {
+		standard_espionage_operation_on_roll_failed = { RANDOM_EVENTS = operation_random_events_generic }
+	}
+	on_create = {
+		target = {
+			set_timed_country_flag = {
+				flag = espionage_operation_targeted_by@root.owner
+				days = @operationTargetedByTimer
+			}
+		}
+	}
+}
+
+operation_eo_relic_heist = {
+	target = none
+	categories = { op_cat_subterfuge op_cat_economy }
+	picture = GFX_evt_treasure_pile
+	desc = operation_eo_relic_heist_desc
+	stages = 3
+
+	resources = {
+		category = operations
+		cost = {
+			influence = 150
+		}
+		upkeep = {
+			energy = 15
+		}
+	}
+
+	spy_power_cost = 80
+
+	potential = {
+		has_nemesis = yes
+		target = {
+			is_country_type = default
+			num_owned_relics > 0
+		}
+	}
+	allow = {
+		custom_tooltip = {
+			fail_text = eo_relic_heist_no_relic_fail
+			target = { eo_has_stealable_relic = yes }
+		}
+		custom_tooltip = {
+			fail_text = eo_relic_heist_alert_fail
+			target = { NOT = { has_country_flag = eo_recent_relic_heist_victim } }
+		}
+		custom_tooltip = {
+			fail_text = eo_relic_heist_cooldown_fail
+			NOT = { has_spynetwork_flag = eo_relic_heist_cooldown }
+		}
+		custom_tooltip = {
+			is_running_espionage_operation = no
+			fail_text = operation_one_at_a_time
+		}
+	}
+	abort = {
+		target = { eo_has_stealable_relic = no }
+	}
+
+	stage = {
+		difficulty = @diff_t6
+		icon = GFX_espionage_chapter_icon_surveillance
+		event = eo_op.750
+	}
+	stage = {
+		difficulty = @diff_t7
+		icon = GFX_espionage_chapter_icon_security
+		event = eo_op.755
+	}
+	stage = {
+		difficulty = @diff_t8
+		icon = GFX_espionage_chapter_icon_motion
+		event = eo_op.760
+	}
+
+	on_roll_failed = {
+		standard_espionage_operation_on_roll_failed = { RANDOM_EVENTS = operation_random_events_deepcover }
+	}
+	on_create = {
+		target = {
+			set_timed_country_flag = {
+				flag = espionage_operation_targeted_by@root.owner
+				days = @operationTargetedByTimer
+			}
+		}
+	}
+}
+
+operation_eo_sabotage_megastructure = {
+	target = none
+	categories = { op_cat_sabotage op_cat_technology }
+	picture = GFX_evt_ringworld
+	desc = operation_eo_sabotage_megastructure_desc
+	stages = 3
+
+	resources = {
+		category = operations
+		cost = {
+			influence = 65
+		}
+		upkeep = {
+			energy = 9
+		}
+	}
+
+	spy_power_cost = 55
+
+	potential = {
+		has_nemesis = yes
+		target = {
+			is_country_type = default
+			is_nomadic = no
+		}
+	}
+	allow = {
+		custom_tooltip = {
+			fail_text = eo_sabotage_megastructure_no_target_fail
+			target = {
+				any_owned_megastructure = {
+					is_upgrading = yes
+				}
+				NOR = {
+					has_modifier = eo_megastructure_sabotaged
+					has_modifier = eo_megastructure_sabotaged_severe
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = eo_sabotage_megastructure_cooldown_fail
+			NOT = { has_spynetwork_flag = eo_sabotage_megastructure_cooldown }
+		}
+		custom_tooltip = {
+			is_running_espionage_operation = no
+			fail_text = operation_one_at_a_time
+		}
+	}
+	abort = {
+		target = {
+			NOT = {
+				any_owned_megastructure = {
+					is_upgrading = yes
+				}
+			}
+		}
+	}
+
+	stage = {
+		difficulty = @diff_t4
+		icon = GFX_espionage_chapter_icon_surveillance
+		event = eo_op.800
+	}
+	stage = {
+		difficulty = @diff_t5
+		icon = GFX_espionage_chapter_icon_target
+		event = eo_op.805
+	}
+	stage = {
+		difficulty = @diff_t6
+		icon = GFX_espionage_chapter_icon_motion
+		event = eo_op.810
 	}
 
 	on_roll_failed = {
