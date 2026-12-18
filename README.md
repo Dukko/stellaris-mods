@@ -3,7 +3,7 @@
 Collection of Stellaris mods.
 
 ```bash
-git clone --recurse-submodules https://github.com/Dukko/stellaris-mods.git
+git clone https://github.com/Dukko/stellaris-mods.git
 ```
 
 ## Mods
@@ -12,8 +12,8 @@ git clone --recurse-submodules https://github.com/Dukko/stellaris-mods.git
 | --- | --- | --- | --- | --- |
 | `corona_preset_settings` | Corona Preset Settings (Skip Startup Menus) | `v4.6.*` | `3854033035` | |
 | `criminal_megacorp_only` | No More Megacorps | `v4.6.*` | `3761526656` | |
-| [`enclave-modules/Enclave Modules Mod`](https://github.com/Dukko/enclave-modules-mod) | Drukhal's Enclave Additions | `v4.6.*` | `3746975952` | Git submodule (v2.0.0: Hub, 11 enclaves, Situations) |
-| `enclave-modules-speeddial-patch` | Drukhal's Enclave Additions - UIOD SpeedDial Patch | `v4.6.*` | — | Optional SpeedDial button for Enclave Liaison Network |
+| `enclave-modules/Enclave Modules Mod` | Drukhal's Enclave Additions | `v4.6.*` | `3746975952` | v2.0.0: Hub, 11 enclaves, Situations |
+| `enclave-modules-speeddial-patch` | Drukhal's Enclave Additions - UIOD SpeedDial Patch | `v4.6.*` | `3858370407` | Optional SpeedDial button for Enclave Liaison Network |
 | `espionage_operations_overhaul` | Espionage Operations Overhaul | `v4.6.*` | `3856489131` | |
 | `ideal-system-locator` | Ideal System Locator (formerly Arc Furnace System Locator +) | `v4.6.*` | `3243319558` | |
 | `nomads-expanded/Nomads Expanded` | Nomads Expanded | — | — | WIP |
