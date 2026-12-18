@@ -171,6 +171,17 @@ class TestEspionageOverhaul(unittest.TestCase):
         for key in re.findall(r"(?:localization_key|default)\s*=\s*(eo_loc_[a-z0-9_]+)", sl_text):
             self.assertIn(key, loc_keys, f"Missing scripted_loc key {key}")
         sl_names = set(re.findall(r"^\tname\s*=\s*(GetEO[A-Za-z0-9_]+)", sl_text, re.M))
+        sl_blocks = re.split(r"(?=^defined_text\s*=\s*\{)", sl_text, flags=re.M)
+        sl_blocks = [b for b in sl_blocks if b.strip().startswith("defined_text")]
+        self.assertEqual(len(sl_blocks), 14, "Expected 14 defined_text blocks in eo_scripted_loc.txt")
+        for blk in sl_blocks:
+            self.assertIn("is_nomadic = yes", blk, "Missing is_nomadic branch in scripted_loc block")
+            self.assertIn("is_absolute = yes", blk, "Missing is_absolute branch in scripted_loc block")
+            self.assertLess(
+                blk.index("is_absolute = yes"),
+                blk.index("is_fanatic_authoritarian = yes"),
+                "is_absolute = yes must appear before is_fanatic_* in scripted_loc block",
+            )
         all_yml_text = "\n".join(p.read_bytes().decode("utf-8-sig") for p in yml_files)
         for placeholder in re.findall(r"\[Root\.(GetEO[A-Za-z0-9_]+)\]", all_yml_text):
             self.assertIn(placeholder, sl_names, f"Undefined placeholder [Root.{placeholder}]")
@@ -249,6 +260,23 @@ class TestEspionageOverhaul(unittest.TestCase):
                 self.assertIn(op, known_ops, f"Unknown strategy op {op}")
         for pol in re.findall(r"operation_policy\s*=\s*([a-zA-Z0-9_]+)", strat_txt):
             self.assertIn(pol, known_pols, f"Unknown strategy policy {pol}")
+
+        van_override_ops = set(
+            re.findall(
+                r"^(operation_[a-z0-9_]+)\s*=\s*\{",
+                (MOD_DIR / "common/espionage_operation_types/zz_eo_vanilla_operations.txt").read_text(encoding="utf-8"),
+                re.M,
+            )
+        )
+        strat_ops = {op for op in re.findall(r"^\t\t([a-zA-Z0-9_]+)\s*=\s*\{", strat_txt, re.M) if op != "modifier"}
+        for dlc_op in (
+            "operation_information_manipulation",
+            "operation_sow_ideological_doubt",
+            "operation_incite_ideological_revolt",
+            "operation_seize_waystation",
+        ):
+            self.assertIn(dlc_op, van_override_ops, f"Missing DLC vanilla op override {dlc_op}")
+            self.assertIn(dlc_op, strat_ops, f"Missing DLC vanilla op in eo_strategies.txt: {dlc_op}")
 
     def test_cco_compatibility(self) -> None:
         if not CCO_DIR.is_dir():

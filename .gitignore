@@ -1,5 +1,6 @@
 # Local Steam Workshop upload configs (contain local paths)
 *.vdf
+.workshop_upload_state.json
 
 # Root loose/scratch files and local agent tooling
 /awa65v.jpg

@@ -58,6 +58,7 @@ else = {
 				is_gestalt = no
 				is_homicidal = no
 				is_subject = no
+				is_nomadic = no
 				NOT = { is_same_value = event_target:eo_t_player }
 			}
 			save_event_target_as = eo_t_overlord
@@ -69,6 +70,7 @@ else = {
 					is_country_type = default
 					is_ai = yes
 					is_subject = no
+					is_nomadic = no
 					NOT = { is_same_value = event_target:eo_t_player }
 				}
 				save_event_target_as = eo_t_overlord

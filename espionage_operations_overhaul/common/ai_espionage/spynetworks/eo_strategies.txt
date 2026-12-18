@@ -242,6 +242,34 @@ eo_default_empire = {
 				min = 1
 			}
 		}
+
+		operation_information_manipulation = {
+			operation_policy = eo_ideological_manipulation_policy
+			target_value = {
+				min = 1
+			}
+		}
+
+		operation_sow_ideological_doubt = {
+			operation_policy = eo_ideological_manipulation_policy
+			target_value = {
+				min = 1
+			}
+		}
+
+		operation_incite_ideological_revolt = {
+			operation_policy = eo_ideological_revolt_policy
+			target_value = {
+				min = 1
+			}
+		}
+
+		operation_seize_waystation = {
+			operation_policy = eo_seize_waystation_policy
+			target_value = {
+				min = 1
+			}
+		}
 	}
 }
 
@@ -488,6 +516,34 @@ eo_federation_empire = {
 
 		operation_eo_sabotage_megastructure = {
 			operation_policy = eo_sabotage_megastructure_policy
+			target_value = {
+				min = 1
+			}
+		}
+
+		operation_information_manipulation = {
+			operation_policy = eo_ideological_manipulation_policy
+			target_value = {
+				min = 1
+			}
+		}
+
+		operation_sow_ideological_doubt = {
+			operation_policy = eo_ideological_manipulation_policy
+			target_value = {
+				min = 1
+			}
+		}
+
+		operation_incite_ideological_revolt = {
+			operation_policy = eo_ideological_revolt_policy
+			target_value = {
+				min = 1
+			}
+		}
+
+		operation_seize_waystation = {
+			operation_policy = eo_seize_waystation_policy
 			target_value = {
 				min = 1
 			}

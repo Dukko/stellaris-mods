@@ -52,7 +52,7 @@ eo_resources_siphoned = {
 	icon = "gfx/interface/icons/modifiers/mod_alloys_produces_mult.dds"
 	country_energy_produces_mult = -0.15
 	country_alloys_produces_mult = -0.10
-	planet_jobs_trade_produces_mult = -0.15
+	country_trade_produces_mult = -0.15
 }
 
 eo_subject_subverted = {

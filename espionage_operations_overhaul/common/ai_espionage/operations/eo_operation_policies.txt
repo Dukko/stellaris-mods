@@ -246,3 +246,102 @@ eo_sabotage_megastructure_policy = {
 		}
 	}
 }
+
+eo_ideological_manipulation_policy = {
+	weight = {
+		base = 6
+		modifier = {
+			owner = {
+				OR = {
+					is_rival = root.target
+					is_at_war_with = root.target
+				}
+			}
+			add = 8
+		}
+		modifier = {
+			owner = {
+				is_absolute = yes
+			}
+			add = 8
+		}
+		modifier = {
+			owner = {
+				OR = {
+					has_defensive_pact = root.target
+					is_in_federation_with = root.target
+					is_overlord_to = root.target
+				}
+			}
+			factor = 0
+		}
+		modifier = {
+			target = { is_overlord_to = root.owner }
+			factor = 0
+		}
+	}
+}
+
+eo_ideological_revolt_policy = {
+	weight = {
+		base = 0
+		modifier = {
+			owner = {
+				OR = {
+					is_rival = root.target
+					is_at_war_with = root.target
+				}
+			}
+			add = 15
+		}
+		modifier = {
+			owner = {
+				is_absolute = yes
+			}
+			add = 10
+		}
+		modifier = {
+			owner = {
+				OR = {
+					has_defensive_pact = root.target
+					is_in_federation_with = root.target
+					is_overlord_to = root.target
+				}
+			}
+			factor = 0
+		}
+		modifier = {
+			target = { is_overlord_to = root.owner }
+			factor = 0
+		}
+	}
+}
+
+eo_seize_waystation_policy = {
+	weight = {
+		base = 0
+		modifier = {
+			owner = {
+				OR = {
+					is_rival = root.target
+					is_at_war_with = root.target
+				}
+			}
+			add = 12
+		}
+		modifier = {
+			owner = {
+				OR = {
+					has_defensive_pact = root.target
+					is_in_federation_with = root.target
+					is_overlord_to = root.target
+				}
+			}
+			factor = 0
+		}
+		modifier = {
+			target = { is_overlord_to = root.owner }
+			factor = 0
+		}
+	}
+}

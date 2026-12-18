@@ -972,3 +972,265 @@ operation_spark_rebellion = {
 	}
 	on_create = { }
 }
+
+operation_information_manipulation = {
+	target = none
+	categories = { op_cat_manipulation }
+	picture = GFX_evt_spymaster
+	desc = operation_information_manipulation_desc
+	stages = 3
+
+	resources = {
+		category = operations
+		cost = {
+			influence = 30
+		}
+		upkeep = {
+			energy = 5
+		}
+	}
+
+	spy_power_cost = 25
+
+	potential = {
+		target = { is_country_type = default }
+		OR = {
+			owner = { exists = ideology }
+			target = { exists = ideology }
+		}
+	}
+	allow = {
+		custom_tooltip = {
+			fail_text = owner_or_target_needs_ideology
+			OR = {
+				owner = { exists = ideology }
+				target = { exists = ideology }
+			}
+		}
+		custom_tooltip = {
+			is_running_espionage_operation = no
+			fail_text = operation_one_at_a_time
+		}
+	}
+
+	stage = {
+		difficulty = @diff_t1
+		icon = GFX_espionage_chapter_icon_surveillance
+		event = forceofwill.7125
+	}
+	stage = {
+		difficulty = @diff_t1
+		icon = GFX_espionage_chapter_icon_target
+		event = forceofwill.7130
+	}
+	stage = {
+		difficulty = @diff_t1
+		icon = GFX_espionage_chapter_icon_success
+		event = forceofwill.7135
+	}
+	on_roll_failed = {
+		standard_espionage_operation_on_roll_failed = { RANDOM_EVENTS = operation_random_events_generic }
+	}
+}
+
+operation_sow_ideological_doubt = {
+	target = none
+	categories = { op_cat_manipulation }
+	picture = GFX_evt_overt_indoctrination
+	desc = operation_sow_ideological_doubt_desc
+	stages = 4
+
+	resources = {
+		category = operations
+		cost = {
+			influence = 30
+		}
+		upkeep = {
+			energy = 5
+		}
+	}
+
+	spy_power_cost = 30
+
+	potential = {
+		target = {
+			exists = ideology
+		}
+	}
+
+	allow = {
+		target = {
+			NOR = {
+				has_modifier = modifier_sow_ideological_doubt
+				has_modifier = modifier_sow_ideological_doubt_gestalt
+			}
+		}
+		custom_tooltip = {
+			is_running_espionage_operation = no
+			fail_text = operation_one_at_a_time
+		}
+	}
+
+	stage = {
+		difficulty = @diff_t3
+		icon = GFX_espionage_chapter_icon_target
+		event = forceofwill.7100
+	}
+	stage = {
+		difficulty = @diff_t3
+		icon = GFX_espionage_chapter_icon_document
+		event = forceofwill.7105
+	}
+	stage = {
+		difficulty = @diff_t3
+		icon = GFX_espionage_chapter_icon_success
+		event = forceofwill.7110
+	}
+	stage = {
+		difficulty = @diff_t3
+		icon = GFX_espionage_chapter_icon_motion
+		event = forceofwill.7115
+	}
+	on_roll_failed = {
+		standard_espionage_operation_on_roll_failed = { RANDOM_EVENTS = operation_random_events_generic }
+	}
+
+	on_create = {
+		owner = {
+			set_country_flag = sow_ideological_doubt_flag_@root.from
+		}
+	}
+}
+
+operation_incite_ideological_revolt = {
+	target = none
+	categories = { op_cat_manipulation }
+	picture = GFX_evt_civil_action
+	desc = operation_incite_ideological_revolt_desc
+	stages = 3
+
+	resources = {
+		category = operations
+		cost = {
+			influence = 90
+		}
+		upkeep = {
+			energy = 9
+		}
+	}
+
+	spy_power_cost = 50
+
+	potential = {
+		owner = { exists = ideology }
+		target = {
+			ideology? = { NOT = { is_same_value = prevprev.owner.ideology } }
+			is_gestalt = no
+		}
+	}
+
+	allow = {
+		target = {
+			pop_ideology_percentage = {
+				percentage >= 0.25
+				ideology = root.owner.ideology
+			}
+		}
+		custom_tooltip = {
+			is_running_espionage_operation = no
+			fail_text = operation_one_at_a_time
+		}
+	}
+
+	stage = {
+		difficulty = @diff_t5
+		icon = GFX_espionage_chapter_icon_document
+		event = forceofwill.7145
+	}
+	stage = {
+		difficulty = @diff_t5
+		icon = GFX_espionage_chapter_icon_motion
+		event = forceofwill.7150
+	}
+	stage = {
+		difficulty = @diff_t5
+		icon = GFX_espionage_chapter_icon_success
+		event = forceofwill.7155
+	}
+	on_roll_failed = {
+		standard_espionage_operation_on_roll_failed = { RANDOM_EVENTS = operation_random_events_generic }
+	}
+}
+
+operation_seize_waystation = {
+	categories = { op_cat_provocation op_cat_military }
+	picture = GFX_evt_waystation
+	desc = operation_seize_waystation_desc
+
+	stages = 3
+
+	resources = {
+		category = operations
+		cost = {
+			influence = 75
+		}
+		upkeep = {
+			energy = 11
+		}
+	}
+
+	spy_power_cost = 60
+	target = starbase
+
+	potential = {
+		has_nomads_dlc = yes
+		target = { owner = { is_country_type = default } }
+		target = { owner = { is_nomadic = yes } }
+	}
+	target_potential = {
+		is_waystation_starbase = yes
+		fleet = { is_in_sensor_range_of_country = root.owner }
+	}
+	allow = {
+		custom_tooltip = {
+			fail_text = operation_seize_waystation_no_targets
+			target = {
+				owner = {
+					any_owned_fleet = {
+						is_waystation_ship = yes
+					}
+				}
+			}
+		}
+		custom_tooltip = {
+			is_running_espionage_operation = no
+			fail_text = operation_one_at_a_time
+		}
+	}
+	stage = {
+		difficulty = @diff_t4
+		icon = GFX_espionage_chapter_icon_motion
+		event = nomads.8010
+	}
+	stage = {
+		difficulty = @diff_t6
+		icon = GFX_espionage_chapter_icon_target
+		event = nomads.8015
+	}
+	stage = {
+		difficulty = @diff_t7
+		icon = GFX_espionage_chapter_icon_success
+		event = nomads.8020
+	}
+	on_roll_failed = {
+		standard_espionage_operation_on_roll_failed = { RANDOM_EVENTS = operation_random_events_sabotage_targeted } #Requires a bespoke set of trigger scopes given 'target' is not a country
+	}
+	on_create = {
+		target.owner = {
+			set_timed_country_flag = {
+				flag = espionage_operation_targeted_by@root.owner #Used in random Spy Network events
+				days = @operationTargetedByTimer
+			}
+		}
+	}
+}

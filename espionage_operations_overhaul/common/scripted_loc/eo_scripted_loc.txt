@@ -3,7 +3,9 @@
 defined_text = {
 	name = GetEOOrphanArrivalFlavor
 	random = no
+	text = { trigger = { is_nomadic = yes } localization_key = eo_loc_orphan_arrival_nomad }
 	text = { trigger = { is_megacorp = yes } localization_key = eo_loc_orphan_arrival_megacorp }
+	text = { trigger = { is_absolute = yes } localization_key = eo_loc_orphan_arrival_absolute }
 	text = { trigger = { is_fanatic_authoritarian = yes } localization_key = eo_loc_orphan_arrival_auth }
 	text = { trigger = { is_fanatic_egalitarian = yes } localization_key = eo_loc_orphan_arrival_egal }
 	text = { trigger = { is_fanatic_xenophobe = yes } localization_key = eo_loc_orphan_arrival_phobe }
@@ -26,7 +28,9 @@ defined_text = {
 defined_text = {
 	name = GetEOOrphanOfficialOption
 	random = no
+	text = { trigger = { is_nomadic = yes } localization_key = eo_loc_orphan_official_nomad }
 	text = { trigger = { is_megacorp = yes } localization_key = eo_loc_orphan_official_megacorp }
+	text = { trigger = { is_absolute = yes } localization_key = eo_loc_orphan_official_absolute }
 	text = { trigger = { is_fanatic_authoritarian = yes } localization_key = eo_loc_orphan_official_auth }
 	text = { trigger = { is_fanatic_egalitarian = yes } localization_key = eo_loc_orphan_official_egal }
 	text = { trigger = { is_fanatic_xenophobe = yes } localization_key = eo_loc_orphan_official_phobe }
@@ -49,7 +53,9 @@ defined_text = {
 defined_text = {
 	name = GetEOOrphanDeclineOption
 	random = no
+	text = { trigger = { is_nomadic = yes } localization_key = eo_loc_orphan_decline_nomad }
 	text = { trigger = { is_megacorp = yes } localization_key = eo_loc_orphan_decline_megacorp }
+	text = { trigger = { is_absolute = yes } localization_key = eo_loc_orphan_decline_absolute }
 	text = { trigger = { is_fanatic_authoritarian = yes } localization_key = eo_loc_orphan_decline_auth }
 	text = { trigger = { is_fanatic_egalitarian = yes } localization_key = eo_loc_orphan_decline_egal }
 	text = { trigger = { is_fanatic_xenophobe = yes } localization_key = eo_loc_orphan_decline_phobe }
@@ -72,7 +78,9 @@ defined_text = {
 defined_text = {
 	name = GetEOOrphanGradFlavor
 	random = no
+	text = { trigger = { is_nomadic = yes } localization_key = eo_loc_orphan_grad_nomad }
 	text = { trigger = { is_megacorp = yes } localization_key = eo_loc_orphan_grad_megacorp }
+	text = { trigger = { is_absolute = yes } localization_key = eo_loc_orphan_grad_absolute }
 	text = { trigger = { is_fanatic_authoritarian = yes } localization_key = eo_loc_orphan_grad_auth }
 	text = { trigger = { is_fanatic_egalitarian = yes } localization_key = eo_loc_orphan_grad_egal }
 	text = { trigger = { is_fanatic_xenophobe = yes } localization_key = eo_loc_orphan_grad_phobe }
@@ -95,7 +103,9 @@ defined_text = {
 defined_text = {
 	name = GetEOOrphanGradOption
 	random = no
+	text = { trigger = { is_nomadic = yes } localization_key = eo_loc_orphan_grad_opt_nomad }
 	text = { trigger = { is_megacorp = yes } localization_key = eo_loc_orphan_grad_opt_megacorp }
+	text = { trigger = { is_absolute = yes } localization_key = eo_loc_orphan_grad_opt_absolute }
 	text = { trigger = { is_fanatic_authoritarian = yes } localization_key = eo_loc_orphan_grad_opt_auth }
 	text = { trigger = { is_fanatic_egalitarian = yes } localization_key = eo_loc_orphan_grad_opt_egal }
 	text = { trigger = { is_fanatic_xenophobe = yes } localization_key = eo_loc_orphan_grad_opt_phobe }
@@ -120,7 +130,9 @@ defined_text = {
 	random = no
 	text = { trigger = { is_hive_empire = yes } localization_key = eo_loc_defect_pitch_hive }
 	text = { trigger = { is_machine_empire = yes } localization_key = eo_loc_defect_pitch_machine }
+	text = { trigger = { is_nomadic = yes } localization_key = eo_loc_defect_pitch_nomad }
 	text = { trigger = { is_megacorp = yes } localization_key = eo_loc_defect_pitch_megacorp }
+	text = { trigger = { is_absolute = yes } localization_key = eo_loc_defect_pitch_absolute }
 	text = { trigger = { is_fanatic_authoritarian = yes } localization_key = eo_loc_defect_pitch_auth }
 	text = { trigger = { is_fanatic_egalitarian = yes } localization_key = eo_loc_defect_pitch_egal }
 	text = { trigger = { is_fanatic_xenophobe = yes } localization_key = eo_loc_defect_pitch_phobe }
@@ -145,7 +157,9 @@ defined_text = {
 	random = no
 	text = { trigger = { is_hive_empire = yes } localization_key = eo_loc_defect_accept_hive }
 	text = { trigger = { is_machine_empire = yes } localization_key = eo_loc_defect_accept_machine }
+	text = { trigger = { is_nomadic = yes } localization_key = eo_loc_defect_accept_nomad }
 	text = { trigger = { is_megacorp = yes } localization_key = eo_loc_defect_accept_megacorp }
+	text = { trigger = { is_absolute = yes } localization_key = eo_loc_defect_accept_absolute }
 	text = { trigger = { is_fanatic_authoritarian = yes } localization_key = eo_loc_defect_accept_auth }
 	text = { trigger = { is_fanatic_egalitarian = yes } localization_key = eo_loc_defect_accept_egal }
 	text = { trigger = { is_fanatic_xenophobe = yes } localization_key = eo_loc_defect_accept_phobe }
@@ -170,7 +184,9 @@ defined_text = {
 	random = no
 	text = { trigger = { is_hive_empire = yes } localization_key = eo_loc_defect_success_hive }
 	text = { trigger = { is_machine_empire = yes } localization_key = eo_loc_defect_success_machine }
+	text = { trigger = { is_nomadic = yes } localization_key = eo_loc_defect_success_nomad }
 	text = { trigger = { is_megacorp = yes } localization_key = eo_loc_defect_success_megacorp }
+	text = { trigger = { is_absolute = yes } localization_key = eo_loc_defect_success_absolute }
 	text = { trigger = { is_fanatic_authoritarian = yes } localization_key = eo_loc_defect_success_auth }
 	text = { trigger = { is_fanatic_egalitarian = yes } localization_key = eo_loc_defect_success_egal }
 	text = { trigger = { is_fanatic_xenophobe = yes } localization_key = eo_loc_defect_success_phobe }
@@ -195,7 +211,9 @@ defined_text = {
 	random = no
 	text = { trigger = { is_hive_empire = yes } localization_key = eo_loc_overlord_war_hive }
 	text = { trigger = { is_machine_empire = yes } localization_key = eo_loc_overlord_war_machine }
+	text = { trigger = { is_nomadic = yes } localization_key = eo_loc_overlord_war_nomad }
 	text = { trigger = { is_megacorp = yes } localization_key = eo_loc_overlord_war_megacorp }
+	text = { trigger = { is_absolute = yes } localization_key = eo_loc_overlord_war_absolute }
 	text = { trigger = { is_fanatic_authoritarian = yes } localization_key = eo_loc_overlord_war_auth }
 	text = { trigger = { is_fanatic_egalitarian = yes } localization_key = eo_loc_overlord_war_egal }
 	text = { trigger = { is_fanatic_xenophobe = yes } localization_key = eo_loc_overlord_war_phobe }
@@ -220,7 +238,9 @@ defined_text = {
 	random = no
 	text = { trigger = { is_hive_empire = yes } localization_key = eo_loc_overlord_fold_hive }
 	text = { trigger = { is_machine_empire = yes } localization_key = eo_loc_overlord_fold_machine }
+	text = { trigger = { is_nomadic = yes } localization_key = eo_loc_overlord_fold_nomad }
 	text = { trigger = { is_megacorp = yes } localization_key = eo_loc_overlord_fold_megacorp }
+	text = { trigger = { is_absolute = yes } localization_key = eo_loc_overlord_fold_absolute }
 	text = { trigger = { is_fanatic_authoritarian = yes } localization_key = eo_loc_overlord_fold_auth }
 	text = { trigger = { is_fanatic_egalitarian = yes } localization_key = eo_loc_overlord_fold_egal }
 	text = { trigger = { is_fanatic_xenophobe = yes } localization_key = eo_loc_overlord_fold_phobe }
@@ -243,7 +263,9 @@ defined_text = {
 defined_text = {
 	name = GetEODoubleAgentCatchFlavor
 	random = no
+	text = { trigger = { is_nomadic = yes } localization_key = eo_loc_da_catch_nomad }
 	text = { trigger = { is_megacorp = yes } localization_key = eo_loc_da_catch_megacorp }
+	text = { trigger = { is_absolute = yes } localization_key = eo_loc_da_catch_absolute }
 	text = { trigger = { is_fanatic_authoritarian = yes } localization_key = eo_loc_da_catch_auth }
 	text = { trigger = { is_fanatic_egalitarian = yes } localization_key = eo_loc_da_catch_egal }
 	text = { trigger = { is_fanatic_xenophobe = yes } localization_key = eo_loc_da_catch_phobe }
@@ -266,7 +288,9 @@ defined_text = {
 defined_text = {
 	name = GetEODoubleAgentExecuteOption
 	random = no
+	text = { trigger = { is_nomadic = yes } localization_key = eo_loc_da_exec_nomad }
 	text = { trigger = { is_megacorp = yes } localization_key = eo_loc_da_exec_megacorp }
+	text = { trigger = { is_absolute = yes } localization_key = eo_loc_da_exec_absolute }
 	text = { trigger = { is_fanatic_authoritarian = yes } localization_key = eo_loc_da_exec_auth }
 	text = { trigger = { is_fanatic_egalitarian = yes } localization_key = eo_loc_da_exec_egal }
 	text = { trigger = { is_fanatic_xenophobe = yes } localization_key = eo_loc_da_exec_phobe }
@@ -289,7 +313,9 @@ defined_text = {
 defined_text = {
 	name = GetEODoubleAgentFeedOption
 	random = no
+	text = { trigger = { is_nomadic = yes } localization_key = eo_loc_da_feed_nomad }
 	text = { trigger = { is_megacorp = yes } localization_key = eo_loc_da_feed_megacorp }
+	text = { trigger = { is_absolute = yes } localization_key = eo_loc_da_feed_absolute }
 	text = { trigger = { is_fanatic_authoritarian = yes } localization_key = eo_loc_da_feed_auth }
 	text = { trigger = { is_fanatic_egalitarian = yes } localization_key = eo_loc_da_feed_egal }
 	text = { trigger = { is_fanatic_xenophobe = yes } localization_key = eo_loc_da_feed_phobe }
@@ -312,7 +338,9 @@ defined_text = {
 defined_text = {
 	name = GetEODoubleAgentFlipOption
 	random = no
+	text = { trigger = { is_nomadic = yes } localization_key = eo_loc_da_flip_nomad }
 	text = { trigger = { is_megacorp = yes } localization_key = eo_loc_da_flip_megacorp }
+	text = { trigger = { is_absolute = yes } localization_key = eo_loc_da_flip_absolute }
 	text = { trigger = { is_fanatic_authoritarian = yes } localization_key = eo_loc_da_flip_auth }
 	text = { trigger = { is_fanatic_egalitarian = yes } localization_key = eo_loc_da_flip_egal }
 	text = { trigger = { is_fanatic_xenophobe = yes } localization_key = eo_loc_da_flip_phobe }

@@ -273,7 +273,9 @@
  NAME_EO_DEFECTION_WAR:0 "War of Subject Defection"
 
  # Scripted Government / Ethic Flavor - Orphan Chain
+ eo_loc_orphan_arrival_nomad:0 "We have no homeworld to tuck a stowaway onto; every soul aboard our Arkships earns their berth or gets dropped at the next neutral waystation."
  eo_loc_orphan_arrival_megacorp:0 "Legal already checked the probate filings. With the parent gone, there is nobody left to contest a hundred-year corporate scholarship indenture."
+ eo_loc_orphan_arrival_absolute:0 "Our ideological preceptors already see a living crucible: raise a sworn foe's heir under Absolute truth, and nobody will doubt our conviction again."
  eo_loc_orphan_arrival_auth:0 "A couple of years in our state re-education camps will sort out any lingering attachment to their old flag."
  eo_loc_orphan_arrival_egal:0 "The assembly won't stand for punishing a kid over their parent's politics. Give them a real home here, and they might grow into someone remarkable."
  eo_loc_orphan_arrival_phobe:0 "Internal security is torn between putting this alien monstrosity to work for the state and making the whole mess disappear before the press catches wind."
@@ -284,7 +286,9 @@
  eo_loc_orphan_arrival_pac:0 "We already took one life in the dark. Giving this youngster a safe roof and a future beats adding another ghost to the ledger."
  eo_loc_orphan_arrival_default:0 "The operative is getting a stiff reprimand for going off-script, though our directors admit there is real promise in raising the kid under our own roof."
 
+ eo_loc_orphan_official_nomad:0 "Assign them a bunk on the flagship and train them in fleet intelligence."
  eo_loc_orphan_official_megacorp:0 "Sign them to an Executive Intelligence apprenticeship."
+ eo_loc_orphan_official_absolute:0 "Commit them to Total Indoctrination, then forge them into an Inquisitor."
  eo_loc_orphan_official_auth:0 "Put them through re-education, then into State Intelligence."
  eo_loc_orphan_official_egal:0 "Sponsor their seat in the Civic Diplomatic Corps."
  eo_loc_orphan_official_phobe:0 "Mold the alien into a handler who knows how its kind thinks."
@@ -295,7 +299,9 @@
  eo_loc_orphan_official_pac:0 "Train them in Preventive Diplomacy and Security."
  eo_loc_orphan_official_default:0 "Raise them inside State Intelligence."
 
+ eo_loc_orphan_decline_nomad:0 "Drop them at the nearest friendly waystation with travel credits."
  eo_loc_orphan_decline_megacorp:0 "Write off the shuttle fuel and stick them in frontier retail."
+ eo_loc_orphan_decline_absolute:0 "Remand them to an ideological workhouse and expunge their birth name."
  eo_loc_orphan_decline_auth:0 "Drop them into a quiet labor district and burn the file."
  eo_loc_orphan_decline_egal:0 "Find them good foster parents and keep politics out of their life."
  eo_loc_orphan_decline_phobe:0 "Dump the alien on an outer-rim rock and scrub the flight logs."
@@ -306,7 +312,9 @@
  eo_loc_orphan_decline_pac:0 "Give them asylum, a fresh name, and some peace."
  eo_loc_orphan_decline_default:0 "Give them a quiet civilian identity and seal the file."
 
+ eo_loc_orphan_grad_nomad:0 "Zero-g drills and long convoy watches made our Arkship corridors feel more like home to them than any planet ever could."
  eo_loc_orphan_grad_megacorp:0 "HR already locked in their non-compete clause and bumped their division's five-year forecast."
+ eo_loc_orphan_grad_absolute:0 "Years of relentless ideological immersion scrubbed away every trace of their past; their devotion is total, frighteningly pure, and entirely ours."
  eo_loc_orphan_grad_auth:0 "The camp directors certify total ideological devotion; they don't even flinch when their birth world comes up in briefings."
  eo_loc_orphan_grad_egal:0 "Nobody forced them into service. They signed up on their own, determined to defend the society that gave them a second chance."
  eo_loc_orphan_grad_phobe:0 "Most citizens still keep their distance, yet nobody can fault how eagerly this outsider carries out our dirty work."
@@ -317,7 +325,9 @@
  eo_loc_orphan_grad_pac:0 "Having seen what covert violence leaves behind, they intend to use their instincts to stop wars before they start."
  eo_loc_orphan_grad_default:0 "Their instructors say they are already sharper than officers twice their age."
 
+ eo_loc_orphan_grad_opt_nomad:0 "Give them a commission and a berth on the flagship."
  eo_loc_orphan_grad_opt_megacorp:0 "Give them a corner office and a company shuttle."
+ eo_loc_orphan_grad_opt_absolute:0 "Proof that our Will remakes anyone it touches."
  eo_loc_orphan_grad_opt_auth:0 "Those re-education camps really pay for themselves."
  eo_loc_orphan_grad_opt_egal:0 "Welcome to public service."
  eo_loc_orphan_grad_opt_phobe:0 "Useful enough, so long as we keep an eye on them."
@@ -331,7 +341,9 @@
  # Scripted Government / Ethic Flavor - Defection Civil War Chain
  eo_loc_defect_pitch_hive:0 "Even scattered minds sense when an old host is rotting and crawl toward a stronger Hive."
  eo_loc_defect_pitch_machine:0 "Sub-entity rebellion probability has crossed acceptable risk thresholds. Backing the transfer would degrade rival capacity at modest cost."
+ eo_loc_defect_pitch_nomad:0 "Even settled empires can smell when our Arkships outweigh their patron's dusty bureaucracy. Back their coup, and they will provision our fleets without asking questions."
  eo_loc_defect_pitch_megacorp:0 "Their executives are basically begging for a hostile buyout. Wire the bridge loan and their whole market drops into our lap."
+ eo_loc_defect_pitch_absolute:0 "Their diplomats whisper of ideological awakening under our banner. Break them free of their decadent master and bend every sector of their state to our Will."
  eo_loc_defect_pitch_auth:0 "They aren't asking for freedom; they just want a stronger master. A brief stretch of state re-education will make sure they stay loyal to us."
  eo_loc_defect_pitch_egal:0 "Their delegates say their current overlord treats them like serfs, and they beg for our protection under fairer terms."
  eo_loc_defect_pitch_phobe:0 "Never trust an alien who sells out its own master. Still, watching them turn their guns on their former keepers is almost too good to pass up."
@@ -344,7 +356,9 @@
 
  eo_loc_defect_accept_hive:0 "Draw the stray brood under our shadow."
  eo_loc_defect_accept_machine:0 "Authorize resource transfer and ready defensive routines."
+ eo_loc_defect_accept_nomad:0 "Wire the stipends, anchor a waystation, and take their tribute."
  eo_loc_defect_accept_megacorp:0 "Wire the buyout and draw up the franchise papers."
+ eo_loc_defect_accept_absolute:0 "Bring them under our Absolute banner and purge every heresy."
  eo_loc_defect_accept_auth:0 "Accept their knee. They will learn true obedience under us."
  eo_loc_defect_accept_egal:0 "Send the aid and bring them out from under tyranny."
  eo_loc_defect_accept_phobe:0 "Buy their betrayal. A disposable buffer state always helps."
@@ -357,7 +371,9 @@
 
  eo_loc_defect_success_hive:0 "Our relay drones are already rooting themselves along their outer lanes."
  eo_loc_defect_success_machine:0 "Client integration complete. Anticipating retaliatory fleet vectors."
+ eo_loc_defect_success_nomad:0 "Our Arkships are already recalibrating nearby waylines to fold their shipyards straight into our supply convoy."
  eo_loc_defect_success_megacorp:0 "Public relations is calling it a friendly merger while corporate security braces for litigation by plasma cannon."
+ eo_loc_defect_success_absolute:0 "Old banners are burning in their plazas while our ideological commissions march straight into their ministries to enforce uniformity."
  eo_loc_defect_success_auth:0 "Our governors are already en route with loyalty charters and blueprints for brand-new re-education centers."
  eo_loc_defect_success_egal:0 "Crowds are cheering in their plazas, though everyone knows the real test of our promise starts now."
  eo_loc_defect_success_phobe:0 "Keep a garrison watching their stations; turncoats rarely break the habit."
@@ -370,7 +386,9 @@
 
  eo_loc_overlord_war_hive:0 "Reclaim the severed brood and tear out the thief's throat!"
  eo_loc_overlord_war_machine:0 "Unauthorized detachment logged. Deploying reclamation fleets."
+ eo_loc_overlord_war_nomad:0 "Nobody poaches tribute from our Waylines and walks away intact! Break their hulls!"
  eo_loc_overlord_war_megacorp:0 "Breach of contract! Liquidate the thief and repossess our subsidiary!"
+ eo_loc_overlord_war_absolute:0 "Treason against our Absolute order can only be answered in total war! Purify them!"
  eo_loc_overlord_war_auth:0 "Haul the traitors back in chains. The re-education camps are waiting."
  eo_loc_overlord_war_egal:0 "No foreign spy ring gets to carve up our coalition. Mobilize!"
  eo_loc_overlord_war_phobe:0 "Thieving aliens and ungrateful pets! Burn them both!"
@@ -383,7 +401,9 @@
 
  eo_loc_overlord_fold_hive:0 "Shed the rotten limb and save our strength."
  eo_loc_overlord_fold_machine:0 "Loss probability exceeds asset value. Detaching rogue node."
+ eo_loc_overlord_fold_nomad:0 "Cut loose the deadweight rock and haul our Arkships to richer hunting grounds."
  eo_loc_overlord_fold_megacorp:0 "Write the whole franchise off as bad debt. War ruins the margins."
+ eo_loc_overlord_fold_absolute:0 "Let the heretics choke on their betrayal for now; our Will settles every debt eventually."
  eo_loc_overlord_fold_auth:0 "Let them celebrate for now. Our memory is longer than their courage."
  eo_loc_overlord_fold_egal:0 "We won't drag our citizens into a meat grinder over unwilling partners."
  eo_loc_overlord_fold_phobe:0 "Good riddance. Let their new masters deal with treacherous alien deadweight."
@@ -395,7 +415,9 @@
  eo_loc_overlord_fold_default:0 "We cannot afford a war right now."
 
  # Scripted Government / Ethic Flavor - Double Agent Chain
+ eo_loc_da_catch_nomad:0 "Deckhouse sensors on the flagship caught their directional laser bursting off a supply shuttle toward the outer waylines."
  eo_loc_da_catch_megacorp:0 "Legal immediately pointed out the non-disclosure penalty clause. Better yet, they're sitting on a rival's live corporate playbook."
+ eo_loc_da_catch_absolute:0 "Our ideological monitors flagged the micro-hesitations in their loyalty chants three weeks ago; the wiretap merely sealed the gallows."
  eo_loc_da_catch_auth:0 "State Security already has the black bag waiting by the door, though the director thinks a leaky traitor might still bleed better than a dead one."
  eo_loc_da_catch_egal:0 "The oversight committee demanded immediate arrest. After taking them in under false promises, finding out they were spying anyway stings twice as hard."
  eo_loc_da_catch_phobe:0 "Half the council shouted 'I told you never to trust an alien!' before the tape even finished rewinding."
@@ -406,7 +428,9 @@
  eo_loc_da_catch_pac:0 "We brought them in hoping defection meant dialogue. Instead they've been trading fleet movements in the dark behind our backs."
  eo_loc_da_catch_default:0 "Before they could scrub their terminal, security sealed the room and handed us full control over what happens next."
 
+ eo_loc_da_exec_nomad:0 "Dump them out an airlock and drop our jump marker."
  eo_loc_da_exec_megacorp:0 "Terminate their contract permanently and audit the whole floor."
+ eo_loc_da_exec_absolute:0 "Make an example of the heretic on every public spire."
  eo_loc_da_exec_auth:0 "Execute them publicly and purge anyone who shook their hand."
  eo_loc_da_exec_egal:0 "Convict them for treason and tighten parliamentary vetting."
  eo_loc_da_exec_phobe:0 "Space the treacherous alien and scrub every alien clearance."
@@ -417,7 +441,9 @@
  eo_loc_da_exec_pac:0 "Arrest them quietly and lock down our defenses."
  eo_loc_da_exec_default:0 "Eliminate the mole and run a counter-intelligence sweep."
 
+ eo_loc_da_feed_nomad:0 "Have them beam bad jump vectors straight back to their handlers."
  eo_loc_da_feed_megacorp:0 "Feed their old board garbage spreadsheets and short their stock."
+ eo_loc_da_feed_absolute:0 "Force them to preach our doctored dispatches until their masters fracture."
  eo_loc_da_feed_auth:0 "Force them at gunpoint to transmit fabricated fleet movements."
  eo_loc_da_feed_egal:0 "Use their channel to flood their autocratic handlers with lies."
  eo_loc_da_feed_phobe:0 "Keep the creature locked in a room feeding poison to its own kind."
@@ -428,7 +454,9 @@
  eo_loc_da_feed_pac:0 "Flood their military with fake troop counts so they stay hesitant."
  eo_loc_da_feed_default:0 "Plant forged intel in their terminal to blind their handlers."
 
+ eo_loc_da_flip_nomad:0 "Offer them permanent Arkship citizenship if they sell out their old fleet."
  eo_loc_da_flip_megacorp:0 "Double their signing bonus and buy out their loyalty for good."
+ eo_loc_da_flip_absolute:0 "Remake their loyalty completely and turn them into our hidden missionary."
  eo_loc_da_flip_auth:0 "Show them what happens to their family if they don't spy back for us."
  eo_loc_da_flip_egal:0 "Offer full immunity if they help us dismantle their old regime."
  eo_loc_da_flip_phobe:0 "Put a collar on the mole and force it to betray its own masters."
