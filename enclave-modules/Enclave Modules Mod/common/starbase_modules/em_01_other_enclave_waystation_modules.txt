@@ -67,7 +67,7 @@ waystation_curator_survey_terminal = {
 	}
 
 	# Anomaly generation improves empire-wide while the Terminal is active
-	empire_modifier = {
+	country_modifier = {
 		ship_anomaly_generation_chance_mult = 0.05
 	}
 

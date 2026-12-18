@@ -16,7 +16,6 @@ situation_em_two_masters = {
 	category = neutral
 	situation_log_category = empire_concerns
 	progress_direction = monodirectional
-	complete_category = positive
 
 	start_value = 0
 	initial_progress = 0
@@ -149,7 +148,6 @@ situation_em_mindwarden_purge = {
 	category = negative
 	situation_log_category = urgent_matters
 	progress_direction = monodirectional
-	complete_category = negative
 
 	start_value = 0
 	initial_progress = 0
@@ -249,7 +247,6 @@ situation_em_numistic_debt = {
 	category = neutral
 	situation_log_category = empire_concerns
 	progress_direction = monodirectional
-	complete_category = positive
 
 	start_value = 0
 	initial_progress = 0
@@ -326,7 +323,6 @@ situation_em_galactic_expo = {
 	category = positive
 	situation_log_category = empire_concerns
 	progress_direction = monodirectional
-	complete_category = positive
 
 	start_value = 0
 	initial_progress = 0
