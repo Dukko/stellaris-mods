@@ -1552,7 +1552,7 @@ country_event = {
 		add_modifier = { modifier = em_comm_xenophile_exchange days = @em_commission_cooldown }
 		every_country = {
 			limit = {
-				is_enclave = yes
+				em_is_enclave_country = yes
 				NOT = { is_country_type = enclave_mercenary }
 				has_communications = root
 			}

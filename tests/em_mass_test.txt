@@ -43,7 +43,7 @@ else = {
 		# 2. Establish comms with all spawned enclaves and run Hub sync
 		every_country = {
 			limit = {
-				is_enclave = yes
+				em_is_enclave_country = yes
 				NOT = { is_country_type = em_enclave_hub }
 			}
 			establish_communications_no_message = event_target:em_t_player

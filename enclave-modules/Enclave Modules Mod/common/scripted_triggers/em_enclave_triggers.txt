@@ -68,6 +68,14 @@ em_can_partner_traders = {
 	}
 }
 
+# True for any real enclave country (all 11 enclaves including Caravaneers, never em_enclave_hub).
+em_is_enclave_country = {
+	OR = {
+		is_enclave_country = yes
+		has_country_flag = caravaneer_home_country
+	}
+}
+
 # True when the empire has communications with at least one of the 11 enclaves.
 em_has_met_any_enclave = {
 	any_country = {

@@ -539,7 +539,7 @@ country_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		is_enclave = yes
+		em_is_enclave_country = yes
 		NOT = { is_country_type = em_enclave_hub }
 	}
 
@@ -590,7 +590,7 @@ country_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		is_enclave = yes
+		em_is_enclave_country = yes
 		NOT = { is_country_type = em_enclave_hub }
 		exists = from
 		from = {

@@ -203,6 +203,7 @@ class TestEnclaveAdditions(unittest.TestCase):
             self.assertTrue((BASE_MOD_DIR / tex).is_file(), f"Missing mod GFX texture: {tex}")
 
         ev_text = "\n".join(p.read_text(encoding="utf-8") for p in (BASE_MOD_DIR / "events").glob("*.txt"))
+        self.assertNotRegex(ev_text, r"\bis_enclave\s*=", "Use em_is_enclave_country/is_enclave_country instead of invalid is_enclave trigger")
         sit_text = (BASE_MOD_DIR / "common/situations/em_enclave_situations.txt").read_text(encoding="utf-8")
         proj_text = (BASE_MOD_DIR / "common/special_projects/em_enclave_projects.txt").read_text(encoding="utf-8")
 
