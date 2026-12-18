@@ -253,7 +253,15 @@ class TestEnclaveAdditions(unittest.TestCase):
         base_name = re.search(r'^name\s*=\s*"([^"]+)"', base_desc, re.M).group(1)
         self.assertIn(f'"{base_name}"', patch_desc)
         self.assertIn('"UI Overhaul Dynamic - SpeedDial"', patch_desc)
+        self.assertIn('picture = "thumbnail.png"', patch_desc)
         self.assertIn('version = "2.0.0"', base_desc)
+
+        thumb_path = PATCH_MOD_DIR / "thumbnail.png"
+        self.assertTrue(thumb_path.is_file(), "Missing SpeedDial patch thumbnail.png")
+        thumb_bytes = thumb_path.read_bytes()
+        self.assertTrue(thumb_bytes.startswith(b"\x89PNG\r\n\x1a\n"), "Thumbnail is not a valid PNG")
+        self.assertGreater(len(thumb_bytes), 0)
+        self.assertLess(len(thumb_bytes), 1_048_576, "Thumbnail exceeds 1 MiB Steam Workshop limit")
 
         base_vars = (BASE_MOD_DIR / "common/scripted_variables/em_enclave_vars.txt").read_text(encoding="utf-8")
         patch_vars = (PATCH_MOD_DIR / "common/scripted_variables/~em_speeddial_compat_vars.txt").read_text(encoding="utf-8")
