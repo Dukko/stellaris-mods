@@ -48,6 +48,70 @@ country_event = {
 					}
 				}
 			}
+			else_if = {
+				limit = {
+					is_nomadic = yes
+					any_owned_nonprimary_starbase = {
+						is_waystation_starbase = yes
+						exists = solar_system
+						solar_system = {
+							any_system_planet = { sfo_is_valid_crystal_clump_planet = yes }
+						}
+					}
+				}
+				random_owned_nonprimary_starbase = {
+					limit = {
+						is_waystation_starbase = yes
+						exists = solar_system
+						solar_system = {
+							any_system_planet = { sfo_is_valid_crystal_clump_planet = yes }
+						}
+					}
+					solar_system = {
+						random_system_planet = {
+							limit = { sfo_is_valid_crystal_clump_planet = yes }
+							set_planet_flag = sfo_crystal_clump_flag
+							add_modifier = { modifier = sfo_crystal_clump_planet days = -1 }
+							if = {
+								limit = { NOT = { exists = event_target:sfo_crystal_planet } }
+								save_event_target_as = sfo_crystal_planet
+							}
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					is_nomadic = yes
+					any_owned_fleet = {
+						is_arkship_fleet = yes
+						exists = solar_system
+						solar_system = {
+							any_system_planet = { sfo_is_valid_crystal_clump_planet = yes }
+						}
+					}
+				}
+				random_owned_fleet = {
+					limit = {
+						is_arkship_fleet = yes
+						exists = solar_system
+						solar_system = {
+							any_system_planet = { sfo_is_valid_crystal_clump_planet = yes }
+						}
+					}
+					solar_system = {
+						random_system_planet = {
+							limit = { sfo_is_valid_crystal_clump_planet = yes }
+							set_planet_flag = sfo_crystal_clump_flag
+							add_modifier = { modifier = sfo_crystal_clump_planet days = -1 }
+							if = {
+								limit = { NOT = { exists = event_target:sfo_crystal_planet } }
+								save_event_target_as = sfo_crystal_planet
+							}
+						}
+					}
+				}
+			}
 		}
 
 		if = {
@@ -82,24 +146,66 @@ situation_event = {
 		owner = {
 			OR = {
 				AND = {
-					count_system_within_border = {
-						limit = {
-							any_system_planet = { has_planet_flag = sfo_crystal_clump_flag }
+					is_nomadic = no
+					OR = {
+						AND = {
+							count_system_within_border = {
+								limit = {
+									any_system_planet = { has_planet_flag = sfo_crystal_clump_flag }
+								}
+								count < 4
+							}
+							any_system_within_border = {
+								any_system_planet = { sfo_is_valid_crystal_clump_planet = yes }
+							}
 						}
-						count < 4
-					}
-					any_system_within_border = {
-						any_system_planet = { sfo_is_valid_crystal_clump_planet = yes }
+						count_system_within_border = {
+							limit = {
+								any_fleet_in_system = {
+									exists = owner
+									owner = { is_country_type = sfo_crystal_brood }
+								}
+							}
+							count < 2
+						}
 					}
 				}
-				count_system_within_border = {
-					limit = {
-						any_fleet_in_system = {
-							exists = owner
-							owner = { is_country_type = sfo_crystal_brood }
+				AND = {
+					is_nomadic = yes
+					OR = {
+						AND = {
+							count_owned_nonprimary_starbase = {
+								limit = {
+									is_waystation_starbase = yes
+									exists = solar_system
+									solar_system = {
+										any_system_planet = { has_planet_flag = sfo_crystal_clump_flag }
+									}
+								}
+								count < 4
+							}
+							any_owned_nonprimary_starbase = {
+								is_waystation_starbase = yes
+								exists = solar_system
+								solar_system = {
+									any_system_planet = { sfo_is_valid_crystal_clump_planet = yes }
+								}
+							}
+						}
+						count_owned_nonprimary_starbase = {
+							limit = {
+								is_waystation_starbase = yes
+								exists = solar_system
+								solar_system = {
+									any_fleet_in_system = {
+										exists = owner
+										owner = { is_country_type = sfo_crystal_brood }
+									}
+								}
+							}
+							count < 2
 						}
 					}
-					count < 2
 				}
 			}
 		}
@@ -131,6 +237,45 @@ situation_event = {
 					}
 				}
 			}
+			else_if = {
+				limit = {
+					is_nomadic = yes
+					count_owned_nonprimary_starbase = {
+						limit = {
+							is_waystation_starbase = yes
+							exists = solar_system
+							solar_system = {
+								any_system_planet = { has_planet_flag = sfo_crystal_clump_flag }
+							}
+						}
+						count < 4
+					}
+					any_owned_nonprimary_starbase = {
+						is_waystation_starbase = yes
+						exists = solar_system
+						solar_system = {
+							any_system_planet = { sfo_is_valid_crystal_clump_planet = yes }
+						}
+					}
+				}
+				random_owned_nonprimary_starbase = {
+					limit = {
+						is_waystation_starbase = yes
+						exists = solar_system
+						solar_system = {
+							any_system_planet = { sfo_is_valid_crystal_clump_planet = yes }
+						}
+					}
+					solar_system = {
+						random_system_planet = {
+							limit = { sfo_is_valid_crystal_clump_planet = yes }
+							set_planet_flag = sfo_crystal_clump_flag
+							add_modifier = { modifier = sfo_crystal_clump_planet days = -1 }
+							save_event_target_as = sfo_crystal_planet
+						}
+					}
+				}
+			}
 			if = {
 				limit = {
 					count_system_within_border = {
@@ -154,6 +299,47 @@ situation_event = {
 						limit = { has_planet_flag = sfo_crystal_clump_flag }
 						save_event_target_as = sfo_crystal_planet
 						sfo_spawn_crystal_brood_fleet = { LOCATION = this }
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					is_nomadic = yes
+					count_owned_nonprimary_starbase = {
+						limit = {
+							is_waystation_starbase = yes
+							exists = solar_system
+							solar_system = {
+								any_fleet_in_system = {
+									exists = owner
+									owner = { is_country_type = sfo_crystal_brood }
+								}
+							}
+						}
+						count < 2
+					}
+					any_owned_nonprimary_starbase = {
+						is_waystation_starbase = yes
+						exists = solar_system
+						solar_system = {
+							any_system_planet = { has_planet_flag = sfo_crystal_clump_flag }
+						}
+					}
+				}
+				random_owned_nonprimary_starbase = {
+					limit = {
+						is_waystation_starbase = yes
+						exists = solar_system
+						solar_system = {
+							any_system_planet = { has_planet_flag = sfo_crystal_clump_flag }
+						}
+					}
+					solar_system = {
+						random_system_planet = {
+							limit = { has_planet_flag = sfo_crystal_clump_flag }
+							save_event_target_as = sfo_crystal_planet
+							sfo_spawn_crystal_brood_fleet = { LOCATION = this }
+						}
 					}
 				}
 			}
@@ -191,6 +377,62 @@ country_event = {
 					limit = { has_planet_flag = sfo_crystal_clump_flag }
 					save_event_target_as = sfo_crystal_planet
 					sfo_spawn_crystal_brood_fleet = { LOCATION = this }
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				is_nomadic = yes
+				any_owned_nonprimary_starbase = {
+					is_waystation_starbase = yes
+					exists = solar_system
+					solar_system = {
+						any_system_planet = { has_planet_flag = sfo_crystal_clump_flag }
+					}
+				}
+			}
+			random_owned_nonprimary_starbase = {
+				limit = {
+					is_waystation_starbase = yes
+					exists = solar_system
+					solar_system = {
+						any_system_planet = { has_planet_flag = sfo_crystal_clump_flag }
+					}
+				}
+				solar_system = {
+					random_system_planet = {
+						limit = { has_planet_flag = sfo_crystal_clump_flag }
+						save_event_target_as = sfo_crystal_planet
+						sfo_spawn_crystal_brood_fleet = { LOCATION = this }
+					}
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				is_nomadic = yes
+				any_owned_fleet = {
+					is_arkship_fleet = yes
+					exists = solar_system
+					solar_system = {
+						any_system_planet = { has_planet_flag = sfo_crystal_clump_flag }
+					}
+				}
+			}
+			random_owned_fleet = {
+				limit = {
+					is_arkship_fleet = yes
+					exists = solar_system
+					solar_system = {
+						any_system_planet = { has_planet_flag = sfo_crystal_clump_flag }
+					}
+				}
+				solar_system = {
+					random_system_planet = {
+						limit = { has_planet_flag = sfo_crystal_clump_flag }
+						save_event_target_as = sfo_crystal_planet
+						sfo_spawn_crystal_brood_fleet = { LOCATION = this }
+					}
 				}
 			}
 		}
@@ -353,6 +595,35 @@ country_event = {
 				}
 			}
 		}
+		if = {
+			limit = { is_nomadic = yes }
+			every_owned_nonprimary_starbase = {
+				limit = { is_waystation_starbase = yes exists = solar_system }
+				solar_system = {
+					every_system_planet = {
+						limit = { has_planet_flag = sfo_crystal_clump_flag }
+						remove_planet_flag = sfo_crystal_clump_flag
+						if = {
+							limit = { has_modifier = sfo_crystal_clump_planet }
+							remove_modifier = sfo_crystal_clump_planet
+						}
+					}
+				}
+			}
+			every_owned_fleet = {
+				limit = { is_arkship_fleet = yes exists = solar_system }
+				solar_system = {
+					every_system_planet = {
+						limit = { has_planet_flag = sfo_crystal_clump_flag }
+						remove_planet_flag = sfo_crystal_clump_flag
+						if = {
+							limit = { has_modifier = sfo_crystal_clump_planet }
+							remove_modifier = sfo_crystal_clump_planet
+						}
+					}
+				}
+			}
+		}
 		add_resource = { rare_crystals = 100 }
 		sfo_grant_fauna_specimen_effect = {
 			SPECIMEN = sfo_specimen_crystal_geode
@@ -401,6 +672,57 @@ country_event = {
 				if = {
 					limit = { NOT = { exists = event_target:sfo_crystal_breeding_planet } }
 					save_event_target_as = sfo_crystal_breeding_planet
+				}
+			}
+		}
+		if = {
+			limit = { is_nomadic = yes }
+			every_owned_nonprimary_starbase = {
+				limit = { is_waystation_starbase = yes exists = solar_system }
+				solar_system = {
+					every_system_planet = {
+						limit = { has_planet_flag = sfo_crystal_clump_flag }
+						remove_planet_flag = sfo_crystal_clump_flag
+						if = {
+							limit = { has_modifier = sfo_crystal_clump_planet }
+							remove_modifier = sfo_crystal_clump_planet
+						}
+						set_planet_flag = sfo_crystal_breeding_ground_flag
+						set_variable = { which = sfo_crystal_spawn_timer value = 0 }
+						add_modifier = { modifier = sfo_crystal_breeding_ground days = -1 }
+						if = {
+							limit = { NOT = { has_deposit_for = shipclass_research_station } }
+							add_deposit = d_rare_crystals_1
+						}
+						if = {
+							limit = { NOT = { exists = event_target:sfo_crystal_breeding_planet } }
+							save_event_target_as = sfo_crystal_breeding_planet
+						}
+					}
+				}
+			}
+			every_owned_fleet = {
+				limit = { is_arkship_fleet = yes exists = solar_system }
+				solar_system = {
+					every_system_planet = {
+						limit = { has_planet_flag = sfo_crystal_clump_flag }
+						remove_planet_flag = sfo_crystal_clump_flag
+						if = {
+							limit = { has_modifier = sfo_crystal_clump_planet }
+							remove_modifier = sfo_crystal_clump_planet
+						}
+						set_planet_flag = sfo_crystal_breeding_ground_flag
+						set_variable = { which = sfo_crystal_spawn_timer value = 0 }
+						add_modifier = { modifier = sfo_crystal_breeding_ground days = -1 }
+						if = {
+							limit = { NOT = { has_deposit_for = shipclass_research_station } }
+							add_deposit = d_rare_crystals_1
+						}
+						if = {
+							limit = { NOT = { exists = event_target:sfo_crystal_breeding_planet } }
+							save_event_target_as = sfo_crystal_breeding_planet
+						}
+					}
 				}
 			}
 		}

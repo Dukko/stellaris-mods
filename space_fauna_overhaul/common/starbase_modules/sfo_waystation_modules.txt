@@ -1,0 +1,262 @@
+# Space Fauna Overhaul - Nomadic Waystation Modules
+
+# Tiyanki Migration Beacon (Society + Unity, nebula bonus, network research buff)
+sfo_waystation_tiyanki_beacon = {
+	icon = "GFX_starbase_voidlure_tiyanki"
+	section = "SCIENCE_STARBASE_SECTION"
+	construction_days = @waystation_build_time_180
+	starbase_type = waystation
+	category = sm_economy_cat
+
+	starbase_limit = {
+		base = 1
+	}
+
+	potential = {
+		exists = owner
+		owner = { has_country_flag = sfo_tiyanki_deck_unlocked }
+		is_waystation_starbase = yes
+	}
+
+	resources = {
+		category = starbase_waystations_modules
+		cost = {
+			alloys = @waystation_cost_alloys_100
+		}
+		upkeep = {
+			trade = @waystation_upkeep_trade_2
+		}
+	}
+
+	station_modifier = {
+		starbase_collected_system_society_research_add = 6
+		starbase_collected_system_unity_add = 4
+	}
+
+	triggered_station_modifier = {
+		potential = {
+			exists = solar_system
+			solar_system = { is_inside_nebula = yes }
+		}
+		starbase_collected_system_society_research_add = 4
+		starbase_collected_system_unity_add = 2
+	}
+
+	waystation_network_system_modifier = {
+		station_researchers_society_research_produces_mult = 0.05
+	}
+
+	ai_weight = {
+		weight = 100
+	}
+}
+
+# Stellar Amoeba Injector (Physics + Unity, bonus on Amoeba-seeded stars, network physics buff)
+sfo_waystation_amoeba_seeder = {
+	icon = "GFX_starbase_voidlure_space_amoeba"
+	section = "SCIENCE_STARBASE_SECTION"
+	construction_days = @waystation_build_time_180
+	starbase_type = waystation
+	category = sm_economy_cat
+
+	starbase_limit = {
+		base = 1
+	}
+
+	potential = {
+		exists = owner
+		owner = { has_country_flag = sfo_amoeba_seeder_unlocked }
+		is_waystation_starbase = yes
+	}
+
+	possible = {
+		custom_tooltip = {
+			fail_text = "sfo_requires_non_black_hole_star"
+			OR = {
+				is_scope_valid = no
+				AND = {
+					exists = star
+					star = {
+						is_star = yes
+						NOT = { is_planet_class = pc_black_hole }
+					}
+				}
+			}
+		}
+	}
+
+	resources = {
+		category = starbase_waystations_modules
+		cost = {
+			alloys = @waystation_cost_alloys_100
+		}
+		upkeep = {
+			trade = @waystation_upkeep_trade_2
+		}
+	}
+
+	station_modifier = {
+		starbase_collected_system_physics_research_add = 8
+		starbase_collected_system_unity_add = 6
+	}
+
+	triggered_station_modifier = {
+		potential = {
+			exists = star
+			star = { has_modifier = sfo_amoeba_seeded_star }
+		}
+		starbase_collected_system_physics_research_add = 4
+		starbase_collected_system_unity_add = 2
+	}
+
+	waystation_network_system_modifier = {
+		station_researchers_physics_research_produces_mult = 0.05
+	}
+
+	ai_weight = {
+		weight = 100
+	}
+}
+
+# Cutholoid Carapace Forge (Alloys + Engineering + Armor/Sensors, asteroid belt bonus)
+sfo_waystation_cutholoid_dock = {
+	icon = "GFX_starbase_voidlure_cutholoid"
+	section = "REFINERY_STARBASE_SECTION"
+	construction_days = @waystation_build_time_180
+	starbase_type = waystation
+	category = sm_economy_cat
+
+	starbase_limit = {
+		base = 1
+	}
+
+	potential = {
+		exists = owner
+		owner = { has_country_flag = sfo_cutholoid_dock_unlocked }
+		is_waystation_starbase = yes
+	}
+
+	resources = {
+		category = starbase_waystations_modules
+		cost = {
+			alloys = @waystation_cost_alloys_100
+		}
+		upkeep = {
+			trade = @waystation_upkeep_trade_2
+		}
+	}
+
+	station_modifier = {
+		starbase_collected_system_alloys_add = 6
+		starbase_collected_system_engineering_research_add = 6
+		ship_hull_mult = 0.10
+		ship_sensor_range_add = 1
+		starbase_stockpile_alloys_capacity_add = 250
+	}
+
+	triggered_station_modifier = {
+		potential = {
+			exists = solar_system
+			solar_system = { has_asteroid_belt = yes }
+		}
+		starbase_collected_system_minerals_add = 4
+		starbase_collected_system_engineering_research_add = 4
+	}
+
+	ai_weight = {
+		weight = 100
+	}
+}
+
+# Void Cloud Surge Array (Energy + Physics + Stockpile, Dark Matter in Black Holes or Nebulae)
+sfo_waystation_void_cloud_conduit = {
+	icon = "GFX_starbase_dark_matter_detector"
+	section = "SCIENCE_STARBASE_SECTION"
+	construction_days = @waystation_build_time_180
+	starbase_type = waystation
+	category = sm_economy_cat
+
+	starbase_limit = {
+		base = 1
+	}
+
+	potential = {
+		exists = owner
+		owner = { has_country_flag = sfo_void_cloud_condenser_unlocked }
+		is_waystation_starbase = yes
+	}
+
+	resources = {
+		category = starbase_waystations_modules
+		cost = {
+			alloys = @waystation_cost_alloys_100
+		}
+		upkeep = {
+			trade = @waystation_upkeep_trade_2
+			alloys = 1
+		}
+	}
+
+	station_modifier = {
+		starbase_collected_system_energy_add = 12
+		starbase_collected_system_physics_research_add = 6
+		starbase_stockpile_energy_capacity_add = 500
+	}
+
+	triggered_station_modifier = {
+		potential = {
+			exists = star
+			OR = {
+				star = { is_planet_class = pc_black_hole }
+				star = { is_inside_nebula = yes }
+			}
+		}
+		starbase_collected_system_energy_add = 6
+		starbase_collected_system_physics_research_add = 4
+		starbase_collected_system_sr_dark_matter_add = 1
+	}
+
+	ai_weight = {
+		weight = 100
+	}
+}
+
+# Crystal Lattice Harvester (Rare Crystals + Engineering + Unity + Crystal Stockpile)
+sfo_waystation_crystal_harvester = {
+	icon = "GFX_starbase_voidlure_crystalline_entity"
+	section = "REFINERY_STARBASE_SECTION"
+	construction_days = @waystation_build_time_180
+	starbase_type = waystation
+	category = sm_economy_cat
+
+	starbase_limit = {
+		base = 1
+	}
+
+	potential = {
+		exists = owner
+		owner = { has_country_flag = sfo_crystal_breeder_unlocked }
+		is_waystation_starbase = yes
+	}
+
+	resources = {
+		category = starbase_waystations_modules
+		cost = {
+			alloys = @waystation_cost_alloys_100
+		}
+		upkeep = {
+			trade = @waystation_upkeep_trade_2
+		}
+	}
+
+	station_modifier = {
+		starbase_collected_system_rare_crystals_add = 1
+		starbase_collected_system_engineering_research_add = 4
+		starbase_collected_system_unity_add = 2
+		starbase_stockpile_rare_crystals_capacity_add = 125
+	}
+
+	ai_weight = {
+		weight = 100
+	}
+}

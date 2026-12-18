@@ -39,6 +39,54 @@ country_event = {
 			}
 		}
 		else_if = {
+			limit = {
+				is_nomadic = yes
+				any_owned_nonprimary_starbase = {
+					is_waystation_starbase = yes
+					exists = solar_system
+					solar_system = { has_asteroid_belt = yes }
+				}
+			}
+			random_owned_nonprimary_starbase = {
+				limit = {
+					is_waystation_starbase = yes
+					exists = solar_system
+					solar_system = { has_asteroid_belt = yes }
+				}
+				solar_system = {
+					save_event_target_as = sfo_cutholoid_system
+					set_star_flag = sfo_cutholoid_threat_system
+					star = {
+						sfo_spawn_cutholoid_ambush_fleet = { LOCATION = this }
+					}
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				is_nomadic = yes
+				any_owned_fleet = {
+					is_arkship_fleet = yes
+					exists = solar_system
+					solar_system = { has_asteroid_belt = yes }
+				}
+			}
+			random_owned_fleet = {
+				limit = {
+					is_arkship_fleet = yes
+					exists = solar_system
+					solar_system = { has_asteroid_belt = yes }
+				}
+				solar_system = {
+					save_event_target_as = sfo_cutholoid_system
+					set_star_flag = sfo_cutholoid_threat_system
+					star = {
+						sfo_spawn_cutholoid_ambush_fleet = { LOCATION = this }
+					}
+				}
+			}
+		}
+		else_if = {
 			limit = { any_system_within_border = { exists = star } }
 			random_system_within_border = {
 				limit = { exists = star }
@@ -83,14 +131,35 @@ situation_event = {
 
 	trigger = {
 		owner = {
-			count_system_within_border = {
-				limit = {
-					any_fleet_in_system = {
-						exists = owner
-						owner = { is_country_type = sfo_cutholoid_swarm }
+			OR = {
+				AND = {
+					is_nomadic = no
+					count_system_within_border = {
+						limit = {
+							any_fleet_in_system = {
+								exists = owner
+								owner = { is_country_type = sfo_cutholoid_swarm }
+							}
+						}
+						count < 2
 					}
 				}
-				count < 2
+				AND = {
+					is_nomadic = yes
+					count_owned_nonprimary_starbase = {
+						limit = {
+							is_waystation_starbase = yes
+							exists = solar_system
+							solar_system = {
+								any_fleet_in_system = {
+									exists = owner
+									owner = { is_country_type = sfo_cutholoid_swarm }
+								}
+							}
+						}
+						count < 2
+					}
+				}
 			}
 		}
 	}
@@ -117,6 +186,54 @@ situation_event = {
 					save_event_target_as = sfo_cutholoid_system
 					star = {
 						sfo_spawn_cutholoid_ambush_fleet = { LOCATION = this }
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					is_nomadic = yes
+					any_owned_nonprimary_starbase = {
+						is_waystation_starbase = yes
+						exists = solar_system
+						solar_system = { has_asteroid_belt = yes }
+					}
+				}
+				random_owned_nonprimary_starbase = {
+					limit = {
+						is_waystation_starbase = yes
+						exists = solar_system
+						solar_system = { has_asteroid_belt = yes }
+					}
+					solar_system = {
+						save_event_target_as = sfo_cutholoid_system
+						set_star_flag = sfo_cutholoid_threat_system
+						star = {
+							sfo_spawn_cutholoid_ambush_fleet = { LOCATION = this }
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					is_nomadic = yes
+					any_owned_fleet = {
+						is_arkship_fleet = yes
+						exists = solar_system
+						solar_system = { has_asteroid_belt = yes }
+					}
+				}
+				random_owned_fleet = {
+					limit = {
+						is_arkship_fleet = yes
+						exists = solar_system
+						solar_system = { has_asteroid_belt = yes }
+					}
+					solar_system = {
+						save_event_target_as = sfo_cutholoid_system
+						set_star_flag = sfo_cutholoid_threat_system
+						star = {
+							sfo_spawn_cutholoid_ambush_fleet = { LOCATION = this }
+						}
 					}
 				}
 			}
@@ -157,6 +274,52 @@ country_event = {
 				save_event_target_as = sfo_cutholoid_system
 				star = {
 					sfo_spawn_cutholoid_ambush_fleet = { LOCATION = this }
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				is_nomadic = yes
+				any_owned_nonprimary_starbase = {
+					is_waystation_starbase = yes
+					exists = solar_system
+					solar_system = { has_asteroid_belt = yes }
+				}
+			}
+			random_owned_nonprimary_starbase = {
+				limit = {
+					is_waystation_starbase = yes
+					exists = solar_system
+					solar_system = { has_asteroid_belt = yes }
+				}
+				solar_system = {
+					save_event_target_as = sfo_cutholoid_system
+					star = {
+						sfo_spawn_cutholoid_ambush_fleet = { LOCATION = this }
+					}
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				is_nomadic = yes
+				any_owned_fleet = {
+					is_arkship_fleet = yes
+					exists = solar_system
+					solar_system = { has_asteroid_belt = yes }
+				}
+			}
+			random_owned_fleet = {
+				limit = {
+					is_arkship_fleet = yes
+					exists = solar_system
+					solar_system = { has_asteroid_belt = yes }
+				}
+				solar_system = {
+					save_event_target_as = sfo_cutholoid_system
+					star = {
+						sfo_spawn_cutholoid_ambush_fleet = { LOCATION = this }
+					}
 				}
 			}
 		}
@@ -327,6 +490,17 @@ country_event = {
 		every_system_within_border = {
 			remove_star_flag = sfo_cutholoid_threat_system
 		}
+		if = {
+			limit = { is_nomadic = yes }
+			every_owned_nonprimary_starbase = {
+				limit = { is_waystation_starbase = yes exists = solar_system }
+				solar_system = { remove_star_flag = sfo_cutholoid_threat_system }
+			}
+			every_owned_fleet = {
+				limit = { is_arkship_fleet = yes exists = solar_system }
+				solar_system = { remove_star_flag = sfo_cutholoid_threat_system }
+			}
+		}
 		add_research_option = tech_sfo_cutholoid_carapace
 		add_tech_progress = {
 			tech = tech_sfo_cutholoid_carapace
@@ -372,27 +546,129 @@ country_event = {
 		set_timed_country_flag = { flag = sfo_situation_cooldown days = 1800 }
 		while = {
 			count = 3
-			random_system_within_border = {
+			if = {
 				limit = {
-					has_asteroid_belt = yes
-					any_system_planet = {
-						is_asteroid = yes
-						NOT = { has_planet_flag = sfo_cutholoid_infested_flag }
+					any_system_within_border = {
+						has_asteroid_belt = yes
+						any_system_planet = {
+							is_asteroid = yes
+							NOT = { has_planet_flag = sfo_cutholoid_infested_flag }
+						}
 					}
 				}
-				random_system_planet = {
+				random_system_within_border = {
 					limit = {
-						is_asteroid = yes
-						NOT = { has_planet_flag = sfo_cutholoid_infested_flag }
+						has_asteroid_belt = yes
+						any_system_planet = {
+							is_asteroid = yes
+							NOT = { has_planet_flag = sfo_cutholoid_infested_flag }
+						}
 					}
-					set_planet_flag = sfo_cutholoid_infested_flag
-					set_variable = { which = sfo_cutholoid_spawn_timer value = 0 }
-					add_modifier = { modifier = sfo_cutholoid_infested_belt days = -1 }
+					random_system_planet = {
+						limit = {
+							is_asteroid = yes
+							NOT = { has_planet_flag = sfo_cutholoid_infested_flag }
+						}
+						set_planet_flag = sfo_cutholoid_infested_flag
+						set_variable = { which = sfo_cutholoid_spawn_timer value = 0 }
+						add_modifier = { modifier = sfo_cutholoid_infested_belt days = -1 }
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					is_nomadic = yes
+					any_owned_nonprimary_starbase = {
+						is_waystation_starbase = yes
+						exists = solar_system
+						solar_system = {
+							has_asteroid_belt = yes
+							any_system_planet = {
+								is_asteroid = yes
+								NOT = { has_planet_flag = sfo_cutholoid_infested_flag }
+							}
+						}
+					}
+				}
+				random_owned_nonprimary_starbase = {
+					limit = {
+						is_waystation_starbase = yes
+						exists = solar_system
+						solar_system = {
+							has_asteroid_belt = yes
+							any_system_planet = {
+								is_asteroid = yes
+								NOT = { has_planet_flag = sfo_cutholoid_infested_flag }
+							}
+						}
+					}
+					solar_system = {
+						random_system_planet = {
+							limit = {
+								is_asteroid = yes
+								NOT = { has_planet_flag = sfo_cutholoid_infested_flag }
+							}
+							set_planet_flag = sfo_cutholoid_infested_flag
+							set_variable = { which = sfo_cutholoid_spawn_timer value = 0 }
+							add_modifier = { modifier = sfo_cutholoid_infested_belt days = -1 }
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					is_nomadic = yes
+					any_owned_fleet = {
+						is_arkship_fleet = yes
+						exists = solar_system
+						solar_system = {
+							has_asteroid_belt = yes
+							any_system_planet = {
+								is_asteroid = yes
+								NOT = { has_planet_flag = sfo_cutholoid_infested_flag }
+							}
+						}
+					}
+				}
+				random_owned_fleet = {
+					limit = {
+						is_arkship_fleet = yes
+						exists = solar_system
+						solar_system = {
+							has_asteroid_belt = yes
+							any_system_planet = {
+								is_asteroid = yes
+								NOT = { has_planet_flag = sfo_cutholoid_infested_flag }
+							}
+						}
+					}
+					solar_system = {
+						random_system_planet = {
+							limit = {
+								is_asteroid = yes
+								NOT = { has_planet_flag = sfo_cutholoid_infested_flag }
+							}
+							set_planet_flag = sfo_cutholoid_infested_flag
+							set_variable = { which = sfo_cutholoid_spawn_timer value = 0 }
+							add_modifier = { modifier = sfo_cutholoid_infested_belt days = -1 }
+						}
+					}
 				}
 			}
 		}
 		every_system_within_border = {
 			remove_star_flag = sfo_cutholoid_threat_system
+		}
+		if = {
+			limit = { is_nomadic = yes }
+			every_owned_nonprimary_starbase = {
+				limit = { is_waystation_starbase = yes exists = solar_system }
+				solar_system = { remove_star_flag = sfo_cutholoid_threat_system }
+			}
+			every_owned_fleet = {
+				limit = { is_arkship_fleet = yes exists = solar_system }
+				solar_system = { remove_star_flag = sfo_cutholoid_threat_system }
+			}
 		}
 	}
 

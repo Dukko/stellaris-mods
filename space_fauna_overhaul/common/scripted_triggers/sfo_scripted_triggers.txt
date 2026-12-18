@@ -35,15 +35,49 @@ sfo_is_valid_crystal_clump_planet = {
 # Country scope eligibility triggers
 sfo_can_trigger_tiyanki = {
 	NOT = { has_country_flag = sfo_had_tiyanki_situation }
-	any_system_within_border = {
-		exists = star
+	OR = {
+		any_system_within_border = {
+			exists = star
+		}
+		AND = {
+			is_nomadic = yes
+			OR = {
+				any_owned_nonprimary_starbase = {
+					is_waystation_starbase = yes
+					exists = solar_system
+					solar_system = { exists = star }
+				}
+				any_owned_fleet = {
+					is_arkship_fleet = yes
+					exists = solar_system
+					solar_system = { exists = star }
+				}
+			}
+		}
 	}
 }
 
 sfo_can_trigger_automata = {
 	NOT = { has_country_flag = sfo_had_automata_situation }
-	any_system_within_border = {
-		exists = star
+	OR = {
+		any_system_within_border = {
+			exists = star
+		}
+		AND = {
+			is_nomadic = yes
+			OR = {
+				any_owned_nonprimary_starbase = {
+					is_waystation_starbase = yes
+					exists = solar_system
+					solar_system = { exists = star }
+				}
+				any_owned_fleet = {
+					is_arkship_fleet = yes
+					exists = solar_system
+					solar_system = { exists = star }
+				}
+			}
+		}
 	}
 }
 
@@ -51,34 +85,122 @@ sfo_can_trigger_cutholoid = {
 	NOT = { has_country_flag = sfo_had_cutholoid_situation }
 	has_grand_archive_dlc = yes
 	cutholoids_enabled = yes
-	any_system_within_border = {
-		has_asteroid_belt = yes
+	OR = {
+		any_system_within_border = {
+			has_asteroid_belt = yes
+		}
+		AND = {
+			is_nomadic = yes
+			OR = {
+				any_owned_nonprimary_starbase = {
+					is_waystation_starbase = yes
+					exists = solar_system
+					solar_system = { has_asteroid_belt = yes }
+				}
+				any_owned_fleet = {
+					is_arkship_fleet = yes
+					exists = solar_system
+					solar_system = { has_asteroid_belt = yes }
+				}
+			}
+		}
 	}
 }
 
 sfo_can_trigger_amoeba = {
 	NOT = { has_country_flag = sfo_had_amoeba_situation }
-	any_system_within_border = {
-		any_system_planet = {
-			is_star = yes
-			NOT = { is_planet_class = pc_black_hole }
-			NOT = { has_planet_flag = sfo_amoeba_clouded_star_flag }
+	OR = {
+		any_system_within_border = {
+			any_system_planet = {
+				is_star = yes
+				NOT = { is_planet_class = pc_black_hole }
+				NOT = { has_planet_flag = sfo_amoeba_clouded_star_flag }
+			}
+		}
+		AND = {
+			is_nomadic = yes
+			OR = {
+				any_owned_nonprimary_starbase = {
+					is_waystation_starbase = yes
+					exists = solar_system
+					solar_system = {
+						any_system_planet = {
+							is_star = yes
+							NOT = { is_planet_class = pc_black_hole }
+							NOT = { has_planet_flag = sfo_amoeba_clouded_star_flag }
+						}
+					}
+				}
+				any_owned_fleet = {
+					is_arkship_fleet = yes
+					exists = solar_system
+					solar_system = {
+						any_system_planet = {
+							is_star = yes
+							NOT = { is_planet_class = pc_black_hole }
+							NOT = { has_planet_flag = sfo_amoeba_clouded_star_flag }
+						}
+					}
+				}
+			}
 		}
 	}
 }
 
 sfo_can_trigger_crystal = {
 	NOT = { has_country_flag = sfo_had_crystal_situation }
-	any_system_within_border = {
-		any_system_planet = {
-			sfo_is_valid_crystal_clump_planet = yes
+	OR = {
+		any_system_within_border = {
+			any_system_planet = {
+				sfo_is_valid_crystal_clump_planet = yes
+			}
+		}
+		AND = {
+			is_nomadic = yes
+			OR = {
+				any_owned_nonprimary_starbase = {
+					is_waystation_starbase = yes
+					exists = solar_system
+					solar_system = {
+						any_system_planet = {
+							sfo_is_valid_crystal_clump_planet = yes
+						}
+					}
+				}
+				any_owned_fleet = {
+					is_arkship_fleet = yes
+					exists = solar_system
+					solar_system = {
+						any_system_planet = {
+							sfo_is_valid_crystal_clump_planet = yes
+						}
+					}
+				}
+			}
 		}
 	}
 }
 
 sfo_can_trigger_void_cloud = {
 	NOT = { has_country_flag = sfo_had_void_cloud_situation }
-	any_system_within_border = {
-		exists = star
+	OR = {
+		any_system_within_border = {
+			exists = star
+		}
+		AND = {
+			is_nomadic = yes
+			OR = {
+				any_owned_nonprimary_starbase = {
+					is_waystation_starbase = yes
+					exists = solar_system
+					solar_system = { exists = star }
+				}
+				any_owned_fleet = {
+					is_arkship_fleet = yes
+					exists = solar_system
+					solar_system = { exists = star }
+				}
+			}
+		}
 	}
 }

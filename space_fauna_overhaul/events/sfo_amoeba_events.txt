@@ -122,6 +122,92 @@ country_event = {
 					}
 				}
 			}
+			else_if = {
+				limit = {
+					is_nomadic = yes
+					any_owned_nonprimary_starbase = {
+						is_waystation_starbase = yes
+						exists = solar_system
+						solar_system = {
+							any_system_planet = {
+								is_star = yes
+								NOT = { is_planet_class = pc_black_hole }
+								NOT = { has_planet_flag = sfo_amoeba_clouded_star_flag }
+							}
+						}
+					}
+				}
+				random_owned_nonprimary_starbase = {
+					limit = {
+						is_waystation_starbase = yes
+						exists = solar_system
+						solar_system = {
+							any_system_planet = {
+								is_star = yes
+								NOT = { is_planet_class = pc_black_hole }
+								NOT = { has_planet_flag = sfo_amoeba_clouded_star_flag }
+							}
+						}
+					}
+					solar_system = {
+						if = {
+							limit = { NOT = { exists = event_target:sfo_amoeba_system } }
+							save_event_target_as = sfo_amoeba_system
+						}
+						random_system_planet = {
+							limit = {
+								is_star = yes
+								NOT = { is_planet_class = pc_black_hole }
+								NOT = { has_planet_flag = sfo_amoeba_clouded_star_flag }
+							}
+							sfo_dim_star_energy_effect = yes
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					is_nomadic = yes
+					any_owned_fleet = {
+						is_arkship_fleet = yes
+						exists = solar_system
+						solar_system = {
+							any_system_planet = {
+								is_star = yes
+								NOT = { is_planet_class = pc_black_hole }
+								NOT = { has_planet_flag = sfo_amoeba_clouded_star_flag }
+							}
+						}
+					}
+				}
+				random_owned_fleet = {
+					limit = {
+						is_arkship_fleet = yes
+						exists = solar_system
+						solar_system = {
+							any_system_planet = {
+								is_star = yes
+								NOT = { is_planet_class = pc_black_hole }
+								NOT = { has_planet_flag = sfo_amoeba_clouded_star_flag }
+							}
+						}
+					}
+					solar_system = {
+						if = {
+							limit = { NOT = { exists = event_target:sfo_amoeba_system } }
+							save_event_target_as = sfo_amoeba_system
+						}
+						random_system_planet = {
+							limit = {
+								is_star = yes
+								NOT = { is_planet_class = pc_black_hole }
+								NOT = { has_planet_flag = sfo_amoeba_clouded_star_flag }
+							}
+							sfo_dim_star_energy_effect = yes
+						}
+					}
+				}
+			}
 		}
 
 		if = {
@@ -158,28 +244,74 @@ situation_event = {
 		owner = {
 			OR = {
 				AND = {
-					count_system_within_border = {
-						limit = {
-							any_system_planet = { has_planet_flag = sfo_amoeba_clouded_star_flag }
+					is_nomadic = no
+					OR = {
+						AND = {
+							count_system_within_border = {
+								limit = {
+									any_system_planet = { has_planet_flag = sfo_amoeba_clouded_star_flag }
+								}
+								count < 4
+							}
+							any_system_within_border = {
+								any_system_planet = {
+									is_star = yes
+									NOT = { is_planet_class = pc_black_hole }
+									NOT = { has_planet_flag = sfo_amoeba_clouded_star_flag }
+								}
+							}
 						}
-						count < 4
-					}
-					any_system_within_border = {
-						any_system_planet = {
-							is_star = yes
-							NOT = { is_planet_class = pc_black_hole }
-							NOT = { has_planet_flag = sfo_amoeba_clouded_star_flag }
+						count_system_within_border = {
+							limit = {
+								any_fleet_in_system = {
+									exists = owner
+									owner = { is_country_type = sfo_amoeba_swarm }
+								}
+							}
+							count < 2
 						}
 					}
 				}
-				count_system_within_border = {
-					limit = {
-						any_fleet_in_system = {
-							exists = owner
-							owner = { is_country_type = sfo_amoeba_swarm }
+				AND = {
+					is_nomadic = yes
+					OR = {
+						AND = {
+							count_owned_nonprimary_starbase = {
+								limit = {
+									is_waystation_starbase = yes
+									exists = solar_system
+									solar_system = {
+										any_system_planet = { has_planet_flag = sfo_amoeba_clouded_star_flag }
+									}
+								}
+								count < 4
+							}
+							any_owned_nonprimary_starbase = {
+								is_waystation_starbase = yes
+								exists = solar_system
+								solar_system = {
+									any_system_planet = {
+										is_star = yes
+										NOT = { is_planet_class = pc_black_hole }
+										NOT = { has_planet_flag = sfo_amoeba_clouded_star_flag }
+									}
+								}
+							}
+						}
+						count_owned_nonprimary_starbase = {
+							limit = {
+								is_waystation_starbase = yes
+								exists = solar_system
+								solar_system = {
+									any_fleet_in_system = {
+										exists = owner
+										owner = { is_country_type = sfo_amoeba_swarm }
+									}
+								}
+							}
+							count < 2
 						}
 					}
-					count < 2
 				}
 			}
 		}
@@ -222,6 +354,56 @@ situation_event = {
 					}
 				}
 			}
+			else_if = {
+				limit = {
+					is_nomadic = yes
+					count_owned_nonprimary_starbase = {
+						limit = {
+							is_waystation_starbase = yes
+							exists = solar_system
+							solar_system = {
+								any_system_planet = { has_planet_flag = sfo_amoeba_clouded_star_flag }
+							}
+						}
+						count < 4
+					}
+					any_owned_nonprimary_starbase = {
+						is_waystation_starbase = yes
+						exists = solar_system
+						solar_system = {
+							any_system_planet = {
+								is_star = yes
+								NOT = { is_planet_class = pc_black_hole }
+								NOT = { has_planet_flag = sfo_amoeba_clouded_star_flag }
+							}
+						}
+					}
+				}
+				random_owned_nonprimary_starbase = {
+					limit = {
+						is_waystation_starbase = yes
+						exists = solar_system
+						solar_system = {
+							any_system_planet = {
+								is_star = yes
+								NOT = { is_planet_class = pc_black_hole }
+								NOT = { has_planet_flag = sfo_amoeba_clouded_star_flag }
+							}
+						}
+					}
+					solar_system = {
+						save_event_target_as = sfo_amoeba_system
+						random_system_planet = {
+							limit = {
+								is_star = yes
+								NOT = { is_planet_class = pc_black_hole }
+								NOT = { has_planet_flag = sfo_amoeba_clouded_star_flag }
+							}
+							sfo_dim_star_energy_effect = yes
+						}
+					}
+				}
+			}
 			if = {
 				limit = {
 					count_system_within_border = {
@@ -244,6 +426,46 @@ situation_event = {
 					save_event_target_as = sfo_amoeba_system
 					star = {
 						sfo_spawn_amoeba_swarm_fleet = { LOCATION = this }
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					is_nomadic = yes
+					count_owned_nonprimary_starbase = {
+						limit = {
+							is_waystation_starbase = yes
+							exists = solar_system
+							solar_system = {
+								any_fleet_in_system = {
+									exists = owner
+									owner = { is_country_type = sfo_amoeba_swarm }
+								}
+							}
+						}
+						count < 2
+					}
+					any_owned_nonprimary_starbase = {
+						is_waystation_starbase = yes
+						exists = solar_system
+						solar_system = {
+							any_system_planet = { has_planet_flag = sfo_amoeba_clouded_star_flag }
+						}
+					}
+				}
+				random_owned_nonprimary_starbase = {
+					limit = {
+						is_waystation_starbase = yes
+						exists = solar_system
+						solar_system = {
+							any_system_planet = { has_planet_flag = sfo_amoeba_clouded_star_flag }
+						}
+					}
+					solar_system = {
+						save_event_target_as = sfo_amoeba_system
+						star = {
+							sfo_spawn_amoeba_swarm_fleet = { LOCATION = this }
+						}
 					}
 				}
 			}
@@ -280,6 +502,56 @@ country_event = {
 				save_event_target_as = sfo_amoeba_system
 				star = {
 					sfo_spawn_amoeba_swarm_fleet = { LOCATION = this }
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				is_nomadic = yes
+				any_owned_nonprimary_starbase = {
+					is_waystation_starbase = yes
+					exists = solar_system
+					solar_system = {
+						any_system_planet = { has_planet_flag = sfo_amoeba_clouded_star_flag }
+					}
+				}
+			}
+			random_owned_nonprimary_starbase = {
+				limit = {
+					is_waystation_starbase = yes
+					exists = solar_system
+					solar_system = {
+						any_system_planet = { has_planet_flag = sfo_amoeba_clouded_star_flag }
+					}
+				}
+				solar_system = {
+					save_event_target_as = sfo_amoeba_system
+					star = {
+						sfo_spawn_amoeba_swarm_fleet = { LOCATION = this }
+					}
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				is_nomadic = yes
+				any_owned_fleet = {
+					is_arkship_fleet = yes
+					exists = solar_system
+					solar_system = { exists = star }
+				}
+			}
+			random_owned_fleet = {
+				limit = {
+					is_arkship_fleet = yes
+					exists = solar_system
+					solar_system = { exists = star }
+				}
+				solar_system = {
+					save_event_target_as = sfo_amoeba_system
+					star = {
+						sfo_spawn_amoeba_swarm_fleet = { LOCATION = this }
+					}
 				}
 			}
 		}
@@ -455,6 +727,33 @@ country_event = {
 				sfo_restore_star_energy_effect = yes
 			}
 		}
+		if = {
+			limit = { is_nomadic = yes }
+			every_owned_nonprimary_starbase = {
+				limit = { is_waystation_starbase = yes exists = solar_system }
+				solar_system = {
+					every_system_planet = {
+						limit = {
+							is_star = yes
+							has_planet_flag = sfo_amoeba_clouded_star_flag
+						}
+						sfo_restore_star_energy_effect = yes
+					}
+				}
+			}
+			every_owned_fleet = {
+				limit = { is_arkship_fleet = yes exists = solar_system }
+				solar_system = {
+					every_system_planet = {
+						limit = {
+							is_star = yes
+							has_planet_flag = sfo_amoeba_clouded_star_flag
+						}
+						sfo_restore_star_energy_effect = yes
+					}
+				}
+			}
+		}
 		sfo_grant_fauna_specimen_effect = {
 			SPECIMEN = sfo_specimen_amoeba_culture
 			ORIGIN = sfo_origin_amoeba
@@ -502,6 +801,33 @@ country_event = {
 				set_planet_flag = sfo_amoeba_unchecked_incubation
 			}
 		}
+		if = {
+			limit = { is_nomadic = yes }
+			every_owned_nonprimary_starbase = {
+				limit = { is_waystation_starbase = yes exists = solar_system }
+				solar_system = {
+					every_system_planet = {
+						limit = {
+							is_star = yes
+							has_planet_flag = sfo_amoeba_clouded_star_flag
+						}
+						set_planet_flag = sfo_amoeba_unchecked_incubation
+					}
+				}
+			}
+			every_owned_fleet = {
+				limit = { is_arkship_fleet = yes exists = solar_system }
+				solar_system = {
+					every_system_planet = {
+						limit = {
+							is_star = yes
+							has_planet_flag = sfo_amoeba_clouded_star_flag
+						}
+						set_planet_flag = sfo_amoeba_unchecked_incubation
+					}
+				}
+			}
+		}
 	}
 
 	option = {
@@ -540,12 +866,38 @@ event = {
 				limit = {
 					check_variable = { which = sfo_devourer_incubation_years value >= 135 }
 					NOT = { has_planet_flag = sfo_amoeba_warned_flag }
-					solar_system = { exists = owner }
+					OR = {
+						solar_system = { exists = owner }
+						any_playable_country = {
+							is_nomadic = yes
+							any_owned_nonprimary_starbase = {
+								is_waystation_starbase = yes
+								exists = solar_system
+								solar_system = { is_same_value = prevprevprev.solar_system }
+							}
+						}
+					}
 				}
 				set_planet_flag = sfo_amoeba_warned_flag
 				save_event_target_as = sfo_warning_star
-				solar_system = {
-					owner = {
+				if = {
+					limit = { solar_system = { exists = owner } }
+					solar_system = {
+						owner = {
+							country_event = { id = sfo_amoeba.92 scopes = { from = event_target:sfo_warning_star } }
+						}
+					}
+				}
+				else = {
+					random_playable_country = {
+						limit = {
+							is_nomadic = yes
+							any_owned_nonprimary_starbase = {
+								is_waystation_starbase = yes
+								exists = solar_system
+								solar_system = { is_same_value = event_target:sfo_warning_star.solar_system }
+							}
+						}
 						country_event = { id = sfo_amoeba.92 scopes = { from = event_target:sfo_warning_star } }
 					}
 				}
@@ -604,6 +956,35 @@ country_event = {
 				sfo_restore_star_energy_effect = yes
 			}
 		}
+		if = {
+			limit = { is_nomadic = yes }
+			every_owned_nonprimary_starbase = {
+				limit = { is_waystation_starbase = yes exists = solar_system }
+				solar_system = {
+					every_system_planet = {
+						limit = {
+							is_star = yes
+							has_planet_flag = sfo_amoeba_unchecked_incubation
+						}
+						remove_planet_flag = sfo_amoeba_warned_flag
+						sfo_restore_star_energy_effect = yes
+					}
+				}
+			}
+			every_owned_fleet = {
+				limit = { is_arkship_fleet = yes exists = solar_system }
+				solar_system = {
+					every_system_planet = {
+						limit = {
+							is_star = yes
+							has_planet_flag = sfo_amoeba_unchecked_incubation
+						}
+						remove_planet_flag = sfo_amoeba_warned_flag
+						sfo_restore_star_energy_effect = yes
+					}
+				}
+			}
+		}
 	}
 
 	option = {
@@ -621,6 +1002,7 @@ planet_event = {
 		remove_planet_flag = sfo_amoeba_warned_flag
 		sfo_hatch_stellar_devourer_effect = yes
 		solar_system = {
+			save_event_target_as = sfo_hatch_system
 			if = {
 				limit = { exists = owner }
 				owner = {
@@ -628,9 +1010,16 @@ planet_event = {
 					if = {
 						limit = {
 							has_special_project = SFO_AMOEBA_ABORT_DEVOURER_PROJECT
-							NOT = {
+							NOR = {
 								any_system_within_border = {
 									any_system_planet = { has_planet_flag = sfo_amoeba_unchecked_incubation }
+								}
+								any_owned_nonprimary_starbase = {
+									is_waystation_starbase = yes
+									exists = solar_system
+									solar_system = {
+										any_system_planet = { has_planet_flag = sfo_amoeba_unchecked_incubation }
+									}
 								}
 							}
 						}
@@ -638,6 +1027,49 @@ planet_event = {
 					}
 					country_event = { id = sfo_amoeba.96 scopes = { from = root } }
 				}
+			}
+		}
+		if = {
+			limit = {
+				NOT = { exists = event_target:sfo_devourer_victim_owner }
+				any_playable_country = {
+					is_nomadic = yes
+					any_owned_nonprimary_starbase = {
+						is_waystation_starbase = yes
+						exists = solar_system
+						solar_system = { is_same_value = event_target:sfo_hatch_system }
+					}
+				}
+			}
+			random_playable_country = {
+				limit = {
+					is_nomadic = yes
+					any_owned_nonprimary_starbase = {
+						is_waystation_starbase = yes
+						exists = solar_system
+						solar_system = { is_same_value = event_target:sfo_hatch_system }
+					}
+				}
+				save_event_target_as = sfo_devourer_victim_owner
+				if = {
+					limit = {
+						has_special_project = SFO_AMOEBA_ABORT_DEVOURER_PROJECT
+						NOR = {
+							any_system_within_border = {
+								any_system_planet = { has_planet_flag = sfo_amoeba_unchecked_incubation }
+							}
+							any_owned_nonprimary_starbase = {
+								is_waystation_starbase = yes
+								exists = solar_system
+								solar_system = {
+									any_system_planet = { has_planet_flag = sfo_amoeba_unchecked_incubation }
+								}
+							}
+						}
+					}
+					abort_special_project = { type = SFO_AMOEBA_ABORT_DEVOURER_PROJECT }
+				}
+				country_event = { id = sfo_amoeba.96 scopes = { from = root } }
 			}
 		}
 		every_playable_country = {

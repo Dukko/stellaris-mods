@@ -1,0 +1,161 @@
+# Space Fauna Overhaul - Nomadic Arkship Buildings
+
+# Tiyanki Telemetry Conservatory (Society + Unity + Arkship Society/Happiness boost)
+sfo_arkship_tiyanki_deck = {
+	icon = "GFX_starbase_voidlure_tiyanki"
+	starbase_type = arkship
+	construction_days = 360
+	category = sm_colony_cat
+
+	starbase_limit = {
+		base = 1
+	}
+
+	potential = {
+		exists = owner
+		owner = { has_country_flag = sfo_tiyanki_deck_unlocked }
+		is_arkship_starbase = yes
+	}
+
+	resources = {
+		category = starbase_arkship_upgrades
+		cost = {
+			alloys = 150
+		}
+		produces = {
+			society_research = 6
+			unity = 4
+		}
+		upkeep = {
+			energy = 2
+		}
+	}
+
+	planet_modifier = {
+		planet_jobs_society_research_produces_mult = 0.05
+		pop_happiness = 0.05
+	}
+
+	ai_weight = {
+		weight = 100
+	}
+}
+
+# Cutholoid Carapace Plating Bays (Alloys + Engineering + Hull/Armor/Sensors)
+sfo_arkship_cutholoid_hull = {
+	icon = "GFX_starbase_voidlure_cutholoid"
+	starbase_type = arkship
+	construction_days = 360
+	category = sm_defense_cat
+
+	starbase_limit = {
+		base = 1
+	}
+
+	potential = {
+		exists = owner
+		owner = { has_country_flag = sfo_cutholoid_dock_unlocked }
+		is_arkship_starbase = yes
+	}
+
+	resources = {
+		category = starbase_arkship_upgrades
+		cost = {
+			alloys = 150
+		}
+		produces = {
+			alloys = 4
+			engineering_research = 4
+		}
+		upkeep = {
+			energy = 2
+		}
+	}
+
+	station_modifier = {
+		ship_hull_mult = 0.15
+		ship_armor_mult = 0.10
+		ship_sensor_range_add = 1
+	}
+
+	ai_weight = {
+		weight = 100
+	}
+}
+
+# Void Cloud Capacitor Siphon (Energy + Physics + Arkship Sublight Speed)
+sfo_arkship_void_cloud_siphon = {
+	icon = "GFX_starbase_dark_matter_detector"
+	starbase_type = arkship
+	construction_days = 360
+	category = sm_utility_cat
+
+	starbase_limit = {
+		base = 1
+	}
+
+	potential = {
+		exists = owner
+		owner = { has_country_flag = sfo_void_cloud_condenser_unlocked }
+		is_arkship_starbase = yes
+	}
+
+	resources = {
+		category = starbase_arkship_upgrades
+		cost = {
+			alloys = 150
+		}
+		produces = {
+			energy = 10
+			physics_research = 6
+		}
+		upkeep = {
+			alloys = 1
+		}
+	}
+
+	station_modifier = {
+		ship_speed_mult = 0.10
+	}
+
+	ai_weight = {
+		weight = 100
+	}
+}
+
+# Symbiotic Crystal Nursery (Rare Crystals + Engineering + Unity inside Arkship hull)
+sfo_arkship_crystal_nursery = {
+	icon = "GFX_starbase_voidlure_crystalline_entity"
+	starbase_type = arkship
+	construction_days = 360
+	category = sm_colony_cat
+
+	starbase_limit = {
+		base = 1
+	}
+
+	potential = {
+		exists = owner
+		owner = { has_country_flag = sfo_crystal_breeder_unlocked }
+		is_arkship_starbase = yes
+	}
+
+	resources = {
+		category = starbase_arkship_upgrades
+		cost = {
+			alloys = 150
+		}
+		produces = {
+			rare_crystals = 1
+			engineering_research = 4
+			unity = 4
+		}
+		upkeep = {
+			energy = 2
+		}
+	}
+
+	ai_weight = {
+		weight = 100
+	}
+}

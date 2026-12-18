@@ -14,6 +14,18 @@ tech_sfo_automata_extraction = {
 		station_researchers_produces_mult = 0.50
 	}
 
+	technology_swap = {
+		name = tech_sfo_automata_extraction
+		inherit_icon = yes
+		trigger = {
+			is_nomadic = yes
+		}
+		modifier = {
+			starbase_collected_system_resources_mult = 0.50
+			ship_starbase_stockpile_collection_rate_mult = 0.25
+		}
+	}
+
 	ai_weight = {
 		factor = 10
 	}

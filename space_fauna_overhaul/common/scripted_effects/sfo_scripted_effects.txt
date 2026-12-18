@@ -541,6 +541,20 @@ sfo_spawn_reanimated_tiyanki_fleet = {
 		limit = { any_owned_starbase = { exists = solar_system } }
 		random_owned_starbase = { save_event_target_as = sfo_reanim_loc }
 	}
+	else_if = {
+		limit = { any_owned_nonprimary_starbase = { is_waystation_starbase = yes exists = solar_system } }
+		random_owned_nonprimary_starbase = {
+			limit = { is_waystation_starbase = yes exists = solar_system }
+			save_event_target_as = sfo_reanim_loc
+		}
+	}
+	else_if = {
+		limit = { any_owned_fleet = { is_arkship_fleet = yes exists = solar_system } }
+		random_owned_fleet = {
+			limit = { is_arkship_fleet = yes exists = solar_system }
+			save_event_target_as = sfo_reanim_loc
+		}
+	}
 	if = {
 		limit = { exists = event_target:sfo_reanim_loc }
 		create_fleet = {
@@ -578,6 +592,20 @@ sfo_spawn_reanimated_cutholoid_fleet = {
 			limit = { any_owned_starbase = { exists = solar_system } }
 			random_owned_starbase = { save_event_target_as = sfo_reanim_loc }
 		}
+		else_if = {
+			limit = { any_owned_nonprimary_starbase = { is_waystation_starbase = yes exists = solar_system } }
+			random_owned_nonprimary_starbase = {
+				limit = { is_waystation_starbase = yes exists = solar_system }
+				save_event_target_as = sfo_reanim_loc
+			}
+		}
+		else_if = {
+			limit = { any_owned_fleet = { is_arkship_fleet = yes exists = solar_system } }
+			random_owned_fleet = {
+				limit = { is_arkship_fleet = yes exists = solar_system }
+				save_event_target_as = sfo_reanim_loc
+			}
+		}
 		if = {
 			limit = { exists = event_target:sfo_reanim_loc }
 			create_fleet = {
@@ -607,6 +635,20 @@ sfo_spawn_reanimated_amoeba_fleet = {
 	else_if = {
 		limit = { any_owned_starbase = { exists = solar_system } }
 		random_owned_starbase = { save_event_target_as = sfo_reanim_loc }
+	}
+	else_if = {
+		limit = { any_owned_nonprimary_starbase = { is_waystation_starbase = yes exists = solar_system } }
+		random_owned_nonprimary_starbase = {
+			limit = { is_waystation_starbase = yes exists = solar_system }
+			save_event_target_as = sfo_reanim_loc
+		}
+	}
+	else_if = {
+		limit = { any_owned_fleet = { is_arkship_fleet = yes exists = solar_system } }
+		random_owned_fleet = {
+			limit = { is_arkship_fleet = yes exists = solar_system }
+			save_event_target_as = sfo_reanim_loc
+		}
 	}
 	if = {
 		limit = { exists = event_target:sfo_reanim_loc }
@@ -666,7 +708,7 @@ sfo_try_trigger_neighbor_aid_effect = {
 	}
 }
 
-# Country scope: removes hostile event fleets of TYPE inside owned borders.
+# Country scope: removes hostile event fleets of TYPE inside owned borders (or around Nomad assets).
 sfo_cleanup_country_fauna_in_borders = {
 	every_system_within_border = {
 		every_fleet_in_system = {
@@ -675,6 +717,33 @@ sfo_cleanup_country_fauna_in_borders = {
 				owner = { is_country_type = $TYPE$ }
 			}
 			delete_fleet = this
+		}
+	}
+	if = {
+		limit = { is_nomadic = yes }
+		every_owned_nonprimary_starbase = {
+			limit = { is_waystation_starbase = yes exists = solar_system }
+			solar_system = {
+				every_fleet_in_system = {
+					limit = {
+						exists = owner
+						owner = { is_country_type = $TYPE$ }
+					}
+					delete_fleet = this
+				}
+			}
+		}
+		every_owned_fleet = {
+			limit = { is_arkship_fleet = yes exists = solar_system }
+			solar_system = {
+				every_fleet_in_system = {
+					limit = {
+						exists = owner
+						owner = { is_country_type = $TYPE$ }
+					}
+					delete_fleet = this
+				}
+			}
 		}
 	}
 }

@@ -464,9 +464,9 @@ class TestLocalizationAndProse(unittest.TestCase):
                 elif subdir in ("relics", "decisions", "buildings", "technology", "traits"):
                     for req in (key, f"{key}_desc"):
                         self.assertIn(req, loc, f"{rel}: missing {subdir} loc {req}")
-                elif subdir == "starbase_buildings":
+                elif subdir in ("starbase_buildings", "starbase_modules"):
                     for req in (f"sm_{key}", f"sm_{key}_desc"):
-                        self.assertIn(req, loc, f"{rel}: missing starbase building loc {req}")
+                        self.assertIn(req, loc, f"{rel}: missing {subdir} loc {req}")
                 elif subdir in ("opinion_modifiers", "static_modifiers"):
                     self.assertIn(key, loc, f"{rel}: missing {subdir} loc {key}")
                 elif subdir == "special_projects" and key == "special_project":
@@ -791,13 +791,14 @@ class TestEngineScriptDocs(unittest.TestCase):
                     cls.scripted_triggers.update(top_block_re.findall(f.read()))
 
             mod_assign_re = re.compile(r"^\s*([a-z][a-z0-9_]+)\s*=\s*-?\d", re.M)
-            for sub in ("traits", "static_modifiers", "specimens", "relics", "buildings", "starbase_buildings", "technology"):
+            for sub in ("traits", "static_modifiers", "specimens", "relics", "buildings", "starbase_buildings", "starbase_modules", "technology"):
                 for fp in glob.glob(os.path.join(STELLARIS_DIR, "common", sub, "**", "*.txt"), recursive=True):
                     with open(fp, "r", encoding="utf-8", errors="ignore") as f:
                         cls.modifiers.update(mod_assign_re.findall(f.read()))
 
     def _is_scope_or_param(self, key):
-        for seg in key.split("."):
+        for raw_seg in key.split("."):
+            seg = raw_seg.rstrip("?")
             if not (
                 seg in self.scopes
                 or seg in SCOPE_REFS
@@ -949,6 +950,10 @@ class TestEngineScriptDocs(unittest.TestCase):
             "starbase_modifier",
             "system_modifier",
             "planet_modifier",
+            "waystation_network_system_modifier",
+            "waystation_network_country_modifier",
+            "triggered_waystation_network_system_modifier",
+            "triggered_waystation_network_country_modifier",
         }
 
         for fp in sorted(glob.glob(os.path.join(MOD_DIR, "common", "static_modifiers", "*.txt"))):
@@ -958,7 +963,7 @@ class TestEngineScriptDocs(unittest.TestCase):
                 if k and kind == "block":
                     self._validate_modifier_block(body, rel, errs)
 
-        for subdir in ("specimens", "relics", "buildings", "starbase_buildings", "traits", "technology"):
+        for subdir in ("specimens", "relics", "buildings", "starbase_buildings", "starbase_modules", "traits", "technology"):
             for fp in sorted(glob.glob(os.path.join(MOD_DIR, "common", subdir, "*.txt"))):
                 rel = os.path.relpath(fp, MOD_DIR)
                 items, _ = parse_file_ast(fp)
@@ -968,6 +973,10 @@ class TestEngineScriptDocs(unittest.TestCase):
                     for ik, _, ikind, iv, _ in body:
                         if ik in mod_block_keys and ikind == "block":
                             self._validate_modifier_block(iv, rel, errs)
+                        elif subdir == "technology" and ik == "technology_swap" and ikind == "block":
+                            for sk, _, skind, sv, _ in iv:
+                                if sk in mod_block_keys and skind == "block":
+                                    self._validate_modifier_block(sv, rel, errs)
 
         self.assertEqual(errs, [], "\n".join(errs))
 
@@ -1094,6 +1103,29 @@ class TestEngineScriptDocs(unittest.TestCase):
                             self._validate_effect_block(iv, rel, errs)
                         elif ik == "abort_trigger" and ikind == "block":
                             self._validate_trigger_block(iv, rel, errs)
+
+        for subdir in ("starbase_modules", "starbase_buildings"):
+            for fp in sorted(glob.glob(os.path.join(MOD_DIR, "common", subdir, "*.txt"))):
+                rel = os.path.relpath(fp, MOD_DIR)
+                items, _ = parse_file_ast(fp)
+                for k, _, kind, body, _ in items:
+                    if not k or kind != "block":
+                        continue
+                    for ik, _, ikind, iv, _ in body:
+                        if ik in ("potential", "possible") and ikind == "block":
+                            self._validate_trigger_block(iv, rel, errs)
+
+        for fp in sorted(glob.glob(os.path.join(MOD_DIR, "common", "technology", "*.txt"))):
+            rel = os.path.relpath(fp, MOD_DIR)
+            items, _ = parse_file_ast(fp)
+            for k, _, kind, body, _ in items:
+                if not k or kind != "block":
+                    continue
+                for ik, _, ikind, iv, _ in body:
+                    if ik == "technology_swap" and ikind == "block":
+                        for sk, _, skind, sv, _ in iv:
+                            if sk == "trigger" and skind == "block":
+                                self._validate_trigger_block(sv, rel, errs)
 
         self.assertEqual(errs, [], "\n".join(errs))
 

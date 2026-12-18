@@ -16,9 +16,26 @@ decision_sfo_sterilize_breeding_ground = {
 	potential = {
 		has_planet_flag = sfo_crystal_breeding_ground_flag
 		exists = solar_system
-		solar_system = {
-			exists = owner
-			owner = { is_same_value = from }
+		OR = {
+			solar_system = {
+				exists = owner
+				owner = { is_same_value = from }
+			}
+			from = {
+				is_nomadic = yes
+				OR = {
+					any_owned_nonprimary_starbase = {
+						is_waystation_starbase = yes
+						exists = solar_system
+						solar_system = { is_same_value = root.solar_system }
+					}
+					any_owned_fleet = {
+						is_arkship_fleet = yes
+						exists = solar_system
+						solar_system = { is_same_value = root.solar_system }
+					}
+				}
+			}
 		}
 	}
 
@@ -59,9 +76,26 @@ decision_sfo_purge_cutholoid_belt = {
 	potential = {
 		has_planet_flag = sfo_cutholoid_infested_flag
 		exists = solar_system
-		solar_system = {
-			exists = owner
-			owner = { is_same_value = from }
+		OR = {
+			solar_system = {
+				exists = owner
+				owner = { is_same_value = from }
+			}
+			from = {
+				is_nomadic = yes
+				OR = {
+					any_owned_nonprimary_starbase = {
+						is_waystation_starbase = yes
+						exists = solar_system
+						solar_system = { is_same_value = root.solar_system }
+					}
+					any_owned_fleet = {
+						is_arkship_fleet = yes
+						exists = solar_system
+						solar_system = { is_same_value = root.solar_system }
+					}
+				}
+			}
 		}
 	}
 
@@ -98,9 +132,26 @@ decision_sfo_ground_storm_well = {
 	potential = {
 		has_planet_flag = sfo_void_cloud_storm_flag
 		exists = solar_system
-		solar_system = {
-			exists = owner
-			owner = { is_same_value = from }
+		OR = {
+			solar_system = {
+				exists = owner
+				owner = { is_same_value = from }
+			}
+			from = {
+				is_nomadic = yes
+				OR = {
+					any_owned_nonprimary_starbase = {
+						is_waystation_starbase = yes
+						exists = solar_system
+						solar_system = { is_same_value = root.solar_system }
+					}
+					any_owned_fleet = {
+						is_arkship_fleet = yes
+						exists = solar_system
+						solar_system = { is_same_value = root.solar_system }
+					}
+				}
+			}
 		}
 	}
 
@@ -141,9 +192,26 @@ decision_sfo_abort_devourer_star = {
 	potential = {
 		has_planet_flag = sfo_amoeba_unchecked_incubation
 		exists = solar_system
-		solar_system = {
-			exists = owner
-			owner = { is_same_value = from }
+		OR = {
+			solar_system = {
+				exists = owner
+				owner = { is_same_value = from }
+			}
+			from = {
+				is_nomadic = yes
+				OR = {
+					any_owned_nonprimary_starbase = {
+						is_waystation_starbase = yes
+						exists = solar_system
+						solar_system = { is_same_value = root.solar_system }
+					}
+					any_owned_fleet = {
+						is_arkship_fleet = yes
+						exists = solar_system
+						solar_system = { is_same_value = root.solar_system }
+					}
+				}
+			}
 		}
 	}
 
@@ -154,9 +222,16 @@ decision_sfo_abort_devourer_star = {
 			limit = {
 				from = {
 					has_special_project = SFO_AMOEBA_ABORT_DEVOURER_PROJECT
-					NOT = {
+					NOR = {
 						any_system_within_border = {
 							any_system_planet = { has_planet_flag = sfo_amoeba_unchecked_incubation }
+						}
+						any_owned_nonprimary_starbase = {
+							is_waystation_starbase = yes
+							exists = solar_system
+							solar_system = {
+								any_system_planet = { has_planet_flag = sfo_amoeba_unchecked_incubation }
+							}
 						}
 					}
 				}

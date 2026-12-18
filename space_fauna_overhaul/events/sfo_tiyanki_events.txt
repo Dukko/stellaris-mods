@@ -61,6 +61,52 @@ country_event = {
 			}
 		}
 		else_if = {
+			limit = {
+				is_nomadic = yes
+				any_owned_nonprimary_starbase = {
+					is_waystation_starbase = yes
+					exists = solar_system
+					solar_system = { exists = star }
+				}
+			}
+			random_owned_nonprimary_starbase = {
+				limit = {
+					is_waystation_starbase = yes
+					exists = solar_system
+					solar_system = { exists = star }
+				}
+				solar_system = {
+					save_event_target_as = sfo_tiyanki_system
+					star = {
+						sfo_spawn_crazed_tiyanki_fleet = { LOCATION = this }
+					}
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				is_nomadic = yes
+				any_owned_fleet = {
+					is_arkship_fleet = yes
+					exists = solar_system
+					solar_system = { exists = star }
+				}
+			}
+			random_owned_fleet = {
+				limit = {
+					is_arkship_fleet = yes
+					exists = solar_system
+					solar_system = { exists = star }
+				}
+				solar_system = {
+					save_event_target_as = sfo_tiyanki_system
+					star = {
+						sfo_spawn_crazed_tiyanki_fleet = { LOCATION = this }
+					}
+				}
+			}
+		}
+		else_if = {
 			limit = { exists = capital_scope }
 			capital_scope.solar_system = {
 				save_event_target_as = sfo_tiyanki_system
@@ -93,14 +139,35 @@ situation_event = {
 
 	trigger = {
 		owner = {
-			count_system_within_border = {
-				limit = {
-					any_fleet_in_system = {
-						exists = owner
-						owner = { is_country_type = sfo_tiyanki_crazed }
+			OR = {
+				AND = {
+					is_nomadic = no
+					count_system_within_border = {
+						limit = {
+							any_fleet_in_system = {
+								exists = owner
+								owner = { is_country_type = sfo_tiyanki_crazed }
+							}
+						}
+						count < 2
 					}
 				}
-				count < 2
+				AND = {
+					is_nomadic = yes
+					count_owned_nonprimary_starbase = {
+						limit = {
+							is_waystation_starbase = yes
+							exists = solar_system
+							solar_system = {
+								any_fleet_in_system = {
+									exists = owner
+									owner = { is_country_type = sfo_tiyanki_crazed }
+								}
+							}
+						}
+						count < 2
+					}
+				}
 			}
 		}
 	}
@@ -114,6 +181,52 @@ situation_event = {
 					save_event_target_as = sfo_tiyanki_system
 					star = {
 						sfo_spawn_crazed_tiyanki_fleet = { LOCATION = this }
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					is_nomadic = yes
+					any_owned_nonprimary_starbase = {
+						is_waystation_starbase = yes
+						exists = solar_system
+						solar_system = { exists = star }
+					}
+				}
+				random_owned_nonprimary_starbase = {
+					limit = {
+						is_waystation_starbase = yes
+						exists = solar_system
+						solar_system = { exists = star }
+					}
+					solar_system = {
+						save_event_target_as = sfo_tiyanki_system
+						star = {
+							sfo_spawn_crazed_tiyanki_fleet = { LOCATION = this }
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					is_nomadic = yes
+					any_owned_fleet = {
+						is_arkship_fleet = yes
+						exists = solar_system
+						solar_system = { exists = star }
+					}
+				}
+				random_owned_fleet = {
+					limit = {
+						is_arkship_fleet = yes
+						exists = solar_system
+						solar_system = { exists = star }
+					}
+					solar_system = {
+						save_event_target_as = sfo_tiyanki_system
+						star = {
+							sfo_spawn_crazed_tiyanki_fleet = { LOCATION = this }
+						}
 					}
 				}
 			}
@@ -144,6 +257,52 @@ country_event = {
 				save_event_target_as = sfo_tiyanki_system
 				star = {
 					sfo_spawn_crazed_tiyanki_fleet = { LOCATION = this }
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				is_nomadic = yes
+				any_owned_nonprimary_starbase = {
+					is_waystation_starbase = yes
+					exists = solar_system
+					solar_system = { exists = star }
+				}
+			}
+			random_owned_nonprimary_starbase = {
+				limit = {
+					is_waystation_starbase = yes
+					exists = solar_system
+					solar_system = { exists = star }
+				}
+				solar_system = {
+					save_event_target_as = sfo_tiyanki_system
+					star = {
+						sfo_spawn_crazed_tiyanki_fleet = { LOCATION = this }
+					}
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				is_nomadic = yes
+				any_owned_fleet = {
+					is_arkship_fleet = yes
+					exists = solar_system
+					solar_system = { exists = star }
+				}
+			}
+			random_owned_fleet = {
+				limit = {
+					is_arkship_fleet = yes
+					exists = solar_system
+					solar_system = { exists = star }
+				}
+				solar_system = {
+					save_event_target_as = sfo_tiyanki_system
+					star = {
+						sfo_spawn_crazed_tiyanki_fleet = { LOCATION = this }
+					}
 				}
 			}
 		}
@@ -459,6 +618,50 @@ country_event = {
 					limit = { exists = star }
 					star = {
 						sfo_spawn_crazed_tiyanki_fleet = { LOCATION = this }
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					is_nomadic = yes
+					any_owned_nonprimary_starbase = {
+						is_waystation_starbase = yes
+						exists = solar_system
+						solar_system = { exists = star }
+					}
+				}
+				random_owned_nonprimary_starbase = {
+					limit = {
+						is_waystation_starbase = yes
+						exists = solar_system
+						solar_system = { exists = star }
+					}
+					solar_system = {
+						star = {
+							sfo_spawn_crazed_tiyanki_fleet = { LOCATION = this }
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					is_nomadic = yes
+					any_owned_fleet = {
+						is_arkship_fleet = yes
+						exists = solar_system
+						solar_system = { exists = star }
+					}
+				}
+				random_owned_fleet = {
+					limit = {
+						is_arkship_fleet = yes
+						exists = solar_system
+						solar_system = { exists = star }
+					}
+					solar_system = {
+						star = {
+							sfo_spawn_crazed_tiyanki_fleet = { LOCATION = this }
+						}
 					}
 				}
 			}
