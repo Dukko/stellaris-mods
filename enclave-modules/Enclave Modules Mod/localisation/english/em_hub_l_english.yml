@@ -378,3 +378,17 @@
  em_hub.300.iron_brotherhood:0 "Propose The Iron Brotherhood"
  em_hub.400.plunder_status:0 "Inspect Homicidal Trophy Schematics"
  em_hub.400.plunder_status.tt:0 "At least one enclave plunder schematic has been decrypted and is ready for starbase construction."
+
+ # Requirement Tooltips
+ em_hub.need_champions_not_ignored:0 "The Champions Forge is not currently ignoring our empire."
+ em_hub.req_xuracorp_partnership:0 "Has an active §HXuraCorp§! partnership"
+ em_hub.req_riggan_partnership:0 "Has an active §HRiggan Commerce Exchange§! partnership"
+ em_hub.req_muutagan_partnership:0 "Has an active §HMuutagan Merchant Guild§! partnership"
+ em_hub.req_numistic_partnership:0 "Has an active §HNumistic Order§! partnership"
+ em_hub.req_curator_partnership:0 "Has an active §HCurator Order§! partnership"
+ em_hub.req_artisan_partnership:0 "Has an active §HArtisan Troubadours§! partnership"
+ em_hub.req_mindwarden_partnership:0 "Has an active §HMindwarden Enclave§! partnership"
+ em_hub.req_salvager_partnership:0 "Has an active §HSalvager Enclave§! partnership"
+ em_hub.req_mercenary_partnership:0 "Has an active §HMercenary Enclave§! partnership"
+ em_hub.req_champions_partnership:0 "Has an active §HChampions Forge§! partnership"
+ em_hub.req_any_plunder:0 "Has completed at least one §HEnclave Plunder§! Special Project"

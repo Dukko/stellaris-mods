@@ -204,6 +204,21 @@ class TestEnclaveAdditions(unittest.TestCase):
 
         ev_text = "\n".join(p.read_text(encoding="utf-8") for p in (BASE_MOD_DIR / "events").glob("*.txt"))
         self.assertNotRegex(ev_text, r"\bis_enclave\s*=", "Use em_is_enclave_country/is_enclave_country instead of invalid is_enclave trigger")
+        hub_text = (BASE_MOD_DIR / "events/em_hub_events.txt").read_text(encoding="utf-8")
+        for m in re.finditer(r"\ballow\s*=\s*\{", hub_text):
+            depth, idx = 0, hub_text.index("{", m.start())
+            while idx < len(hub_text):
+                if hub_text[idx] == "{":
+                    depth += 1
+                elif hub_text[idx] == "}":
+                    depth -= 1
+                    if depth == 0:
+                        break
+                idx += 1
+            allow_blk = hub_text[m.start():idx + 1]
+            # Every has_country_flag inside an allow block must be wrapped inside custom_tooltip
+            stripped = re.sub(r"custom_tooltip\s*=\s*\{(?:[^{}]|\{[^{}]*\})*\}", "", allow_blk)
+            self.assertNotIn("has_country_flag", stripped, f"Raw has_country_flag leaked in allow block: {allow_blk}")
         sit_text = (BASE_MOD_DIR / "common/situations/em_enclave_situations.txt").read_text(encoding="utf-8")
         proj_text = (BASE_MOD_DIR / "common/special_projects/em_enclave_projects.txt").read_text(encoding="utf-8")
 
