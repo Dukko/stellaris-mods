@@ -152,7 +152,7 @@ country_event = {
 		name = em_hub.100.d
 		custom_tooltip = em_hub.100.d.tt
 		trigger = {
-			is_homicidal = no
+			em_has_syndicate_desk_options = yes
 		}
 		hidden_effect = {
 			country_event = {
@@ -165,6 +165,9 @@ country_event = {
 	option = {
 		name = em_hub.100.e
 		custom_tooltip = em_hub.100.e.tt
+		trigger = {
+			em_has_special_desk_options = yes
+		}
 		hidden_effect = {
 			country_event = {
 				id = em_hub.400

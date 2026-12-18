@@ -237,3 +237,98 @@ em_empire_hosts_from = {
 		}
 	}
 }
+
+# True when em_hub.300 (Cross-Enclave Syndicates & Accords) has at least one visible option.
+em_has_syndicate_desk_options = {
+	is_homicidal = no
+	OR = {
+		AND = {
+			em_can_partner_traders = yes
+			OR = {
+				NOT = { has_country_flag = em_xuracorp_partnership }
+				NOT = { has_country_flag = em_riggan_partnership }
+				NOT = { has_country_flag = em_muutagan_partnership }
+			}
+			any_country = {
+				has_country_flag = trader_enclave_country_1
+				has_communications = prev
+			}
+			any_country = {
+				has_country_flag = trader_enclave_country_2
+				has_communications = prev
+			}
+			any_country = {
+				has_country_flag = trader_enclave_country_3
+				has_communications = prev
+			}
+		}
+		AND = {
+			is_gestalt = no
+			has_megacorp_dlc = yes
+			NOT = { has_country_flag = em_grand_commercial_network }
+		}
+		NOT = { has_country_flag = em_enlightened_patronate }
+		AND = {
+			has_shroud_dlc = yes
+			NOT = { has_country_flag = em_shadow_watch }
+		}
+		AND = {
+			has_overlord_dlc = yes
+			has_nomads_dlc = yes
+			NOT = { has_country_flag = em_iron_brotherhood }
+		}
+		AND = {
+			OR = {
+				is_xenophile = yes
+				is_pacifist = yes
+			}
+			NOT = { has_country_flag = em_galactic_expo_started }
+		}
+	}
+}
+
+# True when em_hub.400 (Special Desk) has at least one visible option for this empire.
+em_has_special_desk_options = {
+	OR = {
+		is_homicidal = yes
+		AND = {
+			is_homicidal = no
+			OR = {
+				is_xenophobe = yes
+				has_country_flag = em_xenophobe_quarantine
+				AND = {
+					has_valid_civic = civic_inwards_perfection
+					NOT = { has_country_flag = em_inwards_cd }
+					OR = {
+						has_country_flag = em_xuracorp_partnership
+						has_country_flag = em_riggan_partnership
+						has_country_flag = em_muutagan_partnership
+						has_country_flag = em_curator_partnership
+						has_country_flag = em_artisan_partnership
+						has_country_flag = em_numistic_partnership
+						has_country_flag = em_shroudwalker_partnership
+						has_country_flag = em_mindwarden_partnership
+						has_country_flag = em_salvager_partnership
+						has_country_flag = em_mercenary_partnership
+						has_country_flag = em_champions_partnership
+					}
+				}
+				AND = {
+					OR = {
+						has_valid_civic = civic_barbaric_despoilers
+						has_valid_civic = civic_void_reavers
+						has_valid_civic = civic_crusader_spirit_corporate
+					}
+					NOT = { has_country_flag = em_raider_fence_cd }
+					any_country = {
+						has_communications = prev
+						OR = {
+							has_country_flag = caravaneer_home_country
+							has_country_flag = salvager_enclave_country
+						}
+					}
+				}
+			}
+		}
+	}
+}
