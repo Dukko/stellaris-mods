@@ -1,0 +1,73 @@
+# Execute in Stellaris console (~): effect_file em_mass_test.txt
+
+if = {
+	limit = { is_scope_type = country }
+	save_event_target_as = em_t_player
+}
+else_if = {
+	limit = { any_playable_country = { is_ai = no } }
+	random_playable_country = {
+		limit = { is_ai = no }
+		save_event_target_as = em_t_player
+	}
+}
+
+if = {
+	limit = { NOT = { exists = event_target:em_t_player } }
+	log = "EM_MASS_TEST: FAIL: Could not resolve player country"
+}
+else = {
+	event_target:em_t_player = {
+		log = "EM_MASS_TEST: === START ==="
+		add_resource = {
+			energy = 25000
+			alloys = 10000
+			unity = 10000
+			influence = 1000
+			consumer_goods = 2000
+			food = 10000
+			minerals = 10000
+		}
+
+		# 1. Verify Hub creation and comms
+		em_ensure_hub_exists = yes
+		if = {
+			limit = { exists = event_target:em_enclave_hub_country }
+			establish_communications_no_message = event_target:em_enclave_hub_country
+			log = "EM_MASS_TEST: PASS: Virtual Hub country exists"
+		}
+		else = {
+			log = "EM_MASS_TEST: FAIL: Virtual Hub country missing"
+		}
+
+		# 2. Establish comms with all spawned enclaves and run Hub sync
+		every_country = {
+			limit = {
+				is_enclave = yes
+				NOT = { is_country_type = em_enclave_hub }
+			}
+			establish_communications_no_message = event_target:em_t_player
+		}
+		em_sync_hub_comms = yes
+
+		# 3. Grant partnerships for smoke testing and trigger Hub UI
+		set_country_flag = em_xuracorp_partnership
+		set_country_flag = em_riggan_partnership
+		set_country_flag = em_muutagan_partnership
+		set_country_flag = em_curator_partnership
+		set_country_flag = em_artisan_partnership
+		set_country_flag = em_numistic_partnership
+		set_country_flag = em_salvager_partnership
+		set_country_flag = em_mercenary_partnership
+		set_country_flag = em_champions_partnership
+
+		country_event = { id = em_enclave.20 }
+		country_event = { id = em_enclave.21 }
+		country_event = { id = em_enclave.23 }
+		country_event = {
+			id = em_hub.100
+			scopes = { from = event_target:em_enclave_hub_country }
+		}
+		log = "EM_MASS_TEST: COMPLETE=True"
+	}
+}
