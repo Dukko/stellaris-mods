@@ -1,0 +1,431 @@
+# =============================================================================
+# ENCLAVE MODULES MOD - Static Modifiers
+#
+# Defines persistent country modifiers applied via events.
+# =============================================================================
+
+# =============================================================================
+# GRAND COMMERCIAL NETWORK
+# Applied permanently by em_enclave.20 when an empire holds all three trader
+# enclave partnerships (XuraCorp, Riggan, Muutagan) AND the Numistic Order
+# partnership. Represents the apex of enclave commercial integration.
+# =============================================================================
+em_grand_commercial_network_modifier = {
+	icon = "gfx/interface/icons/modifiers/mod_country_trade_fee.dds"
+
+	country_trade_fee = -0.10
+	empire_size_mult = -0.05
+	ships_upkeep_mult = -0.03
+}
+
+em_grand_commercial_network_megacorp_modifier = {
+	icon = "gfx/interface/icons/modifiers/mod_country_trade_fee.dds"
+
+	country_trade_fee = -0.05
+	country_trade_produces_mult = 0.05
+	branch_office_value_mult = 0.10
+}
+
+# =============================================================================
+# STEP 4 - TIMED COMMISSIONS & QUARANTINE POLICY
+# All durations 3600 days (10 years) unless toggled.
+# =============================================================================
+
+em_comm_xuracorp_std = {
+	icon = "gfx/interface/icons/modifiers/mod_exotic_gases_produces_mult.dds"
+	planet_jobs_exotic_gases_produces_mult = 0.15
+	country_society_tech_research_speed = 0.05
+}
+
+em_comm_riggan_std = {
+	icon = "gfx/interface/icons/modifiers/mod_ship_fire_rate_mult.dds"
+	planet_jobs_volatile_motes_produces_mult = 0.15
+	ship_fire_rate_mult = 0.05
+}
+
+em_comm_riggan_wartime = {
+	icon = "gfx/interface/icons/modifiers/mod_ship_weapon_damage.dds"
+	ship_fire_rate_mult = 0.10
+	ship_weapon_damage = 0.05
+}
+
+em_comm_muutagan_std = {
+	icon = "gfx/interface/icons/modifiers/mod_planet_amenities_mult.dds"
+	planet_jobs_rare_crystals_produces_mult = 0.15
+	planet_amenities_mult = 0.08
+}
+
+em_comm_curator_std = {
+	icon = "gfx/interface/icons/modifiers/mod_country_all_tech_research_speed.dds"
+	all_technology_research_speed = 0.08
+	ship_anomaly_generation_chance_mult = 0.15
+}
+
+em_comm_curator_democratic = {
+	icon = "gfx/interface/icons/modifiers/mod_diplo_weight_mult.dds"
+	diplo_weight_mult = 0.12
+	intel_encryption_add = -1
+	all_technology_research_speed = 0.06
+}
+
+em_comm_curator_oligarchic = {
+	icon = "gfx/interface/icons/modifiers/mod_council_position_exp_gain.dds"
+	councilor_exp_gain = 0.25
+	species_leader_exp_gain = 0.15
+}
+
+em_comm_curator_machine = {
+	icon = "gfx/interface/icons/modifiers/mod_country_engineering_tech_research_speed.dds"
+	country_engineering_tech_research_speed = 0.10
+	country_physics_tech_research_speed = 0.10
+}
+
+em_comm_curator_hive = {
+	icon = "gfx/interface/icons/modifiers/mod_country_society_tech_research_speed.dds"
+	country_society_tech_research_speed = 0.12
+	leader_lifespan_add = 15
+}
+
+em_comm_artisan_std = {
+	icon = "gfx/interface/icons/modifiers/mod_resource_unity_mult.dds"
+	planet_jobs_unity_produces_mult = 0.12
+	pop_happiness = 0.05
+}
+
+em_comm_artisan_democratic = {
+	icon = "gfx/interface/icons/modifiers/mod_agenda_favored_society.dds"
+	council_agenda_progress_speed = 0.20
+	pop_ethic_egalitarian_attraction_mult = 0.25
+}
+
+em_comm_artisan_dictatorial = {
+	icon = "gfx/interface/icons/modifiers/mod_ethic_attraction_mult.dds"
+	pop_government_ethic_attraction = 0.35
+	planet_stability_add = 5
+	country_war_exhaustion_mult = -0.10
+}
+
+em_comm_artisan_pacifist = {
+	icon = "gfx/interface/icons/modifiers/mod_diplo_weight_mult.dds"
+	diplo_weight_mult = 0.15
+	country_trust_growth = 0.25
+	envoys_add = 1
+}
+
+em_comm_artisan_hive = {
+	icon = "gfx/interface/icons/modifiers/mod_planet_crime_add.dds"
+	planet_crime_no_happiness_add = -10
+	planet_jobs_unity_produces_mult = 0.15
+}
+
+em_comm_artisan_servitor = {
+	icon = "gfx/interface/icons/modifiers/mod_resource_unity_mult.dds"
+	planet_jobs_unity_produces_mult = 0.20
+	pop_happiness = 0.05
+}
+
+em_comm_artisan_auth = {
+	icon = "gfx/interface/icons/modifiers/mod_country_influence_gain_mult.dds"
+	pop_cat_ruler_happiness = 0.10
+	pop_cat_specialist_happiness = 0.05
+	country_influence_produces_mult = 0.10
+}
+
+em_comm_artisan_egal = {
+	icon = "gfx/interface/icons/modifiers/mod_pop_happiness.dds"
+	pop_cat_worker_happiness = 0.10
+	planet_jobs_worker_produces_mult = 0.08
+}
+
+em_comm_numistic_std = {
+	icon = "gfx/interface/icons/modifiers/mod_country_trade_fee.dds"
+	country_trade_produces_mult = 0.10
+	country_trade_fee = -0.05
+}
+
+em_comm_numistic_dividend = {
+	icon = "gfx/interface/icons/modifiers/mod_pop_happiness.dds"
+	pop_happiness = 0.06
+	pop_ethic_egalitarian_attraction_mult = 0.20
+}
+
+em_comm_numistic_cartel = {
+	icon = "gfx/interface/icons/modifiers/mod_council_position_exp_gain.dds"
+	councilor_exp_gain = 0.20
+	country_trade_produces_mult = 0.12
+}
+
+em_comm_trader_franchise = {
+	icon = "gfx/interface/icons/modifiers/mod_branch_office_value_mult.dds"
+	branch_office_value_mult = 0.15
+	country_trade_produces_mult = 0.10
+}
+
+em_comm_trader_freeport = {
+	icon = "gfx/interface/icons/modifiers/mod_planet_amenities_mult.dds"
+	planet_amenities_mult = 0.12
+	country_trade_produces_mult = 0.10
+	country_trust_cap_add = 25
+}
+
+em_comm_trader_indentured = {
+	icon = "gfx/interface/icons/modifiers/mod_exotic_gases_produces_mult.dds"
+	planet_jobs_exotic_gases_produces_mult = 0.15
+	planet_jobs_volatile_motes_produces_mult = 0.15
+	planet_jobs_rare_crystals_produces_mult = 0.15
+	pop_cat_worker_happiness = -0.05
+}
+
+em_comm_trader_fairtrade = {
+	icon = "gfx/interface/icons/modifiers/mod_country_trade_fee.dds"
+	country_trade_fee = -0.08
+	country_base_influence_produces_add = 0.5
+}
+
+em_comm_black_market = {
+	icon = "gfx/interface/icons/modifiers/mod_branch_office_value_mult.dds"
+	branch_office_value_mult = 0.15
+	intel_encryption_add = 1
+	intel_decryption_add = 1
+}
+
+em_comm_shroud_std = {
+	icon = "gfx/interface/icons/modifiers/mod_psionic_aura_effectiveness_mult.dds"
+	psionic_aura_effectiveness_mult = 0.12
+	shroud_delve_cooldown = -0.15
+	planet_jobs_unity_produces_mult = 0.10
+}
+
+em_comm_shroud_oracle = {
+	icon = "gfx/interface/icons/modifiers/mod_planet_stability_add.dds"
+	leader_lifespan_add = 20
+	council_agenda_progress_speed = 0.15
+	planet_stability_add = 3
+}
+
+em_comm_shroud_mat = {
+	icon = "gfx/interface/icons/modifiers/mod_country_physics_tech_research_speed.dds"
+	country_physics_tech_research_speed = 0.15
+	planet_researchers_produces_mult = 0.08
+}
+
+em_comm_warden_std = {
+	icon = "gfx/interface/icons/modifiers/mod_ship_cloaking_detection_add.dds"
+	ship_cloaking_detection_add = 2
+	intel_encryption_add = 2
+	ships_upkeep_mult = -0.05
+}
+
+em_comm_warden_oligarchic = {
+	icon = "gfx/interface/icons/modifiers/mod_intel_encryption_add.dds"
+	intel_encryption_add = 2
+	planet_crime_add = -15
+}
+
+em_comm_warden_dictatorial = {
+	icon = "gfx/interface/icons/modifiers/mod_planet_stability_add.dds"
+	planet_stability_add = 8
+	pop_government_ethic_attraction = 0.25
+	pop_happiness = -0.05
+}
+
+em_comm_warden_machine = {
+	icon = "gfx/interface/icons/modifiers/mod_damage_vs_psionic_empires_mult.dds"
+	ship_cloaking_detection_add = 3
+	intel_encryption_add = 2
+	ship_weapon_damage = 0.08
+}
+
+em_comm_salvager_std = {
+	icon = "gfx/interface/icons/modifiers/mod_starbase_shipyard_build_cost_mult.dds"
+	starbase_shipyard_build_cost_mult = -0.10
+	ship_hull_regen_add_perc = 0.03
+}
+
+em_comm_salvager_machine = {
+	icon = "gfx/interface/icons/modifiers/mod_planet_pop_assembly_mult.dds"
+	planet_pop_assembly_mult = 0.12
+	planet_jobs_alloys_produces_mult = 0.08
+}
+
+em_comm_merc_std = {
+	icon = "gfx/interface/icons/modifiers/mod_navy_size_mult.dds"
+	country_naval_cap_mult = 0.10
+	ships_upkeep_mult = -0.08
+}
+
+em_comm_wargames = {
+	icon = "gfx/interface/icons/modifiers/mod_ship_starting_experience_add.dds"
+	ship_starting_experience_add = 100
+	commander_exp_gain = 0.25
+	ship_fire_rate_mult = 0.08
+}
+
+em_comm_champions_std = {
+	icon = "gfx/interface/icons/modifiers/mod_commander_exp_gain.dds"
+	ship_weapon_damage = 0.08
+	commander_exp_gain = 0.20
+	country_unity_produces_mult = 0.08
+}
+
+em_comm_nomad_convoy = {
+	icon = "gfx/interface/icons/modifiers/mod_ship_speed_mult.dds"
+	ship_speed_mult = 0.15
+	country_trade_produces_mult = 0.12
+}
+
+em_comm_xenophile_exchange = {
+	icon = "gfx/interface/icons/modifiers/mod_country_trust_growth.dds"
+	diplo_weight_mult = 0.12
+	country_trust_growth = 0.25
+	envoys_add = 1
+}
+
+em_comm_inwards_relay = {
+	icon = "gfx/interface/icons/modifiers/mod_intel_encryption_add.dds"
+	intel_encryption_add = 2
+	planet_jobs_unity_produces_mult = 0.10
+	pop_government_ethic_attraction = 0.15
+}
+
+em_comm_border_toll = {
+	icon = "gfx/interface/icons/modifiers/mod_country_influence_gain_mult.dds"
+	country_trade_produces_mult = 0.08
+	country_base_influence_produces_add = 0.25
+}
+
+em_comm_border_protection = {
+	icon = "gfx/interface/icons/modifiers/mod_navy_size_add.dds"
+	country_naval_cap_add = 15
+	starbase_defense_platform_capacity_add = 2
+}
+
+em_xenophobe_quarantine_modifier = {
+	icon = "gfx/interface/icons/modifiers/mod_intel_encryption_add.dds"
+	intel_encryption_add = 2
+	pop_ethic_xenophobe_attraction_mult = 0.20
+	pop_ethic_xenophile_attraction_mult = -0.25
+	country_edict_fund_add = 20
+}
+
+# =============================================================================
+# STEP 5 - APEX SYNERGIES, SITUATION OUTCOMES, REACTIVE & PLUNDER MODIFIERS
+# =============================================================================
+
+em_enlightened_patronate_base = {
+	icon = "gfx/interface/icons/modifiers/mod_country_all_tech_research_speed.dds"
+	planet_jobs_unity_produces_mult = 0.08
+	all_technology_research_speed = 0.05
+	species_leader_exp_gain = 0.15
+}
+
+em_enlightened_patronate_mat = {
+	icon = "gfx/interface/icons/modifiers/mod_country_all_tech_research_speed.dds"
+	planet_jobs_unity_produces_mult = 0.05
+	all_technology_research_speed = 0.10
+	planet_researchers_produces_mult = 0.05
+}
+
+em_enlightened_patronate_spi = {
+	icon = "gfx/interface/icons/modifiers/mod_resource_unity_mult.dds"
+	planet_jobs_unity_produces_mult = 0.12
+	tradition_cost_mult = -0.05
+	all_technology_research_speed = 0.05
+}
+
+em_enlightened_patronate_xen = {
+	icon = "gfx/interface/icons/modifiers/mod_diplo_weight_mult.dds"
+	diplo_weight_mult = 0.10
+	country_trust_growth = 0.20
+	all_technology_research_speed = 0.06
+	planet_jobs_unity_produces_mult = 0.06
+}
+
+em_shadow_watch_modifier = {
+	icon = "gfx/interface/icons/modifiers/mod_spy_network_levels_add.dds"
+	intel_encryption_add = 2
+	spy_network_levels_add = 10
+	ship_cloaking_detection_add = 2
+}
+
+em_iron_brotherhood_modifier = {
+	icon = "gfx/interface/icons/modifiers/mod_ship_starting_experience_add.dds"
+	ship_starting_experience_add = 100
+	country_naval_cap_mult = 0.08
+	planet_jobs_alloys_produces_mult = 0.05
+}
+
+em_veil_detente_modifier = {
+	icon = "gfx/interface/icons/modifiers/mod_ship_cloaking_detection_add.dds"
+	psionic_aura_effectiveness_mult = 0.10
+	ship_cloaking_detection_add = 2
+	intel_encryption_add = 1
+	country_unity_produces_mult = 0.05
+}
+
+em_veil_shroud_supremacy = {
+	icon = "gfx/interface/icons/modifiers/mod_psionic_aura_effectiveness_mult.dds"
+	psionic_aura_effectiveness_mult = 0.20
+	shroud_delve_cooldown = -0.15
+	tradition_cost_mult = -0.05
+}
+
+em_veil_warden_supremacy = {
+	icon = "gfx/interface/icons/modifiers/mod_ship_cloaking_detection_add.dds"
+	ship_cloaking_detection_add = 3
+	intel_encryption_add = 2
+	ships_upkeep_mult = -0.08
+}
+
+em_warden_seized_psionics = {
+	icon = "gfx/interface/icons/modifiers/mod_country_physics_tech_research_speed.dds"
+	country_physics_tech_research_speed = 0.10
+	ship_weapon_damage = 0.05
+	pop_happiness = -0.03
+}
+
+em_warden_covert_veil = {
+	icon = "gfx/interface/icons/modifiers/mod_intel_encryption_add.dds"
+	intel_encryption_add = 2
+	spy_network_daily_value_mult = 0.15
+}
+
+em_numistic_debt_boom = {
+	icon = "gfx/interface/icons/modifiers/mod_branch_office_value_mult.dds"
+	country_trade_produces_mult = 0.15
+	branch_office_value_mult = 0.15
+}
+
+em_numistic_debt_burden = {
+	icon = "gfx/interface/icons/modifiers/mod_country_trade_fee.dds"
+	country_trade_fee = 0.10
+	country_trade_produces_mult = -0.10
+}
+
+em_galactic_expo_modifier = {
+	icon = "gfx/interface/icons/modifiers/mod_diplo_weight_mult.dds"
+	diplo_weight_mult = 0.15
+	pop_happiness = 0.05
+	country_trust_growth = 0.25
+}
+
+em_royal_coronation_modifier = {
+	icon = "gfx/interface/icons/modifiers/mod_resource_unity_mult.dds"
+	country_unity_produces_mult = 0.15
+	planet_stability_add = 5
+	monthly_loyalty_from_subjects = 1.5
+}
+
+em_heir_tutelage_modifier = {
+	icon = "gfx/interface/icons/modifiers/mod_council_position_exp_gain.dds"
+	councilor_exp_gain = 0.20
+	species_leader_exp_gain = 0.15
+	all_technology_research_speed = 0.05
+}
+
+em_mobile_sanctuary_modifier = {
+	icon = "gfx/interface/icons/modifiers/mod_country_trust_growth.dds"
+	country_unity_produces_mult = 0.08
+	all_technology_research_speed = 0.05
+	country_trade_produces_mult = 0.08
+}

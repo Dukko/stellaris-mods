@@ -1,0 +1,194 @@
+# =============================================================================
+# ENCLAVE MODULES MOD - Homicidal Trophy Starbase Buildings
+# Unlocked by completing EM_PLUNDER_*_PROJECT after destroying an enclave.
+# One per empire.
+# =============================================================================
+
+em_looted_archive = {
+	icon = "GFX_starbase_curator_think_tank"
+	construction_days = 360
+	category = sm_enclave_cat
+
+	empire_limit = 1
+
+	potential = {
+		exists = owner
+		is_normal_starbase = yes
+		owner = {
+			is_homicidal = yes
+			has_country_flag = em_plunder_curator_unlocked
+			NOT = {
+				count_starbase_buildings = {
+					type = em_looted_archive
+					count >= 1
+				}
+			}
+		}
+	}
+
+	resources = {
+		category = starbase_buildings
+		cost = {
+			alloys = 150
+		}
+		upkeep = {
+			energy = 3
+		}
+		produces = {
+			physics_research = 8
+			society_research = 8
+			engineering_research = 8
+		}
+	}
+
+	country_modifier = {
+		all_technology_research_speed = 0.05
+	}
+
+	ai_weight = {
+		weight = 150
+	}
+}
+
+em_shattered_conduit = {
+	icon = "GFX_starbase_shroud_beacon"
+	construction_days = 360
+	category = sm_enclave_cat
+
+	empire_limit = 1
+
+	potential = {
+		exists = owner
+		is_normal_starbase = yes
+		owner = {
+			is_homicidal = yes
+			has_country_flag = em_plunder_shroud_unlocked
+			NOT = {
+				count_starbase_buildings = {
+					type = em_shattered_conduit
+					count >= 1
+				}
+			}
+		}
+	}
+
+	resources = {
+		category = starbase_buildings
+		cost = {
+			alloys = 150
+		}
+		upkeep = {
+			energy = 3
+		}
+		produces = {
+			unity = 10
+		}
+		produces = {
+			trigger = {
+				exists = owner
+				owner = { has_technology = tech_mine_zro }
+			}
+			sr_zro = 1
+		}
+	}
+
+	country_modifier = {
+		ship_weapon_damage = 0.05
+		country_unity_produces_mult = 0.08
+	}
+
+	ai_weight = {
+		weight = 150
+	}
+}
+
+em_stripped_vault = {
+	icon = "GFX_starbase_offworld_trading_company"
+	construction_days = 360
+	category = sm_enclave_cat
+
+	empire_limit = 1
+
+	potential = {
+		exists = owner
+		is_normal_starbase = yes
+		owner = {
+			is_homicidal = yes
+			has_country_flag = em_plunder_trader_unlocked
+			NOT = {
+				count_starbase_buildings = {
+					type = em_stripped_vault
+					count >= 1
+				}
+			}
+		}
+	}
+
+	resources = {
+		category = starbase_buildings
+		cost = {
+			alloys = 150
+		}
+		upkeep = {
+			energy = 3
+		}
+		produces = {
+			exotic_gases = 2
+			volatile_motes = 2
+			rare_crystals = 2
+		}
+	}
+
+	country_modifier = {
+		starbase_shipyard_build_cost_mult = -0.05
+	}
+
+	ai_weight = {
+		weight = 150
+	}
+}
+
+em_broken_bastion = {
+	icon = "GFX_starbase_command_center"
+	construction_days = 360
+	category = sm_enclave_cat
+
+	empire_limit = 1
+
+	potential = {
+		exists = owner
+		is_normal_starbase = yes
+		owner = {
+			is_homicidal = yes
+			has_country_flag = em_plunder_martial_unlocked
+			NOT = {
+				count_starbase_buildings = {
+					type = em_broken_bastion
+					count >= 1
+				}
+			}
+		}
+	}
+
+	resources = {
+		category = starbase_buildings
+		cost = {
+			alloys = 150
+		}
+		upkeep = {
+			energy = 3
+		}
+		produces = {
+			alloys = 5
+		}
+	}
+
+	country_modifier = {
+		country_naval_cap_add = 15
+		ship_fire_rate_mult = 0.05
+	}
+
+	ai_weight = {
+		weight = 150
+	}
+}

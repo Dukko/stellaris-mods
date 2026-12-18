@@ -1,0 +1,36 @@
+# =============================================================================
+# ENCLAVE MODULES MOD - Virtual Liaison Hub Country Type
+# Modeled on vanilla `shroud` country type:
+#   - Non-physical diplomatic contact (no ships, colonies, or map borders)
+#   - auto_delete = no so it persists across reloads
+#   - Deliberately omits `is_enclave = yes` so vanilla enclave counts/resolutions
+#     and enclave-destruction triggers never treat the hub as a real enclave
+# =============================================================================
+
+em_enclave_hub = {
+	show_in_contacts_list = yes
+	minimalist_contacts_list_profile = yes
+	share_communications = no
+	default_ships = no
+	government = no
+	observable = no
+	uses_origins = no
+	prevent_automatic_genocidal_hostilities = yes
+	ai = {
+		enabled = no
+	}
+	faction = {
+		hostile = no
+		needs_border_access = no
+		generate_borders = no
+		needs_colony = no
+		auto_delete = no
+	}
+	custom_diplomacy = yes
+	modules = {
+		basic_technology_module = {}
+		exclusive_diplomacy_module = {
+			contact_rule = on_action_only
+		}
+	}
+}

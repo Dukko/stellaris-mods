@@ -1,0 +1,406 @@
+# =============================================================================
+# ENCLAVE MODULES MOD - Enclave Situations (v2.0)
+# 1. situation_em_two_masters     - Shroudwalkers vs Mindwardens tension
+# 2. situation_em_mindwarden_purge - Psionic ascension vs Mindwarden partnership
+# 3. situation_em_numistic_debt   - Corporate Debt Securitization
+# 4. situation_em_galactic_expo   - Xenophile/Pacifist Galactic Cultural Expo
+# =============================================================================
+
+# =============================================================================
+# 1. TWO MASTERS OF THE VEIL
+# =============================================================================
+situation_em_two_masters = {
+	picture = GFX_evt_shroudwalker_enclave
+	complete_icon_frame = GFX_situation_outcome_frame_blue
+	complete_icon = GFX_situation_outcome_unknown
+	category = neutral
+	situation_log_category = empire_concerns
+	progress_direction = monodirectional
+	complete_category = positive
+
+	start_value = 0
+	initial_progress = 0
+
+	abort_trigger = {
+		OR = {
+			NOT = { exists = owner }
+			owner = {
+				NAND = {
+					has_country_flag = em_shroudwalker_partnership
+					has_country_flag = em_mindwarden_partnership
+				}
+			}
+		}
+	}
+
+	on_progress_complete = {
+		custom_tooltip = situation_em_two_masters_complete_tt
+		hidden_effect = {
+			situation_event = { id = em_react.105 }
+		}
+	}
+
+	stages = {
+		em_two_masters_stage_1 = {
+			icon = GFX_situation_stage_1
+			icon_background = GFX_situation_stage_frame_yellow
+			end = 40
+			custom_tooltip = em_two_masters_stage_1_tt
+		}
+		em_two_masters_stage_2 = {
+			icon = GFX_situation_stage_2
+			icon_background = GFX_situation_stage_frame_blue
+			end = 100
+			custom_tooltip = em_two_masters_stage_2_tt
+		}
+	}
+
+	approach = {
+		name = approach_em_veil_detente
+		icon = GFX_situation_approach_scales
+		icon_background = GFX_situation_approach_bg_yellow
+		default = yes
+		on_select = {
+			custom_tooltip = approach_em_veil_detente_tt
+		}
+		resources = {
+			category = situations
+			upkeep = {
+				energy = 15
+				unity = 10
+			}
+		}
+		ai_weight = {
+			base = 5
+		}
+	}
+
+	approach = {
+		name = approach_em_veil_shroud
+		icon = GFX_situation_approach_spiral
+		icon_background = GFX_situation_approach_bg_green
+		on_select = {
+			custom_tooltip = approach_em_veil_shroud_tt
+		}
+		resources = {
+			category = situations
+			upkeep = {
+				unity = 10
+			}
+		}
+		ai_weight = {
+			base = 3
+			modifier = {
+				factor = 4
+				owner = { is_spiritualist = yes }
+			}
+		}
+	}
+
+	approach = {
+		name = approach_em_veil_warden
+		icon = GFX_situation_approach_sword
+		icon_background = GFX_situation_approach_bg_red
+		on_select = {
+			custom_tooltip = approach_em_veil_warden_tt
+		}
+		resources = {
+			category = situations
+			upkeep = {
+				energy = 10
+			}
+		}
+		ai_weight = {
+			base = 3
+			modifier = {
+				factor = 4
+				owner = {
+					OR = {
+						is_militarist = yes
+						is_machine_empire = yes
+					}
+				}
+			}
+		}
+	}
+
+	monthly_progress = {
+		base = 3
+		modifier = {
+			add = 1
+			desc = approach_em_veil_shroud
+			current_situation_approach = approach_em_veil_shroud
+		}
+		modifier = {
+			add = 1
+			desc = approach_em_veil_warden
+			current_situation_approach = approach_em_veil_warden
+		}
+	}
+}
+
+# =============================================================================
+# 2. MINDWARDEN BETRAYAL / PURGE
+# =============================================================================
+situation_em_mindwarden_purge = {
+	picture = GFX_evt_psionic_battle
+	complete_icon_frame = GFX_situation_outcome_frame_red
+	complete_icon = GFX_situation_outcome_revolt
+	category = negative
+	situation_log_category = urgent_matters
+	progress_direction = monodirectional
+	complete_category = negative
+
+	start_value = 0
+	initial_progress = 0
+
+	abort_trigger = {
+		OR = {
+			NOT = { exists = owner }
+			owner = { NOT = { has_country_flag = em_mindwarden_partnership } }
+		}
+	}
+
+	on_progress_complete = {
+		custom_tooltip = situation_em_mindwarden_purge_complete_tt
+		hidden_effect = {
+			situation_event = { id = em_react.155 }
+		}
+	}
+
+	stages = {
+		em_purge_stage_1 = {
+			icon = GFX_situation_stage_1
+			icon_background = GFX_situation_stage_frame_yellow
+			end = 50
+			custom_tooltip = em_purge_stage_1_tt
+		}
+		em_purge_stage_2 = {
+			icon = GFX_situation_stage_2
+			icon_background = GFX_situation_stage_frame_red
+			end = 100
+			custom_tooltip = em_purge_stage_2_tt
+		}
+	}
+
+	approach = {
+		name = approach_em_purge_dismantle
+		icon = GFX_situation_approach_handshake
+		icon_background = GFX_situation_approach_bg_green
+		default = yes
+		on_select = {
+			custom_tooltip = approach_em_purge_dismantle_tt
+		}
+		ai_weight = {
+			base = 5
+			modifier = {
+				factor = 3
+				owner = { is_pacifist = yes }
+			}
+		}
+	}
+
+	approach = {
+		name = approach_em_purge_seize
+		icon = GFX_situation_approach_fist
+		icon_background = GFX_situation_approach_bg_red
+		on_select = {
+			custom_tooltip = approach_em_purge_seize_tt
+		}
+		ai_weight = {
+			base = 3
+			modifier = {
+				factor = 3
+				owner = { is_militarist = yes }
+			}
+		}
+	}
+
+	approach = {
+		name = approach_em_purge_conceal
+		icon = GFX_situation_approach_suspicious
+		icon_background = GFX_situation_approach_bg_yellow
+		on_select = {
+			custom_tooltip = approach_em_purge_conceal_tt
+		}
+		resources = {
+			category = situations
+			upkeep = {
+				energy = 15
+			}
+		}
+		ai_weight = {
+			base = 2
+		}
+	}
+
+	monthly_progress = {
+		base = 4
+	}
+}
+
+# =============================================================================
+# 3. NUMISTIC DEBT SECURITIZATION
+# =============================================================================
+situation_em_numistic_debt = {
+	picture = GFX_evt_galactic_market
+	complete_icon_frame = GFX_situation_outcome_frame_blue
+	complete_icon = GFX_situation_outcome_positive
+	category = neutral
+	situation_log_category = empire_concerns
+	progress_direction = monodirectional
+	complete_category = positive
+
+	start_value = 0
+	initial_progress = 0
+
+	abort_trigger = {
+		NOT = { exists = owner }
+	}
+
+	on_progress_complete = {
+		custom_tooltip = situation_em_numistic_debt_complete_tt
+		hidden_effect = {
+			situation_event = { id = em_react.205 }
+		}
+	}
+
+	stages = {
+		em_debt_stage_1 = {
+			icon = GFX_situation_stage_1
+			icon_background = GFX_situation_stage_frame_yellow
+			end = 50
+			custom_tooltip = em_debt_stage_1_tt
+		}
+		em_debt_stage_2 = {
+			icon = GFX_situation_stage_2
+			icon_background = GFX_situation_stage_frame_green
+			end = 100
+			custom_tooltip = em_debt_stage_2_tt
+		}
+	}
+
+	approach = {
+		name = approach_em_debt_repay
+		icon = GFX_situation_approach_balance_sheet
+		icon_background = GFX_situation_approach_bg_green
+		default = yes
+		on_select = {
+			custom_tooltip = approach_em_debt_repay_tt
+		}
+		resources = {
+			category = situations
+			upkeep = {
+				energy = 45
+			}
+		}
+		ai_weight = {
+			base = 6
+		}
+	}
+
+	approach = {
+		name = approach_em_debt_offload
+		icon = GFX_situation_approach_energy_credits
+		icon_background = GFX_situation_approach_bg_red
+		on_select = {
+			custom_tooltip = approach_em_debt_offload_tt
+		}
+		ai_weight = {
+			base = 2
+		}
+	}
+
+	monthly_progress = {
+		base = 4
+	}
+}
+
+# =============================================================================
+# 4. GALACTIC CULTURAL EXPO
+# =============================================================================
+situation_em_galactic_expo = {
+	picture = GFX_evt_mega_art_installation
+	complete_icon_frame = GFX_situation_outcome_frame_green
+	complete_icon = GFX_situation_outcome_positive
+	category = positive
+	situation_log_category = empire_concerns
+	progress_direction = monodirectional
+	complete_category = positive
+
+	start_value = 0
+	initial_progress = 0
+
+	abort_trigger = {
+		NOT = { exists = owner }
+	}
+
+	on_progress_complete = {
+		custom_tooltip = situation_em_galactic_expo_complete_tt
+		hidden_effect = {
+			situation_event = { id = em_react.255 }
+		}
+	}
+
+	stages = {
+		em_expo_stage_1 = {
+			icon = GFX_situation_stage_1
+			icon_background = GFX_situation_stage_frame_blue
+			end = 50
+			custom_tooltip = em_expo_stage_1_tt
+		}
+		em_expo_stage_2 = {
+			icon = GFX_situation_stage_2
+			icon_background = GFX_situation_stage_frame_green
+			end = 100
+			custom_tooltip = em_expo_stage_2_tt
+		}
+	}
+
+	approach = {
+		name = approach_em_expo_grand
+		icon = GFX_situation_approach_unity
+		icon_background = GFX_situation_approach_bg_green
+		default = yes
+		on_select = {
+			custom_tooltip = approach_em_expo_grand_tt
+		}
+		resources = {
+			category = situations
+			upkeep = {
+				energy = 20
+				consumer_goods = 10
+			}
+		}
+		ai_weight = {
+			base = 5
+		}
+	}
+
+	approach = {
+		name = approach_em_expo_modest
+		icon = GFX_situation_approach_amenities
+		icon_background = GFX_situation_approach_bg_yellow
+		on_select = {
+			custom_tooltip = approach_em_expo_modest_tt
+		}
+		resources = {
+			category = situations
+			upkeep = {
+				energy = 8
+			}
+		}
+		ai_weight = {
+			base = 3
+		}
+	}
+
+	monthly_progress = {
+		base = 3
+		modifier = {
+			add = 2
+			desc = approach_em_expo_grand
+			current_situation_approach = approach_em_expo_grand
+		}
+	}
+}

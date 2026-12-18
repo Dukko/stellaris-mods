@@ -1,0 +1,43 @@
+# =============================================================================
+# ENCLAVE MODULES MOD - Opinion Modifiers
+# =============================================================================
+
+opinion_em_enclave_favored = {
+	opinion = {
+		base = 15
+	}
+	accumulative = yes
+	decay = {
+		base = 1
+	}
+}
+
+opinion_em_enclave_annoyed = {
+	opinion = {
+		base = -25
+	}
+	accumulative = yes
+	decay = {
+		base = 2
+	}
+}
+
+opinion_em_border_protection = {
+	opinion = {
+		base = 25
+	}
+	accumulative = yes
+	decay = {
+		base = 1
+	}
+}
+
+opinion_em_border_extortion = {
+	opinion = {
+		base = -50
+	}
+	accumulative = yes
+	decay = {
+		base = 2
+	}
+}

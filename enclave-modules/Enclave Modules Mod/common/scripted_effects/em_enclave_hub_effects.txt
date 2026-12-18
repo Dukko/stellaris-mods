@@ -1,0 +1,118 @@
+# =============================================================================
+# ENCLAVE MODULES MOD - Hub Scripted Effects
+# Safe virtual hub initialization and silent communications sync.
+# =============================================================================
+
+# Ensures exactly one em_enclave_hub country exists and rebinds global event
+# target across save reloads without ever creating duplicates.
+em_ensure_hub_exists = {
+	if = {
+		limit = {
+			NOT = { exists = event_target:em_enclave_hub_country }
+		}
+		if = {
+			limit = {
+				any_country = { is_country_type = em_enclave_hub }
+			}
+			random_country = {
+				limit = { is_country_type = em_enclave_hub }
+				set_country_flag = em_enclave_hub_country
+				save_global_event_target_as = em_enclave_hub_country
+			}
+		}
+		else = {
+			create_country = {
+				name = "NAME_em_enclave_hub"
+				type = em_enclave_hub
+				flag = {
+					icon = {
+						category = "ornate"
+						file = "flag_ornate_12.dds"
+					}
+					background = {
+						category = "backgrounds"
+						file = "00_solid.dds"
+					}
+					colors = {
+						"turquoise"
+						"black"
+						"null"
+						"null"
+					}
+				}
+				effect = {
+					set_country_flag = em_enclave_hub_country
+					save_global_event_target_as = em_enclave_hub_country
+				}
+			}
+		}
+	}
+}
+
+# Grants silent communications with the Hub as soon as a default empire meets
+# any enclave. Safe on new games and mid-game save installations.
+em_sync_hub_comms = {
+	em_ensure_hub_exists = yes
+	if = {
+		limit = {
+			is_country_type = default
+			exists = event_target:em_enclave_hub_country
+			NOT = { has_communications = event_target:em_enclave_hub_country }
+			em_has_met_any_enclave = yes
+		}
+		establish_communications_no_message = event_target:em_enclave_hub_country
+	}
+}
+
+# Grants a partnership flag and clears any prior decline/cooldown flags.
+em_grant_partnership = {
+	set_country_flag = $PARTNERSHIP$
+	remove_country_flag = $DECLINED$
+	remove_country_flag = $COOLDOWN$
+}
+
+# Shared Border-Host Leverage effects (called from em_hub.200-.210 where from = enclave)
+em_apply_border_toll = {
+	set_timed_country_flag = { flag = em_border_action_cd days = @em_commission_cooldown }
+	add_resource = { energy = 400 }
+	add_modifier = { modifier = em_comm_border_toll days = @em_commission_cooldown }
+}
+
+em_apply_border_protect = {
+	set_timed_country_flag = { flag = em_border_action_cd days = @em_commission_cooldown }
+	add_resource = { energy = -300 alloys = -100 }
+	add_modifier = { modifier = em_comm_border_protection days = @em_commission_cooldown }
+	from = {
+		if = {
+			limit = { NOT = { is_country_type = enclave_mercenary } }
+			add_opinion_modifier = { modifier = opinion_em_border_protection who = root }
+		}
+		add_trust = { who = root amount = 15 }
+	}
+}
+
+em_apply_border_extort = {
+	set_timed_country_flag = { flag = em_border_action_cd days = @em_commission_cooldown }
+	add_resource = {
+		energy = 600
+		alloys = 150
+		exotic_gases = 15
+		volatile_motes = 15
+		rare_crystals = 15
+	}
+	from = {
+		if = {
+			limit = { NOT = { is_country_type = enclave_mercenary } }
+			add_opinion_modifier = { modifier = opinion_em_border_extortion who = root }
+		}
+		add_trust = { who = root amount = -25 }
+	}
+}
+
+em_enable_quarantine_policy = {
+	set_country_flag = em_xenophobe_quarantine
+	if = {
+		limit = { NOT = { has_modifier = em_xenophobe_quarantine_modifier } }
+		add_modifier = { modifier = em_xenophobe_quarantine_modifier days = -1 }
+	}
+}

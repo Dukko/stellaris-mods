@@ -1,0 +1,23 @@
+[h1]Drukhal's Enclave Additions (v2.0)[/h1]
+
+Expands galactic enclaves with the [b]Enclave Liaison Network[/b] virtual diplomacy hub, starbase buildings and nomadic waystation modules for all 11 enclaves, authority/ethic/civic/border-host commissions, 5 multi-enclave synergies, 4 Situations, reactive chains, AI parity, and a homicidal plunder path.
+
+[h2]Enclave Liaison Network[/h2]
+Unlocks automatically in your Contacts list as soon as you meet any enclave (plus a free [b]Open Enclave Liaison Network[/b] edict, or a SpeedDial button via the sibling [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3858370407]Drukhal's Enclave Additions - UIOD SpeedDial Patch[/url]).
+[list]
+[*]Negotiate or revisit partnerships on demand at 50+ Opinion/Trust (35+ for Xenophiles), with Hive Mind [b]Bio-Barter Protocol[/b], MegaCorp wholesale rates, and Xenophobe quarantine options.
+[*]Run 10-year commissions tailored to your Authority, Ethics, Civics, Nomadic waylines, or hosted enclaves inside your borders.
+[*]Launch Situations and convene cross-enclave Syndicates directly.
+[/list]
+
+[h2]11-Enclave Building & Waystation Roster[/h2]
+All buildings and waystation modules are [b]one per empire[/b] and buildable anywhere once partnered:
+[b]Shroudwalkers[/b], [b]Mindwardens[/b], [b]Curators[/b], [b]Artisan Troubadours[/b], [b]XuraCorp[/b], [b]Riggan[/b], [b]Muutagan[/b], [b]Caravaneers / Numistic Order[/b], plus newly added [b]Salvagers[/b], [b]Mercenary Enclaves[/b], and [b]Champions Forge[/b].
+
+[h2]Syndicates, Situations & Plunder[/h2]
+[b]5 Apex Synergies[/b]: Traders' Compact, Grand Commercial Network (with fixed MegaCorp stacking), Enlightened Patronate, Shadow Watch, and Iron Brotherhood.
+[b]4 Situations[/b]: Two Masters of the Veil, Mindwarden Reckoning, Numistic Debt Securitization, and Galactic Cultural Expo.
+[b]Homicidal Plunder[/b]: Destroying enclaves unlocks 4 Special Projects and 4 trophy starbase buildings.
+
+[h2]Compatibility[/h2]
+Zero vanilla overwrites and zero GUI files in the base mod. Optional [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3858370407]Drukhal's Enclave Additions - UIOD SpeedDial Patch[/url] sibling mod available for UI Overhaul Dynamic - SpeedDial users.

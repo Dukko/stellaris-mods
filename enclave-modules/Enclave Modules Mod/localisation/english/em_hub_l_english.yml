@@ -1,0 +1,380 @@
+﻿l_english:
+
+ # =============================================================================
+ # VIRTUAL HUB COUNTRY & FALLBACK EDICT
+ # =============================================================================
+ NAME_em_enclave_hub:0 "Enclave Liaison Network"
+ em_enclave_hub:0 "Enclave Liaison Network"
+ edict_em_open_enclave_hub:0 "Open Enclave Liaison Network"
+ edict_em_open_enclave_hub_desc:0 "Open the diplomatic hub connecting your empire with all discovered galactic enclaves for direct negotiations, commissions, and cross-enclave accords."
+ edict_em_open_enclave_hub_tt:0 "Opens the §HEnclave Liaison Network§! diplomatic screen."
+
+ # =============================================================================
+ # SHARED NAVIGATION & QUALIFICATION KEYS
+ # =============================================================================
+ em_hub.back:0 "Return to Liaison Network"
+ em_hub.back_category:0 "Return to Channel Directory"
+ em_hub.close:0 "Close Channel"
+ em_hub.need_qualify_50:0 "Requires §Y50§! Opinion or Trust with this enclave (§Y35§! for §HXenophile§! empires)."
+ em_hub.need_trust_50:0 "Requires §Y50§! Trust with a contacted Mercenary Enclave (§Y35§! for §HXenophile§! empires)."
+
+ # =============================================================================
+ # em_hub.100 - MAIN HUB
+ # =============================================================================
+ em_hub.100.name:0 "Enclave Liaison Network"
+ em_hub.100.desc:0 "Encrypted relays route directly to every galactic enclave with whom your empire holds open communications.\n\nFrom this desk you may negotiate formal partnerships on demand, authorize build-specific commissions, or track cross-enclave syndicates.\n\n§YQualification Threshold:§! §G50§! Opinion or Trust (§G35§! for §HXenophile§! empires)."
+ em_hub.100.desc.homicidal:0 "Your communications intercepts monitor enclave transmissions solely as tactical target telemetry.\n\nConsult the §HSpecial Desk§! to inspect scavenged wreckage projects and trophy schematics harvested from fallen enclaves."
+ em_hub.100.a:0 "Commercial & Salvage Channels"
+ em_hub.100.a.tt:0 "Access §HXuraCorp§!, §HRiggan Commerce Exchange§!, §HMuutagan Merchant Guild§!, §HNumistic Order§!, and §HSalvagers§!."
+ em_hub.100.b:0 "Knowledge & Culture Channels"
+ em_hub.100.b.tt:0 "Access the §HCurator Order§! and §HArtisan Troubadours§!."
+ em_hub.100.c:0 "Martial & Veil Channels"
+ em_hub.100.c.tt:0 "Access §HShroudwalkers§!, §HMindwardens§!, §HMercenary Enclaves§!, and the §HChampions Forge§!."
+ em_hub.100.d:0 "Cross-Enclave Syndicates & Accords"
+ em_hub.100.d.tt:0 "Review multi-enclave syndicate progress and convene joint charters on demand."
+ em_hub.100.e:0 "Special Desk (Authority, Containment & Trophies)"
+ em_hub.100.e.tt:0 "Manage Xenophobe quarantine protocols, authority directives, or homicidal plunder projects."
+
+ # ============================================================================
+ # em_hub.110 / .120 / .130 - CHANNEL DIRECTORIES
+ # ============================================================================
+ em_hub.110.name:0 "Commercial & Salvage Directory"
+ em_hub.110.desc:0 "Select an active commercial or salvage enclave channel to sign charters, negotiate alternative terms, or authorize special commissions."
+ em_hub.110.xuracorp:0 "XuraCorp (Exotic Gases)"
+ em_hub.110.xuracorp.tt:0 "Open direct liaison channel with §HXuraCorp§!."
+ em_hub.110.riggan:0 "Riggan Commerce Exchange (Volatile Motes)"
+ em_hub.110.riggan.tt:0 "Open direct liaison channel with the §HRiggan Commerce Exchange§!."
+ em_hub.110.muutagan:0 "Muutagan Merchant Guild (Rare Crystals)"
+ em_hub.110.muutagan.tt:0 "Open direct liaison channel with the §HMuutagan Merchant Guild§!."
+ em_hub.110.numistic:0 "Caravaneers / Numistic Order"
+ em_hub.110.numistic.tt:0 "Open direct liaison channel with the §HNumistic Order§!."
+ em_hub.110.salvager:0 "Salvager Enclave"
+ em_hub.110.salvager.tt:0 "Open direct liaison channel with the §HSalvager Enclave§!."
+
+ em_hub.120.name:0 "Knowledge & Culture Directory"
+ em_hub.120.desc:0 "Select an archival or artistic enclave channel to negotiate research charters, patronage commissions, or cultural accords."
+ em_hub.120.curator:0 "Curator Order"
+ em_hub.120.curator.tt:0 "Open direct liaison channel with the §HCurator Order§!."
+ em_hub.120.artisan:0 "Artisan Troubadours"
+ em_hub.120.artisan.tt:0 "Open direct liaison channel with the §HArtisan Troubadours§!."
+
+ em_hub.130.name:0 "Martial & Veil Directory"
+ em_hub.130.desc:0 "Select a psionic, anti-psionic, mercenary, or proving-ground channel."
+ em_hub.130.shroudwalker:0 "Shroudwalker Enclave"
+ em_hub.130.shroudwalker.tt:0 "Open direct liaison channel with the §HShroudwalker Enclave§!."
+ em_hub.130.mindwarden:0 "Mindwarden Enclave"
+ em_hub.130.mindwarden.tt:0 "Open direct liaison channel with the §HMindwarden Enclave§!."
+ em_hub.130.mercenary:0 "Mercenary Enclaves"
+ em_hub.130.mercenary.tt:0 "Open direct liaison channel with allied §HMercenary Enclaves§!."
+ em_hub.130.champions:0 "Champions Forge"
+ em_hub.130.champions.tt:0 "Open direct liaison channel with the §HChampions Forge§!."
+
+ # ============================================================================
+ # em_hub.200 - 210 - PER-ENCLAVE CHANNELS
+ # ============================================================================
+ em_hub.200.name:0 "XuraCorp Liaison Channel"
+ em_hub.200.desc.partner:0 "§HXuraCorp§! engineers operate on active retainer with your empire. Exotic gas extraction rigs and field commissions are available."
+ em_hub.200.desc.prospect:0 "§HXuraCorp§! extraction brokers stand by. Once their standing reaches threshold, you may ratify a formal Extraction Charter immediately."
+
+ em_hub.201.name:0 "Riggan Liaison Channel"
+ em_hub.201.desc.partner:0 "§HRiggan Commerce Exchange§! logistics officers are integrated with your mote operations."
+ em_hub.201.desc.prospect:0 "§HRiggan§! trade captains await sufficient standing to formalize a Processing Charter."
+
+ em_hub.202.name:0 "Muutagan Liaison Channel"
+ em_hub.202.desc.partner:0 "§HMuutagan Merchant Guild§! lapidaries maintain active ateliers for your crystal extraction crews."
+ em_hub.202.desc.prospect:0 "§HMuutagan§! guildmasters extend invitations only to partners who prove their worth."
+
+ em_hub.203.name:0 "Curator Order Liaison Channel"
+ em_hub.203.desc.partner:0 "§HCurator§! archivists cross-index your anomaly logs and remain open to specialized commissions."
+ em_hub.203.desc.prospect:0 "A Senior Field Liaison of the §HCurator Order§! awaits sufficient standing to ratify an Archive Charter."
+
+ em_hub.204.name:0 "Artisan Troubadours Liaison Channel"
+ em_hub.204.desc.partner:0 "§HArtisan Troubadour§! troupes circulate freely through your starbases and waylines."
+ em_hub.204.desc.prospect:0 "The §HTroubadours§! welcome formal patronage once standing meets their threshold."
+
+ em_hub.205.name:0 "Numistic Order Liaison Channel"
+ em_hub.205.desc.partner:0 "§HNumistic Order§! factors underwrite credit instruments across your commercial starbases."
+ em_hub.205.desc.prospect:0 "The §HNumistic Order§! awaits sufficient credibility to open a Credit Exchange charter."
+
+ em_hub.206.name:0 "Shroudwalker Liaison Channel"
+ em_hub.206.desc.partner:0 "The §HShroudwalker§! elders keep an open resonance channel anchored to your network."
+ em_hub.206.desc.prospect:0 "The §HShroudwalkers§! observe from afar until sufficient standing allows a formal Shroud Conduit."
+
+ em_hub.207.name:0 "Mindwarden Liaison Channel"
+ em_hub.207.desc.partner:0 "§HMindwarden§! intelligence officers relay psionic threat telemetry across your monitoring posts."
+ em_hub.207.desc.psionic_barred:0 "The §HMindwardens§! reject all formal partnership with psionic empires."
+ em_hub.207.desc.prospect:0 "The §HMindwardens§! evaluate your defensive readiness prior to authorizing a Vigil."
+
+ em_hub.208.name:0 "Salvager Liaison Channel"
+ em_hub.208.desc.partner:0 "§HSalvager§! reclamation teams share stripping heuristics with your naval shipyards."
+ em_hub.208.desc.prospect:0 "§HSalvager§! engineers offer a permanent Drydock charter once trust reaches threshold."
+
+ em_hub.209.name:0 "Mercenary Command Channel"
+ em_hub.209.desc.partner:0 "§HMercenary§! quartermasters coordinate fleet retainers, wargames, and reserve readiness with your admiralty."
+ em_hub.209.desc.prospect:0 "Build trust with an allied §HMercenary Enclave§! to unlock permanent Command Liaison facilities."
+
+ em_hub.210.name:0 "Champions Forge Liaison Channel"
+ em_hub.210.desc.partner:0 "The §HChampions Forge§! recognizes your fleet champions and licenses orbital proving arenas."
+ em_hub.210.desc.prospect:0 "Prove your mettle in Forge tournaments to unlock the §HChampions Proving Arena§!."
+
+ # ============================================================================
+ # em_hub.300 & em_hub.400 - SYNDICATES & SPECIAL DESK
+ # ============================================================================
+ em_hub.300.name:0 "Cross-Enclave Syndicates & Accords"
+ em_hub.300.desc:0 "Convene multi-enclave frameworks once all required partnerships or qualification thresholds are met."
+ em_hub.300.compact:0 "Convene The Traders' Compact"
+ em_hub.300.compact.fail:0 "Requires all three Trader enclaves to meet the §Y50§! Opinion threshold (§Y35§! for §HXenophile§!)."
+ em_hub.300.grand_network:0 "Propose The Grand Commercial Network"
+
+ em_hub.400.name:0 "Enclave Special Desk"
+ em_hub.400.desc:0 "Oversight desk for empire-wide enclave containment policies, authority initiatives, and border jurisdiction."
+ em_hub.400.desc.homicidal:0 "Target acquisition and wreckage-plunder ledger. Destroy an enclave station to recover its core schematic via a Special Project."
+
+ # ============================================================================
+ # STEP 4 - COMMISSIONS, BORDER HOST LEVERAGE, SPECIAL DESK & MODIFIERS
+ # ============================================================================
+
+ # Shared Commission & Border-Host Keys
+ em_hub.trader.comm_corp:0 "[Corporate] Exclusive Supply Franchise [600 Energy, 50 Influence]"
+ em_hub.trader.comm_corp.tt:0 "Grants 25 strategic resources and applies §HExclusive Supply Franchise§! for 10 years."
+ em_hub.trader.comm_egal:0 "[Egalitarian] Fair-Trade Extraction Charter [400 Energy]"
+ em_hub.trader.comm_egal.tt:0 "Applies §HFair-Trade Charter§! for 10 years (-8% Market Fee, +0.5 Monthly Influence)."
+ em_hub.trader.comm_auth:0 "[Authoritarian] Indentured Extraction Lease [300 Energy]"
+ em_hub.trader.comm_auth.tt:0 "Applies §HIndentured Extraction Lease§! for 10 years (+15% strategic resource job output, -5% Worker Happiness)."
+ em_hub.trader.comm_pac:0 "[Pacifist] Designate Demilitarized Free-Port [350 Energy]"
+ em_hub.trader.comm_pac.tt:0 "Applies §HDemilitarized Free-Port§! for 10 years (+12% Amenities, +10% Trade, +25 Trust Cap)."
+
+ em_hub.nomad.convoy:0 "[Nomadic] Wayline Convoy Escort [300 Alloys]"
+ em_hub.nomad.convoy.tt:0 "Applies §HWayline Convoy Escort§! for 10 years (+15% Sublight Speed, +12% Trade) and pays a convoy windfall."
+
+ em_hub.xenophile.exchange:0 "[Xenophile] Cross-Enclave Cultural Exchange [350 Energy]"
+ em_hub.xenophile.exchange.tt:0 "Applies §HCultural Exchange§! for 10 years (+12% Diplomatic Weight, +25% Trust Growth, +1 Envoy) and improves standing with all met enclaves."
+
+ em_hub.comm_criminal:0 "[Criminal Heritage] Black-Market Laundering [350-400 Energy]"
+ em_hub.comm_criminal.tt:0 "Applies §HBlack-Market Laundering§! for 10 years (+15% Branch Office Value, +1 Encryption/Decryption) and yields illicit materials."
+
+ em_hub.comm_wargames:0 "[Militarist] Joint Live-Fire Wargames [250 Energy, 100 Alloys]"
+ em_hub.comm_wargames.tt:0 "Applies §HLive-Fire Wargames§! for 10 years (+100 Starting Ship XP, +25% Commander XP, +8% Fire Rate) and builds Trust."
+
+ em_hub.border_toll:0 "[Border Host] Levy Transit Customs Toll"
+ em_hub.border_toll.tt:0 "Collects 400 Energy immediately and applies §HEnclave Customs Toll§! for 10 years (+8% Trade, +0.25 Monthly Influence)."
+ em_hub.border_protect:0 "[Border Host] Issue Sovereign Protection Charter [300 Energy, 100 Alloys]"
+ em_hub.border_protect.tt:0 "Applies §HProtection Charter§! for 10 years (+15 Naval Cap, +2 Defense Platform Capacity) and raises enclave Opinion and Trust."
+ em_hub.border_extort:0 "[Border Host] Demand Protection Tribute"
+ em_hub.border_extort.tt:0 "Extracts Energy, Alloys, and strategic resources from the enclave inside your borders at a heavy Opinion and Trust cost."
+
+ # XuraCorp Commissions
+ em_hub.200.comm_std:0 "Commission Extraction Optimization [350 Energy]"
+ em_hub.200.comm_std.tt:0 "Applies §HExtraction Optimization§! for 10 years (+15% Exotic Gas job output, +5% Society Research Speed)."
+ em_hub.200.comm_hive:0 "[Hive Mind] Bio-Barter Gas Shipment [900 Food]"
+ em_hub.200.comm_hive.tt:0 "Delivers 50 Exotic Gases and applies §HExtraction Optimization§! for 10 years."
+
+ # Riggan Commissions
+ em_hub.201.comm_std:0 "Commission Mote Logistics Surge [350 Energy]"
+ em_hub.201.comm_std.tt:0 "Applies §HMote Logistics Surge§! for 10 years (+15% Volatile Mote job output, +5% Ship Fire Rate)."
+ em_hub.201.comm_hive:0 "[Hive Mind] Bio-Barter Mote Shipment [900 Minerals]"
+ em_hub.201.comm_hive.tt:0 "Delivers 50 Volatile Motes and applies §HMote Logistics Surge§! for 10 years."
+ em_hub.201.comm_wartime:0 "[Militarist / At War] Wartime Munitions Rush [400 Energy]"
+ em_hub.201.comm_wartime.tt:0 "Delivers 40 Volatile Motes and applies §HWartime Munitions Rush§! for 10 years (+10% Fire Rate, +5% Weapon Damage)."
+
+ # Muutagan Commissions
+ em_hub.202.comm_std:0 "Commission Lapidary Resonance Drive [350 Energy]"
+ em_hub.202.comm_std.tt:0 "Applies §HLapidary Resonance§! for 10 years (+15% Rare Crystal job output, +8% Amenities)."
+ em_hub.202.comm_hive:0 "[Hive Mind] Bio-Barter Crystal Shipment [900 Minerals]"
+ em_hub.202.comm_hive.tt:0 "Delivers 50 Rare Crystals and applies §HLapidary Resonance§! for 10 years."
+
+ # Curator Commissions
+ em_hub.203.comm_std:0 "Sponsor Archive Research Grant [450 Energy]"
+ em_hub.203.comm_std.tt:0 "Applies §HArchive Research Grant§! for 10 years (+8% Research Speed, +15% Anomaly Chance)."
+ em_hub.203.comm_dem:0 "[Democratic] Open-Access Peer Review [350 Energy]"
+ em_hub.203.comm_dem.tt:0 "Applies §HOpen-Access Peer Review§! for 10 years (+12% Diplomatic Weight, +6% Research Speed, -1 Encryption) and boosts Curator Opinion."
+ em_hub.203.comm_olig:0 "[Oligarchic] Elite Councilor Fellowship [500 Energy]"
+ em_hub.203.comm_olig.tt:0 "Applies §HElite Fellowship§! for 10 years (+25% Councilor XP Gain, +15% Leader XP Gain) and grants +200 XP to all Councilors."
+ em_hub.203.comm_imp:0 "[Imperial] Royal Heir & Court Tutelage [500 Energy]"
+ em_hub.203.comm_imp.tt:0 "Applies §HElite Fellowship§! for 10 years, trains your leaders (+150 XP), and dispatches royal scholars to the Archive."
+ em_hub.203.comm_hive:0 "[Hive Mind] Synaptic Archiving [400 Unity]"
+ em_hub.203.comm_hive.tt:0 "Applies §HSynaptic Archiving§! for 10 years (+12% Society Research Speed, +15 Leader Lifespan)."
+ em_hub.203.comm_mach:0 "[Machine] Cold-Storage Data Mirror [450 Energy]"
+ em_hub.203.comm_mach.tt:0 "Applies §HCold-Storage Data Mirror§! for 10 years (+10% Engineering and Physics Research Speed) and boosts Curator Opinion."
+ em_hub.203.comm_mat:0 "[Materialist] Peer-Review Rare Tech Grant [650 Energy]"
+ em_hub.203.comm_mat.tt:0 "Draws a new research option with 25% progress (or grants 600 research if none available)."
+
+ # Artisan Commissions
+ em_hub.204.comm_std:0 "Commission Imperial Touring Season [350 Energy]"
+ em_hub.204.comm_std.tt:0 "Applies §HTouring Season§! for 10 years (+12% Unity from Jobs, +5% Pop Happiness)."
+ em_hub.204.comm_dem:0 "[Democratic] Pre-Election Civic Tour [300 Energy]"
+ em_hub.204.comm_dem.tt:0 "Applies §HElection Tour§! for 10 years (+20% Council Agenda Speed, +25% Egalitarian Attraction)."
+ em_hub.204.comm_dict:0 "[Dictatorial] Regime Cultural Propaganda [200 Energy, 350 Consumer Goods]"
+ em_hub.204.comm_dict.tt:0 "Applies §HRegime Propaganda§! for 10 years (+35% Governing Ethic Attraction, +5 Stability, -10% War Exhaustion)."
+ em_hub.204.comm_hive:0 "[Hive Mind] Pheromonal Resonance Chorus [350 Unity]"
+ em_hub.204.comm_hive.tt:0 "Applies §HResonance Chorus§! for 10 years (-10 Deviancy, +15% Unity from Jobs)."
+ em_hub.204.comm_serv:0 "[Rogue Servitor] Bio-Trophy Curated Exhibition [400 Energy]"
+ em_hub.204.comm_serv.tt:0 "Generates 400 Unity and applies §HBio-Trophy Curation§! for 10 years (+20% Unity from Jobs, +5% Bio-Trophy Happiness)."
+ em_hub.204.comm_pac:0 "[Pacifist] Galactic Peace Expo [400 Unity]"
+ em_hub.204.comm_pac.tt:0 "Applies §HGalactic Peace Expo§! for 10 years (+15% Diplomatic Weight, +25% Trust Growth, +1 Envoy)."
+ em_hub.204.comm_auth:0 "[Authoritarian] Royal Court Patronage [350 Energy]"
+ em_hub.204.comm_auth.tt:0 "Applies §HCourt Patronage§! for 10 years (+10% Ruler Happiness, +5% Specialist Happiness, +10% Influence)."
+ em_hub.204.comm_egal:0 "[Egalitarian] Grassroots Arts Cooperative [350 Energy]"
+ em_hub.204.comm_egal.tt:0 "Applies §HGrassroots Arts Cooperative§! for 10 years (+10% Worker Happiness, +8% Worker Output)."
+ em_hub.204.comm_spi:0 "[Spiritualist] Sacred Liturgy Cycle [350 Consumer Goods]"
+ em_hub.204.comm_spi.tt:0 "Generates 600 Unity and applies §HTouring Season§! for 10 years."
+
+ # Numistic Commissions
+ em_hub.205.comm_std:0 "Authorize Numistic Credit Arbitrage [400 Energy]"
+ em_hub.205.comm_std.tt:0 "Applies §HNumistic Arbitrage§! for 10 years (+10% Trade, -5% Market Fee)."
+ em_hub.205.comm_dem:0 "[Democratic] Issue Citizen Trade Dividend [500 Energy]"
+ em_hub.205.comm_dem.tt:0 "Applies §HCitizen Dividend§! for 10 years (+6% Pop Happiness, +20% Egalitarian Attraction)."
+ em_hub.205.comm_olig:0 "[Oligarchic] Appoint Cartel Advisory Seat [450 Energy]"
+ em_hub.205.comm_olig.tt:0 "Applies §HCartel Advisory Seat§! for 10 years (+20% Councilor XP Gain, +12% Trade)."
+
+ # Shroudwalker Commissions
+ em_hub.206.comm_std:0 "Consecrate Resonance Channel [350 Energy, 250 Unity]"
+ em_hub.206.comm_std.tt:0 "Applies §HConsecrated Resonance§! for 10 years (+12% Psionic Aura Effectiveness, -15% Shroud Cooldown, +10% Unity from Jobs) and extracts Zro if researched."
+ em_hub.206.comm_dict:0 "[Dictatorial] Consult Oracle of the State [400 Unity]"
+ em_hub.206.comm_dict.tt:0 "Applies §HOracle of the State§! for 10 years (+20 Leader Lifespan, +15% Council Agenda Speed, +3 Stability)."
+ em_hub.206.comm_imp:0 "[Imperial] Shroud Bloodline Attunement [400 Unity]"
+ em_hub.206.comm_imp.tt:0 "Applies §HOracle of the State§! for 10 years and grants +200 XP to all leaders."
+ em_hub.206.comm_mat:0 "[Materialist] Instrumentalize the Conduit [450 Energy]"
+ em_hub.206.comm_mat.tt:0 "Applies §HInstrumentalized Conduit§! for 10 years (+15% Physics Research Speed, +8% Researcher Output), annoying the Shroudwalkers."
+
+ # Mindwarden Commissions
+ em_hub.207.comm_std:0 "Authorize Psionic Containment Sweep [350 Energy]"
+ em_hub.207.comm_std.tt:0 "Applies §HContainment Sweep§! for 10 years (+2 Cloaking Detection, +2 Encryption, -5% Ship Upkeep)."
+ em_hub.207.comm_olig:0 "[Oligarchic] Executive Security Mandate [400 Energy]"
+ em_hub.207.comm_olig.tt:0 "Applies §HExecutive Security§! for 10 years (+2 Encryption, -15 Crime)."
+ em_hub.207.comm_dict:0 "[Dictatorial] Thought-Nullification Grid [400 Energy]"
+ em_hub.207.comm_dict.tt:0 "Applies §HThought-Nullification Grid§! for 10 years (+8 Stability, +25% Governing Ethic Attraction, -5% Pop Happiness)."
+ em_hub.207.comm_mach:0 "[Machine] Zero-Trust Firewall Pact [300 Energy, 75 Alloys]"
+ em_hub.207.comm_mach.tt:0 "Applies §HZero-Trust Firewall Pact§! for 10 years (+3 Cloaking Detection, +2 Encryption, +8% Weapon Damage)."
+ em_hub.207.comm_mat_pac:0 "[Materialist / Pacifist] Defensive Sensor Curtain [350 Energy]"
+ em_hub.207.comm_mat_pac.tt:0 "Delivers 500 Physics Research and applies §HContainment Sweep§! for 10 years."
+
+ # Salvager Commissions
+ em_hub.208.comm_std:0 "Launch Orbital Reclamation Drive [300 Energy]"
+ em_hub.208.comm_std.tt:0 "Applies §HOrbital Reclamation§! for 10 years (-10% Shipyard Build Cost, +3% Daily Hull Regen)."
+ em_hub.208.comm_mach:0 "[Machine] Chassis Reprocessing Pact [400 Energy]"
+ em_hub.208.comm_mach.tt:0 "Applies §HChassis Reprocessing§! for 10 years (+12% Pop Assembly Speed, +8% Alloy Job Output)."
+
+ # Mercenary Commissions
+ em_hub.209.comm_std:0 "Sign Reserve Fleet Retainer [450 Energy]"
+ em_hub.209.comm_std.tt:0 "Applies §HReserve Retainer§! for 10 years (+10% Naval Capacity, -8% Ship Upkeep)."
+
+ # Champions Forge Commissions
+ em_hub.210.comm_std:0 "Host Tactical Sparring Circuit [350 Energy, 100 Alloys]"
+ em_hub.210.comm_std.tt:0 "Applies §HTactical Sparring Circuit§! for 10 years (+8% Weapon Damage, +20% Commander XP Gain, +8% Unity)."
+ em_hub.210.comm_imp:0 "[Imperial] Trial of the Heir [250 Alloys]"
+ em_hub.210.comm_imp.tt:0 "Applies §HLive-Fire Wargames§! for 10 years and grants +250 XP to all Commanders."
+
+ # Special Desk Actions
+ em_hub.400.quarantine_on:0 "[Xenophobe] Enforce Quarantined Dead-Drop Policy"
+ em_hub.400.quarantine_on.tt:0 "Confines all enclave interactions to orbital relays (+2 Encryption, +20% Xenophobe Attraction, +20 Edict Fund)."
+ em_hub.400.quarantine_off:0 "Lift Quarantined Dead-Drop Policy"
+ em_hub.400.quarantine_off.tt:0 "Removes the §HQuarantined Dead-Drop§! empire modifier."
+ em_hub.400.inwards_relay:0 "[Inward Perfection] Activate Automated Proxy Relay [150 Energy]"
+ em_hub.400.inwards_relay.tt:0 "Applies §HAutomated Drone Relay§! for 10 years (+2 Encryption, +10% Unity from Jobs, +15% Governing Ethic Attraction)."
+ em_hub.400.raider_fence:0 "[Raider] Fence Plundered Spoils via Black Market [1500 Minerals]"
+ em_hub.400.raider_fence.tt:0 "Launders 1500 Minerals into 300 Alloys and 25 of each strategic resource."
+
+ # Opinion & Static Modifiers
+ opinion_em_enclave_favored:0 "Favored Enclave Partner"
+ opinion_em_enclave_annoyed:0 "Enclave Grievances"
+ opinion_em_border_protection:0 "Sovereign Protection Charter"
+ opinion_em_border_extortion:0 "Border Extortion"
+
+ em_comm_xuracorp_std:0 "XuraCorp Extraction Optimization"
+ em_comm_xuracorp_std_desc:0 "XuraCorp specialists fine-tune gas extraction and bio-chemical processing across the empire."
+ em_comm_riggan_std:0 "Riggan Mote Logistics Surge"
+ em_comm_riggan_std_desc:0 "Riggan containment protocols stabilize volatile mote extraction and fleet ordinance handling."
+ em_comm_riggan_wartime:0 "Wartime Munitions Rush"
+ em_comm_riggan_wartime_desc:0 "Riggan emergency stockpiles supply hyper-volatile propellants to active combat fleets."
+ em_comm_muutagan_std:0 "Muutagan Lapidary Resonance"
+ em_comm_muutagan_std_desc:0 "Precision lattice cutting boosts rare crystal harvests and luxury consumer goods."
+ em_comm_curator_std:0 "Curator Archive Research Grant"
+ em_comm_curator_std_desc:0 "Shared Curator methodology accelerates theoretical breakthroughs and anomaly surveys."
+ em_comm_curator_democratic:0 "Open-Access Peer Review"
+ em_comm_curator_democratic_desc:0 "Published Curator collaborations boost galactic prestige at a minor encryption trade-off."
+ em_comm_curator_oligarchic:0 "Curator Elite Fellowship"
+ em_comm_curator_oligarchic_desc:0 "Senior state leaders train directly under Curator archivists."
+ em_comm_curator_machine:0 "Cold-Storage Data Mirror"
+ em_comm_curator_machine_desc:0 "Redundant Curator archive backups cross-index machine engineering and physics matrices."
+ em_comm_curator_hive:0 "Synaptic Archiving"
+ em_comm_curator_hive_desc:0 "Curator memory structures preserve synapse consciousness across generations."
+ em_comm_artisan_std:0 "Artisan Touring Season"
+ em_comm_artisan_std_desc:0 "Troubadour troupes uplift civic morale and cultural unity across the empire."
+ em_comm_artisan_democratic:0 "Pre-Election Civic Tour"
+ em_comm_artisan_democratic_desc:0 "Public arts festivals energize democratic participation and council agendas."
+ em_comm_artisan_dictatorial:0 "State Cultural Propaganda"
+ em_comm_artisan_dictatorial_desc:0 "Troubadour spectacles reinforce state orthodoxy and wartime resolve."
+ em_comm_artisan_pacifist:0 "Galactic Peace Expo"
+ em_comm_artisan_pacifist_desc:0 "Cultural diplomacy amplifies peaceful influence and diplomatic trust."
+ em_comm_artisan_hive:0 "Synaptic Resonance Chorus"
+ em_comm_artisan_hive_desc:0 "Acoustic-pheromonal compositions calm aberrant drones and harmonize the hive."
+ em_comm_artisan_servitor:0 "Bio-Trophy Curated Exhibition"
+ em_comm_artisan_servitor_desc:0 "Bespoke Troubadour performances elevate organic sanctuary fulfillment."
+ em_comm_artisan_auth:0 "Royal Court Patronage"
+ em_comm_artisan_auth_desc:0 "Lavish noble commissions project sovereign legitimacy and influence."
+ em_comm_artisan_egal:0 "Grassroots Arts Cooperative"
+ em_comm_artisan_egal_desc:0 "Community-funded guilds invigorate working populations across every world."
+ em_comm_numistic_std:0 "Numistic Credit Arbitrage"
+ em_comm_numistic_std_desc:0 "Order brokers reduce market friction and widen imperial trade margins."
+ em_comm_numistic_dividend:0 "Citizen Trade Dividend"
+ em_comm_numistic_dividend_desc:0 "Surplus commercial returns are distributed directly to the electorate."
+ em_comm_numistic_cartel:0 "Numistic Cartel Advisory Seat"
+ em_comm_numistic_cartel_desc:0 "Embedded Numistic factors sharpen council commercial oversight."
+ em_comm_trader_franchise:0 "Exclusive Supply Franchise"
+ em_comm_trader_franchise_desc:0 "Preferential enclave supply contracts boost corporate branch office returns."
+ em_comm_trader_freeport:0 "Demilitarized Free-Port Charter"
+ em_comm_trader_freeport_desc:0 "Open commercial lanes foster trust, trade, and abundant amenities."
+ em_comm_trader_indentured:0 "Indentured Extraction Lease"
+ em_comm_trader_indentured_desc:0 "Strict labor quotas maximize rare resource output at the expense of worker morale."
+ em_comm_trader_fairtrade:0 "Fair-Trade Commercial Charter"
+ em_comm_trader_fairtrade_desc:0 "Equitable tariff rules slash market fees and earn galactic goodwill."
+ em_comm_black_market:0 "Black-Market Laundering"
+ em_comm_black_market_desc:0 "Ill-gotten assets flow smoothly through shadow Caravaneer and Salvager accounts."
+ em_comm_shroud_std:0 "Consecrated Shroud Resonance"
+ em_comm_shroud_std_desc:0 "Focused communion deepens psionic auras and speeds Shroud delves."
+ em_comm_shroud_oracle:0 "Oracle of the State"
+ em_comm_shroud_oracle_desc:0 "Shroudwalker auguries fortify state stability and prolong sovereign rule."
+ em_comm_shroud_mat:0 "Instrumentalized Conduit"
+ em_comm_shroud_mat_desc:0 "Empirical instrumentation extracts raw physics telemetry from the Shroud."
+ em_comm_warden_std:0 "Mindwarden Containment Sweep"
+ em_comm_warden_std_desc:0 "Warden counter-psionic sensors harden fleets and imperial encryption."
+ em_comm_warden_oligarchic:0 "Executive Security Mandate"
+ em_comm_warden_oligarchic_desc:0 "Mindwarden vetting suppresses core-world crime and leaks."
+ em_comm_warden_dictatorial:0 "Thought-Nullification Grid"
+ em_comm_warden_dictatorial_desc:0 "Suppression fields enforce iron stability and ideological conformity."
+ em_comm_warden_machine:0 "Zero-Trust Firewall Pact"
+ em_comm_warden_machine_desc:0 "Machine logic pairs with Mindwarden doctrine to purge cloaked and psionic threats."
+ em_comm_salvager_std:0 "Orbital Reclamation Drive"
+ em_comm_salvager_std_desc:0 "Salvager hull-stripping templates cut shipyard build costs and speed field repairs."
+ em_comm_salvager_machine:0 "Chassis Reprocessing Pact"
+ em_comm_salvager_machine_desc:0 "Reclaimed alloys feed directly into automated machine assembly bays."
+ em_comm_merc_std:0 "Reserve Fleet Retainer"
+ em_comm_merc_std_desc:0 "Standing mercenary logistics expand naval capacity and cut fleet upkeep."
+ em_comm_wargames:0 "Live-Fire Wargames"
+ em_comm_wargames_desc:0 "Combined fleet exercises forge veteran commanders and sharper gunnery."
+ em_comm_champions_std:0 "Tactical Sparring Circuit"
+ em_comm_champions_std_desc:0 "Champions Forge dueling doctrine elevates ship firepower and officer growth."
+ em_comm_nomad_convoy:0 "Wayline Convoy Escort"
+ em_comm_nomad_convoy_desc:0 "Escorting enclave transports along the wayline accelerates fleets and trade."
+ em_comm_xenophile_exchange:0 "Cross-Enclave Cultural Exchange"
+ em_comm_xenophile_exchange_desc:0 "Open diplomatic exchanges expand envoy capacity and bilateral trust."
+ em_comm_inwards_relay:0 "Automated Drone Relay"
+ em_comm_inwards_relay_desc:0 "Proxy-only communications shield domestic society from outside influence."
+ em_comm_border_toll:0 "Enclave Customs Toll"
+ em_comm_border_toll_desc:0 "Tariff duties levied on hosted enclave stations enrich treasury trade."
+ em_comm_border_protection:0 "Sovereign Protection Charter"
+ em_comm_border_protection_desc:0 "Formal security guarantees for hosted enclaves reinforce border defenses."
+ em_xenophobe_quarantine_modifier:0 "Quarantined Dead-Drop Policy"
+ em_xenophobe_quarantine_modifier_desc:0 "All enclave delegations are strictly confined to orbital airlocks and automated relays."
+
+ # Step 5 Hub Launchers & Syndicate Entries
+ em_hub.205.debt_securitize:0 "[Corporate] Launch Numistic Debt Securitization"
+ em_hub.205.debt_securitize.tt:0 "Immediately draws 2500 Energy and 500 Alloys and initiates the §HNumistic Debt Securitization§! Situation."
+ em_hub.galactic_expo:0 "[Xenophile / Pacifist] Launch Galactic Cultural Expo [500 Energy, 300 Unity]"
+ em_hub.galactic_expo.tt:0 "Initiates the §HGalactic Cultural Expo§! Situation with the Artisan Troubadours."
+ em_hub.300.patronate:0 "Propose The Enlightened Patronate"
+ em_hub.300.shadow_watch:0 "Propose The Shadow Watch"
+ em_hub.300.iron_brotherhood:0 "Propose The Iron Brotherhood"
+ em_hub.400.plunder_status:0 "Inspect Homicidal Trophy Schematics"
+ em_hub.400.plunder_status.tt:0 "At least one enclave plunder schematic has been decrypted and is ready for starbase construction."

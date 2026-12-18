@@ -1,0 +1,42 @@
+# =============================================================================
+# ENCLAVE MODULES MOD - Fallback Access Edict
+# Opens the Enclave Liaison Network for players without UIOD SpeedDial.
+# Zero cost, 1-day duration so it resets automatically for immediate re-use.
+# =============================================================================
+
+em_open_enclave_hub = {
+	length = 1
+	icon = "GFX_edict_type_policy"
+
+	resources = {
+		category = edicts
+		cost = {
+			unity = 0
+		}
+	}
+
+	potential = {
+		is_ai = no
+		is_country_type = default
+		em_has_met_any_enclave = yes
+	}
+
+	allow = {
+		always = yes
+	}
+
+	effect = {
+		custom_tooltip = edict_em_open_enclave_hub_tt
+		hidden_effect = {
+			em_sync_hub_comms = yes
+			country_event = {
+				id = em_hub.100
+				scopes = { from = event_target:em_enclave_hub_country }
+			}
+		}
+	}
+
+	ai_weight = {
+		weight = 0
+	}
+}

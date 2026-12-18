@@ -1,0 +1,9 @@
+# =============================================================================
+# ENCLAVE MODULES MOD - Scripted Variables
+# Public SpeedDial & Cross-Mod Compatibility Contract
+# =============================================================================
+
+@drukhal_enclave_additions = 1
+
+@em_commission_cooldown = 3600
+@em_short_cooldown = 1800

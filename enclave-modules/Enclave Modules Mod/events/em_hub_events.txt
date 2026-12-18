@@ -1,0 +1,3586 @@
+####################################
+# ENCLAVE MODULES MOD - Liaison Hub & Navigation Events
+#
+# em_hub.1       - Global on_game_start ensure Hub country exists
+# em_hub.2       - Country on_yearly_pulse / on_post_communications sync
+# em_hub.3       - First-contact on_first_contact_finished sync
+# em_hub.99      - on_custom_diplomacy gatekeeper for em_enclave_hub
+# em_hub.100     - Main Enclave Liaison Network Menu
+# em_hub.110     - Commercial Channels (XuraCorp, Riggan, Muutagan, Numistic, Salvagers)
+# em_hub.120     - Knowledge & Culture Channels (Curators, Artisans)
+# em_hub.130     - Martial & Veil Channels (Shroudwalkers, Mindwardens, Mercenaries, Champions Forge)
+# em_hub.200-210 - Per-Enclave Channels (11 enclaves)
+# em_hub.300     - Cross-Enclave Syndicates Desk
+# em_hub.400     - Special Desk (Authority, Quarantine, Homicidal Ledger)
+####################################
+
+namespace = em_hub
+
+# ============================================================================
+# SYSTEM & COMMS SYNC
+# ============================================================================
+event = {
+	id = em_hub.1
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		em_ensure_hub_exists = yes
+	}
+}
+
+country_event = {
+	id = em_hub.2
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_country_type = default
+	}
+
+	immediate = {
+		em_sync_hub_comms = yes
+	}
+}
+
+first_contact_event = {
+	id = em_hub.3
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = { exists = owner }
+			owner = { em_sync_hub_comms = yes }
+		}
+		if = {
+			limit = { exists = from }
+			from = { em_sync_hub_comms = yes }
+		}
+	}
+}
+
+country_event = {
+	id = em_hub.99
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		from = {
+			is_country_type = em_enclave_hub
+		}
+	}
+
+	immediate = {
+		em_ensure_hub_exists = yes
+		country_event = {
+			id = em_hub.100
+			scopes = { from = from }
+		}
+	}
+}
+
+# ============================================================================
+# em_hub.100 - MAIN ENCLAVE LIAISON NETWORK MENU
+# ============================================================================
+country_event = {
+	id = em_hub.100
+	title = em_hub.100.name
+	desc = {
+		trigger = { is_homicidal = no }
+		text = em_hub.100.desc
+	}
+	desc = {
+		trigger = { is_homicidal = yes }
+		text = em_hub.100.desc.homicidal
+	}
+
+	diplomatic = yes
+	is_triggered_only = yes
+
+	picture_event_data = {
+		portrait = root
+		room = ethic_spaceship_room
+	}
+
+	option = {
+		name = em_hub.100.a
+		custom_tooltip = em_hub.100.a.tt
+		trigger = {
+			is_homicidal = no
+			em_has_met_commercial_enclave = yes
+		}
+		hidden_effect = {
+			country_event = {
+				id = em_hub.110
+				scopes = { from = from }
+			}
+		}
+	}
+
+	option = {
+		name = em_hub.100.b
+		custom_tooltip = em_hub.100.b.tt
+		trigger = {
+			is_homicidal = no
+			em_has_met_knowledge_enclave = yes
+		}
+		hidden_effect = {
+			country_event = {
+				id = em_hub.120
+				scopes = { from = from }
+			}
+		}
+	}
+
+	option = {
+		name = em_hub.100.c
+		custom_tooltip = em_hub.100.c.tt
+		trigger = {
+			is_homicidal = no
+			em_has_met_martial_veil_enclave = yes
+		}
+		hidden_effect = {
+			country_event = {
+				id = em_hub.130
+				scopes = { from = from }
+			}
+		}
+	}
+
+	option = {
+		name = em_hub.100.d
+		custom_tooltip = em_hub.100.d.tt
+		trigger = {
+			is_homicidal = no
+		}
+		hidden_effect = {
+			country_event = {
+				id = em_hub.300
+				scopes = { from = from }
+			}
+		}
+	}
+
+	option = {
+		name = em_hub.100.e
+		custom_tooltip = em_hub.100.e.tt
+		hidden_effect = {
+			country_event = {
+				id = em_hub.400
+				scopes = { from = from }
+			}
+		}
+	}
+
+	option = {
+		name = em_hub.close
+	}
+}
+
+# ============================================================================
+# em_hub.110 - COMMERCIAL CHANNELS
+# ============================================================================
+country_event = {
+	id = em_hub.110
+	title = em_hub.110.name
+	desc = em_hub.110.desc
+
+	diplomatic = yes
+	is_triggered_only = yes
+
+	picture_event_data = {
+		portrait = root
+		room = personality_peaceful_traders_room
+	}
+
+	option = {
+		name = em_hub.110.xuracorp
+		custom_tooltip = em_hub.110.xuracorp.tt
+		trigger = {
+			any_country = {
+				has_country_flag = trader_enclave_country_1
+				has_communications = root
+			}
+		}
+		hidden_effect = {
+			random_country = {
+				limit = {
+					has_country_flag = trader_enclave_country_1
+					has_communications = root
+				}
+				root = {
+					country_event = {
+						id = em_hub.200
+						scopes = { from = prev }
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = em_hub.110.riggan
+		custom_tooltip = em_hub.110.riggan.tt
+		trigger = {
+			any_country = {
+				has_country_flag = trader_enclave_country_2
+				has_communications = root
+			}
+		}
+		hidden_effect = {
+			random_country = {
+				limit = {
+					has_country_flag = trader_enclave_country_2
+					has_communications = root
+				}
+				root = {
+					country_event = {
+						id = em_hub.201
+						scopes = { from = prev }
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = em_hub.110.muutagan
+		custom_tooltip = em_hub.110.muutagan.tt
+		trigger = {
+			any_country = {
+				has_country_flag = trader_enclave_country_3
+				has_communications = root
+			}
+		}
+		hidden_effect = {
+			random_country = {
+				limit = {
+					has_country_flag = trader_enclave_country_3
+					has_communications = root
+				}
+				root = {
+					country_event = {
+						id = em_hub.202
+						scopes = { from = prev }
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = em_hub.110.numistic
+		custom_tooltip = em_hub.110.numistic.tt
+		trigger = {
+			has_megacorp_dlc = yes
+			any_country = {
+				has_country_flag = caravaneer_home_country
+				has_communications = root
+			}
+		}
+		hidden_effect = {
+			random_country = {
+				limit = {
+					has_country_flag = caravaneer_home_country
+					has_communications = root
+				}
+				root = {
+					country_event = {
+						id = em_hub.205
+						scopes = { from = prev }
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = em_hub.110.salvager
+		custom_tooltip = em_hub.110.salvager.tt
+		trigger = {
+			has_overlord_dlc = yes
+			any_country = {
+				has_country_flag = salvager_enclave_country
+				has_communications = root
+			}
+		}
+		hidden_effect = {
+			random_country = {
+				limit = {
+					has_country_flag = salvager_enclave_country
+					has_communications = root
+				}
+				root = {
+					country_event = {
+						id = em_hub.208
+						scopes = { from = prev }
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = em_hub.back
+		hidden_effect = {
+			country_event = {
+				id = em_hub.100
+				scopes = { from = event_target:em_enclave_hub_country }
+			}
+		}
+	}
+}
+
+# ============================================================================
+# em_hub.120 - KNOWLEDGE & CULTURE CHANNELS
+# ============================================================================
+country_event = {
+	id = em_hub.120
+	title = em_hub.120.name
+	desc = em_hub.120.desc
+
+	diplomatic = yes
+	is_triggered_only = yes
+
+	picture_event_data = {
+		portrait = root
+		room = personality_erudite_explorers_room
+	}
+
+	option = {
+		name = em_hub.120.curator
+		custom_tooltip = em_hub.120.curator.tt
+		trigger = {
+			any_country = {
+				has_country_flag = curator_enclave_country
+				has_communications = root
+			}
+		}
+		hidden_effect = {
+			random_country = {
+				limit = {
+					has_country_flag = curator_enclave_country
+					has_communications = root
+				}
+				root = {
+					country_event = {
+						id = em_hub.203
+						scopes = { from = prev }
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = em_hub.120.artisan
+		custom_tooltip = em_hub.120.artisan.tt
+		trigger = {
+			any_country = {
+				has_country_flag = artist_enclave_country
+				has_communications = root
+			}
+		}
+		hidden_effect = {
+			random_country = {
+				limit = {
+					has_country_flag = artist_enclave_country
+					has_communications = root
+				}
+				root = {
+					country_event = {
+						id = em_hub.204
+						scopes = { from = prev }
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = em_hub.back
+		hidden_effect = {
+			country_event = {
+				id = em_hub.100
+				scopes = { from = event_target:em_enclave_hub_country }
+			}
+		}
+	}
+}
+
+# ============================================================================
+# em_hub.130 - MARTIAL & VEIL CHANNELS
+# ============================================================================
+country_event = {
+	id = em_hub.130
+	title = em_hub.130.name
+	desc = em_hub.130.desc
+
+	diplomatic = yes
+	is_triggered_only = yes
+
+	picture_event_data = {
+		portrait = root
+		room = ethic_spaceship_room
+	}
+
+	option = {
+		name = em_hub.130.shroudwalker
+		custom_tooltip = em_hub.130.shroudwalker.tt
+		trigger = {
+			has_overlord_dlc = yes
+			any_country = {
+				has_country_flag = shroudwalker_enclave_country
+				has_communications = root
+			}
+		}
+		hidden_effect = {
+			random_country = {
+				limit = {
+					has_country_flag = shroudwalker_enclave_country
+					has_communications = root
+				}
+				root = {
+					country_event = {
+						id = em_hub.206
+						scopes = { from = prev }
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = em_hub.130.mindwarden
+		custom_tooltip = em_hub.130.mindwarden.tt
+		trigger = {
+			has_shroud_dlc = yes
+			any_country = {
+				is_mercenary_mindwarden_enclave = yes
+				has_communications = root
+			}
+		}
+		hidden_effect = {
+			random_country = {
+				limit = {
+					is_mercenary_mindwarden_enclave = yes
+					has_communications = root
+				}
+				root = {
+					country_event = {
+						id = em_hub.207
+						scopes = { from = prev }
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = em_hub.130.mercenary
+		custom_tooltip = em_hub.130.mercenary.tt
+		trigger = {
+			has_overlord_dlc = yes
+			any_country = {
+				is_country_type = enclave_mercenary
+				has_communications = root
+			}
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					any_country = {
+						is_country_type = enclave_mercenary
+						has_communications = root
+						em_mercenary_enclave_qualifies_for_root = yes
+					}
+				}
+				random_country = {
+					limit = {
+						is_country_type = enclave_mercenary
+						has_communications = root
+						em_mercenary_enclave_qualifies_for_root = yes
+					}
+					root = {
+						country_event = {
+							id = em_hub.209
+							scopes = { from = prev }
+						}
+					}
+				}
+			}
+			else = {
+				random_country = {
+					limit = {
+						is_country_type = enclave_mercenary
+						has_communications = root
+					}
+					root = {
+						country_event = {
+							id = em_hub.209
+							scopes = { from = prev }
+						}
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = em_hub.130.champions
+		custom_tooltip = em_hub.130.champions.tt
+		trigger = {
+			has_nomads_dlc = yes
+			any_country = {
+				has_country_flag = champions_forge_enclave_country
+				has_communications = root
+			}
+		}
+		hidden_effect = {
+			random_country = {
+				limit = {
+					has_country_flag = champions_forge_enclave_country
+					has_communications = root
+				}
+				root = {
+					country_event = {
+						id = em_hub.210
+						scopes = { from = prev }
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = em_hub.back
+		hidden_effect = {
+			country_event = {
+				id = em_hub.100
+				scopes = { from = event_target:em_enclave_hub_country }
+			}
+		}
+	}
+}
+
+# ============================================================================
+# em_hub.200 - XURACORP CHANNEL
+# ============================================================================
+country_event = {
+	id = em_hub.200
+	title = em_hub.200.name
+	desc = {
+		trigger = { has_country_flag = em_xuracorp_partnership }
+		text = em_hub.200.desc.partner
+	}
+	desc = {
+		trigger = { NOT = { has_country_flag = em_xuracorp_partnership } }
+		text = em_hub.200.desc.prospect
+	}
+
+	diplomatic = yes
+	is_triggered_only = yes
+
+	picture_event_data = {
+		portrait = from
+		room = enclave_trader_room
+	}
+
+	option = {
+		name = em_enclave.1.a
+		custom_tooltip = em_enclave.1.a.tt
+		trigger = {
+			NOT = { has_country_flag = em_xuracorp_partnership }
+			is_gestalt = no
+			has_country_flag = has_market_access
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = em_hub.need_qualify_50
+				from = { em_opinion_enclave_qualifies_for_root = yes }
+			}
+			resource_stockpile_compare = { resource = energy value >= 700 }
+		}
+		add_resource = { energy = -700 }
+		em_grant_partnership = {
+			PARTNERSHIP = em_xuracorp_partnership
+			DECLINED = em_xuracorp_declined
+			COOLDOWN = em_xuracorp_cooldown
+		}
+	}
+
+	option = {
+		name = em_enclave.1.a_corp
+		custom_tooltip = em_enclave.1.a.tt
+		trigger = {
+			NOT = { has_country_flag = em_xuracorp_partnership }
+			has_authority = auth_corporate
+			has_country_flag = has_market_access
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = em_hub.need_qualify_50
+				from = { em_opinion_enclave_qualifies_for_root = yes }
+			}
+			resource_stockpile_compare = { resource = energy value >= 500 }
+		}
+		add_resource = { energy = -500 }
+		em_grant_partnership = {
+			PARTNERSHIP = em_xuracorp_partnership
+			DECLINED = em_xuracorp_declined
+			COOLDOWN = em_xuracorp_cooldown
+		}
+	}
+
+	option = {
+		name = em_enclave.1.a_hive
+		custom_tooltip = em_enclave.1.a_hive.tt
+		trigger = {
+			NOT = { has_country_flag = em_xuracorp_partnership }
+			is_hive_empire = yes
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = em_hub.need_qualify_50
+				from = { em_opinion_enclave_qualifies_for_root = yes }
+			}
+			resource_stockpile_compare = { resource = food value >= 1200 }
+			resource_stockpile_compare = { resource = minerals value >= 600 }
+		}
+		add_resource = { food = -1200 minerals = -600 }
+		set_country_flag = em_hive_bio_barter
+		em_grant_partnership = {
+			PARTNERSHIP = em_xuracorp_partnership
+			DECLINED = em_xuracorp_declined
+			COOLDOWN = em_xuracorp_cooldown
+		}
+	}
+
+	option = {
+		name = em_enclave.1.a_xeno
+		custom_tooltip = em_enclave.1.a_xeno.tt
+		trigger = {
+			NOT = { has_country_flag = em_xuracorp_partnership }
+			is_gestalt = no
+			has_country_flag = has_market_access
+			is_xenophobe = yes
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = em_hub.need_qualify_50
+				from = { em_opinion_enclave_qualifies_for_root = yes }
+			}
+			resource_stockpile_compare = { resource = energy value >= 850 }
+		}
+		add_resource = { energy = -850 }
+		em_enable_quarantine_policy = yes
+		em_grant_partnership = {
+			PARTNERSHIP = em_xuracorp_partnership
+			DECLINED = em_xuracorp_declined
+			COOLDOWN = em_xuracorp_cooldown
+		}
+	}
+
+	option = {
+		name = em_hub.200.comm_std
+		custom_tooltip = em_hub.200.comm_std.tt
+		trigger = {
+			has_country_flag = em_xuracorp_partnership
+			NOT = { has_country_flag = em_xuracorp_comm_cd }
+		}
+		allow = {
+			resource_stockpile_compare = { resource = energy value >= 350 }
+		}
+		add_resource = { energy = -350 }
+		set_timed_country_flag = { flag = em_xuracorp_comm_cd days = @em_commission_cooldown }
+		add_modifier = { modifier = em_comm_xuracorp_std days = @em_commission_cooldown }
+	}
+
+	option = {
+		name = em_hub.200.comm_hive
+		custom_tooltip = em_hub.200.comm_hive.tt
+		trigger = {
+			has_country_flag = em_xuracorp_partnership
+			is_hive_empire = yes
+			NOT = { has_country_flag = em_xuracorp_comm_cd }
+		}
+		allow = {
+			resource_stockpile_compare = { resource = food value >= 900 }
+		}
+		add_resource = { food = -900 exotic_gases = 50 }
+		set_timed_country_flag = { flag = em_xuracorp_comm_cd days = @em_commission_cooldown }
+		add_modifier = { modifier = em_comm_xuracorp_std days = @em_commission_cooldown }
+	}
+
+	option = {
+		name = em_hub.trader.comm_corp
+		custom_tooltip = em_hub.trader.comm_corp.tt
+		trigger = {
+			has_country_flag = em_xuracorp_partnership
+			has_authority = auth_corporate
+			NOT = { has_country_flag = em_xuracorp_comm_cd }
+		}
+		allow = {
+			resource_stockpile_compare = { resource = energy value >= 600 }
+			resource_stockpile_compare = { resource = influence value >= 50 }
+		}
+		add_resource = { energy = -600 influence = -50 exotic_gases = 25 }
+		set_timed_country_flag = { flag = em_xuracorp_comm_cd days = @em_commission_cooldown }
+		add_modifier = { modifier = em_comm_trader_franchise days = @em_commission_cooldown }
+	}
+
+	option = {
+		name = em_hub.trader.comm_egal
+		custom_tooltip = em_hub.trader.comm_egal.tt
+		trigger = {
+			has_country_flag = em_xuracorp_partnership
+			is_egalitarian = yes
+			NOT = { has_country_flag = em_xuracorp_comm_cd }
+		}
+		allow = {
+			resource_stockpile_compare = { resource = energy value >= 400 }
+		}
+		add_resource = { energy = -400 }
+		set_timed_country_flag = { flag = em_xuracorp_comm_cd days = @em_commission_cooldown }
+		add_modifier = { modifier = em_comm_trader_fairtrade days = @em_commission_cooldown }
+	}
+
+	option = {
+		name = em_hub.trader.comm_auth
+		custom_tooltip = em_hub.trader.comm_auth.tt
+		trigger = {
+			has_country_flag = em_xuracorp_partnership
+			is_authoritarian = yes
+			NOT = { has_country_flag = em_xuracorp_comm_cd }
+		}
+		allow = {
+			resource_stockpile_compare = { resource = energy value >= 300 }
+		}
+		add_resource = { energy = -300 }
+		set_timed_country_flag = { flag = em_xuracorp_comm_cd days = @em_commission_cooldown }
+		add_modifier = { modifier = em_comm_trader_indentured days = @em_commission_cooldown }
+	}
+
+	option = {
+		name = em_hub.trader.comm_pac
+		custom_tooltip = em_hub.trader.comm_pac.tt
+		trigger = {
+			has_country_flag = em_xuracorp_partnership
+			is_pacifist = yes
+			NOT = { has_country_flag = em_xuracorp_comm_cd }
+		}
+		allow = {
+			resource_stockpile_compare = { resource = energy value >= 350 }
+		}
+		add_resource = { energy = -350 }
+		set_timed_country_flag = { flag = em_xuracorp_comm_cd days = @em_commission_cooldown }
+		add_modifier = { modifier = em_comm_trader_freeport days = @em_commission_cooldown }
+	}
+
+	option = {
+		name = em_hub.nomad.convoy
+		custom_tooltip = em_hub.nomad.convoy.tt
+		trigger = {
+			has_country_flag = em_xuracorp_partnership
+			is_nomadic = yes
+			NOT = { has_country_flag = em_xuracorp_comm_cd }
+		}
+		allow = {
+			resource_stockpile_compare = { resource = alloys value >= 300 }
+		}
+		add_resource = { alloys = -300 exotic_gases = 25 }
+		set_timed_country_flag = { flag = em_xuracorp_comm_cd days = @em_commission_cooldown }
+		add_modifier = { modifier = em_comm_nomad_convoy days = @em_commission_cooldown }
+	}
+
+	option = {
+		name = em_hub.border_toll
+		custom_tooltip = em_hub.border_toll.tt
+		trigger = {
+			em_empire_hosts_from = yes
+			NOT = { has_country_flag = em_border_action_cd }
+		}
+		em_apply_border_toll = yes
+	}
+
+	option = {
+		name = em_hub.border_protect
+		custom_tooltip = em_hub.border_protect.tt
+		trigger = {
+			em_empire_hosts_from = yes
+			NOT = { has_country_flag = em_border_action_cd }
+		}
+		allow = {
+			resource_stockpile_compare = { resource = energy value >= 300 }
+			resource_stockpile_compare = { resource = alloys value >= 100 }
+		}
+		em_apply_border_protect = yes
+	}
+
+	option = {
+		name = em_hub.border_extort
+		custom_tooltip = em_hub.border_extort.tt
+		trigger = {
+			em_empire_hosts_from = yes
+			OR = {
+				is_xenophobe = yes
+				is_authoritarian = yes
+			}
+			NOT = { has_country_flag = em_border_action_cd }
+		}
+		em_apply_border_extort = yes
+	}
+
+	option = {
+		name = em_hub.back_category
+		hidden_effect = {
+			country_event = { id = em_hub.110 scopes = { from = event_target:em_enclave_hub_country } }
+		}
+	}
+	option = {
+		name = em_hub.back
+		hidden_effect = {
+			country_event = { id = em_hub.100 scopes = { from = event_target:em_enclave_hub_country } }
+		}
+	}
+	option = { name = em_hub.close }
+}
+
+# ============================================================================
+# em_hub.201 - RIGGAN COMMERCE EXCHANGE CHANNEL
+# ============================================================================
+country_event = {
+	id = em_hub.201
+	title = em_hub.201.name
+	desc = {
+		trigger = { has_country_flag = em_riggan_partnership }
+		text = em_hub.201.desc.partner
+	}
+	desc = {
+		trigger = { NOT = { has_country_flag = em_riggan_partnership } }
+		text = em_hub.201.desc.prospect
+	}
+
+	diplomatic = yes
+	is_triggered_only = yes
+
+	picture_event_data = {
+		portrait = from
+		room = enclave_trader_room
+	}
+
+	option = {
+		name = em_enclave.2.a
+		custom_tooltip = em_enclave.2.a.tt
+		trigger = {
+			NOT = { has_country_flag = em_riggan_partnership }
+			is_gestalt = no
+			has_country_flag = has_market_access
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = em_hub.need_qualify_50
+				from = { em_opinion_enclave_qualifies_for_root = yes }
+			}
+			resource_stockpile_compare = { resource = energy value >= 700 }
+		}
+		add_resource = { energy = -700 }
+		em_grant_partnership = {
+			PARTNERSHIP = em_riggan_partnership
+			DECLINED = em_riggan_declined
+			COOLDOWN = em_riggan_cooldown
+		}
+	}
+
+	option = {
+		name = em_enclave.2.a_corp
+		custom_tooltip = em_enclave.2.a.tt
+		trigger = {
+			NOT = { has_country_flag = em_riggan_partnership }
+			has_authority = auth_corporate
+			has_country_flag = has_market_access
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = em_hub.need_qualify_50
+				from = { em_opinion_enclave_qualifies_for_root = yes }
+			}
+			resource_stockpile_compare = { resource = energy value >= 500 }
+		}
+		add_resource = { energy = -500 }
+		em_grant_partnership = {
+			PARTNERSHIP = em_riggan_partnership
+			DECLINED = em_riggan_declined
+			COOLDOWN = em_riggan_cooldown
+		}
+	}
+
+	option = {
+		name = em_enclave.2.a_hive
+		custom_tooltip = em_enclave.2.a_hive.tt
+		trigger = {
+			NOT = { has_country_flag = em_riggan_partnership }
+			is_hive_empire = yes
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = em_hub.need_qualify_50
+				from = { em_opinion_enclave_qualifies_for_root = yes }
+			}
+			resource_stockpile_compare = { resource = food value >= 1200 }
+			resource_stockpile_compare = { resource = minerals value >= 600 }
+		}
+		add_resource = { food = -1200 minerals = -600 }
+		set_country_flag = em_hive_bio_barter
+		em_grant_partnership = {
+			PARTNERSHIP = em_riggan_partnership
+			DECLINED = em_riggan_declined
+			COOLDOWN = em_riggan_cooldown
+		}
+	}
+
+	option = {
+		name = em_enclave.2.a_xeno
+		custom_tooltip = em_enclave.2.a_xeno.tt
+		trigger = {
+			NOT = { has_country_flag = em_riggan_partnership }
+			is_gestalt = no
+			has_country_flag = has_market_access
+			is_xenophobe = yes
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = em_hub.need_qualify_50
+				from = { em_opinion_enclave_qualifies_for_root = yes }
+			}
+			resource_stockpile_compare = { resource = energy value >= 850 }
+		}
+		add_resource = { energy = -850 }
+		em_enable_quarantine_policy = yes
+		em_grant_partnership = {
+			PARTNERSHIP = em_riggan_partnership
+			DECLINED = em_riggan_declined
+			COOLDOWN = em_riggan_cooldown
+		}
+	}
+
+	option = {
+		name = em_hub.201.comm_std
+		custom_tooltip = em_hub.201.comm_std.tt
+		trigger = {
+			has_country_flag = em_riggan_partnership
+			NOT = { has_country_flag = em_riggan_comm_cd }
+		}
+		allow = {
+			resource_stockpile_compare = { resource = energy value >= 350 }
+		}
+		add_resource = { energy = -350 }
+		set_timed_country_flag = { flag = em_riggan_comm_cd days = @em_commission_cooldown }
+		add_modifier = { modifier = em_comm_riggan_std days = @em_commission_cooldown }
+	}
+
+	option = {
+		name = em_hub.201.comm_hive
+		custom_tooltip = em_hub.201.comm_hive.tt
+		trigger = {
+			has_country_flag = em_riggan_partnership
+			is_hive_empire = yes
+			NOT = { has_country_flag = em_riggan_comm_cd }
+		}
+		allow = {
+			resource_stockpile_compare = { resource = minerals value >= 900 }
+		}
+		add_resource = { minerals = -900 volatile_motes = 50 }
+		set_timed_country_flag = { flag = em_riggan_comm_cd days = @em_commission_cooldown }
+		add_modifier = { modifier = em_comm_riggan_std days = @em_commission_cooldown }
+	}
+
+	option = {
+		name = em_hub.201.comm_wartime
+		custom_tooltip = em_hub.201.comm_wartime.tt
+		trigger = {
+			has_country_flag = em_riggan_partnership
+			is_militarist = yes
+			is_at_war = yes
+			NOT = { has_country_flag = em_riggan_comm_cd }
+		}
+		allow = {
+			resource_stockpile_compare = { resource = energy value >= 400 }
+		}
+		add_resource = { energy = -400 volatile_motes = 40 }
+		set_timed_country_flag = { flag = em_riggan_comm_cd days = @em_commission_cooldown }
+		add_modifier = { modifier = em_comm_riggan_wartime days = @em_commission_cooldown }
+	}
+
+	option = {
+		name = em_hub.trader.comm_corp
+		custom_tooltip = em_hub.trader.comm_corp.tt
+		trigger = {
+			has_country_flag = em_riggan_partnership
+			has_authority = auth_corporate
+			NOT = { has_country_flag = em_riggan_comm_cd }
+		}
+		allow = {
+			resource_stockpile_compare = { resource = energy value >= 600 }
+			resource_stockpile_compare = { resource = influence value >= 50 }
+		}
+		add_resource = { energy = -600 influence = -50 volatile_motes = 25 }
+		set_timed_country_flag = { flag = em_riggan_comm_cd days = @em_commission_cooldown }
+		add_modifier = { modifier = em_comm_trader_franchise days = @em_commission_cooldown }
+	}
+
+	option = {
+		name = em_hub.border_toll
+		custom_tooltip = em_hub.border_toll.tt
+		trigger = {
+			em_empire_hosts_from = yes
+			NOT = { has_country_flag = em_border_action_cd }
+		}
+		em_apply_border_toll = yes
+	}
+
+	option = {
+		name = em_hub.border_protect
+		custom_tooltip = em_hub.border_protect.tt
+		trigger = {
+			em_empire_hosts_from = yes
+			NOT = { has_country_flag = em_border_action_cd }
+		}
+		allow = {
+			resource_stockpile_compare = { resource = energy value >= 300 }
+			resource_stockpile_compare = { resource = alloys value >= 100 }
+		}
+		em_apply_border_protect = yes
+	}
+
+	option = {
+		name = em_hub.border_extort
+		custom_tooltip = em_hub.border_extort.tt
+		trigger = {
+			em_empire_hosts_from = yes
+			OR = {
+				is_xenophobe = yes
+				is_authoritarian = yes
+			}
+			NOT = { has_country_flag = em_border_action_cd }
+		}
+		em_apply_border_extort = yes
+	}
+
+	option = {
+		name = em_hub.back_category
+		hidden_effect = {
+			country_event = { id = em_hub.110 scopes = { from = event_target:em_enclave_hub_country } }
+		}
+	}
+	option = {
+		name = em_hub.back
+		hidden_effect = {
+			country_event = { id = em_hub.100 scopes = { from = event_target:em_enclave_hub_country } }
+		}
+	}
+	option = { name = em_hub.close }
+}
+
+# ============================================================================
+# em_hub.202 - MUUTAGAN MERCHANT GUILD CHANNEL
+# ============================================================================
+country_event = {
+	id = em_hub.202
+	title = em_hub.202.name
+	desc = {
+		trigger = { has_country_flag = em_muutagan_partnership }
+		text = em_hub.202.desc.partner
+	}
+	desc = {
+		trigger = { NOT = { has_country_flag = em_muutagan_partnership } }
+		text = em_hub.202.desc.prospect
+	}
+
+	diplomatic = yes
+	is_triggered_only = yes
+
+	picture_event_data = {
+		portrait = from
+		room = enclave_trader_room
+	}
+
+	option = {
+		name = em_enclave.3.a
+		custom_tooltip = em_enclave.3.a.tt
+		trigger = {
+			NOT = { has_country_flag = em_muutagan_partnership }
+			is_gestalt = no
+			has_country_flag = has_market_access
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = em_hub.need_qualify_50
+				from = { em_opinion_enclave_qualifies_for_root = yes }
+			}
+			resource_stockpile_compare = { resource = energy value >= 700 }
+		}
+		add_resource = { energy = -700 }
+		em_grant_partnership = {
+			PARTNERSHIP = em_muutagan_partnership
+			DECLINED = em_muutagan_declined
+			COOLDOWN = em_muutagan_cooldown
+		}
+	}
+
+	option = {
+		name = em_enclave.3.a_corp
+		custom_tooltip = em_enclave.3.a.tt
+		trigger = {
+			NOT = { has_country_flag = em_muutagan_partnership }
+			has_authority = auth_corporate
+			has_country_flag = has_market_access
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = em_hub.need_qualify_50
+				from = { em_opinion_enclave_qualifies_for_root = yes }
+			}
+			resource_stockpile_compare = { resource = energy value >= 500 }
+		}
+		add_resource = { energy = -500 }
+		em_grant_partnership = {
+			PARTNERSHIP = em_muutagan_partnership
+			DECLINED = em_muutagan_declined
+			COOLDOWN = em_muutagan_cooldown
+		}
+	}
+
+	option = {
+		name = em_enclave.3.a_hive
+		custom_tooltip = em_enclave.3.a_hive.tt
+		trigger = {
+			NOT = { has_country_flag = em_muutagan_partnership }
+			is_hive_empire = yes
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = em_hub.need_qualify_50
+				from = { em_opinion_enclave_qualifies_for_root = yes }
+			}
+			resource_stockpile_compare = { resource = food value >= 1200 }
+			resource_stockpile_compare = { resource = minerals value >= 600 }
+		}
+		add_resource = { food = -1200 minerals = -600 }
+		set_country_flag = em_hive_bio_barter
+		em_grant_partnership = {
+			PARTNERSHIP = em_muutagan_partnership
+			DECLINED = em_muutagan_declined
+			COOLDOWN = em_muutagan_cooldown
+		}
+	}
+
+	option = {
+		name = em_enclave.3.a_xeno
+		custom_tooltip = em_enclave.3.a_xeno.tt
+		trigger = {
+			NOT = { has_country_flag = em_muutagan_partnership }
+			is_gestalt = no
+			has_country_flag = has_market_access
+			is_xenophobe = yes
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = em_hub.need_qualify_50
+				from = { em_opinion_enclave_qualifies_for_root = yes }
+			}
+			resource_stockpile_compare = { resource = energy value >= 850 }
+		}
+		add_resource = { energy = -850 }
+		em_enable_quarantine_policy = yes
+		em_grant_partnership = {
+			PARTNERSHIP = em_muutagan_partnership
+			DECLINED = em_muutagan_declined
+			COOLDOWN = em_muutagan_cooldown
+		}
+	}
+
+	option = {
+		name = em_hub.202.comm_std
+		custom_tooltip = em_hub.202.comm_std.tt
+		trigger = {
+			has_country_flag = em_muutagan_partnership
+			NOT = { has_country_flag = em_muutagan_comm_cd }
+		}
+		allow = {
+			resource_stockpile_compare = { resource = energy value >= 350 }
+		}
+		add_resource = { energy = -350 }
+		set_timed_country_flag = { flag = em_muutagan_comm_cd days = @em_commission_cooldown }
+		add_modifier = { modifier = em_comm_muutagan_std days = @em_commission_cooldown }
+	}
+
+	option = {
+		name = em_hub.202.comm_hive
+		custom_tooltip = em_hub.202.comm_hive.tt
+		trigger = {
+			has_country_flag = em_muutagan_partnership
+			is_hive_empire = yes
+			NOT = { has_country_flag = em_muutagan_comm_cd }
+		}
+		allow = {
+			resource_stockpile_compare = { resource = minerals value >= 900 }
+		}
+		add_resource = { minerals = -900 rare_crystals = 50 }
+		set_timed_country_flag = { flag = em_muutagan_comm_cd days = @em_commission_cooldown }
+		add_modifier = { modifier = em_comm_muutagan_std days = @em_commission_cooldown }
+	}
+
+	option = {
+		name = em_hub.trader.comm_corp
+		custom_tooltip = em_hub.trader.comm_corp.tt
+		trigger = {
+			has_country_flag = em_muutagan_partnership
+			has_authority = auth_corporate
+			NOT = { has_country_flag = em_muutagan_comm_cd }
+		}
+		allow = {
+			resource_stockpile_compare = { resource = energy value >= 600 }
+			resource_stockpile_compare = { resource = influence value >= 50 }
+		}
+		add_resource = { energy = -600 influence = -50 rare_crystals = 25 }
+		set_timed_country_flag = { flag = em_muutagan_comm_cd days = @em_commission_cooldown }
+		add_modifier = { modifier = em_comm_trader_franchise days = @em_commission_cooldown }
+	}
+
+	option = {
+		name = em_hub.border_toll
+		custom_tooltip = em_hub.border_toll.tt
+		trigger = {
+			em_empire_hosts_from = yes
+			NOT = { has_country_flag = em_border_action_cd }
+		}
+		em_apply_border_toll = yes
+	}
+
+	option = {
+		name = em_hub.border_protect
+		custom_tooltip = em_hub.border_protect.tt
+		trigger = {
+			em_empire_hosts_from = yes
+			NOT = { has_country_flag = em_border_action_cd }
+		}
+		allow = {
+			resource_stockpile_compare = { resource = energy value >= 300 }
+			resource_stockpile_compare = { resource = alloys value >= 100 }
+		}
+		em_apply_border_protect = yes
+	}
+
+	option = {
+		name = em_hub.border_extort
+		custom_tooltip = em_hub.border_extort.tt
+		trigger = {
+			em_empire_hosts_from = yes
+			OR = {
+				is_xenophobe = yes
+				is_authoritarian = yes
+			}
+			NOT = { has_country_flag = em_border_action_cd }
+		}
+		em_apply_border_extort = yes
+	}
+
+	option = {
+		name = em_hub.back_category
+		hidden_effect = {
+			country_event = { id = em_hub.110 scopes = { from = event_target:em_enclave_hub_country } }
+		}
+	}
+	option = {
+		name = em_hub.back
+		hidden_effect = {
+			country_event = { id = em_hub.100 scopes = { from = event_target:em_enclave_hub_country } }
+		}
+	}
+	option = { name = em_hub.close }
+}
+
+# ============================================================================
+# em_hub.203 - CURATOR ORDER CHANNEL
+# ============================================================================
+country_event = {
+	id = em_hub.203
+	title = em_hub.203.name
+	desc = {
+		trigger = { has_country_flag = em_curator_partnership }
+		text = em_hub.203.desc.partner
+	}
+	desc = {
+		trigger = { NOT = { has_country_flag = em_curator_partnership } }
+		text = em_hub.203.desc.prospect
+	}
+
+	diplomatic = yes
+	is_triggered_only = yes
+
+	picture_event_data = {
+		portrait = from
+		room = enclave_curator_room
+	}
+
+	option = {
+		name = em_enclave.4.a
+		custom_tooltip = em_enclave.4.a.tt
+		trigger = { NOT = { has_country_flag = em_curator_partnership } }
+		allow = {
+			custom_tooltip = {
+				fail_text = em_hub.need_qualify_50
+				from = { em_opinion_enclave_qualifies_for_root = yes }
+			}
+			resource_stockpile_compare = { resource = energy value >= 750 }
+		}
+		add_resource = { energy = -750 }
+		em_grant_partnership = {
+			PARTNERSHIP = em_curator_partnership
+			DECLINED = em_curator_declined
+			COOLDOWN = em_curator_cooldown
+		}
+	}
+
+	option = {
+		name = em_enclave.4.a_mat
+		custom_tooltip = em_enclave.4.a.tt
+		trigger = {
+			NOT = { has_country_flag = em_curator_partnership }
+			is_materialist = yes
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = em_hub.need_qualify_50
+				from = { em_opinion_enclave_qualifies_for_root = yes }
+			}
+			resource_stockpile_compare = { resource = energy value >= 500 }
+		}
+		add_resource = { energy = -500 }
+		em_grant_partnership = {
+			PARTNERSHIP = em_curator_partnership
+			DECLINED = em_curator_declined
+			COOLDOWN = em_curator_cooldown
+		}
+	}
+
+	option = {
+		name = em_enclave.4.a_xeno
+		custom_tooltip = em_enclave.4.a_xeno.tt
+		trigger = {
+			NOT = { has_country_flag = em_curator_partnership }
+			is_xenophobe = yes
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = em_hub.need_qualify_50
+				from = { em_opinion_enclave_qualifies_for_root = yes }
+			}
+			resource_stockpile_compare = { resource = energy value >= 900 }
+		}
+		add_resource = { energy = -900 }
+		em_enable_quarantine_policy = yes
+		em_grant_partnership = {
+			PARTNERSHIP = em_curator_partnership
+			DECLINED = em_curator_declined
+			COOLDOWN = em_curator_cooldown
+		}
+	}
+
+	option = {
+		name = em_hub.203.comm_std
+		custom_tooltip = em_hub.203.comm_std.tt
+		trigger = {
+			has_country_flag = em_curator_partnership
+			NOT = { has_country_flag = em_curator_comm_cd }
+		}
+		allow = {
+			resource_stockpile_compare = { resource = energy value >= 450 }
+		}
+		add_resource = { energy = -450 }
+		set_timed_country_flag = { flag = em_curator_comm_cd days = @em_commission_cooldown }
+		add_modifier = { modifier = em_comm_curator_std days = @em_commission_cooldown }
+	}
+
+	option = {
+		name = em_hub.203.comm_dem
+		custom_tooltip = em_hub.203.comm_dem.tt
+		trigger = {
+			has_country_flag = em_curator_partnership
+			has_authority = auth_democratic
+			NOT = { has_country_flag = em_curator_comm_cd }
+		}
+		allow = {
+			resource_stockpile_compare = { resource = energy value >= 350 }
+		}
+		add_resource = { energy = -350 }
+		set_timed_country_flag = { flag = em_curator_comm_cd days = @em_commission_cooldown }
+		add_modifier = { modifier = em_comm_curator_democratic days = @em_commission_cooldown }
+		from = { add_opinion_modifier = { modifier = opinion_em_enclave_favored who = root } }
+	}
+
+	option = {
+		name = em_hub.203.comm_olig
+		custom_tooltip = em_hub.203.comm_olig.tt
+		trigger = {
+			has_country_flag = em_curator_partnership
+			has_authority = auth_oligarchic
+			NOT = { has_country_flag = em_curator_comm_cd }
+		}
+		allow = {
+			resource_stockpile_compare = { resource = energy value >= 500 }
+		}
+		add_resource = { energy = -500 }
+		set_timed_country_flag = { flag = em_curator_comm_cd days = @em_commission_cooldown }
+		add_modifier = { modifier = em_comm_curator_oligarchic days = @em_commission_cooldown }
+		every_owned_leader = {
+			limit = { is_councilor = yes }
+			add_experience = 200
+		}
+	}
+
+	option = {
+		name = em_hub.203.comm_imp
+		custom_tooltip = em_hub.203.comm_imp.tt
+		trigger = {
+			has_country_flag = em_curator_partnership
+			has_authority = auth_imperial
+			NOT = { has_country_flag = em_curator_comm_cd }
+		}
+		allow = {
+			resource_stockpile_compare = { resource = energy value >= 500 }
+		}
+		add_resource = { energy = -500 }
+		set_timed_country_flag = { flag = em_curator_comm_cd days = @em_commission_cooldown }
+		set_country_flag = em_heir_tutelage_active
+		add_modifier = { modifier = em_comm_curator_oligarchic days = @em_commission_cooldown }
+		every_owned_leader = { add_experience = 150 }
+		hidden_effect = {
+			country_event = { id = em_react.320 days = 1800 }
+		}
+	}
+
+	option = {
+		name = em_hub.203.comm_hive
+		custom_tooltip = em_hub.203.comm_hive.tt
+		trigger = {
+			has_country_flag = em_curator_partnership
+			is_hive_empire = yes
+			NOT = { has_country_flag = em_curator_comm_cd }
+		}
+		allow = {
+			resource_stockpile_compare = { resource = unity value >= 400 }
+		}
+		add_resource = { unity = -400 }
+		set_timed_country_flag = { flag = em_curator_comm_cd days = @em_commission_cooldown }
+		add_modifier = { modifier = em_comm_curator_hive days = @em_commission_cooldown }
+	}
+
+	option = {
+		name = em_hub.203.comm_mach
+		custom_tooltip = em_hub.203.comm_mach.tt
+		trigger = {
+			has_country_flag = em_curator_partnership
+			is_machine_empire = yes
+			NOT = { has_country_flag = em_curator_comm_cd }
+		}
+		allow = {
+			resource_stockpile_compare = { resource = energy value >= 450 }
+		}
+		add_resource = { energy = -450 }
+		set_timed_country_flag = { flag = em_curator_comm_cd days = @em_commission_cooldown }
+		add_modifier = { modifier = em_comm_curator_machine days = @em_commission_cooldown }
+		from = { add_opinion_modifier = { modifier = opinion_em_enclave_favored who = root } }
+	}
+
+	option = {
+		name = em_hub.203.comm_mat
+		custom_tooltip = em_hub.203.comm_mat.tt
+		trigger = {
+			has_country_flag = em_curator_partnership
+			is_materialist = yes
+			NOT = { has_country_flag = em_curator_comm_cd }
+		}
+		allow = {
+			resource_stockpile_compare = { resource = energy value >= 650 }
+		}
+		add_resource = { energy = -650 }
+		set_timed_country_flag = { flag = em_curator_comm_cd days = @em_commission_cooldown }
+		locked_random_list = {
+			10 = {
+				add_random_research_option = {
+					add_progress = 0.25
+					area = physics
+					ignore_prereqs = no
+					fail_effects = { add_resource = { physics_research = 600 } }
+				}
+			}
+			10 = {
+				add_random_research_option = {
+					add_progress = 0.25
+					area = society
+					ignore_prereqs = no
+					fail_effects = { add_resource = { society_research = 600 } }
+				}
+			}
+			10 = {
+				add_random_research_option = {
+					add_progress = 0.25
+					area = engineering
+					ignore_prereqs = no
+					fail_effects = { add_resource = { engineering_research = 600 } }
+				}
+			}
+		}
+	}
+
+	option = {
+		name = em_hub.xenophile.exchange
+		custom_tooltip = em_hub.xenophile.exchange.tt
+		trigger = {
+			has_country_flag = em_curator_partnership
+			is_xenophile = yes
+			NOT = { has_country_flag = em_curator_comm_cd }
+		}
+		allow = {
+			resource_stockpile_compare = { resource = energy value >= 350 }
+		}
+		add_resource = { energy = -350 }
+		set_timed_country_flag = { flag = em_curator_comm_cd days = @em_commission_cooldown }
+		add_modifier = { modifier = em_comm_xenophile_exchange days = @em_commission_cooldown }
+		every_country = {
+			limit = {
+				is_enclave = yes
+				NOT = { is_country_type = enclave_mercenary }
+				has_communications = root
+			}
+			add_opinion_modifier = { modifier = opinion_em_enclave_favored who = root }
+		}
+	}
+
+	option = {
+		name = em_hub.border_toll
+		custom_tooltip = em_hub.border_toll.tt
+		trigger = {
+			em_empire_hosts_from = yes
+			NOT = { has_country_flag = em_border_action_cd }
+		}
+		em_apply_border_toll = yes
+	}
+
+	option = {
+		name = em_hub.border_protect
+		custom_tooltip = em_hub.border_protect.tt
+		trigger = {
+			em_empire_hosts_from = yes
+			NOT = { has_country_flag = em_border_action_cd }
+		}
+		allow = {
+			resource_stockpile_compare = { resource = energy value >= 300 }
+			resource_stockpile_compare = { resource = alloys value >= 100 }
+		}
+		em_apply_border_protect = yes
+	}
+
+	option = {
+		name = em_hub.border_extort
+		custom_tooltip = em_hub.border_extort.tt
+		trigger = {
+			em_empire_hosts_from = yes
+			OR = {
+				is_xenophobe = yes
+				is_authoritarian = yes
+			}
+			NOT = { has_country_flag = em_border_action_cd }
+		}
+		em_apply_border_extort = yes
+	}
+
+	option = {
+		name = em_hub.back_category
+		hidden_effect = {
+			country_event = { id = em_hub.120 scopes = { from = event_target:em_enclave_hub_country } }
+		}
+	}
+	option = {
+		name = em_hub.back
+		hidden_effect = {
+			country_event = { id = em_hub.100 scopes = { from = event_target:em_enclave_hub_country } }
+		}
+	}
+	option = { name = em_hub.close }
+}
+
+# ============================================================================
+# em_hub.204 - ARTISAN TROUBADOURS CHANNEL
+# ============================================================================
+country_event = {
+	id = em_hub.204
+	title = em_hub.204.name
+	desc = {
+		trigger = { has_country_flag = em_artisan_partnership }
+		text = em_hub.204.desc.partner
+	}
+	desc = {
+		trigger = { NOT = { has_country_flag = em_artisan_partnership } }
+		text = em_hub.204.desc.prospect
+	}
+
+	diplomatic = yes
+	is_triggered_only = yes
+
+	picture_event_data = {
+		portrait = from
+		room = enclave_artist_room
+	}
+
+	option = {
+		name = em_enclave.5.a
+		custom_tooltip = em_enclave.5.a.tt
+		trigger = { NOT = { has_country_flag = em_artisan_partnership } }
+		allow = {
+			custom_tooltip = {
+				fail_text = em_hub.need_qualify_50
+				from = { em_opinion_enclave_qualifies_for_root = yes }
+			}
+			resource_stockpile_compare = { resource = energy value >= 500 }
+		}
+		add_resource = { energy = -500 }
+		em_grant_partnership = {
+			PARTNERSHIP = em_artisan_partnership
+			DECLINED = em_artisan_declined
+			COOLDOWN = em_artisan_cooldown
+		}
+	}
+
+	option = {
+		name = em_enclave.5.a_spi
+		custom_tooltip = em_enclave.5.a.tt
+		trigger = {
+			NOT = { has_country_flag = em_artisan_partnership }
+			is_spiritualist = yes
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = em_hub.need_qualify_50
+				from = { em_opinion_enclave_qualifies_for_root = yes }
+			}
+			resource_stockpile_compare = { resource = energy value >= 350 }
+			resource_stockpile_compare = { resource = unity value >= 150 }
+		}
+		add_resource = { energy = -350 unity = -150 }
+		em_grant_partnership = {
+			PARTNERSHIP = em_artisan_partnership
+			DECLINED = em_artisan_declined
+			COOLDOWN = em_artisan_cooldown
+		}
+	}
+
+	option = {
+		name = em_enclave.5.a_xeno
+		custom_tooltip = em_enclave.5.a_xeno.tt
+		trigger = {
+			NOT = { has_country_flag = em_artisan_partnership }
+			is_xenophobe = yes
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = em_hub.need_qualify_50
+				from = { em_opinion_enclave_qualifies_for_root = yes }
+			}
+			resource_stockpile_compare = { resource = energy value >= 650 }
+		}
+		add_resource = { energy = -650 }
+		em_enable_quarantine_policy = yes
+		em_grant_partnership = {
+			PARTNERSHIP = em_artisan_partnership
+			DECLINED = em_artisan_declined
+			COOLDOWN = em_artisan_cooldown
+		}
+	}
+
+	option = {
+		name = em_hub.204.comm_std
+		custom_tooltip = em_hub.204.comm_std.tt
+		trigger = {
+			has_country_flag = em_artisan_partnership
+			NOT = { has_country_flag = em_artisan_comm_cd }
+		}
+		allow = {
+			resource_stockpile_compare = { resource = energy value >= 350 }
+		}
+		add_resource = { energy = -350 }
+		set_timed_country_flag = { flag = em_artisan_comm_cd days = @em_commission_cooldown }
+		add_modifier = { modifier = em_comm_artisan_std days = @em_commission_cooldown }
+	}
+
+	option = {
+		name = em_hub.204.comm_dem
+		custom_tooltip = em_hub.204.comm_dem.tt
+		trigger = {
+			has_country_flag = em_artisan_partnership
+			has_authority = auth_democratic
+			NOT = { has_country_flag = em_artisan_comm_cd }
+		}
+		allow = {
+			resource_stockpile_compare = { resource = energy value >= 300 }
+		}
+		add_resource = { energy = -300 }
+		set_timed_country_flag = { flag = em_artisan_comm_cd days = @em_commission_cooldown }
+		add_modifier = { modifier = em_comm_artisan_democratic days = @em_commission_cooldown }
+	}
+
+	option = {
+		name = em_hub.204.comm_dict
+		custom_tooltip = em_hub.204.comm_dict.tt
+		trigger = {
+			has_country_flag = em_artisan_partnership
+			has_authority = auth_dictatorial
+			NOT = { has_country_flag = em_artisan_comm_cd }
+		}
+		allow = {
+			resource_stockpile_compare = { resource = consumer_goods value >= 350 }
+			resource_stockpile_compare = { resource = energy value >= 200 }
+		}
+		add_resource = { consumer_goods = -350 energy = -200 }
+		set_timed_country_flag = { flag = em_artisan_comm_cd days = @em_commission_cooldown }
+		add_modifier = { modifier = em_comm_artisan_dictatorial days = @em_commission_cooldown }
+	}
+
+	option = {
+		name = em_hub.204.comm_hive
+		custom_tooltip = em_hub.204.comm_hive.tt
+		trigger = {
+			has_country_flag = em_artisan_partnership
+			is_hive_empire = yes
+			NOT = { has_country_flag = em_artisan_comm_cd }
+		}
+		allow = {
+			resource_stockpile_compare = { resource = unity value >= 350 }
+		}
+		add_resource = { unity = -350 }
+		set_timed_country_flag = { flag = em_artisan_comm_cd days = @em_commission_cooldown }
+		add_modifier = { modifier = em_comm_artisan_hive days = @em_commission_cooldown }
+	}
+
+	option = {
+		name = em_hub.204.comm_serv
+		custom_tooltip = em_hub.204.comm_serv.tt
+		trigger = {
+			has_country_flag = em_artisan_partnership
+			has_valid_civic = civic_machine_servitor
+			NOT = { has_country_flag = em_artisan_comm_cd }
+		}
+		allow = {
+			resource_stockpile_compare = { resource = energy value >= 400 }
+		}
+		add_resource = { energy = -400 unity = 400 }
+		set_timed_country_flag = { flag = em_artisan_comm_cd days = @em_commission_cooldown }
+		add_modifier = { modifier = em_comm_artisan_servitor days = @em_commission_cooldown }
+	}
+
+	option = {
+		name = em_hub.204.comm_pac
+		custom_tooltip = em_hub.204.comm_pac.tt
+		trigger = {
+			has_country_flag = em_artisan_partnership
+			is_pacifist = yes
+			NOT = { has_country_flag = em_artisan_comm_cd }
+		}
+		allow = {
+			resource_stockpile_compare = { resource = unity value >= 400 }
+		}
+		add_resource = { unity = -400 }
+		set_timed_country_flag = { flag = em_artisan_comm_cd days = @em_commission_cooldown }
+		add_modifier = { modifier = em_comm_artisan_pacifist days = @em_commission_cooldown }
+	}
+
+	option = {
+		name = em_hub.204.comm_auth
+		custom_tooltip = em_hub.204.comm_auth.tt
+		trigger = {
+			has_country_flag = em_artisan_partnership
+			is_authoritarian = yes
+			NOT = { has_country_flag = em_artisan_comm_cd }
+		}
+		allow = {
+			resource_stockpile_compare = { resource = energy value >= 350 }
+		}
+		add_resource = { energy = -350 }
+		set_timed_country_flag = { flag = em_artisan_comm_cd days = @em_commission_cooldown }
+		add_modifier = { modifier = em_comm_artisan_auth days = @em_commission_cooldown }
+	}
+
+	option = {
+		name = em_hub.204.comm_egal
+		custom_tooltip = em_hub.204.comm_egal.tt
+		trigger = {
+			has_country_flag = em_artisan_partnership
+			is_egalitarian = yes
+			NOT = { has_country_flag = em_artisan_comm_cd }
+		}
+		allow = {
+			resource_stockpile_compare = { resource = energy value >= 350 }
+		}
+		add_resource = { energy = -350 }
+		set_timed_country_flag = { flag = em_artisan_comm_cd days = @em_commission_cooldown }
+		add_modifier = { modifier = em_comm_artisan_egal days = @em_commission_cooldown }
+	}
+
+	option = {
+		name = em_hub.204.comm_spi
+		custom_tooltip = em_hub.204.comm_spi.tt
+		trigger = {
+			has_country_flag = em_artisan_partnership
+			is_spiritualist = yes
+			NOT = { has_country_flag = em_artisan_comm_cd }
+		}
+		allow = {
+			resource_stockpile_compare = { resource = consumer_goods value >= 350 }
+		}
+		add_resource = { consumer_goods = -350 unity = 600 }
+		set_timed_country_flag = { flag = em_artisan_comm_cd days = @em_commission_cooldown }
+		add_modifier = { modifier = em_comm_artisan_std days = @em_commission_cooldown }
+	}
+
+	option = {
+		name = em_hub.galactic_expo
+		custom_tooltip = em_hub.galactic_expo.tt
+		trigger = {
+			has_country_flag = em_artisan_partnership
+			OR = {
+				is_xenophile = yes
+				is_pacifist = yes
+			}
+			NOT = { has_country_flag = em_galactic_expo_started }
+		}
+		allow = {
+			resource_stockpile_compare = { resource = energy value >= 500 }
+			resource_stockpile_compare = { resource = unity value >= 300 }
+		}
+		add_resource = { energy = -500 unity = -300 }
+		hidden_effect = {
+			country_event = { id = em_react.250 }
+		}
+	}
+
+	option = {
+		name = em_hub.border_toll
+		custom_tooltip = em_hub.border_toll.tt
+		trigger = {
+			em_empire_hosts_from = yes
+			NOT = { has_country_flag = em_border_action_cd }
+		}
+		em_apply_border_toll = yes
+	}
+
+	option = {
+		name = em_hub.border_protect
+		custom_tooltip = em_hub.border_protect.tt
+		trigger = {
+			em_empire_hosts_from = yes
+			NOT = { has_country_flag = em_border_action_cd }
+		}
+		allow = {
+			resource_stockpile_compare = { resource = energy value >= 300 }
+			resource_stockpile_compare = { resource = alloys value >= 100 }
+		}
+		em_apply_border_protect = yes
+	}
+
+	option = {
+		name = em_hub.border_extort
+		custom_tooltip = em_hub.border_extort.tt
+		trigger = {
+			em_empire_hosts_from = yes
+			OR = {
+				is_xenophobe = yes
+				is_authoritarian = yes
+			}
+			NOT = { has_country_flag = em_border_action_cd }
+		}
+		em_apply_border_extort = yes
+	}
+
+	option = {
+		name = em_hub.back_category
+		hidden_effect = {
+			country_event = { id = em_hub.120 scopes = { from = event_target:em_enclave_hub_country } }
+		}
+	}
+	option = {
+		name = em_hub.back
+		hidden_effect = {
+			country_event = { id = em_hub.100 scopes = { from = event_target:em_enclave_hub_country } }
+		}
+	}
+	option = { name = em_hub.close }
+}
+
+# ============================================================================
+# em_hub.205 - CARAVANEERS / NUMISTIC ORDER CHANNEL
+# ============================================================================
+country_event = {
+	id = em_hub.205
+	title = em_hub.205.name
+	desc = {
+		trigger = { has_country_flag = em_numistic_partnership }
+		text = em_hub.205.desc.partner
+	}
+	desc = {
+		trigger = { NOT = { has_country_flag = em_numistic_partnership } }
+		text = em_hub.205.desc.prospect
+	}
+
+	diplomatic = yes
+	is_triggered_only = yes
+
+	picture_event_data = {
+		portrait = from
+		room = caravaneer_home_room
+	}
+
+	option = {
+		name = em_enclave.6.a
+		custom_tooltip = em_enclave.6.a.tt
+		trigger = {
+			NOT = { has_country_flag = em_numistic_partnership }
+			is_gestalt = no
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = em_hub.need_qualify_50
+				from = { em_opinion_enclave_qualifies_for_root = yes }
+			}
+			resource_stockpile_compare = { resource = energy value >= 500 }
+			resource_stockpile_compare = { resource = alloys value >= 50 }
+		}
+		add_resource = { energy = -500 alloys = -50 }
+		em_grant_partnership = {
+			PARTNERSHIP = em_numistic_partnership
+			DECLINED = em_numistic_declined
+			COOLDOWN = em_numistic_cooldown
+		}
+	}
+
+	option = {
+		name = em_enclave.6.a_corp
+		custom_tooltip = em_enclave.6.a.tt
+		trigger = {
+			NOT = { has_country_flag = em_numistic_partnership }
+			has_authority = auth_corporate
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = em_hub.need_qualify_50
+				from = { em_opinion_enclave_qualifies_for_root = yes }
+			}
+			resource_stockpile_compare = { resource = energy value >= 350 }
+		}
+		add_resource = { energy = -350 }
+		em_grant_partnership = {
+			PARTNERSHIP = em_numistic_partnership
+			DECLINED = em_numistic_declined
+			COOLDOWN = em_numistic_cooldown
+		}
+	}
+
+	option = {
+		name = em_enclave.6.a_xeno
+		custom_tooltip = em_enclave.6.a_xeno.tt
+		trigger = {
+			NOT = { has_country_flag = em_numistic_partnership }
+			is_gestalt = no
+			is_xenophobe = yes
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = em_hub.need_qualify_50
+				from = { em_opinion_enclave_qualifies_for_root = yes }
+			}
+			resource_stockpile_compare = { resource = energy value >= 650 }
+			resource_stockpile_compare = { resource = alloys value >= 50 }
+		}
+		add_resource = { energy = -650 alloys = -50 }
+		em_enable_quarantine_policy = yes
+		em_grant_partnership = {
+			PARTNERSHIP = em_numistic_partnership
+			DECLINED = em_numistic_declined
+			COOLDOWN = em_numistic_cooldown
+		}
+	}
+
+	option = {
+		name = em_hub.205.comm_std
+		custom_tooltip = em_hub.205.comm_std.tt
+		trigger = {
+			has_country_flag = em_numistic_partnership
+			NOT = { has_country_flag = em_numistic_comm_cd }
+		}
+		allow = {
+			resource_stockpile_compare = { resource = energy value >= 400 }
+		}
+		add_resource = { energy = -400 }
+		set_timed_country_flag = { flag = em_numistic_comm_cd days = @em_commission_cooldown }
+		add_modifier = { modifier = em_comm_numistic_std days = @em_commission_cooldown }
+	}
+
+	option = {
+		name = em_hub.205.comm_dem
+		custom_tooltip = em_hub.205.comm_dem.tt
+		trigger = {
+			has_country_flag = em_numistic_partnership
+			has_authority = auth_democratic
+			NOT = { has_country_flag = em_numistic_comm_cd }
+		}
+		allow = {
+			resource_stockpile_compare = { resource = energy value >= 500 }
+		}
+		add_resource = { energy = -500 }
+		set_timed_country_flag = { flag = em_numistic_comm_cd days = @em_commission_cooldown }
+		add_modifier = { modifier = em_comm_numistic_dividend days = @em_commission_cooldown }
+	}
+
+	option = {
+		name = em_hub.205.comm_olig
+		custom_tooltip = em_hub.205.comm_olig.tt
+		trigger = {
+			has_country_flag = em_numistic_partnership
+			has_authority = auth_oligarchic
+			NOT = { has_country_flag = em_numistic_comm_cd }
+		}
+		allow = {
+			resource_stockpile_compare = { resource = energy value >= 450 }
+		}
+		add_resource = { energy = -450 }
+		set_timed_country_flag = { flag = em_numistic_comm_cd days = @em_commission_cooldown }
+		add_modifier = { modifier = em_comm_numistic_cartel days = @em_commission_cooldown }
+	}
+
+	option = {
+		name = em_hub.comm_criminal
+		custom_tooltip = em_hub.comm_criminal.tt
+		trigger = {
+			has_country_flag = em_numistic_partnership
+			has_valid_civic = civic_criminal_heritage
+			NOT = { has_country_flag = em_numistic_comm_cd }
+		}
+		allow = {
+			resource_stockpile_compare = { resource = energy value >= 400 }
+		}
+		add_resource = { energy = -400 exotic_gases = 20 volatile_motes = 20 rare_crystals = 20 }
+		set_timed_country_flag = { flag = em_numistic_comm_cd days = @em_commission_cooldown }
+		add_modifier = { modifier = em_comm_black_market days = @em_commission_cooldown }
+	}
+
+	option = {
+		name = em_hub.nomad.convoy
+		custom_tooltip = em_hub.nomad.convoy.tt
+		trigger = {
+			has_country_flag = em_numistic_partnership
+			is_nomadic = yes
+			NOT = { has_country_flag = em_numistic_comm_cd }
+		}
+		allow = {
+			resource_stockpile_compare = { resource = alloys value >= 300 }
+		}
+		add_resource = { alloys = -300 energy = 600 }
+		set_timed_country_flag = { flag = em_numistic_comm_cd days = @em_commission_cooldown }
+		add_modifier = { modifier = em_comm_nomad_convoy days = @em_commission_cooldown }
+	}
+
+	option = {
+		name = em_hub.205.debt_securitize
+		custom_tooltip = em_hub.205.debt_securitize.tt
+		trigger = {
+			has_country_flag = em_numistic_partnership
+			has_authority = auth_corporate
+			NOT = { has_country_flag = em_debt_sit_cd }
+			NOT = { any_situation = { is_situation_type = situation_em_numistic_debt } }
+		}
+		hidden_effect = {
+			country_event = { id = em_react.200 }
+		}
+	}
+
+	option = {
+		name = em_hub.border_toll
+		custom_tooltip = em_hub.border_toll.tt
+		trigger = {
+			em_empire_hosts_from = yes
+			NOT = { has_country_flag = em_border_action_cd }
+		}
+		em_apply_border_toll = yes
+	}
+
+	option = {
+		name = em_hub.border_protect
+		custom_tooltip = em_hub.border_protect.tt
+		trigger = {
+			em_empire_hosts_from = yes
+			NOT = { has_country_flag = em_border_action_cd }
+		}
+		allow = {
+			resource_stockpile_compare = { resource = energy value >= 300 }
+			resource_stockpile_compare = { resource = alloys value >= 100 }
+		}
+		em_apply_border_protect = yes
+	}
+
+	option = {
+		name = em_hub.border_extort
+		custom_tooltip = em_hub.border_extort.tt
+		trigger = {
+			em_empire_hosts_from = yes
+			OR = {
+				is_xenophobe = yes
+				is_authoritarian = yes
+			}
+			NOT = { has_country_flag = em_border_action_cd }
+		}
+		em_apply_border_extort = yes
+	}
+
+	option = {
+		name = em_hub.back_category
+		hidden_effect = {
+			country_event = { id = em_hub.110 scopes = { from = event_target:em_enclave_hub_country } }
+		}
+	}
+	option = {
+		name = em_hub.back
+		hidden_effect = {
+			country_event = { id = em_hub.100 scopes = { from = event_target:em_enclave_hub_country } }
+		}
+	}
+	option = { name = em_hub.close }
+}
+
+# ============================================================================
+# em_hub.206 - SHROUDWALKERS CHANNEL
+# ============================================================================
+country_event = {
+	id = em_hub.206
+	title = em_hub.206.name
+	desc = {
+		trigger = { has_country_flag = em_shroudwalker_partnership }
+		text = em_hub.206.desc.partner
+	}
+	desc = {
+		trigger = { NOT = { has_country_flag = em_shroudwalker_partnership } }
+		text = em_hub.206.desc.prospect
+	}
+
+	diplomatic = yes
+	is_triggered_only = yes
+
+	picture_event_data = {
+		portrait = from
+		room = shroudwalkers_room
+	}
+
+	option = {
+		name = em_enclave.8.a
+		custom_tooltip = em_enclave.8.a.tt
+		trigger = { NOT = { has_country_flag = em_shroudwalker_partnership } }
+		allow = {
+			custom_tooltip = {
+				fail_text = em_hub.need_qualify_50
+				from = { em_opinion_enclave_qualifies_for_root = yes }
+			}
+			resource_stockpile_compare = { resource = energy value >= 750 }
+		}
+		add_resource = { energy = -750 }
+		em_grant_partnership = {
+			PARTNERSHIP = em_shroudwalker_partnership
+			DECLINED = em_shroudwalker_declined
+			COOLDOWN = em_shroudwalker_cooldown
+		}
+	}
+
+	option = {
+		name = em_enclave.8.a_spi
+		custom_tooltip = em_enclave.8.a.tt
+		trigger = {
+			NOT = { has_country_flag = em_shroudwalker_partnership }
+			is_spiritualist = yes
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = em_hub.need_qualify_50
+				from = { em_opinion_enclave_qualifies_for_root = yes }
+			}
+			resource_stockpile_compare = { resource = energy value >= 450 }
+			resource_stockpile_compare = { resource = unity value >= 300 }
+		}
+		add_resource = { energy = -450 unity = -300 }
+		em_grant_partnership = {
+			PARTNERSHIP = em_shroudwalker_partnership
+			DECLINED = em_shroudwalker_declined
+			COOLDOWN = em_shroudwalker_cooldown
+		}
+	}
+
+	option = {
+		name = em_enclave.8.a_xeno
+		custom_tooltip = em_enclave.8.a_xeno.tt
+		trigger = {
+			NOT = { has_country_flag = em_shroudwalker_partnership }
+			is_xenophobe = yes
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = em_hub.need_qualify_50
+				from = { em_opinion_enclave_qualifies_for_root = yes }
+			}
+			resource_stockpile_compare = { resource = energy value >= 900 }
+		}
+		add_resource = { energy = -900 }
+		em_enable_quarantine_policy = yes
+		em_grant_partnership = {
+			PARTNERSHIP = em_shroudwalker_partnership
+			DECLINED = em_shroudwalker_declined
+			COOLDOWN = em_shroudwalker_cooldown
+		}
+	}
+
+	option = {
+		name = em_hub.206.comm_std
+		custom_tooltip = em_hub.206.comm_std.tt
+		trigger = {
+			has_country_flag = em_shroudwalker_partnership
+			NOT = { has_country_flag = em_shroud_comm_cd }
+		}
+		allow = {
+			resource_stockpile_compare = { resource = energy value >= 350 }
+			resource_stockpile_compare = { resource = unity value >= 250 }
+		}
+		add_resource = { energy = -350 unity = -250 }
+		if = {
+			limit = { has_technology = tech_mine_zro }
+			add_resource = { sr_zro = 15 }
+		}
+		set_timed_country_flag = { flag = em_shroud_comm_cd days = @em_commission_cooldown }
+		add_modifier = { modifier = em_comm_shroud_std days = @em_commission_cooldown }
+	}
+
+	option = {
+		name = em_hub.206.comm_dict
+		custom_tooltip = em_hub.206.comm_dict.tt
+		trigger = {
+			has_country_flag = em_shroudwalker_partnership
+			has_authority = auth_dictatorial
+			NOT = { has_country_flag = em_shroud_comm_cd }
+		}
+		allow = {
+			resource_stockpile_compare = { resource = unity value >= 400 }
+		}
+		add_resource = { unity = -400 }
+		set_timed_country_flag = { flag = em_shroud_comm_cd days = @em_commission_cooldown }
+		add_modifier = { modifier = em_comm_shroud_oracle days = @em_commission_cooldown }
+	}
+
+	option = {
+		name = em_hub.206.comm_imp
+		custom_tooltip = em_hub.206.comm_imp.tt
+		trigger = {
+			has_country_flag = em_shroudwalker_partnership
+			has_authority = auth_imperial
+			NOT = { has_country_flag = em_shroud_comm_cd }
+		}
+		allow = {
+			resource_stockpile_compare = { resource = unity value >= 400 }
+		}
+		add_resource = { unity = -400 }
+		set_timed_country_flag = { flag = em_shroud_comm_cd days = @em_commission_cooldown }
+		add_modifier = { modifier = em_comm_shroud_oracle days = @em_commission_cooldown }
+		every_owned_leader = { add_experience = 200 }
+	}
+
+	option = {
+		name = em_hub.206.comm_mat
+		custom_tooltip = em_hub.206.comm_mat.tt
+		trigger = {
+			has_country_flag = em_shroudwalker_partnership
+			is_materialist = yes
+			NOT = { has_country_flag = em_shroud_comm_cd }
+		}
+		allow = {
+			resource_stockpile_compare = { resource = energy value >= 450 }
+		}
+		add_resource = { energy = -450 }
+		set_timed_country_flag = { flag = em_shroud_comm_cd days = @em_commission_cooldown }
+		add_modifier = { modifier = em_comm_shroud_mat days = @em_commission_cooldown }
+		from = { add_opinion_modifier = { modifier = opinion_em_enclave_annoyed who = root } }
+	}
+
+	option = {
+		name = em_hub.border_toll
+		custom_tooltip = em_hub.border_toll.tt
+		trigger = {
+			em_empire_hosts_from = yes
+			NOT = { has_country_flag = em_border_action_cd }
+		}
+		em_apply_border_toll = yes
+	}
+
+	option = {
+		name = em_hub.border_protect
+		custom_tooltip = em_hub.border_protect.tt
+		trigger = {
+			em_empire_hosts_from = yes
+			NOT = { has_country_flag = em_border_action_cd }
+		}
+		allow = {
+			resource_stockpile_compare = { resource = energy value >= 300 }
+			resource_stockpile_compare = { resource = alloys value >= 100 }
+		}
+		em_apply_border_protect = yes
+	}
+
+	option = {
+		name = em_hub.border_extort
+		custom_tooltip = em_hub.border_extort.tt
+		trigger = {
+			em_empire_hosts_from = yes
+			OR = {
+				is_xenophobe = yes
+				is_authoritarian = yes
+			}
+			NOT = { has_country_flag = em_border_action_cd }
+		}
+		em_apply_border_extort = yes
+	}
+
+	option = {
+		name = em_hub.back_category
+		hidden_effect = {
+			country_event = { id = em_hub.130 scopes = { from = event_target:em_enclave_hub_country } }
+		}
+	}
+	option = {
+		name = em_hub.back
+		hidden_effect = {
+			country_event = { id = em_hub.100 scopes = { from = event_target:em_enclave_hub_country } }
+		}
+	}
+	option = { name = em_hub.close }
+}
+
+# ============================================================================
+# em_hub.207 - MINDWARDENS CHANNEL
+# ============================================================================
+country_event = {
+	id = em_hub.207
+	title = em_hub.207.name
+	desc = {
+		trigger = { has_country_flag = em_mindwarden_partnership }
+		text = em_hub.207.desc.partner
+	}
+	desc = {
+		trigger = {
+			NOT = { has_country_flag = em_mindwarden_partnership }
+			OR = {
+				has_tradition = tr_psionics_adopt
+				owner_species = {
+					OR = {
+						has_trait = trait_psionic
+						has_trait = trait_latent_psionic
+					}
+				}
+			}
+		}
+		text = em_hub.207.desc.psionic_barred
+	}
+	desc = {
+		trigger = {
+			NOT = { has_country_flag = em_mindwarden_partnership }
+			NOT = { has_tradition = tr_psionics_adopt }
+			NOT = {
+				owner_species = {
+					OR = {
+						has_trait = trait_psionic
+						has_trait = trait_latent_psionic
+					}
+				}
+			}
+		}
+		text = em_hub.207.desc.prospect
+	}
+
+	diplomatic = yes
+	is_triggered_only = yes
+
+	picture_event_data = {
+		portrait = from
+		room = enclave_mindwarden_room
+	}
+
+	option = {
+		name = em_enclave.7.a
+		custom_tooltip = em_enclave.7.a.tt
+		trigger = {
+			NOT = { has_country_flag = em_mindwarden_partnership }
+			NOT = { has_tradition = tr_psionics_adopt }
+			NOT = {
+				owner_species = {
+					OR = {
+						has_trait = trait_psionic
+						has_trait = trait_latent_psionic
+					}
+				}
+			}
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = em_hub.need_qualify_50
+				from = { em_opinion_enclave_qualifies_for_root = yes }
+			}
+			resource_stockpile_compare = { resource = alloys value >= 100 }
+		}
+		add_resource = { alloys = -100 }
+		em_grant_partnership = {
+			PARTNERSHIP = em_mindwarden_partnership
+			DECLINED = em_mindwarden_declined
+			COOLDOWN = em_mindwarden_cooldown
+		}
+	}
+
+	option = {
+		name = em_enclave.7.a_mil
+		custom_tooltip = em_enclave.7.a.tt
+		trigger = {
+			NOT = { has_country_flag = em_mindwarden_partnership }
+			is_militarist = yes
+			NOT = { has_tradition = tr_psionics_adopt }
+			NOT = {
+				owner_species = {
+					OR = {
+						has_trait = trait_psionic
+						has_trait = trait_latent_psionic
+					}
+				}
+			}
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = em_hub.need_qualify_50
+				from = { em_opinion_enclave_qualifies_for_root = yes }
+			}
+			resource_stockpile_compare = { resource = alloys value >= 50 }
+		}
+		add_resource = { alloys = -50 }
+		em_grant_partnership = {
+			PARTNERSHIP = em_mindwarden_partnership
+			DECLINED = em_mindwarden_declined
+			COOLDOWN = em_mindwarden_cooldown
+		}
+	}
+
+	option = {
+		name = em_enclave.7.a_xeno
+		custom_tooltip = em_enclave.7.a_xeno.tt
+		trigger = {
+			NOT = { has_country_flag = em_mindwarden_partnership }
+			is_xenophobe = yes
+			NOT = { has_tradition = tr_psionics_adopt }
+			NOT = {
+				owner_species = {
+					OR = {
+						has_trait = trait_psionic
+						has_trait = trait_latent_psionic
+					}
+				}
+			}
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = em_hub.need_qualify_50
+				from = { em_opinion_enclave_qualifies_for_root = yes }
+			}
+			resource_stockpile_compare = { resource = alloys value >= 175 }
+		}
+		add_resource = { alloys = -175 }
+		em_enable_quarantine_policy = yes
+		em_grant_partnership = {
+			PARTNERSHIP = em_mindwarden_partnership
+			DECLINED = em_mindwarden_declined
+			COOLDOWN = em_mindwarden_cooldown
+		}
+	}
+
+	option = {
+		name = em_hub.207.comm_std
+		custom_tooltip = em_hub.207.comm_std.tt
+		trigger = {
+			has_country_flag = em_mindwarden_partnership
+			NOT = { has_country_flag = em_warden_comm_cd }
+		}
+		allow = {
+			resource_stockpile_compare = { resource = energy value >= 350 }
+		}
+		add_resource = { energy = -350 }
+		set_timed_country_flag = { flag = em_warden_comm_cd days = @em_commission_cooldown }
+		add_modifier = { modifier = em_comm_warden_std days = @em_commission_cooldown }
+	}
+
+	option = {
+		name = em_hub.207.comm_olig
+		custom_tooltip = em_hub.207.comm_olig.tt
+		trigger = {
+			has_country_flag = em_mindwarden_partnership
+			has_authority = auth_oligarchic
+			NOT = { has_country_flag = em_warden_comm_cd }
+		}
+		allow = {
+			resource_stockpile_compare = { resource = energy value >= 400 }
+		}
+		add_resource = { energy = -400 }
+		set_timed_country_flag = { flag = em_warden_comm_cd days = @em_commission_cooldown }
+		add_modifier = { modifier = em_comm_warden_oligarchic days = @em_commission_cooldown }
+	}
+
+	option = {
+		name = em_hub.207.comm_dict
+		custom_tooltip = em_hub.207.comm_dict.tt
+		trigger = {
+			has_country_flag = em_mindwarden_partnership
+			has_authority = auth_dictatorial
+			NOT = { has_country_flag = em_warden_comm_cd }
+		}
+		allow = {
+			resource_stockpile_compare = { resource = energy value >= 400 }
+		}
+		add_resource = { energy = -400 }
+		set_timed_country_flag = { flag = em_warden_comm_cd days = @em_commission_cooldown }
+		add_modifier = { modifier = em_comm_warden_dictatorial days = @em_commission_cooldown }
+	}
+
+	option = {
+		name = em_hub.207.comm_mach
+		custom_tooltip = em_hub.207.comm_mach.tt
+		trigger = {
+			has_country_flag = em_mindwarden_partnership
+			is_machine_empire = yes
+			NOT = { has_country_flag = em_warden_comm_cd }
+		}
+		allow = {
+			resource_stockpile_compare = { resource = energy value >= 300 }
+			resource_stockpile_compare = { resource = alloys value >= 75 }
+		}
+		add_resource = { energy = -300 alloys = -75 }
+		set_timed_country_flag = { flag = em_warden_comm_cd days = @em_commission_cooldown }
+		add_modifier = { modifier = em_comm_warden_machine days = @em_commission_cooldown }
+	}
+
+	option = {
+		name = em_hub.207.comm_mat_pac
+		custom_tooltip = em_hub.207.comm_mat_pac.tt
+		trigger = {
+			has_country_flag = em_mindwarden_partnership
+			OR = {
+				is_materialist = yes
+				is_pacifist = yes
+			}
+			NOT = { has_country_flag = em_warden_comm_cd }
+		}
+		allow = {
+			resource_stockpile_compare = { resource = energy value >= 350 }
+		}
+		add_resource = { energy = -350 physics_research = 500 }
+		set_timed_country_flag = { flag = em_warden_comm_cd days = @em_commission_cooldown }
+		add_modifier = { modifier = em_comm_warden_std days = @em_commission_cooldown }
+	}
+
+	option = {
+		name = em_hub.border_toll
+		custom_tooltip = em_hub.border_toll.tt
+		trigger = {
+			em_empire_hosts_from = yes
+			NOT = { has_country_flag = em_border_action_cd }
+		}
+		em_apply_border_toll = yes
+	}
+
+	option = {
+		name = em_hub.border_protect
+		custom_tooltip = em_hub.border_protect.tt
+		trigger = {
+			em_empire_hosts_from = yes
+			NOT = { has_country_flag = em_border_action_cd }
+		}
+		allow = {
+			resource_stockpile_compare = { resource = energy value >= 300 }
+			resource_stockpile_compare = { resource = alloys value >= 100 }
+		}
+		em_apply_border_protect = yes
+	}
+
+	option = {
+		name = em_hub.border_extort
+		custom_tooltip = em_hub.border_extort.tt
+		trigger = {
+			em_empire_hosts_from = yes
+			OR = {
+				is_xenophobe = yes
+				is_authoritarian = yes
+			}
+			NOT = { has_country_flag = em_border_action_cd }
+		}
+		em_apply_border_extort = yes
+	}
+
+	option = {
+		name = em_hub.back_category
+		hidden_effect = {
+			country_event = { id = em_hub.130 scopes = { from = event_target:em_enclave_hub_country } }
+		}
+	}
+	option = {
+		name = em_hub.back
+		hidden_effect = {
+			country_event = { id = em_hub.100 scopes = { from = event_target:em_enclave_hub_country } }
+		}
+	}
+	option = { name = em_hub.close }
+}
+
+# ============================================================================
+# em_hub.208 - SALVAGERS CHANNEL
+# ============================================================================
+country_event = {
+	id = em_hub.208
+	title = em_hub.208.name
+	desc = {
+		trigger = { has_country_flag = em_salvager_partnership }
+		text = em_hub.208.desc.partner
+	}
+	desc = {
+		trigger = { NOT = { has_country_flag = em_salvager_partnership } }
+		text = em_hub.208.desc.prospect
+	}
+
+	diplomatic = yes
+	is_triggered_only = yes
+
+	picture_event_data = {
+		portrait = from
+		room = salvagers_room
+	}
+
+	option = {
+		name = em_enclave.9.a
+		custom_tooltip = em_enclave.9.a.tt
+		trigger = { NOT = { has_country_flag = em_salvager_partnership } }
+		allow = {
+			custom_tooltip = {
+				fail_text = em_hub.need_qualify_50
+				from = { em_opinion_enclave_qualifies_for_root = yes }
+			}
+			resource_stockpile_compare = { resource = energy value >= 500 }
+			resource_stockpile_compare = { resource = alloys value >= 100 }
+		}
+		add_resource = { energy = -500 alloys = -100 }
+		em_grant_partnership = {
+			PARTNERSHIP = em_salvager_partnership
+			DECLINED = em_salvager_declined
+			COOLDOWN = em_salvager_cooldown
+		}
+	}
+
+	option = {
+		name = em_enclave.9.a_corp
+		custom_tooltip = em_enclave.9.a.tt
+		trigger = {
+			NOT = { has_country_flag = em_salvager_partnership }
+			has_authority = auth_corporate
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = em_hub.need_qualify_50
+				from = { em_opinion_enclave_qualifies_for_root = yes }
+			}
+			resource_stockpile_compare = { resource = energy value >= 400 }
+			resource_stockpile_compare = { resource = alloys value >= 75 }
+		}
+		add_resource = { energy = -400 alloys = -75 }
+		em_grant_partnership = {
+			PARTNERSHIP = em_salvager_partnership
+			DECLINED = em_salvager_declined
+			COOLDOWN = em_salvager_cooldown
+		}
+	}
+
+	option = {
+		name = em_enclave.9.a_xeno
+		custom_tooltip = em_enclave.9.a_xeno.tt
+		trigger = {
+			NOT = { has_country_flag = em_salvager_partnership }
+			is_xenophobe = yes
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = em_hub.need_qualify_50
+				from = { em_opinion_enclave_qualifies_for_root = yes }
+			}
+			resource_stockpile_compare = { resource = energy value >= 650 }
+			resource_stockpile_compare = { resource = alloys value >= 125 }
+		}
+		add_resource = { energy = -650 alloys = -125 }
+		em_enable_quarantine_policy = yes
+		em_grant_partnership = {
+			PARTNERSHIP = em_salvager_partnership
+			DECLINED = em_salvager_declined
+			COOLDOWN = em_salvager_cooldown
+		}
+	}
+
+	option = {
+		name = em_hub.208.comm_std
+		custom_tooltip = em_hub.208.comm_std.tt
+		trigger = {
+			has_country_flag = em_salvager_partnership
+			NOT = { has_country_flag = em_salvager_comm_cd }
+		}
+		allow = {
+			resource_stockpile_compare = { resource = energy value >= 300 }
+		}
+		add_resource = { energy = -300 }
+		set_timed_country_flag = { flag = em_salvager_comm_cd days = @em_commission_cooldown }
+		add_modifier = { modifier = em_comm_salvager_std days = @em_commission_cooldown }
+	}
+
+	option = {
+		name = em_hub.208.comm_mach
+		custom_tooltip = em_hub.208.comm_mach.tt
+		trigger = {
+			has_country_flag = em_salvager_partnership
+			is_machine_empire = yes
+			NOT = { has_country_flag = em_salvager_comm_cd }
+		}
+		allow = {
+			resource_stockpile_compare = { resource = energy value >= 400 }
+		}
+		add_resource = { energy = -400 }
+		set_timed_country_flag = { flag = em_salvager_comm_cd days = @em_commission_cooldown }
+		add_modifier = { modifier = em_comm_salvager_machine days = @em_commission_cooldown }
+	}
+
+	option = {
+		name = em_hub.comm_criminal
+		custom_tooltip = em_hub.comm_criminal.tt
+		trigger = {
+			has_country_flag = em_salvager_partnership
+			has_valid_civic = civic_criminal_heritage
+			NOT = { has_country_flag = em_salvager_comm_cd }
+		}
+		allow = {
+			resource_stockpile_compare = { resource = energy value >= 350 }
+		}
+		add_resource = { energy = -350 alloys = 250 }
+		set_timed_country_flag = { flag = em_salvager_comm_cd days = @em_commission_cooldown }
+		add_modifier = { modifier = em_comm_black_market days = @em_commission_cooldown }
+	}
+
+	option = {
+		name = em_hub.comm_wargames
+		custom_tooltip = em_hub.comm_wargames.tt
+		trigger = {
+			has_country_flag = em_salvager_partnership
+			is_militarist = yes
+			NOT = { has_country_flag = em_salvager_comm_cd }
+		}
+		allow = {
+			resource_stockpile_compare = { resource = energy value >= 250 }
+			resource_stockpile_compare = { resource = alloys value >= 100 }
+		}
+		add_resource = { energy = -250 alloys = -100 }
+		set_timed_country_flag = { flag = em_salvager_comm_cd days = @em_commission_cooldown }
+		add_modifier = { modifier = em_comm_wargames days = @em_commission_cooldown }
+	}
+
+	option = {
+		name = em_hub.border_toll
+		custom_tooltip = em_hub.border_toll.tt
+		trigger = {
+			em_empire_hosts_from = yes
+			NOT = { has_country_flag = em_border_action_cd }
+		}
+		em_apply_border_toll = yes
+	}
+
+	option = {
+		name = em_hub.border_protect
+		custom_tooltip = em_hub.border_protect.tt
+		trigger = {
+			em_empire_hosts_from = yes
+			NOT = { has_country_flag = em_border_action_cd }
+		}
+		allow = {
+			resource_stockpile_compare = { resource = energy value >= 300 }
+			resource_stockpile_compare = { resource = alloys value >= 100 }
+		}
+		em_apply_border_protect = yes
+	}
+
+	option = {
+		name = em_hub.border_extort
+		custom_tooltip = em_hub.border_extort.tt
+		trigger = {
+			em_empire_hosts_from = yes
+			OR = {
+				is_xenophobe = yes
+				is_authoritarian = yes
+			}
+			NOT = { has_country_flag = em_border_action_cd }
+		}
+		em_apply_border_extort = yes
+	}
+
+	option = {
+		name = em_hub.back_category
+		hidden_effect = {
+			country_event = { id = em_hub.110 scopes = { from = event_target:em_enclave_hub_country } }
+		}
+	}
+	option = {
+		name = em_hub.back
+		hidden_effect = {
+			country_event = { id = em_hub.100 scopes = { from = event_target:em_enclave_hub_country } }
+		}
+	}
+	option = { name = em_hub.close }
+}
+
+# ============================================================================
+# em_hub.209 - MERCENARY ENCLAVES CHANNEL
+# ============================================================================
+country_event = {
+	id = em_hub.209
+	title = em_hub.209.name
+	desc = {
+		trigger = { has_country_flag = em_mercenary_partnership }
+		text = em_hub.209.desc.partner
+	}
+	desc = {
+		trigger = { NOT = { has_country_flag = em_mercenary_partnership } }
+		text = em_hub.209.desc.prospect
+	}
+
+	diplomatic = yes
+	is_triggered_only = yes
+
+	picture_event_data = {
+		portrait = from
+		room = mercenary_enclave_room
+	}
+
+	option = {
+		name = em_enclave.11.a
+		custom_tooltip = em_enclave.11.a.tt
+		trigger = { NOT = { has_country_flag = em_mercenary_partnership } }
+		allow = {
+			custom_tooltip = {
+				fail_text = em_hub.need_trust_50
+				any_country = {
+					is_country_type = enclave_mercenary
+					has_communications = root
+					em_mercenary_enclave_qualifies_for_root = yes
+				}
+			}
+			resource_stockpile_compare = { resource = energy value >= 600 }
+			resource_stockpile_compare = { resource = alloys value >= 100 }
+		}
+		add_resource = { energy = -600 alloys = -100 }
+		em_grant_partnership = {
+			PARTNERSHIP = em_mercenary_partnership
+			DECLINED = em_mercenary_declined
+			COOLDOWN = em_mercenary_cooldown
+		}
+	}
+
+	option = {
+		name = em_enclave.11.a_corp
+		custom_tooltip = em_enclave.11.a.tt
+		trigger = {
+			NOT = { has_country_flag = em_mercenary_partnership }
+			has_authority = auth_corporate
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = em_hub.need_trust_50
+				any_country = {
+					is_country_type = enclave_mercenary
+					has_communications = root
+					em_mercenary_enclave_qualifies_for_root = yes
+				}
+			}
+			resource_stockpile_compare = { resource = energy value >= 450 }
+			resource_stockpile_compare = { resource = alloys value >= 75 }
+		}
+		add_resource = { energy = -450 alloys = -75 }
+		em_grant_partnership = {
+			PARTNERSHIP = em_mercenary_partnership
+			DECLINED = em_mercenary_declined
+			COOLDOWN = em_mercenary_cooldown
+		}
+	}
+
+	option = {
+		name = em_enclave.11.a_mil
+		custom_tooltip = em_enclave.11.a.tt
+		trigger = {
+			NOT = { has_country_flag = em_mercenary_partnership }
+			is_militarist = yes
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = em_hub.need_trust_50
+				any_country = {
+					is_country_type = enclave_mercenary
+					has_communications = root
+					em_mercenary_enclave_qualifies_for_root = yes
+				}
+			}
+			resource_stockpile_compare = { resource = energy value >= 300 }
+			resource_stockpile_compare = { resource = alloys value >= 150 }
+		}
+		add_resource = { energy = -300 alloys = -150 }
+		em_grant_partnership = {
+			PARTNERSHIP = em_mercenary_partnership
+			DECLINED = em_mercenary_declined
+			COOLDOWN = em_mercenary_cooldown
+		}
+	}
+
+	option = {
+		name = em_enclave.11.a_xeno
+		custom_tooltip = em_enclave.11.a_xeno.tt
+		trigger = {
+			NOT = { has_country_flag = em_mercenary_partnership }
+			is_xenophobe = yes
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = em_hub.need_trust_50
+				any_country = {
+					is_country_type = enclave_mercenary
+					has_communications = root
+					em_mercenary_enclave_qualifies_for_root = yes
+				}
+			}
+			resource_stockpile_compare = { resource = energy value >= 750 }
+			resource_stockpile_compare = { resource = alloys value >= 125 }
+		}
+		add_resource = { energy = -750 alloys = -125 }
+		em_enable_quarantine_policy = yes
+		em_grant_partnership = {
+			PARTNERSHIP = em_mercenary_partnership
+			DECLINED = em_mercenary_declined
+			COOLDOWN = em_mercenary_cooldown
+		}
+	}
+
+	option = {
+		name = em_hub.209.comm_std
+		custom_tooltip = em_hub.209.comm_std.tt
+		trigger = {
+			has_country_flag = em_mercenary_partnership
+			NOT = { has_country_flag = em_merc_comm_cd }
+		}
+		allow = {
+			resource_stockpile_compare = { resource = energy value >= 450 }
+		}
+		add_resource = { energy = -450 }
+		set_timed_country_flag = { flag = em_merc_comm_cd days = @em_commission_cooldown }
+		add_modifier = { modifier = em_comm_merc_std days = @em_commission_cooldown }
+	}
+
+	option = {
+		name = em_hub.comm_wargames
+		custom_tooltip = em_hub.comm_wargames.tt
+		trigger = {
+			has_country_flag = em_mercenary_partnership
+			OR = {
+				is_militarist = yes
+				has_valid_civic = civic_crusader_spirit_corporate
+				has_valid_civic = civic_private_military_companies
+			}
+			NOT = { has_country_flag = em_merc_comm_cd }
+		}
+		allow = {
+			resource_stockpile_compare = { resource = energy value >= 250 }
+			resource_stockpile_compare = { resource = alloys value >= 100 }
+		}
+		add_resource = { energy = -250 alloys = -100 }
+		set_timed_country_flag = { flag = em_merc_comm_cd days = @em_commission_cooldown }
+		add_modifier = { modifier = em_comm_wargames days = @em_commission_cooldown }
+		from = { add_trust = { who = root amount = 10 } }
+	}
+
+	option = {
+		name = em_hub.border_toll
+		custom_tooltip = em_hub.border_toll.tt
+		trigger = {
+			em_empire_hosts_from = yes
+			NOT = { has_country_flag = em_border_action_cd }
+		}
+		em_apply_border_toll = yes
+	}
+
+	option = {
+		name = em_hub.border_protect
+		custom_tooltip = em_hub.border_protect.tt
+		trigger = {
+			em_empire_hosts_from = yes
+			NOT = { has_country_flag = em_border_action_cd }
+		}
+		allow = {
+			resource_stockpile_compare = { resource = energy value >= 300 }
+			resource_stockpile_compare = { resource = alloys value >= 100 }
+		}
+		em_apply_border_protect = yes
+	}
+
+	option = {
+		name = em_hub.border_extort
+		custom_tooltip = em_hub.border_extort.tt
+		trigger = {
+			em_empire_hosts_from = yes
+			OR = {
+				is_xenophobe = yes
+				is_authoritarian = yes
+			}
+			NOT = { has_country_flag = em_border_action_cd }
+		}
+		em_apply_border_extort = yes
+	}
+
+	option = {
+		name = em_hub.back_category
+		hidden_effect = {
+			country_event = { id = em_hub.130 scopes = { from = event_target:em_enclave_hub_country } }
+		}
+	}
+	option = {
+		name = em_hub.back
+		hidden_effect = {
+			country_event = { id = em_hub.100 scopes = { from = event_target:em_enclave_hub_country } }
+		}
+	}
+	option = { name = em_hub.close }
+}
+
+# ============================================================================
+# em_hub.210 - CHAMPIONS FORGE CHANNEL
+# ============================================================================
+country_event = {
+	id = em_hub.210
+	title = em_hub.210.name
+	desc = {
+		trigger = { has_country_flag = em_champions_partnership }
+		text = em_hub.210.desc.partner
+	}
+	desc = {
+		trigger = { NOT = { has_country_flag = em_champions_partnership } }
+		text = em_hub.210.desc.prospect
+	}
+
+	diplomatic = yes
+	is_triggered_only = yes
+
+	picture_event_data = {
+		portrait = from
+		room = champions_forge_room
+	}
+
+	option = {
+		name = em_enclave.12.a
+		custom_tooltip = em_enclave.12.a.tt
+		trigger = { NOT = { has_country_flag = em_champions_partnership } }
+		allow = {
+			custom_tooltip = {
+				fail_text = em_hub.need_qualify_50
+				from = { em_opinion_enclave_qualifies_for_root = yes }
+			}
+			NOT = { has_country_flag = enclave_champions_forge_ignores }
+			resource_stockpile_compare = { resource = energy value >= 500 }
+			resource_stockpile_compare = { resource = alloys value >= 150 }
+		}
+		add_resource = { energy = -500 alloys = -150 }
+		em_grant_partnership = {
+			PARTNERSHIP = em_champions_partnership
+			DECLINED = em_champions_declined
+			COOLDOWN = em_champions_cooldown
+		}
+	}
+
+	option = {
+		name = em_enclave.12.a_mil
+		custom_tooltip = em_enclave.12.a.tt
+		trigger = {
+			NOT = { has_country_flag = em_champions_partnership }
+			is_militarist = yes
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = em_hub.need_qualify_50
+				from = { em_opinion_enclave_qualifies_for_root = yes }
+			}
+			NOT = { has_country_flag = enclave_champions_forge_ignores }
+			resource_stockpile_compare = { resource = energy value >= 300 }
+			resource_stockpile_compare = { resource = alloys value >= 125 }
+		}
+		add_resource = { energy = -300 alloys = -125 }
+		em_grant_partnership = {
+			PARTNERSHIP = em_champions_partnership
+			DECLINED = em_champions_declined
+			COOLDOWN = em_champions_cooldown
+		}
+	}
+
+	option = {
+		name = em_enclave.12.a_xeno
+		custom_tooltip = em_enclave.12.a_xeno.tt
+		trigger = {
+			NOT = { has_country_flag = em_champions_partnership }
+			is_xenophobe = yes
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = em_hub.need_qualify_50
+				from = { em_opinion_enclave_qualifies_for_root = yes }
+			}
+			NOT = { has_country_flag = enclave_champions_forge_ignores }
+			resource_stockpile_compare = { resource = energy value >= 650 }
+			resource_stockpile_compare = { resource = alloys value >= 175 }
+		}
+		add_resource = { energy = -650 alloys = -175 }
+		em_enable_quarantine_policy = yes
+		em_grant_partnership = {
+			PARTNERSHIP = em_champions_partnership
+			DECLINED = em_champions_declined
+			COOLDOWN = em_champions_cooldown
+		}
+	}
+
+	option = {
+		name = em_hub.210.comm_std
+		custom_tooltip = em_hub.210.comm_std.tt
+		trigger = {
+			has_country_flag = em_champions_partnership
+			NOT = { has_country_flag = em_champions_comm_cd }
+		}
+		allow = {
+			resource_stockpile_compare = { resource = energy value >= 350 }
+			resource_stockpile_compare = { resource = alloys value >= 100 }
+		}
+		add_resource = { energy = -350 alloys = -100 }
+		set_timed_country_flag = { flag = em_champions_comm_cd days = @em_commission_cooldown }
+		add_modifier = { modifier = em_comm_champions_std days = @em_commission_cooldown }
+	}
+
+	option = {
+		name = em_hub.210.comm_imp
+		custom_tooltip = em_hub.210.comm_imp.tt
+		trigger = {
+			has_country_flag = em_champions_partnership
+			has_authority = auth_imperial
+			NOT = { has_country_flag = em_champions_comm_cd }
+		}
+		allow = {
+			resource_stockpile_compare = { resource = alloys value >= 250 }
+		}
+		add_resource = { alloys = -250 }
+		set_timed_country_flag = { flag = em_champions_comm_cd days = @em_commission_cooldown }
+		add_modifier = { modifier = em_comm_wargames days = @em_commission_cooldown }
+		every_owned_leader = {
+			limit = { leader_class = commander }
+			add_experience = 250
+		}
+	}
+
+	option = {
+		name = em_hub.comm_wargames
+		custom_tooltip = em_hub.comm_wargames.tt
+		trigger = {
+			has_country_flag = em_champions_partnership
+			OR = {
+				is_militarist = yes
+				has_valid_civic = civic_warrior_culture
+			}
+			NOT = { has_country_flag = em_champions_comm_cd }
+		}
+		allow = {
+			resource_stockpile_compare = { resource = energy value >= 250 }
+			resource_stockpile_compare = { resource = alloys value >= 100 }
+		}
+		add_resource = { energy = -250 alloys = -100 unity = 350 }
+		set_timed_country_flag = { flag = em_champions_comm_cd days = @em_commission_cooldown }
+		add_modifier = { modifier = em_comm_wargames days = @em_commission_cooldown }
+		from = { add_trust = { who = root amount = 10 } }
+	}
+
+	option = {
+		name = em_hub.border_toll
+		custom_tooltip = em_hub.border_toll.tt
+		trigger = {
+			em_empire_hosts_from = yes
+			NOT = { has_country_flag = em_border_action_cd }
+		}
+		em_apply_border_toll = yes
+	}
+
+	option = {
+		name = em_hub.border_protect
+		custom_tooltip = em_hub.border_protect.tt
+		trigger = {
+			em_empire_hosts_from = yes
+			NOT = { has_country_flag = em_border_action_cd }
+		}
+		allow = {
+			resource_stockpile_compare = { resource = energy value >= 300 }
+			resource_stockpile_compare = { resource = alloys value >= 100 }
+		}
+		em_apply_border_protect = yes
+	}
+
+	option = {
+		name = em_hub.border_extort
+		custom_tooltip = em_hub.border_extort.tt
+		trigger = {
+			em_empire_hosts_from = yes
+			OR = {
+				is_xenophobe = yes
+				is_authoritarian = yes
+			}
+			NOT = { has_country_flag = em_border_action_cd }
+		}
+		em_apply_border_extort = yes
+	}
+
+	option = {
+		name = em_hub.back_category
+		hidden_effect = {
+			country_event = { id = em_hub.130 scopes = { from = event_target:em_enclave_hub_country } }
+		}
+	}
+	option = {
+		name = em_hub.back
+		hidden_effect = {
+			country_event = { id = em_hub.100 scopes = { from = event_target:em_enclave_hub_country } }
+		}
+	}
+	option = { name = em_hub.close }
+}
+
+# ============================================================================
+# em_hub.300 - CROSS-ENCLAVE SYNDICATES DESK
+# ============================================================================
+country_event = {
+	id = em_hub.300
+	title = em_hub.300.name
+	desc = em_hub.300.desc
+
+	diplomatic = yes
+	is_triggered_only = yes
+
+	picture_event_data = {
+		portrait = root
+		room = personality_federation_builders_room
+	}
+
+	# On-demand Traders' Compact
+	option = {
+		name = em_hub.300.compact
+		custom_tooltip = em_enclave.10.a.tt
+		trigger = {
+			em_can_partner_traders = yes
+			OR = {
+				NOT = { has_country_flag = em_xuracorp_partnership }
+				NOT = { has_country_flag = em_riggan_partnership }
+				NOT = { has_country_flag = em_muutagan_partnership }
+			}
+			any_country = {
+				has_country_flag = trader_enclave_country_1
+				has_communications = root
+			}
+			any_country = {
+				has_country_flag = trader_enclave_country_2
+				has_communications = root
+			}
+			any_country = {
+				has_country_flag = trader_enclave_country_3
+				has_communications = root
+			}
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = em_hub.300.compact.fail
+				any_country = {
+					has_country_flag = trader_enclave_country_1
+					em_opinion_enclave_qualifies_for_root = yes
+				}
+				any_country = {
+					has_country_flag = trader_enclave_country_2
+					em_opinion_enclave_qualifies_for_root = yes
+				}
+				any_country = {
+					has_country_flag = trader_enclave_country_3
+					em_opinion_enclave_qualifies_for_root = yes
+				}
+			}
+		}
+		hidden_effect = {
+			remove_country_flag = em_trader_compact_declined
+			remove_country_flag = em_trader_compact_cooldown
+			country_event = { id = em_enclave.10 }
+		}
+	}
+
+	# On-demand Grand Commercial Network
+	option = {
+		name = em_hub.300.grand_network
+		custom_tooltip = em_enclave.20.a.tt
+		trigger = {
+			is_gestalt = no
+			has_megacorp_dlc = yes
+			NOT = { has_country_flag = em_grand_commercial_network }
+		}
+		allow = {
+			has_country_flag = em_xuracorp_partnership
+			has_country_flag = em_riggan_partnership
+			has_country_flag = em_muutagan_partnership
+			has_country_flag = em_numistic_partnership
+		}
+		hidden_effect = {
+			remove_country_flag = em_grand_commercial_network_declined
+			remove_country_flag = em_grand_commercial_network_cooldown
+			country_event = { id = em_enclave.20 }
+		}
+	}
+
+	# On-demand Enlightened Patronate
+	option = {
+		name = em_hub.300.patronate
+		custom_tooltip = em_enclave.21.a.tt
+		trigger = {
+			NOT = { has_country_flag = em_enlightened_patronate }
+		}
+		allow = {
+			has_country_flag = em_curator_partnership
+			has_country_flag = em_artisan_partnership
+		}
+		hidden_effect = {
+			remove_country_flag = em_enlightened_patronate_declined
+			remove_country_flag = em_enlightened_patronate_cooldown
+			country_event = { id = em_enclave.21 }
+		}
+	}
+
+	# On-demand Shadow Watch
+	option = {
+		name = em_hub.300.shadow_watch
+		custom_tooltip = em_enclave.22.a.tt
+		trigger = {
+			has_shroud_dlc = yes
+			NOT = { has_country_flag = em_shadow_watch }
+		}
+		allow = {
+			has_country_flag = em_mindwarden_partnership
+			OR = {
+				has_country_flag = em_curator_partnership
+				has_country_flag = em_mercenary_partnership
+			}
+		}
+		hidden_effect = {
+			remove_country_flag = em_shadow_watch_declined
+			remove_country_flag = em_shadow_watch_cooldown
+			country_event = { id = em_enclave.22 }
+		}
+	}
+
+	# On-demand Iron Brotherhood
+	option = {
+		name = em_hub.300.iron_brotherhood
+		custom_tooltip = em_enclave.23.a.tt
+		trigger = {
+			has_overlord_dlc = yes
+			has_nomads_dlc = yes
+			NOT = { has_country_flag = em_iron_brotherhood }
+		}
+		allow = {
+			has_country_flag = em_salvager_partnership
+			has_country_flag = em_mercenary_partnership
+			has_country_flag = em_champions_partnership
+		}
+		hidden_effect = {
+			remove_country_flag = em_iron_brotherhood_declined
+			remove_country_flag = em_iron_brotherhood_cooldown
+			country_event = { id = em_enclave.23 }
+		}
+	}
+
+	# On-demand Galactic Expo
+	option = {
+		name = em_hub.galactic_expo
+		custom_tooltip = em_hub.galactic_expo.tt
+		trigger = {
+			OR = {
+				is_xenophile = yes
+				is_pacifist = yes
+			}
+			NOT = { has_country_flag = em_galactic_expo_started }
+		}
+		allow = {
+			has_country_flag = em_artisan_partnership
+			resource_stockpile_compare = { resource = energy value >= 500 }
+			resource_stockpile_compare = { resource = unity value >= 300 }
+		}
+		add_resource = { energy = -500 unity = -300 }
+		hidden_effect = {
+			country_event = { id = em_react.250 }
+		}
+	}
+
+	option = {
+		name = em_hub.back
+		hidden_effect = {
+			country_event = { id = em_hub.100 scopes = { from = event_target:em_enclave_hub_country } }
+		}
+	}
+	option = { name = em_hub.close }
+}
+
+# ============================================================================
+# em_hub.400 - SPECIAL DESK (Authority, Quarantine, Homicidal Ledger)
+# ============================================================================
+country_event = {
+	id = em_hub.400
+	title = em_hub.400.name
+	desc = {
+		trigger = { is_homicidal = yes }
+		text = em_hub.400.desc.homicidal
+	}
+	desc = {
+		trigger = { is_homicidal = no }
+		text = em_hub.400.desc
+	}
+
+	diplomatic = yes
+	is_triggered_only = yes
+
+	picture_event_data = {
+		portrait = root
+		room = ethic_spaceship_room
+	}
+
+	option = {
+		name = em_hub.400.quarantine_on
+		custom_tooltip = em_hub.400.quarantine_on.tt
+		trigger = {
+			is_homicidal = no
+			is_xenophobe = yes
+			NOT = { has_country_flag = em_xenophobe_quarantine }
+		}
+		em_enable_quarantine_policy = yes
+	}
+
+	option = {
+		name = em_hub.400.quarantine_off
+		custom_tooltip = em_hub.400.quarantine_off.tt
+		trigger = {
+			is_homicidal = no
+			has_country_flag = em_xenophobe_quarantine
+		}
+		remove_country_flag = em_xenophobe_quarantine
+		remove_modifier = em_xenophobe_quarantine_modifier
+	}
+
+	option = {
+		name = em_hub.400.inwards_relay
+		custom_tooltip = em_hub.400.inwards_relay.tt
+		trigger = {
+			is_homicidal = no
+			has_valid_civic = civic_inwards_perfection
+			NOT = { has_country_flag = em_inwards_cd }
+			OR = {
+				has_country_flag = em_xuracorp_partnership
+				has_country_flag = em_riggan_partnership
+				has_country_flag = em_muutagan_partnership
+				has_country_flag = em_curator_partnership
+				has_country_flag = em_artisan_partnership
+				has_country_flag = em_numistic_partnership
+				has_country_flag = em_shroudwalker_partnership
+				has_country_flag = em_mindwarden_partnership
+				has_country_flag = em_salvager_partnership
+				has_country_flag = em_mercenary_partnership
+				has_country_flag = em_champions_partnership
+			}
+		}
+		allow = {
+			resource_stockpile_compare = { resource = energy value >= 150 }
+		}
+		add_resource = { energy = -150 }
+		set_timed_country_flag = { flag = em_inwards_cd days = @em_commission_cooldown }
+		add_modifier = { modifier = em_comm_inwards_relay days = @em_commission_cooldown }
+	}
+
+	option = {
+		name = em_hub.400.raider_fence
+		custom_tooltip = em_hub.400.raider_fence.tt
+		trigger = {
+			is_homicidal = no
+			OR = {
+				has_valid_civic = civic_barbaric_despoilers
+				has_valid_civic = civic_void_reavers
+				has_valid_civic = civic_crusader_spirit_corporate
+			}
+			NOT = { has_country_flag = em_raider_fence_cd }
+			any_country = {
+				has_communications = root
+				OR = {
+					has_country_flag = caravaneer_home_country
+					has_country_flag = salvager_enclave_country
+				}
+			}
+		}
+		allow = {
+			resource_stockpile_compare = { resource = minerals value >= 1500 }
+		}
+		add_resource = {
+			minerals = -1500
+			alloys = 300
+			exotic_gases = 25
+			volatile_motes = 25
+			rare_crystals = 25
+		}
+		set_timed_country_flag = { flag = em_raider_fence_cd days = @em_commission_cooldown }
+	}
+
+	option = {
+		name = em_hub.400.plunder_status
+		custom_tooltip = em_hub.400.plunder_status.tt
+		trigger = {
+			is_homicidal = yes
+		}
+		allow = {
+			OR = {
+				has_country_flag = em_plunder_curator_unlocked
+				has_country_flag = em_plunder_shroud_unlocked
+				has_country_flag = em_plunder_trader_unlocked
+				has_country_flag = em_plunder_martial_unlocked
+			}
+		}
+	}
+
+	option = {
+		name = em_hub.back
+		hidden_effect = {
+			country_event = { id = em_hub.100 scopes = { from = event_target:em_enclave_hub_country } }
+		}
+	}
+	option = { name = em_hub.close }
+}

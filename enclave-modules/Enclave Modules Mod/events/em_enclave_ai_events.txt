@@ -1,0 +1,164 @@
+####################################
+# ENCLAVE MODULES MOD - AI Parity Pulse
+#
+# Lets AI empires utilize one authority/ethic-matched enclave commission per
+# five-year pulse using the exact same costs, modifiers, and 10-year cooldowns
+# as human players via the Hub.
+####################################
+
+namespace = em_ai
+
+country_event = {
+	id = em_ai.1
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_ai = yes
+		is_country_type = default
+		is_homicidal = no
+		OR = {
+			has_country_flag = em_xuracorp_partnership
+			has_country_flag = em_riggan_partnership
+			has_country_flag = em_muutagan_partnership
+			has_country_flag = em_curator_partnership
+			has_country_flag = em_artisan_partnership
+			has_country_flag = em_numistic_partnership
+			has_country_flag = em_shroudwalker_partnership
+			has_country_flag = em_mindwarden_partnership
+			has_country_flag = em_salvager_partnership
+			has_country_flag = em_mercenary_partnership
+			has_country_flag = em_champions_partnership
+		}
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				is_machine_empire = yes
+				has_country_flag = em_mindwarden_partnership
+				NOT = { has_country_flag = em_warden_comm_cd }
+				resource_stockpile_compare = { resource = energy value >= 300 }
+				resource_stockpile_compare = { resource = alloys value >= 75 }
+			}
+			add_resource = { energy = -300 alloys = -75 }
+			set_timed_country_flag = { flag = em_warden_comm_cd days = @em_commission_cooldown }
+			add_modifier = { modifier = em_comm_warden_machine days = @em_commission_cooldown }
+		}
+		else_if = {
+			limit = {
+				has_authority = auth_corporate
+				has_country_flag = em_numistic_partnership
+				NOT = { has_country_flag = em_numistic_comm_cd }
+				resource_stockpile_compare = { resource = energy value >= 400 }
+			}
+			add_resource = { energy = -400 }
+			set_timed_country_flag = { flag = em_numistic_comm_cd days = @em_commission_cooldown }
+			add_modifier = { modifier = em_comm_numistic_std days = @em_commission_cooldown }
+		}
+		else_if = {
+			limit = {
+				is_spiritualist = yes
+				has_country_flag = em_shroudwalker_partnership
+				NOT = { has_country_flag = em_shroud_comm_cd }
+				resource_stockpile_compare = { resource = energy value >= 300 }
+				resource_stockpile_compare = { resource = unity value >= 200 }
+			}
+			add_resource = { energy = -300 unity = -200 }
+			set_timed_country_flag = { flag = em_shroud_comm_cd days = @em_commission_cooldown }
+			add_modifier = { modifier = em_comm_shroud_std days = @em_commission_cooldown }
+		}
+		else_if = {
+			limit = {
+				is_materialist = yes
+				has_country_flag = em_curator_partnership
+				NOT = { has_country_flag = em_curator_comm_cd }
+				resource_stockpile_compare = { resource = energy value >= 400 }
+			}
+			add_resource = { energy = -400 }
+			set_timed_country_flag = { flag = em_curator_comm_cd days = @em_commission_cooldown }
+			add_modifier = { modifier = em_comm_curator_std days = @em_commission_cooldown }
+		}
+		else_if = {
+			limit = {
+				is_militarist = yes
+				OR = {
+					has_country_flag = em_mercenary_partnership
+					has_country_flag = em_champions_partnership
+				}
+				NOT = { has_country_flag = em_merc_comm_cd }
+				NOT = { has_country_flag = em_champions_comm_cd }
+				resource_stockpile_compare = { resource = energy value >= 250 }
+				resource_stockpile_compare = { resource = alloys value >= 100 }
+			}
+			add_resource = { energy = -250 alloys = -100 }
+			set_timed_country_flag = { flag = em_merc_comm_cd days = @em_commission_cooldown }
+			set_timed_country_flag = { flag = em_champions_comm_cd days = @em_commission_cooldown }
+			add_modifier = { modifier = em_comm_wargames days = @em_commission_cooldown }
+		}
+		else_if = {
+			limit = {
+				has_country_flag = em_salvager_partnership
+				NOT = { has_country_flag = em_salvager_comm_cd }
+				resource_stockpile_compare = { resource = energy value >= 300 }
+			}
+			add_resource = { energy = -300 }
+			set_timed_country_flag = { flag = em_salvager_comm_cd days = @em_commission_cooldown }
+			add_modifier = { modifier = em_comm_salvager_std days = @em_commission_cooldown }
+		}
+		else_if = {
+			limit = {
+				has_country_flag = em_artisan_partnership
+				NOT = { has_country_flag = em_artisan_comm_cd }
+				resource_stockpile_compare = { resource = energy value >= 300 }
+			}
+			add_resource = { energy = -300 }
+			set_timed_country_flag = { flag = em_artisan_comm_cd days = @em_commission_cooldown }
+			if = {
+				limit = { has_authority = auth_democratic }
+				add_modifier = { modifier = em_comm_artisan_democratic days = @em_commission_cooldown }
+			}
+			else_if = {
+				limit = { has_authority = auth_dictatorial }
+				add_modifier = { modifier = em_comm_artisan_dictatorial days = @em_commission_cooldown }
+			}
+			else_if = {
+				limit = { is_hive_empire = yes }
+				add_modifier = { modifier = em_comm_artisan_hive days = @em_commission_cooldown }
+			}
+			else = {
+				add_modifier = { modifier = em_comm_artisan_std days = @em_commission_cooldown }
+			}
+		}
+		else_if = {
+			limit = {
+				has_country_flag = em_xuracorp_partnership
+				NOT = { has_country_flag = em_xuracorp_comm_cd }
+				resource_stockpile_compare = { resource = energy value >= 300 }
+			}
+			add_resource = { energy = -300 }
+			set_timed_country_flag = { flag = em_xuracorp_comm_cd days = @em_commission_cooldown }
+			add_modifier = { modifier = em_comm_xuracorp_std days = @em_commission_cooldown }
+		}
+		else_if = {
+			limit = {
+				has_country_flag = em_riggan_partnership
+				NOT = { has_country_flag = em_riggan_comm_cd }
+				resource_stockpile_compare = { resource = energy value >= 300 }
+			}
+			add_resource = { energy = -300 }
+			set_timed_country_flag = { flag = em_riggan_comm_cd days = @em_commission_cooldown }
+			add_modifier = { modifier = em_comm_riggan_std days = @em_commission_cooldown }
+		}
+		else_if = {
+			limit = {
+				has_country_flag = em_muutagan_partnership
+				NOT = { has_country_flag = em_muutagan_comm_cd }
+				resource_stockpile_compare = { resource = energy value >= 300 }
+			}
+			add_resource = { energy = -300 }
+			set_timed_country_flag = { flag = em_muutagan_comm_cd days = @em_commission_cooldown }
+			add_modifier = { modifier = em_comm_muutagan_std days = @em_commission_cooldown }
+		}
+	}
+}

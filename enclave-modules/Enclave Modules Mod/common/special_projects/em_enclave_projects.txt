@@ -1,0 +1,68 @@
+# =============================================================================
+# ENCLAVE MODULES MOD - Homicidal Enclave Plunder Special Projects
+# Triggered when a homicidal empire destroys an enclave country.
+# =============================================================================
+
+special_project = {
+	key = "EM_PLUNDER_CURATOR_PROJECT"
+	cost = 1500
+	tech_department = physics_technology
+	timelimit = -1
+	picture = GFX_evt_space_debris
+	icon = "gfx/interface/icons/situation_log/situation_log_physics.dds"
+	location = no
+
+	event_scope = country_event
+
+	on_success = {
+		country_event = { id = em_react.410 }
+	}
+}
+
+special_project = {
+	key = "EM_PLUNDER_SHROUD_PROJECT"
+	cost = 1500
+	tech_department = society_technology
+	timelimit = -1
+	picture = GFX_evt_shrouded_planet
+	icon = "gfx/interface/icons/situation_log/situation_log_society.dds"
+	location = no
+
+	event_scope = country_event
+
+	on_success = {
+		country_event = { id = em_react.411 }
+	}
+}
+
+special_project = {
+	key = "EM_PLUNDER_TRADER_PROJECT"
+	cost = 1500
+	tech_department = engineering_technology
+	timelimit = -1
+	picture = GFX_evt_salvager_enclave_disassembly
+	icon = "gfx/interface/icons/situation_log/situation_log_engineering.dds"
+	location = no
+
+	event_scope = country_event
+
+	on_success = {
+		country_event = { id = em_react.412 }
+	}
+}
+
+special_project = {
+	key = "EM_PLUNDER_MARTIAL_PROJECT"
+	cost = 1500
+	tech_department = engineering_technology
+	timelimit = -1
+	picture = GFX_evt_debris
+	icon = "gfx/interface/icons/situation_log/situation_log_combat.dds"
+	location = no
+
+	event_scope = country_event
+
+	on_success = {
+		country_event = { id = em_react.413 }
+	}
+}

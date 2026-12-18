@@ -1,0 +1,801 @@
+####################################
+# ENCLAVE MODULES MOD — Synergy Events
+#
+# em_enclave.4  — Curator Proposal
+# em_enclave.5  — Artisan Troubadour Proposal
+# em_enclave.6  — Numistic Order Proposal
+# em_enclave.7  — Mindwarden Proposal
+# em_enclave.8  — Shroudwalker Proposal
+# em_enclave.9  — Salvager Proposal
+# em_enclave.11 — Mercenary Enclave Proposal
+# em_enclave.12 — Champions Forge Proposal
+# em_enclave.20 — The Grand Commercial Network (all three traders + Numistic)
+#
+# Events 4–8 fire on on_five_year_pulse_country.
+# Event 20 fires on on_five_year_pulse_country; requires all four partnerships
+# and the MegaCorp DLC. One-time only (blocked by em_grand_commercial_network flag).
+####################################
+
+namespace = em_enclave
+
+# ============================================================================
+# em_enclave.4 — CURATOR PROPOSAL
+# Fires when the Curators have opinion >= 50 and no partnership yet exists.
+# ============================================================================
+country_event = {
+	id = em_enclave.4
+	title = em_enclave.4.name
+	desc = em_enclave.4.desc
+	picture = GFX_evt_grand_archive
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_country_type = default
+		is_homicidal = no
+		NOT = { has_country_flag = em_curator_partnership }
+		NOT = { has_country_flag = em_curator_declined }
+		NOT = { has_country_flag = em_curator_cooldown }
+		any_country = {
+			has_country_flag = curator_enclave_country
+			em_opinion_enclave_qualifies_for_root = yes
+		}
+	}
+
+	# Accept the Archive partnership
+	option = {
+		name = em_enclave.4.a
+		custom_tooltip = em_enclave.4.a.tt
+		add_resource = { energy = -750 }
+		set_country_flag = em_curator_partnership
+	}
+
+	# Materialist scholarly exchange discount
+	option = {
+		name = em_enclave.4.a_mat
+		custom_tooltip = em_enclave.4.a.tt
+		trigger = { is_materialist = yes }
+		add_resource = { energy = -500 }
+		set_country_flag = em_curator_partnership
+	}
+
+	# Xenophobe quarantined telemetry exchange
+	option = {
+		name = em_enclave.4.a_xeno
+		custom_tooltip = em_enclave.4.a_xeno.tt
+		trigger = { is_xenophobe = yes }
+		add_resource = { energy = -900 }
+		set_country_flag = em_curator_partnership
+		em_enable_quarantine_policy = yes
+	}
+
+	# Decline for now — 10-year cooldown
+	option = {
+		name = em_enclave.4.b
+		set_timed_country_flag = {
+			flag = em_curator_cooldown
+			days = 3650
+		}
+	}
+
+	# Decline permanently
+	option = {
+		name = em_enclave.4.c
+		set_country_flag = em_curator_declined
+	}
+}
+
+# ============================================================================
+# em_enclave.5 — ARTISAN TROUBADOUR PROPOSAL
+# Fires when the Troubadours have opinion >= 50 and no partnership yet exists.
+# ============================================================================
+country_event = {
+	id = em_enclave.5
+	title = em_enclave.5.name
+	desc = em_enclave.5.desc
+	picture = GFX_evt_mega_art_installation
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_country_type = default
+		is_homicidal = no
+		NOT = { has_country_flag = em_artisan_partnership }
+		NOT = { has_country_flag = em_artisan_declined }
+		NOT = { has_country_flag = em_artisan_cooldown }
+		any_country = {
+			has_country_flag = artist_enclave_country
+			em_opinion_enclave_qualifies_for_root = yes
+		}
+	}
+
+	# Accept the Stage partnership
+	option = {
+		name = em_enclave.5.a
+		custom_tooltip = em_enclave.5.a.tt
+		add_resource = { energy = -500 }
+		set_country_flag = em_artisan_partnership
+	}
+
+	# Spiritualist patronage via unity offering
+	option = {
+		name = em_enclave.5.a_spi
+		custom_tooltip = em_enclave.5.a.tt
+		trigger = { is_spiritualist = yes }
+		add_resource = { energy = -350 unity = -150 }
+		set_country_flag = em_artisan_partnership
+	}
+
+	# Xenophobe quarantined cultural charter
+	option = {
+		name = em_enclave.5.a_xeno
+		custom_tooltip = em_enclave.5.a_xeno.tt
+		trigger = { is_xenophobe = yes }
+		add_resource = { energy = -650 }
+		set_country_flag = em_artisan_partnership
+		em_enable_quarantine_policy = yes
+	}
+
+	# Decline for now
+	option = {
+		name = em_enclave.5.b
+		set_timed_country_flag = {
+			flag = em_artisan_cooldown
+			days = 3650
+		}
+	}
+
+	# Decline permanently
+	option = {
+		name = em_enclave.5.c
+		set_country_flag = em_artisan_declined
+	}
+}
+
+# ============================================================================
+# em_enclave.6 — NUMISTIC ORDER PROPOSAL
+# Fires when the Numistic Order has opinion >= 50.
+# Requires MegaCorp DLC (has_megacorp_dlc).
+# ============================================================================
+country_event = {
+	id = em_enclave.6
+	title = em_enclave.6.name
+	desc = em_enclave.6.desc
+	picture = GFX_evt_caravaneers
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_country_type = default
+		is_homicidal = no
+		is_gestalt = no
+		has_megacorp_dlc = yes
+		NOT = { has_country_flag = em_numistic_partnership }
+		NOT = { has_country_flag = em_numistic_declined }
+		NOT = { has_country_flag = em_numistic_cooldown }
+		any_country = {
+			has_country_flag = caravaneer_home_country
+			em_opinion_enclave_qualifies_for_root = yes
+		}
+	}
+
+	# Accept the Exchange partnership
+	option = {
+		name = em_enclave.6.a
+		custom_tooltip = em_enclave.6.a.tt
+		add_resource = { energy = -500 alloys = -50 }
+		set_country_flag = em_numistic_partnership
+	}
+
+	# Corporate syndicate underwriting
+	option = {
+		name = em_enclave.6.a_corp
+		custom_tooltip = em_enclave.6.a.tt
+		trigger = { has_authority = auth_corporate }
+		add_resource = { energy = -350 }
+		set_country_flag = em_numistic_partnership
+	}
+
+	# Xenophobe quarantined clearinghouse
+	option = {
+		name = em_enclave.6.a_xeno
+		custom_tooltip = em_enclave.6.a_xeno.tt
+		trigger = { is_xenophobe = yes }
+		add_resource = { energy = -650 alloys = -50 }
+		set_country_flag = em_numistic_partnership
+		em_enable_quarantine_policy = yes
+	}
+
+	# Decline for now
+	option = {
+		name = em_enclave.6.b
+		set_timed_country_flag = {
+			flag = em_numistic_cooldown
+			days = 3650
+		}
+	}
+
+	# Decline permanently
+	option = {
+		name = em_enclave.6.c
+		set_country_flag = em_numistic_declined
+	}
+}
+
+# ============================================================================
+# em_enclave.7 — MINDWARDEN PROPOSAL
+# Fires when a Mindwarden enclave exists and has opinion >= 50.
+# Psionic founder species are excluded (Mindwardens won't partner with them).
+# Sets em_mindwarden_partnership, which unlocks the Warden's Monitoring Post.
+# ============================================================================
+country_event = {
+	id = em_enclave.7
+	title = em_enclave.7.name
+	desc = em_enclave.7.desc
+	picture = GFX_evt_mercenary_enclave
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_country_type = default
+		is_homicidal = no
+		NOT = { has_country_flag = em_mindwarden_partnership }
+		NOT = { has_country_flag = em_mindwarden_declined }
+		NOT = { has_country_flag = em_mindwarden_cooldown }
+		# Psionic empires cannot partner with the Mindwardens
+		NOT = { has_tradition = tr_psionics_adopt }
+		NOT = {
+			owner_species = {
+				OR = {
+					has_trait = trait_psionic
+					has_trait = trait_latent_psionic
+				}
+			}
+		}
+		any_country = {
+			is_mercenary_mindwarden_enclave = yes
+			em_opinion_enclave_qualifies_for_root = yes
+		}
+	}
+
+	# Accept — the Mindwardens extend their monitoring network to your waystations
+	option = {
+		name = em_enclave.7.a
+		custom_tooltip = em_enclave.7.a.tt
+		add_resource = { alloys = -100 }
+		set_country_flag = em_mindwarden_partnership
+	}
+
+	# Militarist joint defense accord
+	option = {
+		name = em_enclave.7.a_mil
+		custom_tooltip = em_enclave.7.a.tt
+		trigger = { is_militarist = yes }
+		add_resource = { alloys = -50 }
+		set_country_flag = em_mindwarden_partnership
+	}
+
+	# Xenophobe quarantined monitoring protocol
+	option = {
+		name = em_enclave.7.a_xeno
+		custom_tooltip = em_enclave.7.a_xeno.tt
+		trigger = { is_xenophobe = yes }
+		add_resource = { alloys = -175 }
+		set_country_flag = em_mindwarden_partnership
+		em_enable_quarantine_policy = yes
+	}
+
+	# Decline for now — 10-year cooldown
+	option = {
+		name = em_enclave.7.b
+		set_timed_country_flag = {
+			flag = em_mindwarden_cooldown
+			days = 3650
+		}
+	}
+
+	# Decline permanently
+	option = {
+		name = em_enclave.7.c
+		set_country_flag = em_mindwarden_declined
+	}
+}
+
+# ============================================================================
+# em_enclave.8 — SHROUDWALKER PROPOSAL
+# Fires when the Shroudwalkers have opinion >= 50 and the player has made
+# first contact (shroudwalker_enclave_diplomacy_engaged).
+# Sets em_shroudwalker_partnership, which unlocks the Shroud Conduit and the
+# Shroud Communion Chamber.
+# ============================================================================
+country_event = {
+	id = em_enclave.8
+	title = em_enclave.8.name
+	desc = em_enclave.8.desc
+	picture = GFX_evt_shrouded_planet
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_country_type = default
+		is_homicidal = no
+		has_country_flag = shroudwalker_enclave_diplomacy_engaged
+		NOT = { has_country_flag = em_shroudwalker_partnership }
+		NOT = { has_country_flag = em_shroudwalker_declined }
+		NOT = { has_country_flag = em_shroudwalker_cooldown }
+		any_country = {
+			has_country_flag = shroudwalker_enclave_country
+			em_opinion_enclave_qualifies_for_root = yes
+		}
+	}
+
+	# Accept — the Shroudwalkers open a formal channel to the Shroud
+	option = {
+		name = em_enclave.8.a
+		custom_tooltip = em_enclave.8.a.tt
+		add_resource = { energy = -750 }
+		set_country_flag = em_shroudwalker_partnership
+	}
+
+	# Spiritualist resonance offering
+	option = {
+		name = em_enclave.8.a_spi
+		custom_tooltip = em_enclave.8.a.tt
+		trigger = { is_spiritualist = yes }
+		add_resource = { energy = -450 unity = -300 }
+		set_country_flag = em_shroudwalker_partnership
+	}
+
+	# Xenophobe isolated receptor accord
+	option = {
+		name = em_enclave.8.a_xeno
+		custom_tooltip = em_enclave.8.a_xeno.tt
+		trigger = { is_xenophobe = yes }
+		add_resource = { energy = -900 }
+		set_country_flag = em_shroudwalker_partnership
+		em_enable_quarantine_policy = yes
+	}
+
+	# Decline for now — 10-year cooldown
+	option = {
+		name = em_enclave.8.b
+		set_timed_country_flag = {
+			flag = em_shroudwalker_cooldown
+			days = 3650
+		}
+	}
+
+	# Decline permanently
+	option = {
+		name = em_enclave.8.c
+		set_country_flag = em_shroudwalker_declined
+	}
+}
+
+# ============================================================================
+# em_enclave.9 — SALVAGER PROPOSAL (Overlord DLC)
+# ============================================================================
+country_event = {
+	id = em_enclave.9
+	title = em_enclave.9.name
+	desc = em_enclave.9.desc
+	picture = GFX_evt_salvager_enclave_disassembly
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_country_type = default
+		is_homicidal = no
+		has_overlord_dlc = yes
+		NOT = { has_country_flag = em_salvager_partnership }
+		NOT = { has_country_flag = em_salvager_declined }
+		NOT = { has_country_flag = em_salvager_cooldown }
+		any_country = {
+			has_country_flag = salvager_enclave_country
+			has_communications = root
+			em_opinion_enclave_qualifies_for_root = yes
+		}
+	}
+
+	option = {
+		name = em_enclave.9.a
+		custom_tooltip = em_enclave.9.a.tt
+		add_resource = { energy = -500 alloys = -100 }
+		set_country_flag = em_salvager_partnership
+	}
+	option = {
+		name = em_enclave.9.a_corp
+		custom_tooltip = em_enclave.9.a.tt
+		trigger = { has_authority = auth_corporate }
+		add_resource = { energy = -400 alloys = -75 }
+		set_country_flag = em_salvager_partnership
+	}
+	option = {
+		name = em_enclave.9.a_xeno
+		custom_tooltip = em_enclave.9.a_xeno.tt
+		trigger = { is_xenophobe = yes }
+		add_resource = { energy = -650 alloys = -125 }
+		set_country_flag = em_salvager_partnership
+		em_enable_quarantine_policy = yes
+	}
+	option = {
+		name = em_enclave.9.b
+		set_timed_country_flag = {
+			flag = em_salvager_cooldown
+			days = 3650
+		}
+	}
+	option = {
+		name = em_enclave.9.c
+		set_country_flag = em_salvager_declined
+	}
+}
+
+# ============================================================================
+# em_enclave.11 — MERCENARY ENCLAVE PROPOSAL (Overlord DLC)
+# ============================================================================
+country_event = {
+	id = em_enclave.11
+	title = em_enclave.11.name
+	desc = em_enclave.11.desc
+	picture = GFX_evt_mercenary_enclave
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_country_type = default
+		is_homicidal = no
+		has_overlord_dlc = yes
+		NOT = { has_country_flag = em_mercenary_partnership }
+		NOT = { has_country_flag = em_mercenary_declined }
+		NOT = { has_country_flag = em_mercenary_cooldown }
+		any_country = {
+			is_country_type = enclave_mercenary
+			has_communications = root
+			em_mercenary_enclave_qualifies_for_root = yes
+		}
+	}
+
+	option = {
+		name = em_enclave.11.a
+		custom_tooltip = em_enclave.11.a.tt
+		add_resource = { energy = -600 alloys = -100 }
+		set_country_flag = em_mercenary_partnership
+	}
+	option = {
+		name = em_enclave.11.a_corp
+		custom_tooltip = em_enclave.11.a.tt
+		trigger = { has_authority = auth_corporate }
+		add_resource = { energy = -450 alloys = -75 }
+		set_country_flag = em_mercenary_partnership
+	}
+	option = {
+		name = em_enclave.11.a_mil
+		custom_tooltip = em_enclave.11.a.tt
+		trigger = { is_militarist = yes }
+		add_resource = { energy = -300 alloys = -150 }
+		set_country_flag = em_mercenary_partnership
+	}
+	option = {
+		name = em_enclave.11.a_xeno
+		custom_tooltip = em_enclave.11.a_xeno.tt
+		trigger = { is_xenophobe = yes }
+		add_resource = { energy = -750 alloys = -125 }
+		set_country_flag = em_mercenary_partnership
+		em_enable_quarantine_policy = yes
+	}
+	option = {
+		name = em_enclave.11.b
+		set_timed_country_flag = {
+			flag = em_mercenary_cooldown
+			days = 3650
+		}
+	}
+	option = {
+		name = em_enclave.11.c
+		set_country_flag = em_mercenary_declined
+	}
+}
+
+# ============================================================================
+# em_enclave.12 — CHAMPIONS FORGE PROPOSAL (Nomads DLC)
+# ============================================================================
+country_event = {
+	id = em_enclave.12
+	title = em_enclave.12.name
+	desc = em_enclave.12.desc
+	picture = GFX_evt_champions_forge
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_country_type = default
+		is_homicidal = no
+		has_nomads_dlc = yes
+		NOT = { has_country_flag = enclave_champions_forge_ignores }
+		NOT = { has_country_flag = em_champions_partnership }
+		NOT = { has_country_flag = em_champions_declined }
+		NOT = { has_country_flag = em_champions_cooldown }
+		any_country = {
+			has_country_flag = champions_forge_enclave_country
+			has_communications = root
+			em_opinion_enclave_qualifies_for_root = yes
+		}
+	}
+
+	option = {
+		name = em_enclave.12.a
+		custom_tooltip = em_enclave.12.a.tt
+		add_resource = { energy = -500 alloys = -150 }
+		set_country_flag = em_champions_partnership
+	}
+	option = {
+		name = em_enclave.12.a_mil
+		custom_tooltip = em_enclave.12.a.tt
+		trigger = { is_militarist = yes }
+		add_resource = { energy = -300 alloys = -125 }
+		set_country_flag = em_champions_partnership
+	}
+	option = {
+		name = em_enclave.12.a_xeno
+		custom_tooltip = em_enclave.12.a_xeno.tt
+		trigger = { is_xenophobe = yes }
+		add_resource = { energy = -650 alloys = -175 }
+		set_country_flag = em_champions_partnership
+		em_enable_quarantine_policy = yes
+	}
+	option = {
+		name = em_enclave.12.b
+		set_timed_country_flag = {
+			flag = em_champions_cooldown
+			days = 3650
+		}
+	}
+	option = {
+		name = em_enclave.12.c
+		set_country_flag = em_champions_declined
+	}
+}
+
+# ============================================================================
+# em_enclave.20 — THE GRAND COMMERCIAL NETWORK
+#
+# The apex of enclave commercial integration. Fires once when an empire holds
+# all three Trader Compact partnerships AND the Numistic Order partnership.
+# The four commercial enclaves propose a unified economic framework that
+# integrates their operations empire-wide.
+#
+# Reward: permanent em_grand_commercial_network_modifier + immediate resources.
+# Megacorp empires also receive an additional bonus for their natural alignment
+# with the Network's structure.
+#
+# Requires MegaCorp DLC (Numistic Order). One-time only.
+# ============================================================================
+country_event = {
+	id = em_enclave.20
+	title = em_enclave.20.name
+	desc = em_enclave.20.desc
+	picture = GFX_evt_galactic_market
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_country_type = default
+		is_homicidal = no
+		is_gestalt = no
+		has_megacorp_dlc = yes
+		# Must have all four partnerships
+		has_country_flag = em_xuracorp_partnership
+		has_country_flag = em_riggan_partnership
+		has_country_flag = em_muutagan_partnership
+		has_country_flag = em_numistic_partnership
+		# Has not already formed the Network, declined permanently, or is in cooldown
+		NOT = { has_country_flag = em_grand_commercial_network }
+		NOT = { has_country_flag = em_grand_commercial_network_declined }
+		NOT = { has_country_flag = em_grand_commercial_network_cooldown }
+	}
+
+	# Accept — form the Grand Commercial Network
+	option = {
+		name = em_enclave.20.a
+		custom_tooltip = em_enclave.20.a.tt
+		set_country_flag = em_grand_commercial_network
+
+		# Immediate resource windfall from the Network's inaugural operation
+		add_resource = {
+			energy = 1000
+			alloys = 200
+			rare_crystals = 10
+			exotic_gases = 10
+			volatile_motes = 10
+		}
+
+		# Permanent empire-wide modifier
+		add_modifier = {
+			modifier = em_grand_commercial_network_modifier
+			days = -1
+		}
+
+		# Megacorp bonus: the Network's architecture mirrors corporate structure
+		if = {
+			limit = {
+				has_authority = auth_corporate
+			}
+			add_resource = { energy = 500 }
+			add_modifier = {
+				modifier = em_grand_commercial_network_megacorp_modifier
+				days = -1
+			}
+		}
+	}
+
+	# Decline — but leave the door open (they'll ask again in 10 years)
+	option = {
+		name = em_enclave.20.b
+		set_timed_country_flag = {
+			flag = em_grand_commercial_network_cooldown
+			days = 3650
+		}
+	}
+
+	# Decline permanently — the empire prefers to manage its own commercial affairs
+	option = {
+		name = em_enclave.20.c
+		set_country_flag = em_grand_commercial_network_declined
+	}
+}
+
+# ============================================================================
+# em_enclave.21 - THE ENLIGHTENED PATRONATE (Curators + Artisans)
+# ============================================================================
+country_event = {
+	id = em_enclave.21
+	title = em_enclave.21.name
+	desc = em_enclave.21.desc
+	picture = GFX_evt_grand_archive
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_country_type = default
+		is_homicidal = no
+		has_country_flag = em_curator_partnership
+		has_country_flag = em_artisan_partnership
+		NOT = { has_country_flag = em_enlightened_patronate }
+		NOT = { has_country_flag = em_enlightened_patronate_declined }
+		NOT = { has_country_flag = em_enlightened_patronate_cooldown }
+	}
+
+	option = {
+		name = em_enclave.21.a
+		custom_tooltip = em_enclave.21.a.tt
+		set_country_flag = em_enlightened_patronate
+		add_resource = {
+			physics_research = 250
+			society_research = 250
+			engineering_research = 250
+			unity = 750
+		}
+		if = {
+			limit = { is_materialist = yes }
+			add_modifier = { modifier = em_enlightened_patronate_mat days = -1 }
+		}
+		else_if = {
+			limit = { is_spiritualist = yes }
+			add_modifier = { modifier = em_enlightened_patronate_spi days = -1 }
+		}
+		else_if = {
+			limit = { is_xenophile = yes }
+			add_modifier = { modifier = em_enlightened_patronate_xen days = -1 }
+		}
+		else = {
+			add_modifier = { modifier = em_enlightened_patronate_base days = -1 }
+		}
+	}
+
+	option = {
+		name = em_enclave.21.b
+		set_timed_country_flag = {
+			flag = em_enlightened_patronate_cooldown
+			days = 3650
+		}
+	}
+
+	option = {
+		name = em_enclave.21.c
+		set_country_flag = em_enlightened_patronate_declined
+	}
+}
+
+# ============================================================================
+# em_enclave.22 - THE SHADOW WATCH (Mindwardens + Curators or Mercenaries)
+# ============================================================================
+country_event = {
+	id = em_enclave.22
+	title = em_enclave.22.name
+	desc = em_enclave.22.desc
+	picture = GFX_evt_spymaster
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_country_type = default
+		is_homicidal = no
+		has_country_flag = em_mindwarden_partnership
+		OR = {
+			has_country_flag = em_curator_partnership
+			has_country_flag = em_mercenary_partnership
+		}
+		NOT = { has_country_flag = em_shadow_watch }
+		NOT = { has_country_flag = em_shadow_watch_declined }
+		NOT = { has_country_flag = em_shadow_watch_cooldown }
+	}
+
+	option = {
+		name = em_enclave.22.a
+		custom_tooltip = em_enclave.22.a.tt
+		set_country_flag = em_shadow_watch
+		add_resource = { alloys = 500 }
+		add_modifier = { modifier = em_shadow_watch_modifier days = -1 }
+	}
+
+	option = {
+		name = em_enclave.22.b
+		set_timed_country_flag = {
+			flag = em_shadow_watch_cooldown
+			days = 3650
+		}
+	}
+
+	option = {
+		name = em_enclave.22.c
+		set_country_flag = em_shadow_watch_declined
+	}
+}
+
+# ============================================================================
+# em_enclave.23 - THE IRON BROTHERHOOD (Salvagers + Mercenaries + Champions Forge)
+# ============================================================================
+country_event = {
+	id = em_enclave.23
+	title = em_enclave.23.name
+	desc = em_enclave.23.desc
+	picture = GFX_evt_champions_forge
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_country_type = default
+		is_homicidal = no
+		has_country_flag = em_salvager_partnership
+		has_country_flag = em_mercenary_partnership
+		has_country_flag = em_champions_partnership
+		NOT = { has_country_flag = em_iron_brotherhood }
+		NOT = { has_country_flag = em_iron_brotherhood_declined }
+		NOT = { has_country_flag = em_iron_brotherhood_cooldown }
+	}
+
+	option = {
+		name = em_enclave.23.a
+		custom_tooltip = em_enclave.23.a.tt
+		set_country_flag = em_iron_brotherhood
+		add_resource = {
+			alloys = 1000
+			unity = 500
+		}
+		add_modifier = { modifier = em_iron_brotherhood_modifier days = -1 }
+	}
+
+	option = {
+		name = em_enclave.23.b
+		set_timed_country_flag = {
+			flag = em_iron_brotherhood_cooldown
+			days = 3650
+		}
+	}
+
+	option = {
+		name = em_enclave.23.c
+		set_country_flag = em_iron_brotherhood_declined
+	}
+}

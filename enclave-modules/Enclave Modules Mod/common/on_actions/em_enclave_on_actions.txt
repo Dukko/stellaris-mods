@@ -1,0 +1,75 @@
+# ENCLAVE MODULES MOD - On Actions
+
+on_game_start = {
+	events = {
+		em_hub.1		# Spawn virtual Enclave Liaison Hub country (event scope)
+	}
+}
+
+on_first_contact_finished = {
+	events = {
+		em_hub.3		# Sync Hub communications on first contact (first_contact_event scope)
+	}
+}
+
+on_post_communications_established = {
+	events = {
+		em_hub.2		# Sync Hub communications when comms established via diplomacy/sharing
+	}
+}
+
+on_yearly_pulse_country = {
+	events = {
+		em_hub.2		# Save-game and fallback Hub communications sync
+	}
+}
+
+on_custom_diplomacy = {
+	events = {
+		em_hub.99		# Custom diplomacy handler for em_enclave_hub
+	}
+}
+
+on_country_destroyed = {
+	events = {
+		em_react.330	# Nomadic Mobile Sanctuary on enclave destruction
+		em_react.400	# Homicidal Plunder special projects on enclave destruction
+	}
+}
+
+on_ruler_set = {
+	events = {
+		em_react.310	# Imperial Royal Coronation with Artisan Troubadours
+	}
+}
+
+on_tradition_picked = {
+	events = {
+		em_react.150	# Mindwarden Betrayal if psionic tradition adopted
+	}
+}
+
+on_five_year_pulse_country = {
+	events = {
+		em_enclave.20	# Grand Commercial Network (all four: traders + Numistic - takes priority)
+		em_enclave.21	# The Enlightened Patronate (Curators + Artisans)
+		em_enclave.22	# The Shadow Watch (Mindwardens + Curators or Mercenaries)
+		em_enclave.23	# The Iron Brotherhood (Salvagers + Mercenaries + Champions Forge)
+		em_enclave.10	# The Traders' Compact (all three trader enclaves - takes priority over individuals)
+		em_enclave.1	# XuraCorp proposal (individual)
+		em_enclave.2	# Riggan proposal (individual)
+		em_enclave.3	# Muutagan proposal (individual)
+		em_enclave.4	# Curator proposal
+		em_enclave.5	# Artisan Troubadour proposal
+		em_enclave.6	# Numistic Order proposal
+		em_enclave.7	# Mindwarden proposal
+		em_enclave.8	# Shroudwalker proposal
+		em_enclave.9	# Salvager proposal
+		em_enclave.11	# Mercenary Enclave proposal
+		em_enclave.12	# Champions Forge proposal
+		em_react.100	# Two Masters of the Veil situation trigger
+		em_react.150	# Mindwarden Betrayal fallback check
+		em_react.300	# Empiricism vs Revelation (Curators vs Shroudwalkers)
+		em_ai.1			# AI parity commission pulse
+	}
+}

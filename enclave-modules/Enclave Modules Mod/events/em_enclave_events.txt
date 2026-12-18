@@ -1,0 +1,370 @@
+####################################
+# ENCLAVE MODULES MOD — Events
+#
+# em_enclave.1  — XuraCorp Proposal (exotic gases)
+# em_enclave.2  — Riggan Proposal (volatile motes)
+# em_enclave.3  — Muutagan Proposal (rare crystals)
+# em_enclave.10 — The Traders' Compact (all three, combined deal)
+#
+# Events fire on_five_year_pulse_country.
+# Individual events only fire when NOT all three enclaves qualify,
+# so the combined event (em_enclave.10) takes priority when all three do.
+####################################
+
+namespace = em_enclave
+
+# ============================================================================
+# SHARED TRIGGER HELPERS (via trigger conditions inline)
+#
+# "all three qualify" means:
+#   any_country { trader_enclave_country_1, opinion >= 50 }
+#   any_country { trader_enclave_country_2, opinion >= 50 }
+#   any_country { trader_enclave_country_3, opinion >= 50 }
+#
+# Individual events add NOT = { <all three qualify> } to block when combined
+# event should fire instead.
+# ============================================================================
+
+# ============================================================================
+# em_enclave.1 — XURACORP PROPOSAL
+# Fires when XuraCorp likes you (opinion >= 50) but NOT all three enclaves do.
+# ============================================================================
+country_event = {
+	id = em_enclave.1
+	title = em_enclave.1.name
+	desc = em_enclave.1.desc
+	picture = GFX_evt_tradedeal
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_country_type = default
+		is_homicidal = no
+		em_can_partner_traders = yes
+		NOT = { has_country_flag = em_xuracorp_partnership }
+		NOT = { has_country_flag = em_xuracorp_declined }
+		NOT = { has_country_flag = em_xuracorp_cooldown }
+		any_country = {
+			has_country_flag = trader_enclave_country_1
+			em_opinion_enclave_qualifies_for_root = yes
+		}
+		# Block if all three qualify — let the combined event fire instead
+		NOT = {
+			AND = {
+				any_country = {
+					has_country_flag = trader_enclave_country_2
+					em_opinion_enclave_qualifies_for_root = yes
+				}
+				any_country = {
+					has_country_flag = trader_enclave_country_3
+					em_opinion_enclave_qualifies_for_root = yes
+				}
+			}
+		}
+	}
+
+	option = {
+		name = em_enclave.1.a
+		custom_tooltip = em_enclave.1.a.tt
+		trigger = { is_hive_empire = no }
+		add_resource = { energy = -700 }
+		set_country_flag = em_xuracorp_partnership
+	}
+	option = {
+		name = em_enclave.1.a_corp
+		custom_tooltip = em_enclave.1.a.tt
+		trigger = { has_authority = auth_corporate }
+		add_resource = { energy = -500 }
+		set_country_flag = em_xuracorp_partnership
+	}
+	option = {
+		name = em_enclave.1.a_hive
+		custom_tooltip = em_enclave.1.a_hive.tt
+		trigger = { is_hive_empire = yes }
+		add_resource = { food = -1200 minerals = -600 }
+		set_country_flag = em_xuracorp_partnership
+		set_country_flag = em_hive_bio_barter
+	}
+	option = {
+		name = em_enclave.1.a_xeno
+		custom_tooltip = em_enclave.1.a_xeno.tt
+		trigger = { is_xenophobe = yes }
+		add_resource = { energy = -850 }
+		set_country_flag = em_xuracorp_partnership
+		em_enable_quarantine_policy = yes
+	}
+	option = {
+		name = em_enclave.1.b
+		set_timed_country_flag = {
+			flag = em_xuracorp_cooldown
+			days = 3650
+		}
+	}
+	option = {
+		name = em_enclave.1.c
+		set_country_flag = em_xuracorp_declined
+	}
+}
+
+# ============================================================================
+# em_enclave.2 — RIGGAN PROPOSAL
+# Fires when the Riggans like you (opinion >= 50) but NOT all three enclaves do.
+# ============================================================================
+country_event = {
+	id = em_enclave.2
+	title = em_enclave.2.name
+	desc = em_enclave.2.desc
+	picture = GFX_evt_tradedeal
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_country_type = default
+		is_homicidal = no
+		em_can_partner_traders = yes
+		NOT = { has_country_flag = em_riggan_partnership }
+		NOT = { has_country_flag = em_riggan_declined }
+		NOT = { has_country_flag = em_riggan_cooldown }
+		any_country = {
+			has_country_flag = trader_enclave_country_2
+			em_opinion_enclave_qualifies_for_root = yes
+		}
+		NOT = {
+			AND = {
+				any_country = {
+					has_country_flag = trader_enclave_country_1
+					em_opinion_enclave_qualifies_for_root = yes
+				}
+				any_country = {
+					has_country_flag = trader_enclave_country_3
+					em_opinion_enclave_qualifies_for_root = yes
+				}
+			}
+		}
+	}
+
+	option = {
+		name = em_enclave.2.a
+		custom_tooltip = em_enclave.2.a.tt
+		trigger = { is_hive_empire = no }
+		add_resource = { energy = -700 }
+		set_country_flag = em_riggan_partnership
+	}
+	option = {
+		name = em_enclave.2.a_corp
+		custom_tooltip = em_enclave.2.a.tt
+		trigger = { has_authority = auth_corporate }
+		add_resource = { energy = -500 }
+		set_country_flag = em_riggan_partnership
+	}
+	option = {
+		name = em_enclave.2.a_hive
+		custom_tooltip = em_enclave.2.a_hive.tt
+		trigger = { is_hive_empire = yes }
+		add_resource = { food = -1200 minerals = -600 }
+		set_country_flag = em_riggan_partnership
+		set_country_flag = em_hive_bio_barter
+	}
+	option = {
+		name = em_enclave.2.a_xeno
+		custom_tooltip = em_enclave.2.a_xeno.tt
+		trigger = { is_xenophobe = yes }
+		add_resource = { energy = -850 }
+		set_country_flag = em_riggan_partnership
+		em_enable_quarantine_policy = yes
+	}
+	option = {
+		name = em_enclave.2.b
+		set_timed_country_flag = {
+			flag = em_riggan_cooldown
+			days = 3650
+		}
+	}
+	option = {
+		name = em_enclave.2.c
+		set_country_flag = em_riggan_declined
+	}
+}
+
+# ============================================================================
+# em_enclave.3 — MUUTAGAN PROPOSAL
+# Fires when the Muutagans like you (opinion >= 50) but NOT all three enclaves do.
+# ============================================================================
+country_event = {
+	id = em_enclave.3
+	title = em_enclave.3.name
+	desc = em_enclave.3.desc
+	picture = GFX_evt_tradedeal
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_country_type = default
+		is_homicidal = no
+		em_can_partner_traders = yes
+		NOT = { has_country_flag = em_muutagan_partnership }
+		NOT = { has_country_flag = em_muutagan_declined }
+		NOT = { has_country_flag = em_muutagan_cooldown }
+		any_country = {
+			has_country_flag = trader_enclave_country_3
+			em_opinion_enclave_qualifies_for_root = yes
+		}
+		NOT = {
+			AND = {
+				any_country = {
+					has_country_flag = trader_enclave_country_1
+					em_opinion_enclave_qualifies_for_root = yes
+				}
+				any_country = {
+					has_country_flag = trader_enclave_country_2
+					em_opinion_enclave_qualifies_for_root = yes
+				}
+			}
+		}
+	}
+
+	option = {
+		name = em_enclave.3.a
+		custom_tooltip = em_enclave.3.a.tt
+		trigger = { is_hive_empire = no }
+		add_resource = { energy = -700 }
+		set_country_flag = em_muutagan_partnership
+	}
+	option = {
+		name = em_enclave.3.a_corp
+		custom_tooltip = em_enclave.3.a.tt
+		trigger = { has_authority = auth_corporate }
+		add_resource = { energy = -500 }
+		set_country_flag = em_muutagan_partnership
+	}
+	option = {
+		name = em_enclave.3.a_hive
+		custom_tooltip = em_enclave.3.a_hive.tt
+		trigger = { is_hive_empire = yes }
+		add_resource = { food = -1200 minerals = -600 }
+		set_country_flag = em_muutagan_partnership
+		set_country_flag = em_hive_bio_barter
+	}
+	option = {
+		name = em_enclave.3.a_xeno
+		custom_tooltip = em_enclave.3.a_xeno.tt
+		trigger = { is_xenophobe = yes }
+		add_resource = { energy = -850 }
+		set_country_flag = em_muutagan_partnership
+		em_enable_quarantine_policy = yes
+	}
+	option = {
+		name = em_enclave.3.b
+		set_timed_country_flag = {
+			flag = em_muutagan_cooldown
+			days = 3650
+		}
+	}
+	option = {
+		name = em_enclave.3.c
+		set_country_flag = em_muutagan_declined
+	}
+}
+
+# ============================================================================
+# em_enclave.10 — THE TRADERS' COMPACT (combined deal)
+# Fires when ALL THREE enclaves have opinion >= 50.
+# Unlocks all three partnerships at a modest discount vs buying individually.
+# At least one partnership flag must still be missing (don't re-offer a full set).
+# ============================================================================
+country_event = {
+	id = em_enclave.10
+	title = em_enclave.10.name
+	desc = em_enclave.10.desc
+	picture = GFX_evt_three_sided_deal
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_country_type = default
+		is_homicidal = no
+		em_can_partner_traders = yes
+		NOT = { has_country_flag = em_trader_compact_declined }
+		NOT = { has_country_flag = em_trader_compact_cooldown }
+		# Not already holding all three
+		OR = {
+			NOT = { has_country_flag = em_xuracorp_partnership }
+			NOT = { has_country_flag = em_riggan_partnership }
+			NOT = { has_country_flag = em_muutagan_partnership }
+		}
+		# All three must qualify
+		any_country = {
+			has_country_flag = trader_enclave_country_1
+			em_opinion_enclave_qualifies_for_root = yes
+		}
+		any_country = {
+			has_country_flag = trader_enclave_country_2
+			em_opinion_enclave_qualifies_for_root = yes
+		}
+		any_country = {
+			has_country_flag = trader_enclave_country_3
+			em_opinion_enclave_qualifies_for_root = yes
+		}
+	}
+
+	# Accept — 2000 energy for all three (saves 100 vs 3 × 700)
+	option = {
+		name = em_enclave.10.a
+		custom_tooltip = em_enclave.10.a.tt
+		trigger = { is_hive_empire = no }
+		add_resource = { energy = -2000 }
+		set_country_flag = em_xuracorp_partnership
+		set_country_flag = em_riggan_partnership
+		set_country_flag = em_muutagan_partnership
+	}
+
+	# Corporate consolidated charter
+	option = {
+		name = em_enclave.10.a_corp
+		custom_tooltip = em_enclave.10.a.tt
+		trigger = { has_authority = auth_corporate }
+		add_resource = { energy = -1400 }
+		set_country_flag = em_xuracorp_partnership
+		set_country_flag = em_riggan_partnership
+		set_country_flag = em_muutagan_partnership
+	}
+
+	# Hive Mind Bio-Barter Compact
+	option = {
+		name = em_enclave.10.a_hive
+		custom_tooltip = em_enclave.10.a_hive.tt
+		trigger = { is_hive_empire = yes }
+		add_resource = { food = -3200 minerals = -1600 }
+		set_country_flag = em_xuracorp_partnership
+		set_country_flag = em_riggan_partnership
+		set_country_flag = em_muutagan_partnership
+		set_country_flag = em_hive_bio_barter
+	}
+
+	# Xenophobe quarantined compact
+	option = {
+		name = em_enclave.10.a_xeno
+		custom_tooltip = em_enclave.10.a_xeno.tt
+		trigger = { is_xenophobe = yes }
+		add_resource = { energy = -2400 }
+		set_country_flag = em_xuracorp_partnership
+		set_country_flag = em_riggan_partnership
+		set_country_flag = em_muutagan_partnership
+		em_enable_quarantine_policy = yes
+	}
+
+	# Decline for now — 10-year cooldown
+	option = {
+		name = em_enclave.10.b
+		set_timed_country_flag = {
+			flag = em_trader_compact_cooldown
+			days = 3650
+		}
+	}
+
+	# Decline the combined deal permanently (individual events can still fire later)
+	option = {
+		name = em_enclave.10.c
+		set_country_flag = em_trader_compact_declined
+	}
+}

@@ -1,0 +1,231 @@
+# =============================================================================
+# ENCLAVE MODULES MOD - Scripted Triggers
+# Shared qualification, discovery, and border-host checks for all 11 enclaves.
+# =============================================================================
+
+# Evaluated inside an enclave country scope; root = target empire.
+# Checks opinion or trust >= 50 (35 for Xenophile empires).
+em_opinion_enclave_qualifies_for_root = {
+	OR = {
+		AND = {
+			root = { is_xenophile = yes }
+			OR = {
+				opinion = { who = root value >= 35 }
+				trust = { who = root value >= 35 }
+			}
+		}
+		opinion = { who = root value >= 50 }
+		trust = { who = root value >= 50 }
+	}
+}
+
+# Evaluated inside an enclave_mercenary scope; root = target empire.
+# Mercenary enclaves track trust rather than custom_opinion.
+em_mercenary_enclave_qualifies_for_root = {
+	OR = {
+		AND = {
+			root = { is_xenophile = yes }
+			trust = { who = root value >= 35 }
+		}
+		trust = { who = root value >= 50 }
+	}
+}
+
+# Same check when `prev` is the empire being evaluated.
+em_opinion_enclave_qualifies_for_prev = {
+	OR = {
+		AND = {
+			prev = { is_xenophile = yes }
+			OR = {
+				opinion = { who = prev value >= 35 }
+				trust = { who = prev value >= 35 }
+			}
+		}
+		opinion = { who = prev value >= 50 }
+		trust = { who = prev value >= 50 }
+	}
+}
+
+em_mercenary_enclave_qualifies_for_prev = {
+	OR = {
+		AND = {
+			prev = { is_xenophile = yes }
+			trust = { who = prev value >= 35 }
+		}
+		trust = { who = prev value >= 50 }
+	}
+}
+
+# Can this empire enter Trader partnerships? Standard non-gestalts with market
+# access, OR Hive Minds via Bio-Barter Protocol.
+em_can_partner_traders = {
+	OR = {
+		AND = {
+			is_gestalt = no
+			has_country_flag = has_market_access
+		}
+		is_hive_empire = yes
+	}
+}
+
+# True when the empire has communications with at least one of the 11 enclaves.
+em_has_met_any_enclave = {
+	any_country = {
+		has_communications = prev
+		OR = {
+			has_country_flag = trader_enclave_country_1
+			has_country_flag = trader_enclave_country_2
+			has_country_flag = trader_enclave_country_3
+			has_country_flag = curator_enclave_country
+			has_country_flag = artist_enclave_country
+			has_country_flag = caravaneer_home_country
+			has_country_flag = shroudwalker_enclave_country
+			is_mercenary_mindwarden_enclave = yes
+			has_country_flag = salvager_enclave_country
+			is_country_type = enclave_mercenary
+			has_country_flag = champions_forge_enclave_country
+		}
+	}
+}
+
+em_has_met_commercial_enclave = {
+	any_country = {
+		has_communications = prev
+		OR = {
+			has_country_flag = trader_enclave_country_1
+			has_country_flag = trader_enclave_country_2
+			has_country_flag = trader_enclave_country_3
+			has_country_flag = caravaneer_home_country
+			has_country_flag = salvager_enclave_country
+		}
+	}
+}
+
+em_has_met_knowledge_enclave = {
+	any_country = {
+		has_communications = prev
+		OR = {
+			has_country_flag = curator_enclave_country
+			has_country_flag = artist_enclave_country
+		}
+	}
+}
+
+em_has_met_martial_veil_enclave = {
+	any_country = {
+		has_communications = prev
+		OR = {
+			has_country_flag = shroudwalker_enclave_country
+			is_mercenary_mindwarden_enclave = yes
+			is_country_type = enclave_mercenary
+			has_country_flag = champions_forge_enclave_country
+		}
+	}
+}
+
+# Evaluated in empire scope: checks if a specific enclave country flag sits inside
+# this empire's borders (settled) or shares a system with its waystations (nomad).
+em_empire_hosts_enclave_flag = {
+	OR = {
+		any_system_within_border = {
+			has_star_flag = enclave
+			any_fleet_in_system = {
+				exists = owner
+				owner = { has_country_flag = $FLAG$ }
+			}
+		}
+		any_owned_fleet = {
+			is_waystation_ship = yes
+			solar_system = {
+				has_star_flag = enclave
+				any_fleet_in_system = {
+					exists = owner
+					owner = { has_country_flag = $FLAG$ }
+				}
+			}
+		}
+	}
+}
+
+em_empire_hosts_mindwarden = {
+	OR = {
+		any_system_within_border = {
+			has_star_flag = enclave
+			any_fleet_in_system = {
+				exists = owner
+				owner = { is_mercenary_mindwarden_enclave = yes }
+			}
+		}
+		any_owned_fleet = {
+			is_waystation_ship = yes
+			solar_system = {
+				has_star_flag = enclave
+				any_fleet_in_system = {
+					exists = owner
+					owner = { is_mercenary_mindwarden_enclave = yes }
+				}
+			}
+		}
+	}
+}
+
+em_empire_hosts_any_mercenary = {
+	OR = {
+		any_system_within_border = {
+			any_fleet_in_system = {
+				exists = owner
+				owner = { is_country_type = enclave_mercenary }
+			}
+		}
+		any_owned_fleet = {
+			is_waystation_ship = yes
+			solar_system = {
+				any_fleet_in_system = {
+					exists = owner
+					owner = { is_country_type = enclave_mercenary }
+				}
+			}
+		}
+	}
+}
+
+em_empire_hosts_champions = {
+	OR = {
+		any_system_within_border = {
+			any_fleet_in_system = {
+				exists = owner
+				owner = { has_country_flag = champions_forge_enclave_country }
+			}
+		}
+		any_owned_fleet = {
+			is_waystation_ship = yes
+			solar_system = {
+				any_fleet_in_system = {
+					exists = owner
+					owner = { has_country_flag = champions_forge_enclave_country }
+				}
+			}
+		}
+	}
+}
+
+# Qualified shortcut for `from` = enclave inside hub submenus
+em_empire_hosts_from = {
+	OR = {
+		any_system_within_border = {
+			any_fleet_in_system = {
+				exists = owner
+				owner = { is_same_value = from }
+			}
+		}
+		any_owned_fleet = {
+			is_waystation_ship = yes
+			solar_system = {
+				any_fleet_in_system = {
+					exists = owner
+					owner = { is_same_value = from }
+				}
+			}
+		}
+	}
+}

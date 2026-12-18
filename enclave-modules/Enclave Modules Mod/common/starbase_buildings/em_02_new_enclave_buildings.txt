@@ -1,0 +1,258 @@
+# =============================================================================
+# ENCLAVE MODULES MOD - New Enclave Starbase Buildings (v2.0)
+# Salvagers (Overlord), Mercenary Enclaves (Overlord), Champions Forge (Nomads)
+# For traditional (non-nomadic) empires only. All limited to 1 per empire.
+# =============================================================================
+
+# =============================================================================
+# SALVAGER REPROCESSING DRYDOCK
+# Complements the system-locked vanilla Salvager Workshop with a permanent
+# empire-wide hull reclamation and ship-fabrication hub.
+# =============================================================================
+em_salvager_drydock = {
+	icon = "GFX_starbase_salvager_workshop"
+	construction_days = 360
+	category = sm_enclave_cat
+
+	empire_limit = 1
+
+	potential = {
+		exists = owner
+		is_normal_starbase = yes
+		owner = {
+			is_homicidal = no
+			has_country_flag = em_salvager_partnership
+			NOT = {
+				count_starbase_buildings = {
+					type = em_salvager_drydock
+					count >= 1
+				}
+			}
+		}
+	}
+
+	resources = {
+		category = starbase_buildings
+		cost = {
+			energy = 500
+			alloys = 100
+		}
+		upkeep = {
+			energy = 3
+		}
+		produces = {
+			engineering_research = 5
+			alloys = 2
+		}
+		produces = {
+			trigger = {
+				exists = owner
+				owner = { is_machine_empire = yes }
+			}
+			alloys = 3
+		}
+		produces = {
+			trigger = {
+				exists = owner
+				owner = {
+					OR = {
+						has_valid_civic = civic_scavengers
+						has_valid_civic = civic_corporate_scavengers
+					}
+				}
+			}
+			engineering_research = 5
+		}
+	}
+
+	country_modifier = {
+		starbase_shipyard_build_cost_mult = -0.05
+		ship_hull_regen_add_perc = 0.02
+	}
+
+	triggered_country_modifier = {
+		potential = {
+			owner = { is_machine_empire = yes }
+		}
+		planet_pop_assembly_mult = 0.05
+	}
+
+	ai_weight = {
+		weight = 100
+		modifier = {
+			factor = 2
+			owner = {
+				OR = {
+					is_machine_empire = yes
+					has_valid_civic = civic_scavengers
+					has_valid_civic = civic_corporate_scavengers
+				}
+			}
+		}
+		modifier = {
+			factor = 0
+			owner = { is_nomadic = yes }
+		}
+	}
+}
+
+# =============================================================================
+# MERCENARY COMMAND LIAISON
+# Extends mercenary logistics, naval readiness, and privateer doctrine
+# across the empire. Complements the local vanilla Mercenary Garrison.
+# =============================================================================
+em_mercenary_command_post = {
+	icon = "GFX_starbase_mercenary_garrison"
+	construction_days = 360
+	category = sm_enclave_cat
+
+	empire_limit = 1
+
+	potential = {
+		exists = owner
+		is_normal_starbase = yes
+		owner = {
+			is_homicidal = no
+			has_country_flag = em_mercenary_partnership
+			NOT = {
+				count_starbase_buildings = {
+					type = em_mercenary_command_post
+					count >= 1
+				}
+			}
+		}
+	}
+
+	resources = {
+		category = starbase_buildings
+		cost = {
+			energy = 600
+			alloys = 100
+		}
+		upkeep = {
+			energy = 3
+		}
+	}
+
+	country_modifier = {
+		country_naval_cap_add = 10
+		ships_upkeep_mult = -0.05
+	}
+
+	triggered_country_modifier = {
+		potential = {
+			owner = {
+				OR = {
+					is_militarist = yes
+					has_valid_civic = civic_crusader_spirit_corporate
+					has_valid_civic = civic_private_military_companies
+				}
+			}
+		}
+		ship_starting_experience_add = 50
+		ship_fire_rate_mult = 0.05
+	}
+
+	triggered_country_modifier = {
+		potential = {
+			owner = { has_authority = auth_corporate }
+		}
+		country_trade_produces_mult = 0.05
+	}
+
+	ai_weight = {
+		weight = 100
+		modifier = {
+			factor = 2
+			owner = {
+				OR = {
+					is_militarist = yes
+					has_authority = auth_corporate
+				}
+			}
+		}
+		modifier = {
+			factor = 0
+			owner = { is_nomadic = yes }
+		}
+	}
+}
+
+# =============================================================================
+# CHAMPIONS PROVING ARENA (Nomads DLC - Champions Forge Enclave)
+# An orbital proving ground built in partnership with the Champions Forge.
+# =============================================================================
+em_champions_arena = {
+	icon = "GFX_spaceport_module_fleet_academy"
+	construction_days = 360
+	category = sm_enclave_cat
+
+	empire_limit = 1
+
+	potential = {
+		exists = owner
+		is_normal_starbase = yes
+		owner = {
+			is_homicidal = no
+			has_country_flag = em_champions_partnership
+			NOT = {
+				count_starbase_buildings = {
+					type = em_champions_arena
+					count >= 1
+				}
+			}
+		}
+	}
+
+	resources = {
+		category = starbase_buildings
+		cost = {
+			energy = 500
+			alloys = 150
+		}
+		upkeep = {
+			energy = 3
+		}
+		produces = {
+			unity = 5
+			alloys = 3
+		}
+	}
+
+	country_modifier = {
+		ship_starting_experience_add = 100
+		commander_exp_gain = 0.10
+	}
+
+	triggered_country_modifier = {
+		potential = {
+			owner = {
+				OR = {
+					is_militarist = yes
+					has_authority = auth_imperial
+					has_valid_civic = civic_warrior_culture
+				}
+			}
+		}
+		ship_weapon_damage = 0.05
+		country_unity_produces_mult = 0.05
+	}
+
+	ai_weight = {
+		weight = 100
+		modifier = {
+			factor = 2
+			owner = {
+				OR = {
+					is_militarist = yes
+					has_authority = auth_imperial
+					has_valid_civic = civic_warrior_culture
+				}
+			}
+		}
+		modifier = {
+			factor = 0
+			owner = { is_nomadic = yes }
+		}
+	}
+}

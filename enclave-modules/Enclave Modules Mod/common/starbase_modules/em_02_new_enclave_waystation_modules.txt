@@ -1,0 +1,368 @@
+# =============================================================================
+# ENCLAVE MODULES MOD - New Enclave Waystation Modules (v2.0)
+# Salvagers (Overlord), Mercenary Enclaves (Overlord), Champions Forge (Nomads)
+# For nomadic empires only. Includes Sacred Path integrations.
+# =============================================================================
+
+# =============================================================================
+# SALVAGER STRIPPING RIG
+# =============================================================================
+waystation_salvager_rig = {
+	icon = "GFX_starbase_salvager_workshop"
+	section = "SHIPYARD_STARBASE_SECTION"
+	construction_days = @waystation_build_time_180
+	starbase_type = waystation
+	category = sm_enclave_cat
+
+	starbase_limit = {
+		base = 1
+	}
+
+	empire_limit = 1
+
+	potential = {
+		exists = owner
+		is_waystation_starbase = yes
+		owner = {
+			is_homicidal = no
+			has_country_flag = em_salvager_partnership
+			NOT = {
+				count_starbase_modules = {
+					type = waystation_salvager_rig
+					count >= 1
+				}
+			}
+		}
+	}
+
+	resources = {
+		category = starbase_waystations_modules
+		cost = {
+			alloys = @waystation_cost_alloys_100
+		}
+		upkeep = {
+			trade = @waystation_upkeep_trade_2
+		}
+	}
+
+	station_modifier = {
+		starbase_collected_system_engineering_research_add = 4
+		starbase_collected_system_alloys_add = 2
+	}
+
+	orbit_modifier = {
+		ship_orbit_upkeep_mult = -0.10
+		ship_repair_hull_mult = 0.15
+	}
+
+	triggered_station_modifier = {
+		potential = {
+			owner? = { is_machine_empire = yes }
+		}
+		starbase_collected_system_alloys_add = 2
+	}
+
+	triggered_station_modifier = {
+		potential = {
+			owner? = {
+				OR = {
+					has_valid_civic = civic_scavengers
+					has_valid_civic = civic_corporate_scavengers
+				}
+			}
+		}
+		starbase_collected_system_engineering_research_add = 4
+	}
+
+	waystation_network_country_modifier = {
+		custom_tooltip = wayline_enclave_effects_tt
+		show_only_custom_tooltip = no
+		starbase_shipyard_build_cost_mult = -0.05
+		starbase_upgrade_cost_mult = -0.10
+		ship_archaeological_site_excavation_speed_mult = 0.10
+	}
+
+	triggered_station_modifier = {
+		potential = {
+			owner? = { has_country_flag = sacred_path_joyous_enlightenment }
+			has_neighboring_waystation = yes
+		}
+		custom_tooltip = blessings_joyous_enlightenment_tt
+		show_only_custom_tooltip = no
+		starbase_collected_system_alloys_add = 2
+		starbase_collected_system_engineering_research_add = 3
+	}
+
+	triggered_station_modifier = {
+		potential = {
+			owner? = { has_country_flag = sacred_path_middle_path }
+			is_sacred_site_waystation = no
+		}
+		custom_tooltip = bonus_middle_path_tt
+		show_only_custom_tooltip = no
+		starbase_collected_system_alloys_add = 1
+	}
+
+	triggered_station_modifier = {
+		potential = {
+			owner? = { has_country_flag = sacred_path_middle_path }
+			is_sacred_site_waystation = yes
+		}
+		custom_tooltip = bonus_sacred_site_tt
+		show_only_custom_tooltip = no
+		starbase_collected_system_alloys_add = 2
+		starbase_collected_system_engineering_research_add = 3
+	}
+
+	ai_weight = {
+		weight = 100
+		modifier = {
+			factor = 2
+			owner? = {
+				OR = {
+					is_machine_empire = yes
+					has_valid_civic = civic_scavengers
+					has_valid_civic = civic_corporate_scavengers
+				}
+			}
+		}
+	}
+}
+
+# =============================================================================
+# MERCENARY CONTRACT OUTPOST
+# =============================================================================
+waystation_mercenary_contract_post = {
+	icon = "GFX_starbase_mercenary_garrison"
+	section = "ANCHORAGE_STARBASE_SECTION"
+	construction_days = @waystation_build_time_180
+	starbase_type = waystation
+	category = sm_enclave_cat
+
+	starbase_limit = {
+		base = 1
+	}
+
+	empire_limit = 1
+
+	potential = {
+		exists = owner
+		is_waystation_starbase = yes
+		owner = {
+			is_homicidal = no
+			has_country_flag = em_mercenary_partnership
+			NOT = {
+				count_starbase_modules = {
+					type = waystation_mercenary_contract_post
+					count >= 1
+				}
+			}
+		}
+	}
+
+	resources = {
+		category = starbase_waystations_modules
+		cost = {
+			alloys = @waystation_cost_alloys_100
+		}
+		upkeep = {
+			trade = @waystation_upkeep_trade_2
+		}
+	}
+
+	station_modifier = {
+		starbase_collected_system_alloys_add = 2
+	}
+
+	orbit_modifier = {
+		ship_orbit_upkeep_mult = -0.15
+		ship_repair_armor_mult = 0.15
+	}
+
+	triggered_station_modifier = {
+		potential = {
+			owner? = {
+				OR = {
+					is_militarist = yes
+					has_valid_civic = civic_crusader_spirit_corporate
+					has_valid_civic = civic_private_military_companies
+				}
+			}
+		}
+		starbase_collected_system_alloys_add = 2
+	}
+
+	triggered_station_modifier = {
+		potential = {
+			owner? = { has_authority = auth_corporate }
+		}
+		starbase_collected_system_trade_add = 3
+	}
+
+	waystation_network_country_modifier = {
+		custom_tooltip = wayline_enclave_effects_tt
+		show_only_custom_tooltip = no
+		country_naval_cap_mult = 0.05
+		ships_upkeep_mult = -0.05
+	}
+
+	triggered_station_modifier = {
+		potential = {
+			owner? = { has_country_flag = sacred_path_joyous_enlightenment }
+			has_neighboring_waystation = yes
+		}
+		custom_tooltip = blessings_joyous_enlightenment_tt
+		show_only_custom_tooltip = no
+		starbase_collected_system_alloys_add = 2
+	}
+
+	triggered_station_modifier = {
+		potential = {
+			owner? = { has_country_flag = sacred_path_middle_path }
+			is_sacred_site_waystation = no
+		}
+		custom_tooltip = bonus_middle_path_tt
+		show_only_custom_tooltip = no
+		starbase_collected_system_alloys_add = 1
+	}
+
+	triggered_station_modifier = {
+		potential = {
+			owner? = { has_country_flag = sacred_path_middle_path }
+			is_sacred_site_waystation = yes
+		}
+		custom_tooltip = bonus_sacred_site_tt
+		show_only_custom_tooltip = no
+		starbase_collected_system_alloys_add = 3
+	}
+
+	ai_weight = {
+		weight = 100
+		modifier = {
+			factor = 2
+			owner? = {
+				OR = {
+					is_militarist = yes
+					has_authority = auth_corporate
+				}
+			}
+		}
+	}
+}
+
+# =============================================================================
+# CHAMPIONS PROVING GROUND
+# =============================================================================
+waystation_champions_proving_ground = {
+	icon = "GFX_spaceport_module_fleet_academy"
+	section = "SHIPYARD_STARBASE_SECTION"
+	construction_days = @waystation_build_time_180
+	starbase_type = waystation
+	category = sm_enclave_cat
+
+	starbase_limit = {
+		base = 1
+	}
+
+	empire_limit = 1
+
+	potential = {
+		exists = owner
+		is_waystation_starbase = yes
+		owner = {
+			is_homicidal = no
+			has_country_flag = em_champions_partnership
+			NOT = {
+				count_starbase_modules = {
+					type = waystation_champions_proving_ground
+					count >= 1
+				}
+			}
+		}
+	}
+
+	resources = {
+		category = starbase_waystations_modules
+		cost = {
+			alloys = @waystation_cost_alloys_100
+		}
+		upkeep = {
+			trade = @waystation_upkeep_trade_2
+		}
+	}
+
+	station_modifier = {
+		starbase_collected_system_unity_add = 6
+		starbase_collected_system_alloys_add = 2
+	}
+
+	orbit_modifier = {
+		ship_repair_hull_mult = 0.20
+		ship_repair_armor_mult = 0.20
+	}
+
+	triggered_station_modifier = {
+		potential = {
+			owner? = {
+				OR = {
+					is_militarist = yes
+					has_authority = auth_imperial
+					has_valid_civic = civic_warrior_culture
+				}
+			}
+		}
+		starbase_collected_system_unity_add = 4
+	}
+
+	waystation_network_country_modifier = {
+		custom_tooltip = wayline_enclave_effects_tt
+		show_only_custom_tooltip = no
+		commander_exp_gain = 0.15
+		ship_fire_rate_mult = 0.05
+	}
+
+	triggered_station_modifier = {
+		potential = {
+			owner? = { has_country_flag = sacred_path_joyous_enlightenment }
+			has_neighboring_waystation = yes
+		}
+		custom_tooltip = blessings_joyous_enlightenment_tt
+		show_only_custom_tooltip = no
+		starbase_collected_system_unity_add = 8
+	}
+
+	triggered_station_modifier = {
+		potential = {
+			owner? = { has_country_flag = sacred_path_middle_path }
+			is_sacred_site_waystation = no
+		}
+		custom_tooltip = bonus_middle_path_tt
+		show_only_custom_tooltip = no
+		starbase_collected_system_unity_add = 5
+	}
+
+	triggered_station_modifier = {
+		potential = {
+			owner? = { has_country_flag = sacred_path_middle_path }
+			is_sacred_site_waystation = yes
+		}
+		custom_tooltip = bonus_sacred_site_tt
+		show_only_custom_tooltip = no
+		starbase_collected_system_unity_add = 10
+		starbase_collected_system_alloys_add = 1
+	}
+
+	ai_weight = {
+		weight = 100
+		modifier = {
+			factor = 2
+			owner? = {
+				OR = {
+					is_militarist = yes
+					has_authority = auth_imperial
+					has_valid_civic = civic_warrior_culture
+				}
+			}
+		}
+	}
+}
