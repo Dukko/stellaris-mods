@@ -318,6 +318,85 @@ else = {
 			log = "EO_MASS_TEST: SKIP: eo_op.816 preconditions not met (no AI with upgrading megastructure)"
 		}
 
+		# 8. Siphon Resources Black-Budget Twist (eo_op.120)
+		random_country = {
+			limit = {
+				is_country_type = default
+				is_ai = yes
+				NOT = { is_same_value = event_target:eo_t_player }
+			}
+			save_event_target_as = eo_siphon_target
+		}
+		if = {
+			limit = { exists = event_target:eo_siphon_target }
+			remove_country_flag = eo_siphon_twist_cooldown
+			country_event = { id = eo_op.120 }
+			log = "EO_MASS_TEST: PASS: Fired eo_op.120 (Siphon Resources Black-Budget Twist)"
+		}
+		else = {
+			log = "EO_MASS_TEST: SKIP: eo_op.120 preconditions not met (no AI empire)"
+		}
+
+		# 9. CCO Smuggle Predators Hook -> Live Apex Specimen + Breach (eo_op.911 + 912)
+		if = {
+			limit = { exists = event_target:eo_siphon_target }
+			event_target:eo_siphon_target = { save_event_target_as = eo_predator_origin }
+			remove_country_flag = eo_predator_twist_cooldown
+			country_event = { id = eo_op.911 }
+			if = {
+				limit = { any_owned_planet = { is_colony = yes } }
+				random_owned_planet = {
+					limit = { is_colony = yes }
+					save_event_target_as = eo_breach_planet
+				}
+				country_event = { id = eo_op.912 }
+			}
+			log = "EO_MASS_TEST: PASS: Fired eo_op.911+912 (CCO Smuggle Predators Apex Specimen)"
+		}
+		else = {
+			log = "EO_MASS_TEST: SKIP: eo_op.911+912 preconditions not met (no AI empire)"
+		}
+
+		# 10. CCO Infiltrate Fleet Command Hook -> Stolen IFF Keys (eo_op.921)
+		if = {
+			limit = { exists = event_target:eo_siphon_target }
+			event_target:eo_siphon_target = { save_event_target_as = eo_fleet_intel_origin }
+			remove_country_flag = eo_fleet_twist_cooldown
+			country_event = { id = eo_op.921 }
+			log = "EO_MASS_TEST: PASS: Fired eo_op.921 (CCO Infiltrate Fleet Command IFF Keys)"
+		}
+		else = {
+			log = "EO_MASS_TEST: SKIP: eo_op.921 preconditions not met (no AI empire)"
+		}
+
+		# 11. CCO Branch Shutdown Hook -> Liquidated Corporate Escrow (eo_op.931)
+		if = {
+			limit = { exists = event_target:eo_siphon_target }
+			event_target:eo_siphon_target = { save_event_target_as = eo_corp_origin }
+			remove_country_flag = eo_corp_twist_cooldown
+			country_event = { id = eo_op.931 }
+			log = "EO_MASS_TEST: PASS: Fired eo_op.931 (CCO Branch Shutdown Escrow)"
+		}
+		else = {
+			log = "EO_MASS_TEST: SKIP: eo_op.931 preconditions not met (no AI empire)"
+		}
+
+		# 12. Counter-Espionage Turn the Spy Chain (eo_op.951 + 952)
+		if = {
+			limit = { exists = event_target:eo_siphon_target }
+			event_target:eo_siphon_target = { save_event_target_as = eo_spy_owner }
+			save_event_target_as = eo_spy_catcher
+			remove_country_flag = eo_turn_spy_cooldown
+			country_event = { id = eo_op.951 }
+			event_target:eo_spy_owner = {
+				country_event = { id = eo_op.952 }
+			}
+			log = "EO_MASS_TEST: PASS: Fired eo_op.951+952 (Counter-Espionage Turn the Spy)"
+		}
+		else = {
+			log = "EO_MASS_TEST: SKIP: eo_op.951+952 preconditions not met (no AI empire)"
+		}
+
 		log = "EO_MASS_TEST: === COMPLETE ==="
 	}
 }

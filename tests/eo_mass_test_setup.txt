@@ -351,7 +351,7 @@ else = {
 			log = "EO_MASS_TEST: SKIP: No active player spy networks yet (assign an envoy first to boost networks)"
 		}
 
-		# 7. Smoke-Test All 15 Custom Static Modifiers
+		# 7. Smoke-Test All 20 Custom Country Static Modifiers + 1 Planet Modifier
 		add_modifier = { modifier = eo_stolen_research_insights days = 30 }
 		add_modifier = { modifier = eo_starbase_logistics_disrupted days = 30 }
 		add_modifier = { modifier = eo_diplomatic_scandal days = 30 }
@@ -367,6 +367,11 @@ else = {
 		add_modifier = { modifier = eo_megastructure_sabotaged days = 30 }
 		add_modifier = { modifier = eo_megastructure_sabotaged_severe days = 30 }
 		add_modifier = { modifier = eo_megastructure_repairing days = 30 }
+		add_modifier = { modifier = eo_apex_trophy_specimen days = 30 }
+		add_modifier = { modifier = eo_apex_bio_insights days = 30 }
+		add_modifier = { modifier = eo_stolen_iff_keys days = 30 }
+		add_modifier = { modifier = eo_skimmed_corporate_escrow days = 30 }
+		add_modifier = { modifier = eo_auditor_leak days = 30 }
 		if = {
 			limit = {
 				has_modifier = eo_stolen_research_insights
@@ -384,11 +389,16 @@ else = {
 				has_modifier = eo_megastructure_sabotaged
 				has_modifier = eo_megastructure_sabotaged_severe
 				has_modifier = eo_megastructure_repairing
+				has_modifier = eo_apex_trophy_specimen
+				has_modifier = eo_apex_bio_insights
+				has_modifier = eo_stolen_iff_keys
+				has_modifier = eo_skimmed_corporate_escrow
+				has_modifier = eo_auditor_leak
 			}
-			log = "EO_MASS_TEST: PASS: All 15 custom static modifiers applied & verified"
+			log = "EO_MASS_TEST: PASS: All 20 custom country static modifiers applied & verified"
 		}
 		else = {
-			log = "EO_MASS_TEST: FAIL: One or more custom static modifiers failed to apply"
+			log = "EO_MASS_TEST: FAIL: One or more custom country static modifiers failed to apply"
 		}
 		remove_modifier = eo_stolen_research_insights
 		remove_modifier = eo_starbase_logistics_disrupted
@@ -405,8 +415,31 @@ else = {
 		remove_modifier = eo_megastructure_sabotaged
 		remove_modifier = eo_megastructure_sabotaged_severe
 		remove_modifier = eo_megastructure_repairing
+		remove_modifier = eo_apex_trophy_specimen
+		remove_modifier = eo_apex_bio_insights
+		remove_modifier = eo_stolen_iff_keys
+		remove_modifier = eo_skimmed_corporate_escrow
+		remove_modifier = eo_auditor_leak
 
-		# 8. Smoke-Test All 10 Custom Opinion Modifiers
+		if = {
+			limit = { exists = capital_scope capital_scope = { is_colony = yes } }
+			capital_scope = {
+				add_modifier = { modifier = eo_predator_containment_breach days = 30 }
+				if = {
+					limit = { has_modifier = eo_predator_containment_breach }
+					log = "EO_MASS_TEST: PASS: Planet static modifier eo_predator_containment_breach applied & verified"
+				}
+				else = {
+					log = "EO_MASS_TEST: FAIL: Planet static modifier eo_predator_containment_breach failed"
+				}
+				remove_modifier = eo_predator_containment_breach
+			}
+		}
+		else = {
+			log = "EO_MASS_TEST: SKIP: No capital colony for planet modifier check (nomadic empire)"
+		}
+
+		# 8. Smoke-Test All 11 Custom Opinion Modifiers
 		if = {
 			limit = { exists = event_target:eo_t_overlord }
 			add_opinion_modifier = { who = event_target:eo_t_overlord modifier = opinion_eo_subverted_subject }
@@ -419,6 +452,7 @@ else = {
 			add_opinion_modifier = { who = event_target:eo_t_overlord modifier = opinion_eo_false_flag_attack }
 			add_opinion_modifier = { who = event_target:eo_t_overlord modifier = opinion_eo_false_flag_severe }
 			add_opinion_modifier = { who = event_target:eo_t_overlord modifier = opinion_eo_relic_stolen }
+			add_opinion_modifier = { who = event_target:eo_t_overlord modifier = opinion_eo_ransomed_spy }
 			if = {
 				limit = {
 					has_opinion_modifier = { who = event_target:eo_t_overlord modifier = opinion_eo_subverted_subject }
@@ -431,8 +465,9 @@ else = {
 					has_opinion_modifier = { who = event_target:eo_t_overlord modifier = opinion_eo_false_flag_attack }
 					has_opinion_modifier = { who = event_target:eo_t_overlord modifier = opinion_eo_false_flag_severe }
 					has_opinion_modifier = { who = event_target:eo_t_overlord modifier = opinion_eo_relic_stolen }
+					has_opinion_modifier = { who = event_target:eo_t_overlord modifier = opinion_eo_ransomed_spy }
 				}
-				log = "EO_MASS_TEST: PASS: All 10 custom opinion modifiers applied & verified"
+				log = "EO_MASS_TEST: PASS: All 11 custom opinion modifiers applied & verified"
 			}
 			else = {
 				log = "EO_MASS_TEST: FAIL: One or more custom opinion modifiers failed to apply"
@@ -447,6 +482,7 @@ else = {
 			remove_opinion_modifier = { modifier = opinion_eo_false_flag_attack who = event_target:eo_t_overlord }
 			remove_opinion_modifier = { modifier = opinion_eo_false_flag_severe who = event_target:eo_t_overlord }
 			remove_opinion_modifier = { modifier = opinion_eo_relic_stolen who = event_target:eo_t_overlord }
+			remove_opinion_modifier = { modifier = opinion_eo_ransomed_spy who = event_target:eo_t_overlord }
 		}
 		else = {
 			log = "EO_MASS_TEST: SKIP: No AI empire available for opinion modifier check"

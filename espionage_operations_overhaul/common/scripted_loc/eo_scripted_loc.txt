@@ -359,3 +359,84 @@ defined_text = {
 	text = { trigger = { is_pacifist = yes } localization_key = eo_loc_da_flip_pac }
 	default = eo_loc_da_flip_default
 }
+
+defined_text = {
+	name = GetEOPredatorSpecimenFlavor
+	random = no
+	text = { trigger = { is_hive_empire = yes } localization_key = eo_loc_pred_spec_hive }
+	text = { trigger = { is_machine_empire = yes } localization_key = eo_loc_pred_spec_machine }
+	text = { trigger = { is_nomadic = yes } localization_key = eo_loc_pred_spec_nomad }
+	text = { trigger = { is_megacorp = yes } localization_key = eo_loc_pred_spec_megacorp }
+	text = { trigger = { is_absolute = yes } localization_key = eo_loc_pred_spec_absolute }
+	text = { trigger = { is_fanatic_authoritarian = yes } localization_key = eo_loc_pred_spec_auth }
+	text = { trigger = { is_fanatic_egalitarian = yes } localization_key = eo_loc_pred_spec_egal }
+	text = { trigger = { is_fanatic_xenophobe = yes } localization_key = eo_loc_pred_spec_phobe }
+	text = { trigger = { is_fanatic_xenophile = yes } localization_key = eo_loc_pred_spec_phile }
+	text = { trigger = { is_fanatic_spiritualist = yes } localization_key = eo_loc_pred_spec_spir }
+	text = { trigger = { is_fanatic_materialist = yes } localization_key = eo_loc_pred_spec_mat }
+	text = { trigger = { is_fanatic_militarist = yes } localization_key = eo_loc_pred_spec_mil }
+	text = { trigger = { is_fanatic_pacifist = yes } localization_key = eo_loc_pred_spec_pac }
+	text = { trigger = { is_authoritarian = yes } localization_key = eo_loc_pred_spec_auth }
+	text = { trigger = { is_egalitarian = yes } localization_key = eo_loc_pred_spec_egal }
+	text = { trigger = { is_xenophobe = yes } localization_key = eo_loc_pred_spec_phobe }
+	text = { trigger = { is_xenophile = yes } localization_key = eo_loc_pred_spec_phile }
+	text = { trigger = { is_spiritualist = yes } localization_key = eo_loc_pred_spec_spir }
+	text = { trigger = { is_materialist = yes } localization_key = eo_loc_pred_spec_mat }
+	text = { trigger = { is_militarist = yes } localization_key = eo_loc_pred_spec_mil }
+	text = { trigger = { is_pacifist = yes } localization_key = eo_loc_pred_spec_pac }
+	default = eo_loc_pred_spec_default
+}
+
+defined_text = {
+	name = GetEOTurnSpyFlavor
+	random = no
+	text = { trigger = { is_hive_empire = yes } localization_key = eo_loc_turn_spy_hive }
+	text = { trigger = { is_machine_empire = yes } localization_key = eo_loc_turn_spy_machine }
+	text = { trigger = { is_nomadic = yes } localization_key = eo_loc_turn_spy_nomad }
+	text = { trigger = { is_megacorp = yes } localization_key = eo_loc_turn_spy_megacorp }
+	text = { trigger = { is_absolute = yes } localization_key = eo_loc_turn_spy_absolute }
+	text = { trigger = { is_fanatic_authoritarian = yes } localization_key = eo_loc_turn_spy_auth }
+	text = { trigger = { is_fanatic_egalitarian = yes } localization_key = eo_loc_turn_spy_egal }
+	text = { trigger = { is_fanatic_xenophobe = yes } localization_key = eo_loc_turn_spy_phobe }
+	text = { trigger = { is_fanatic_xenophile = yes } localization_key = eo_loc_turn_spy_phile }
+	text = { trigger = { is_fanatic_spiritualist = yes } localization_key = eo_loc_turn_spy_spir }
+	text = { trigger = { is_fanatic_materialist = yes } localization_key = eo_loc_turn_spy_mat }
+	text = { trigger = { is_fanatic_militarist = yes } localization_key = eo_loc_turn_spy_mil }
+	text = { trigger = { is_fanatic_pacifist = yes } localization_key = eo_loc_turn_spy_pac }
+	text = { trigger = { is_authoritarian = yes } localization_key = eo_loc_turn_spy_auth }
+	text = { trigger = { is_egalitarian = yes } localization_key = eo_loc_turn_spy_egal }
+	text = { trigger = { is_xenophobe = yes } localization_key = eo_loc_turn_spy_phobe }
+	text = { trigger = { is_xenophile = yes } localization_key = eo_loc_turn_spy_phile }
+	text = { trigger = { is_spiritualist = yes } localization_key = eo_loc_turn_spy_spir }
+	text = { trigger = { is_materialist = yes } localization_key = eo_loc_turn_spy_mat }
+	text = { trigger = { is_militarist = yes } localization_key = eo_loc_turn_spy_mil }
+	text = { trigger = { is_pacifist = yes } localization_key = eo_loc_turn_spy_pac }
+	default = eo_loc_turn_spy_default
+}
+
+defined_text = {
+	name = GetEOTurnSpyFlipOption
+	random = no
+	text = { trigger = { is_hive_empire = yes } localization_key = eo_loc_turn_flip_hive }
+	text = { trigger = { is_machine_empire = yes } localization_key = eo_loc_turn_flip_machine }
+	text = { trigger = { is_nomadic = yes } localization_key = eo_loc_turn_flip_nomad }
+	text = { trigger = { is_megacorp = yes } localization_key = eo_loc_turn_flip_megacorp }
+	text = { trigger = { is_absolute = yes } localization_key = eo_loc_turn_flip_absolute }
+	text = { trigger = { is_fanatic_authoritarian = yes } localization_key = eo_loc_turn_flip_auth }
+	text = { trigger = { is_fanatic_egalitarian = yes } localization_key = eo_loc_turn_flip_egal }
+	text = { trigger = { is_fanatic_xenophobe = yes } localization_key = eo_loc_turn_flip_phobe }
+	text = { trigger = { is_fanatic_xenophile = yes } localization_key = eo_loc_turn_flip_phile }
+	text = { trigger = { is_fanatic_spiritualist = yes } localization_key = eo_loc_turn_flip_spir }
+	text = { trigger = { is_fanatic_materialist = yes } localization_key = eo_loc_turn_flip_mat }
+	text = { trigger = { is_fanatic_militarist = yes } localization_key = eo_loc_turn_flip_mil }
+	text = { trigger = { is_fanatic_pacifist = yes } localization_key = eo_loc_turn_flip_pac }
+	text = { trigger = { is_authoritarian = yes } localization_key = eo_loc_turn_flip_auth }
+	text = { trigger = { is_egalitarian = yes } localization_key = eo_loc_turn_flip_egal }
+	text = { trigger = { is_xenophobe = yes } localization_key = eo_loc_turn_flip_phobe }
+	text = { trigger = { is_xenophile = yes } localization_key = eo_loc_turn_flip_phile }
+	text = { trigger = { is_spiritualist = yes } localization_key = eo_loc_turn_flip_spir }
+	text = { trigger = { is_materialist = yes } localization_key = eo_loc_turn_flip_mat }
+	text = { trigger = { is_militarist = yes } localization_key = eo_loc_turn_flip_mil }
+	text = { trigger = { is_pacifist = yes } localization_key = eo_loc_turn_flip_pac }
+	default = eo_loc_turn_flip_default
+}

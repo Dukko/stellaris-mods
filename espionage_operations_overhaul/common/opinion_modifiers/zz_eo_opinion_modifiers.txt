@@ -155,3 +155,15 @@ opinion_eo_relic_stolen = {
 		}
 	}
 }
+
+opinion_eo_ransomed_spy = {
+	opinion = {
+		base = -50
+	}
+	decay = {
+		base = 0.5
+		modifier = {
+			factor = value:negative_opinion_decay_rate
+		}
+	}
+}

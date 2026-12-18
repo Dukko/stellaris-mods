@@ -173,7 +173,7 @@ class TestEspionageOverhaul(unittest.TestCase):
         sl_names = set(re.findall(r"^\tname\s*=\s*(GetEO[A-Za-z0-9_]+)", sl_text, re.M))
         sl_blocks = re.split(r"(?=^defined_text\s*=\s*\{)", sl_text, flags=re.M)
         sl_blocks = [b for b in sl_blocks if b.strip().startswith("defined_text")]
-        self.assertEqual(len(sl_blocks), 14, "Expected 14 defined_text blocks in eo_scripted_loc.txt")
+        self.assertEqual(len(sl_blocks), 17, "Expected 17 defined_text blocks in eo_scripted_loc.txt")
         for blk in sl_blocks:
             self.assertIn("is_nomadic = yes", blk, "Missing is_nomadic branch in scripted_loc block")
             self.assertIn("is_absolute = yes", blk, "Missing is_absolute branch in scripted_loc block")
@@ -298,6 +298,14 @@ class TestEspionageOverhaul(unittest.TestCase):
         self.assertIn("operation_eliminate_key_figure", cco_ops)
         self.assertIn("operation_eliminate_key_figure_ai", cco_ops)
         self.assertIn("eliminate_key_figure_target_penalty", cco_mods)
+        self.assertIn("operation_smuggle_predators", cco_ops)
+        self.assertIn("operation_smuggle_predators_ai", cco_ops)
+        self.assertIn("operation_infiltrate_fleet_command", cco_ops)
+        self.assertIn("operation_infiltrate_fleet_command_ai", cco_ops)
+        self.assertIn("sabotage_empire_debuff", cco_mods)
+        self.assertIn("corporate_purge_operations", cco_ops)
+        self.assertIn("corporate_purge_operations_ai", cco_ops)
+        self.assertIn("corporate_purge_failed_op_penalty", cco_mods)
 
         strat_txt = (MOD_DIR / "common/ai_espionage/spynetworks/eo_strategies.txt").read_text(encoding="utf-8")
         strat_ops = {op for op in re.findall(r"^\t\t([a-zA-Z0-9_]+)\s*=\s*\{", strat_txt, re.M) if op != "modifier"}

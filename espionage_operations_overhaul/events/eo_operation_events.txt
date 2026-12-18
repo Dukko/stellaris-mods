@@ -122,6 +122,9 @@ country_event = {
 		from.spynetwork = {
 			add_spy_network_level_on_success_effect = { VALUE = -25 }
 		}
+		hidden_effect = {
+			eo_try_start_siphon_twist = { CHANCE = 20 }
+		}
 	}
 
 	option = {
@@ -196,6 +199,9 @@ country_event = {
 				add_spy_network_level_on_success_effect = { VALUE = -35 }
 			}
 		}
+		hidden_effect = {
+			eo_try_start_siphon_twist = { CHANCE = 35 }
+		}
 	}
 
 	after = {
@@ -226,6 +232,80 @@ country_event = {
 	is_triggered_only = yes
 
 	option = { name = CURSES }
+}
+
+country_event = {
+	id = eo_op.120
+	title = eo_op.120.name
+	desc = eo_op.120.desc
+	picture = GFX_evt_decryption
+	show_sound = event_spymaster
+	is_triggered_only = yes
+
+	trigger = {
+		exists = event_target:eo_siphon_target
+	}
+
+	option = {
+		name = eo_op.120.a
+		custom_tooltip = eo_op.120.a.tooltip
+		add_resource = {
+			volatile_motes = 200
+			exotic_gases = 200
+			rare_crystals = 200
+			energy = 1000
+		}
+		ai_chance = { factor = 15 }
+	}
+
+	option = {
+		name = eo_op.120.b
+		custom_tooltip = eo_op.120.b.tooltip
+		add_intel = {
+			amount = 20
+			who = event_target:eo_siphon_target
+		}
+		add_modifier = {
+			modifier = eo_auditor_leak
+			days = 1800
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					any_spynetwork = {
+						owner = { is_same_value = root }
+						target = { is_same_value = event_target:eo_siphon_target }
+					}
+				}
+				random_spynetwork = {
+					limit = {
+						owner = { is_same_value = root }
+						target = { is_same_value = event_target:eo_siphon_target }
+					}
+					add_spy_network_level = 15
+					create_espionage_asset = { type = asset_economist }
+				}
+			}
+		}
+		ai_chance = { factor = 20 }
+	}
+
+	option = {
+		name = eo_op.120.c
+		add_monthly_resource_mult = {
+			resource = unity
+			value = 8
+			min = 300
+			max = 8000
+		}
+		event_target:eo_siphon_target = {
+			add_modifier = {
+				modifier = eo_diplomatic_scandal
+				days = 1800
+			}
+		}
+		ai_chance = { factor = 10 }
+	}
 }
 
 ############################
@@ -2621,5 +2701,633 @@ espionage_operation_event = {
 				}
 			}
 		}
+
+		# Hook CCO's Smuggle Predators into Live Apex Specimen twist
+		if = {
+			limit = {
+				OR = {
+					has_espionage_type = operation_smuggle_predators
+					has_espionage_type = operation_smuggle_predators_ai
+				}
+				owner = {
+					NOT = { has_country_flag = eo_predator_twist_cooldown }
+				}
+			}
+			target = { save_event_target_as = eo_predator_origin }
+			owner = {
+				country_event = { id = eo_op.910 days = 1 }
+			}
+		}
+
+		# Hook CCO's Infiltrate Fleet Command into Stolen Naval IFF Keys / Flipped Commander twist
+		if = {
+			limit = {
+				OR = {
+					has_espionage_type = operation_infiltrate_fleet_command
+					has_espionage_type = operation_infiltrate_fleet_command_ai
+				}
+				owner = {
+					NOT = { has_country_flag = eo_fleet_twist_cooldown }
+				}
+			}
+			target = { save_event_target_as = eo_fleet_intel_origin }
+			owner = {
+				country_event = { id = eo_op.920 days = 1 }
+			}
+		}
+
+		# Hook CCO's Branch Shutdown into Liquidated Corporate Escrow / Poached Executive twist
+		if = {
+			limit = {
+				OR = {
+					has_espionage_type = corporate_purge_operations
+					has_espionage_type = corporate_purge_operations_ai
+				}
+				owner = {
+					NOT = { has_country_flag = eo_corp_twist_cooldown }
+				}
+			}
+			target = { save_event_target_as = eo_corp_origin }
+			owner = {
+				country_event = { id = eo_op.930 days = 1 }
+			}
+		}
 	}
+}
+
+############################
+# 910-912. CCO SMUGGLE PREDATORS HOOK - LIVE APEX SPECIMEN
+############################
+
+country_event = {
+	id = eo_op.910
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = { has_country_flag = eo_predator_twist_cooldown }
+		exists = event_target:eo_predator_origin
+	}
+
+	immediate = {
+		random = {
+			chance = 25
+			set_timed_country_flag = {
+				flag = eo_predator_twist_cooldown
+				days = 3600
+			}
+			country_event = { id = eo_op.911 days = 12 random = 10 }
+		}
+	}
+}
+
+country_event = {
+	id = eo_op.911
+	title = eo_op.911.name
+	desc = eo_op.911.desc
+	picture = GFX_evt_alien_wildlife
+	show_sound = event_alien_nature
+	is_triggered_only = yes
+
+	trigger = {
+		exists = event_target:eo_predator_origin
+	}
+
+	option = {
+		name = eo_op.911.a
+		custom_tooltip = eo_op.911.a.tooltip
+		allow = {
+			resource_stockpile_compare = { resource = energy value >= 200 }
+		}
+		add_resource = { energy = -200 }
+		hidden_effect = {
+			if = {
+				limit = { any_owned_planet = { is_colony = yes } }
+				random_list = {
+					80 = {
+						if = {
+							limit = { exists = capital_scope capital_scope = { is_colony = yes } }
+							capital_scope = {
+								while = {
+									count = 2
+									create_army = {
+										name = "NAME_EO_APEX_WARFORM"
+										owner = root
+										species = root.owner_main_species
+										type = "xenomorph_army"
+									}
+								}
+							}
+						}
+						else = {
+							random_owned_planet = {
+								limit = { is_colony = yes }
+								while = {
+									count = 2
+									create_army = {
+										name = "NAME_EO_APEX_WARFORM"
+										owner = root
+										species = root.owner_main_species
+										type = "xenomorph_army"
+									}
+								}
+							}
+						}
+					}
+					20 = {
+						if = {
+							limit = { any_owned_planet = { is_colony = yes is_capital = no } }
+							random_owned_planet = {
+								limit = { is_colony = yes is_capital = no }
+								save_event_target_as = eo_breach_planet
+							}
+						}
+						else = {
+							random_owned_planet = {
+								limit = { is_colony = yes }
+								save_event_target_as = eo_breach_planet
+							}
+						}
+						country_event = { id = eo_op.912 days = 10 random = 5 }
+					}
+				}
+			}
+			else = {
+				add_modifier = {
+					modifier = eo_apex_trophy_specimen
+					days = 3600
+				}
+			}
+		}
+		ai_chance = {
+			factor = 15
+			modifier = {
+				factor = 1.5
+				is_militarist = yes
+			}
+		}
+	}
+
+	option = {
+		name = eo_op.911.b
+		add_monthly_resource_mult = {
+			resource = society_research
+			value = 10
+			min = 500
+			max = 12000
+		}
+		add_modifier = {
+			modifier = eo_apex_bio_insights
+			days = 1800
+		}
+		ai_chance = { factor = 20 }
+	}
+
+	option = {
+		name = eo_op.911.c
+		add_resource = { unity = 250 }
+		ai_chance = { factor = 5 }
+	}
+}
+
+country_event = {
+	id = eo_op.912
+	title = eo_op.912.name
+	desc = eo_op.912.desc
+	picture = GFX_evt_ground_combat
+	location = event_target:eo_breach_planet
+	show_sound = event_red_alert
+	is_triggered_only = yes
+
+	trigger = {
+		exists = event_target:eo_breach_planet
+		event_target:eo_breach_planet = { is_owned_by = root }
+	}
+
+	option = {
+		name = eo_op.912.a
+		custom_tooltip = eo_op.912.a.tooltip
+		allow = {
+			resource_stockpile_compare = { resource = energy value >= 250 }
+			resource_stockpile_compare = { resource = alloys value >= 150 }
+		}
+		add_resource = {
+			energy = -250
+			alloys = -150
+		}
+		hidden_effect = {
+			event_target:eo_breach_planet = {
+				create_army = {
+					name = "NAME_EO_APEX_WARFORM"
+					owner = root
+					species = root.owner_main_species
+					type = "xenomorph_army"
+				}
+			}
+		}
+		ai_chance = { factor = 20 }
+	}
+
+	option = {
+		name = eo_op.912.b
+		event_target:eo_breach_planet = {
+			add_modifier = {
+				modifier = eo_predator_containment_breach
+				days = 720
+			}
+		}
+		ai_chance = { factor = 5 }
+	}
+}
+
+############################
+# 920-921. CCO INFILTRATE FLEET COMMAND HOOK - STOLEN IFF KEYS
+############################
+
+country_event = {
+	id = eo_op.920
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = { has_country_flag = eo_fleet_twist_cooldown }
+		exists = event_target:eo_fleet_intel_origin
+		event_target:eo_fleet_intel_origin = {
+			has_modifier = sabotage_empire_debuff
+		}
+	}
+
+	immediate = {
+		random = {
+			chance = 25
+			set_timed_country_flag = {
+				flag = eo_fleet_twist_cooldown
+				days = 3600
+			}
+			country_event = { id = eo_op.921 days = 12 random = 10 }
+		}
+	}
+}
+
+country_event = {
+	id = eo_op.921
+	title = eo_op.921.name
+	desc = eo_op.921.desc
+	picture = GFX_evt_federation_fleet
+	show_sound = event_spymaster
+	is_triggered_only = yes
+
+	trigger = {
+		exists = event_target:eo_fleet_intel_origin
+	}
+
+	option = {
+		name = eo_op.921.a
+		add_modifier = {
+			modifier = eo_stolen_iff_keys
+			days = 1800
+		}
+		add_intel = {
+			amount = 15
+			who = event_target:eo_fleet_intel_origin
+		}
+		ai_chance = { factor = 20 }
+	}
+
+	option = {
+		name = eo_op.921.b
+		custom_tooltip = eo_op.921.b.tooltip
+		trigger = {
+			is_gestalt = no
+			event_target:eo_fleet_intel_origin = { exists = owner_main_species }
+		}
+		allow = {
+			resource_stockpile_compare = { resource = energy value >= 300 }
+			resource_stockpile_compare = { resource = unity value >= 150 }
+		}
+		add_resource = {
+			energy = -300
+			unity = -150
+		}
+		hidden_effect = {
+			create_leader = {
+				class = commander
+				species = event_target:eo_fleet_intel_origin.owner_main_species
+				name = random
+				skill = 4
+				event_leader = no
+				randomize_traits = no
+				custom_description = eo_flipped_commander_desc
+				traits = {
+					0 = leader_trait_trickster
+					1 = leader_trait_gale_speed
+				}
+			}
+		}
+		ai_chance = { factor = 15 }
+	}
+
+	option = {
+		name = eo_op.921.c
+		add_resource = {
+			energy = 1000
+			alloys = 400
+		}
+		ai_chance = { factor = 10 }
+	}
+}
+
+############################
+# 930-931. CCO BRANCH SHUTDOWN HOOK - LIQUIDATED CORPORATE ESCROW
+############################
+
+country_event = {
+	id = eo_op.930
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = { has_country_flag = eo_corp_twist_cooldown }
+		NOT = { has_modifier = corporate_purge_failed_op_penalty }
+		exists = event_target:eo_corp_origin
+	}
+
+	immediate = {
+		random = {
+			chance = 25
+			set_timed_country_flag = {
+				flag = eo_corp_twist_cooldown
+				days = 3600
+			}
+			country_event = { id = eo_op.931 days = 12 random = 10 }
+		}
+	}
+}
+
+country_event = {
+	id = eo_op.931
+	title = eo_op.931.name
+	desc = eo_op.931.desc
+	picture = GFX_evt_tradedeal
+	show_sound = event_spymaster
+	is_triggered_only = yes
+
+	trigger = {
+		exists = event_target:eo_corp_origin
+	}
+
+	option = {
+		name = eo_op.931.a
+		add_monthly_resource_mult = {
+			resource = energy
+			value = 12
+			min = 600
+			max = 18000
+		}
+		add_modifier = {
+			modifier = eo_skimmed_corporate_escrow
+			days = 1800
+		}
+		ai_chance = { factor = 20 }
+	}
+
+	option = {
+		name = eo_op.931.b
+		custom_tooltip = eo_op.931.b.tooltip
+		trigger = {
+			is_gestalt = no
+			event_target:eo_corp_origin = { exists = owner_main_species }
+		}
+		allow = {
+			resource_stockpile_compare = { resource = energy value >= 250 }
+		}
+		add_resource = { energy = -250 }
+		add_intel = {
+			amount = 10
+			who = event_target:eo_corp_origin
+		}
+		hidden_effect = {
+			create_leader = {
+				class = official
+				species = event_target:eo_corp_origin.owner_main_species
+				name = random
+				skill = 4
+				event_leader = no
+				randomize_traits = no
+				custom_description = eo_flipped_exec_desc
+				traits = {
+					0 = leader_trait_entrepreneur
+					1 = leader_trait_bureaucrat
+				}
+			}
+		}
+		ai_chance = { factor = 15 }
+	}
+
+	option = {
+		name = eo_op.931.c
+		add_monthly_resource_mult = {
+			resource = unity
+			value = 8
+			min = 300
+			max = 8000
+		}
+		add_intel = {
+			amount = 15
+			who = event_target:eo_corp_origin
+		}
+		ai_chance = { factor = 10 }
+	}
+}
+
+############################
+# 950-952. COUNTER-ESPIONAGE - TURN THE SPY CHAIN
+############################
+
+country_event = {
+	id = eo_op.950
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_country_type = default
+		NOT = { has_country_flag = eo_turn_spy_cooldown }
+		any_spynetwork = {
+			exists = owner
+			exists = target
+			target = { is_same_value = root }
+			owner = {
+				is_country_type = default
+				NOT = { is_same_value = root }
+			}
+			is_spynetwork_level >= 25
+			target = {
+				relative_encryption_decryption = {
+					target = prev.owner
+					value >= 1.2
+				}
+			}
+		}
+	}
+
+	immediate = {
+		random = {
+			chance = 18
+			random_spynetwork = {
+				limit = {
+					exists = owner
+					exists = target
+					target = { is_same_value = root }
+					owner = {
+						is_country_type = default
+						NOT = { is_same_value = root }
+					}
+					is_spynetwork_level >= 25
+					target = {
+						relative_encryption_decryption = {
+							target = prev.owner
+							value >= 1.2
+						}
+					}
+				}
+				save_event_target_as = eo_hostile_network
+				owner = { save_event_target_as = eo_spy_owner }
+			}
+			if = {
+				limit = { exists = event_target:eo_spy_owner }
+				set_timed_country_flag = {
+					flag = eo_turn_spy_cooldown
+					days = 4320
+				}
+				country_event = { id = eo_op.951 days = 20 random = 20 }
+			}
+		}
+	}
+}
+
+country_event = {
+	id = eo_op.951
+	title = eo_op.951.name
+	desc = eo_op.951.desc
+	picture = GFX_evt_dark_alley
+	show_sound = event_spymaster
+	is_triggered_only = yes
+
+	trigger = {
+		exists = event_target:eo_spy_owner
+	}
+
+	option = {
+		name = eo_op.951.a
+		custom_tooltip = eo_op.951.a.tooltip
+		add_modifier = {
+			modifier = eo_counterintel_sweep
+			days = 1800
+		}
+		event_target:eo_spy_owner = {
+			add_modifier = {
+				modifier = eo_fed_false_intel
+				days = 1800
+			}
+		}
+		hidden_effect = {
+			save_event_target_as = eo_spy_catcher
+			if = {
+				limit = { exists = event_target:eo_hostile_network }
+				event_target:eo_hostile_network = { add_spy_network_level = -35 }
+			}
+			event_target:eo_spy_owner = {
+				country_event = { id = eo_op.952 days = 5 }
+			}
+		}
+		ai_chance = { factor = 15 }
+	}
+
+	option = {
+		name = eo_op.951.b
+		custom_tooltip = eo_op.951.b.tooltip
+		add_resource = { influence = 75 }
+		add_monthly_resource_mult = {
+			resource = energy
+			value = 10
+			min = 500
+			max = 10000
+		}
+		event_target:eo_spy_owner = {
+			add_opinion_modifier = {
+				who = root
+				modifier = opinion_eo_ransomed_spy
+			}
+		}
+		hidden_effect = {
+			save_event_target_as = eo_spy_catcher
+			if = {
+				limit = { exists = event_target:eo_hostile_network }
+				event_target:eo_hostile_network = { add_spy_network_level = -25 }
+			}
+			event_target:eo_spy_owner = {
+				country_event = { id = eo_op.952 days = 5 }
+			}
+		}
+		ai_chance = { factor = 10 }
+	}
+
+	option = {
+		name = eo_op.951.c
+		custom_tooltip = eo_op.951.c.tooltip
+		allow = {
+			resource_stockpile_compare = { resource = energy value >= 200 }
+			resource_stockpile_compare = { resource = unity value >= 100 }
+		}
+		add_resource = {
+			energy = -200
+			unity = -100
+		}
+		add_intel = {
+			amount = 25
+			who = event_target:eo_spy_owner
+		}
+		add_modifier = {
+			modifier = eo_turned_double_agent
+			days = 1800
+		}
+		hidden_effect = {
+			if = {
+				limit = { exists = event_target:eo_hostile_network }
+				event_target:eo_hostile_network = { add_spy_network_level = -20 }
+			}
+			if = {
+				limit = {
+					any_spynetwork = {
+						owner = { is_same_value = root }
+						target = { is_same_value = event_target:eo_spy_owner }
+					}
+				}
+				random_spynetwork = {
+					limit = {
+						owner = { is_same_value = root }
+						target = { is_same_value = event_target:eo_spy_owner }
+					}
+					add_spy_network_level = 25
+					create_espionage_asset = { type = asset_bureaucrat }
+				}
+			}
+		}
+		ai_chance = { factor = 20 }
+	}
+}
+
+country_event = {
+	id = eo_op.952
+	title = eo_op.952.name
+	desc = eo_op.952.desc
+	picture = GFX_evt_spymaster
+	show_sound = event_red_alert
+	is_triggered_only = yes
+
+	trigger = {
+		exists = event_target:eo_spy_catcher
+	}
+
+	option = { name = CURSES }
 }

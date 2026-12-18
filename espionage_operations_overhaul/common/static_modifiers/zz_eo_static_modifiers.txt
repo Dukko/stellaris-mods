@@ -120,3 +120,39 @@ eo_megastructure_repairing = {
 	icon = "gfx/interface/icons/modifiers/mod_megastructure_build_speed_mult.dds"
 	megastructure_build_speed_mult = -0.20
 }
+
+eo_apex_trophy_specimen = {
+	icon = "gfx/interface/icons/modifiers/mod_army_damage_mult.dds"
+	army_damage_mult = 0.15
+	ship_fire_rate_mult = 0.05
+}
+
+eo_apex_bio_insights = {
+	icon = "gfx/interface/icons/modifiers/mod_country_society_tech_research_speed.dds"
+	country_society_tech_research_speed = 0.10
+}
+
+eo_predator_containment_breach = {
+	icon = "gfx/interface/icons/modifiers/mod_planet_crime_add.dds"
+	planet_stability_add = -10
+	planet_crime_add = 25
+}
+
+eo_stolen_iff_keys = {
+	icon = "gfx/interface/icons/modifiers/mod_ship_fire_rate_mult.dds"
+	ship_tracking_add = 10
+	ship_weapon_damage = 0.10
+	ship_fire_rate_mult = 0.10
+}
+
+eo_skimmed_corporate_escrow = {
+	icon = "gfx/interface/icons/modifiers/mod_trade_value_mult.dds"
+	country_trade_produces_mult = 0.15
+	country_energy_produces_mult = 0.10
+}
+
+eo_auditor_leak = {
+	icon = "gfx/interface/icons/modifiers/mod_intel_decryption_add.dds"
+	country_energy_produces_mult = 0.05
+	intel_decryption_add = 1
+}

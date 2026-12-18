@@ -232,3 +232,24 @@ eo_spawn_orphan_leader = {
 		}
 	}
 }
+
+# Roll chance to trigger the Siphon Resources black-budget slush fund / panicked auditor twist
+eo_try_start_siphon_twist = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = eo_siphon_twist_cooldown }
+			exists = event_target:eo_target_country
+		}
+		random = {
+			chance = $CHANCE$
+			set_timed_country_flag = {
+				flag = eo_siphon_twist_cooldown
+				days = 2880
+			}
+			event_target:eo_target_country = {
+				save_event_target_as = eo_siphon_target
+			}
+			country_event = { id = eo_op.120 days = 15 random = 10 }
+		}
+	}
+}
