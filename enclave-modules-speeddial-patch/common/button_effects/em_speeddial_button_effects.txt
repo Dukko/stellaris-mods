@@ -1,0 +1,33 @@
+##################################################
+# Drukhal's Enclave Additions - UIOD SpeedDial Patch
+# Scope: This = selected object or player country, From = player country
+##################################################
+
+speeddial_button_em_hub_effect = {
+	potential = {
+		inline_script = {
+			script = speeddial/toggled_code_inverse
+			toggle = @drukhal_enclave_additions
+			code = "
+				always = no
+			"
+		}
+		is_scope_type = country
+		exists = from
+		is_same_empire = from
+		exists = event_target:em_enclave_hub_country
+		has_communications = event_target:em_enclave_hub_country
+	}
+	allow = {
+		always = yes
+	}
+	effect = {
+		custom_tooltip = speeddial_button_contact_em_hub_tooltip
+		hidden_effect = {
+			country_event = {
+				id = em_hub.100
+				scopes = { from = event_target:em_enclave_hub_country }
+			}
+		}
+	}
+}

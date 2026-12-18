@@ -1,0 +1,1059 @@
+guiTypes = {
+	positionType = {
+		name = "control_groups_min_from_center"
+		position = { x = 246 y = 0 }
+	}
+	positionType = {
+		name = "mapmodes_offset_per_extra_column"
+		position = { x = -35 y = 0 }
+	}
+	#Adjusts offset for tooltips for all elements at the bottom of the screen
+	@tt_offset_y = 0
+	containerWindowType = {
+		name = "maingui_bottombar"
+		size = { width = 100% height = 100% }
+		## Control Groups
+		overlappingElementsBoxType = {
+			name = "control_groups"
+			position = { x = 2 y = -34 }
+			size = { x = 395 y = 32 }
+			if_scaled_resolution = {
+				min_width = 1650
+				size = { x = 445 y = 32 }
+			}
+			if_scaled_resolution = {
+				min_width = 1920
+				size = { x = 606 y = 32 }
+			}
+			spacing = 4
+			orientation = lower_left
+			format = left
+		}
+		### LEAVE SYSTEM WINDOW
+		containerWindowType = {
+			name = "leave_system_window"
+			size = { width = 480 height = 64 }
+			hide_position = { x = 0 y = 0 }
+			show_position = { x = 0 y = 0 }
+			orientation = center_down
+			origo = center_down
+			clipping = no
+			background = {
+				name = "background"
+				spriteType = "GFX_invisible"
+				alwaysTransparent = yes
+			}
+			### BACKGROUND FOR CLAIMS BUTTON VISIBLE WHEN ENABLED
+			iconType = {
+				name = "claims_button_bg"
+				spriteType = "GFX_starsystem_panel_left"
+				position = { x = -77 y = 11 }
+				alwaysTransparent = yes
+			}
+			### BACKGROUND FOR AVOID SYSTEM BUTTON VISIBLE WHEN ENABLED
+			iconType = {
+				name = "restricted_button_bg"
+				spriteType = "GFX_starsystem_panel_left"
+				position = { x = -40 y = 11 }
+				alwaysTransparent = yes
+			}
+			###	BACKGROUND FOR AVOIDED SYSTEMS
+			iconType = {
+				name = "starsystem_panel_avoid_bg"
+				spriteType = "GFX_starsystem_panel_avoid"
+				position = { x = 0 y = 35 }
+				orientation = center_up
+				centerPosition = yes
+				alwaysTransparent = yes
+			}
+			iconType = {
+				name = "starsystem_panel"
+				spriteType = "GFX_starsystem_panel"
+				position = { x = 0 y = 35 }
+				orientation = center_up
+				centerPosition = yes
+				alwaysTransparent = yes
+			}
+			iconType = {
+				name = "paused_bar_bg"
+				spriteType = "GFX_ui_system_paused"
+				position = { x = 0 y = 35 }
+				orientation = center_up
+				centerPosition = yes
+				alwaysTransparent = yes
+			}
+			iconType = {
+				name = "system_unclaimed_icon"
+				spriteType = "GFX_ui_system_unclaimed"
+				position = { x = -10 y = 0 }
+				pdx_tooltip = "sys_unclaimed"
+				pdx_tooltip_delayed = "astral_planes.6001.a"
+			}
+			buttonType = {
+				name = "flag_button"
+				quadTextureSprite = "GFX_empire_flag_64"
+				position = { x = -10 y = 0 }
+				clicksound = "interface"
+				oversound = "no_sound"
+			}
+			buttonType = {
+				name = "button"
+				quadTextureSprite = "GFX_open_galaxy_map"
+				orientation = center_up
+				position = { x = 184 y = 6 }
+				pdx_tooltip_anchor_offset = { x = 0 y = @tt_offset_y }
+				pdx_tooltip_anchor_orientation = upper_right
+				clicksound = "ui_galaxy_map_open"
+				oversound = "mouse_over"
+			}
+			instantTextBoxType = {
+				name = "paused"
+				font = "font_text_14"
+				text = "GAME_SPEED_0"
+				position = { x = 57 y = 36 }
+				maxWidth = 80
+				maxHeight = 20
+				fixedSize = yes
+				format = left
+				vertical_alignment = center
+				text_color_code = "3"
+				alwaysTransparent = yes
+			}
+			instantTextBoxType = {
+				name = "system_name"
+				font = "font_header_20"
+				text = "Systemname"
+				position = { x = -165 y = 13 }
+				orientation = center_up
+				maxWidth = 330
+				maxHeight = 25
+				fixedSize = yes
+				format = center
+				vertical_alignment = center
+				alwaysTransparent = yes
+			}
+			instantTextBoxType = {
+				name = "system_type"
+				font = "font_text_14"
+				text = "Mining System"
+				position = { x = -165 y = 38 }
+				orientation = center_up
+				maxWidth = 330
+				maxHeight = 19
+				fixedSize = yes
+				format = center
+				vertical_alignment = top
+				text_color_code = "E"
+				alwaysTransparent = yes
+			}
+			buttonType = {
+				name = "system_rename_button"
+				spriteType = "GFX_invisible"
+				position = { x = -165 y = 13 }
+				orientation = center_up
+				size = { x = 330 y = 45 }
+				pdx_tooltip = "RENAME_SYSTEM_TOOLTIP"
+				oversound = "no_sound"
+			}
+			iconType = {
+				name = "environmental_effects_icon"
+				spriteType = "GFX_system_hazards_icon"
+				position = { x = 406 y = 35 }
+				centerPosition = yes
+			}
+			iconType = {
+				name = "psionic_aura_icon"
+				spriteType = "GFX_system_psionic_aura_icon"
+				position = { x = 370 y = 35 }
+				centerPosition = yes
+			}
+			buttonType = {
+				name = "claim_system_button"
+				quadTextureSprite = "GFX_claim_system_icon"
+				position = { x = -76 y = 16 }
+			}
+			buttonType = {
+				name = "restricted_system_button"
+				quadTextureSprite = "GFX_restricted_system_icon"
+				position = { x = -39 y = 16 }
+			}
+			containerWindowType = {
+				name = "ideology_window"
+				position = { x = -30 y = -15 }
+				size = { width = 46 height = 46 }
+				clipping = no
+			}
+		}
+		### LEAVE GALAXY WINDOW
+		containerWindowType = {
+			name = "leave_galaxy_window"
+			size = { width = 480 height = 64 }
+			hide_position = { x = 0 y = 0 }
+			show_position = { x = 0 y = 0 }
+			orientation = center_down
+			origo = center_down
+			clipping = no
+			background = {
+				name = "background"
+				spriteType = "GFX_invisible"
+				alwaysTransparent = yes
+			}
+			iconType = {
+				name = "starsystem_panel"
+				spriteType = "GFX_starsystem_panel"
+				position = { x = 0 y = 35 }
+				orientation = center_up
+				centerPosition = yes
+				alwaysTransparent = yes
+			}
+			iconType = {
+				name = "paused_bar_bg"
+				spriteType = "GFX_ui_system_paused"
+				position = { x = 0 y = 35 }
+				orientation = center_up
+				centerPosition = yes
+				alwaysTransparent = yes
+			}
+			buttonType = {
+				name = "flag_button_galaxy_view"
+				quadTextureSprite = "GFX_empire_flag_64"
+				position = { x = -10 y = 0 }
+				clicksound = "interface"
+				oversound = "no_sound"
+			}
+			instantTextBoxType = {
+				name = "paused"
+				font = "font_text_14"
+				text = "GAME_SPEED_0"
+				position = { x = 57 y = 36 }
+				maxWidth = 80
+				maxHeight = 20
+				fixedSize = yes
+				format = left
+				vertical_alignment = center
+				text_color_code = "3"
+				alwaysTransparent = yes
+			}
+			instantTextBoxType = {
+				name = "empire_name"
+				font = "font_header_20"
+				position = { x = -195 y = 13 }
+				orientation = center_up
+				maxWidth = 390
+				maxHeight = 25
+				fixedSize = yes
+				format = center
+				vertical_alignment = center
+				alwaysTransparent = yes
+			}
+			instantTextBoxType = {
+				name = "empire_type"
+				font = "font_text_14"
+				position = { x = -195 y = 38 }
+				orientation = center_up
+				maxWidth = 390
+				maxHeight = 19
+				fixedSize = yes
+				format = center
+				vertical_alignment = top
+				text_color_code = "E"
+				alwaysTransparent = yes
+			}
+			buttonType = {
+				name = "change_camera_mode_button"
+				quadTextureSprite = "GFX_open_system_map"
+				orientation = center_up
+				position = { x = 184 y = 6 }
+				pdx_tooltip_anchor_offset = { x = 0 y = @tt_offset_y }
+				pdx_tooltip_anchor_orientation = lower_left
+				clicksound = "ui_galaxy_map_close"
+				oversound = "mouse_over"
+			}
+		}
+		## Claims Management
+		containerWindowType = {
+			name = "claims_management"
+			size = { width = 406 height = 107 }
+			hide_position = { x = 0 y = 100% }
+			show_position = { x = 0 y = 0 }
+			animation_type = smoothstep
+			animation_time = 300
+			orientation = center_down
+			origo = center_down
+			background = {
+				name = "background"
+				spriteType = "GFX_invisible"
+				alwaysTransparent = yes
+			}
+			iconType = {
+				name = "manage_bar_background"
+				spriteType = "GFX_ui_mapmode_manage"
+				position = { x = 0 y = 28 }
+				orientation = center_up
+				centerPosition = yes
+				alwaysTransparent = yes
+			}
+			instantTextBoxType = {
+				name = "status"
+				font = "font_text_18"
+				text = "CLAIMS_MANAGEMENT_MODE"
+				position = { x = -125 y = 3 }
+				orientation = center_up
+				maxWidth = 250
+				maxHeight = 50
+				fixedSize = yes
+				format = center
+				vertical_alignment = center
+				alwaysTransparent = yes
+			}
+			iconType = {
+				name = "system_button_panel"
+				spriteType = "GFX_system_button_panel"
+				position = { x = 0 y = 55 }
+				alwaysTransparent = yes
+			}
+			buttonType = {
+				name = "close"
+				quadTextureSprite = "GFX_standard_button_230_34_button"
+				position = { x = -126 y = 52 }
+				orientation = center_up
+				buttonText = "CLOSE"
+				buttonFont = "font_text_14"
+				pdx_tooltip = "TOOLTIP_CLOSE_CLAIMS_MANAGEMENT"
+			}
+		}
+		# Map Modes
+		containerWindowType = {
+			name = "mapmodes_background"
+			size = { width = 90 height = 72 }
+			position = { x = -329 y = 0 }
+			orientation = lower_right
+			origo = lower_right
+			clipping = yes
+			if_scaled_resolution = {
+				min_width = 1650
+				size = { width = 160 height = 72 }
+			}
+			if_scaled_resolution = {
+				min_width = 1920
+				size = { width = 200 height = 72 }
+			}
+			if_scaled_resolution = {
+				min_width = 2560
+				size = { width = 150 height = 72 }
+			}
+			if_scaled_resolution = {
+				min_width = 3440
+				position = { x = -429 y = 0 }
+			}
+			containerWindowType = {
+				name = "mapmodes_background_scalefix"
+				size = { width = 100% height = 100% }
+				position = { x = -1 y = 0 }
+				background = {
+					name = "background"
+					spriteType = "GFX_ui_mapmode_background_stretch"
+					alwaysTransparent = yes
+				}
+			}
+		}
+		containerWindowType = {
+			name = "mapmodes"
+			size = { width = 215 height = 68 }
+			position = { x = -328 y = 0 }
+			orientation = lower_right
+			origo = lower_right
+			if_scaled_resolution = {
+				min_width = 1650
+				size = { width = 270 height = 68 }
+			}
+			if_scaled_resolution = {
+				min_width = 1920
+				size = { width = 390 height = 68 }
+			}
+			if_scaled_resolution = {
+				min_width = 2560
+				size = { width = 520 height = 68 }
+			}
+			if_scaled_resolution = {
+				min_width = 3440
+				position = { x = -428 y = 0 }
+			}
+			clipping = yes
+			verticalScrollbar = "right_vertical_slider_thick_small"
+			smooth_scrolling = yes
+			background = {
+				name = "background"
+				spriteType = "GFX_invisible"
+				if_scaled_resolution = {
+					min_width = 1920
+					alwaysTransparent = yes
+				}
+			}
+			gridBoxType = {
+				name = "map_modes"
+				position = { x = -221 y = 0 }
+				size = { width = 100% height = -5 }
+				slotSize = { width = 34 height = 34 }
+				max_slots_horizontal = 6
+				format = "UPPER_RIGHT"
+				orientation = upper_right
+				if_scaled_resolution = {
+					min_width = 1650
+					position = { x = -271 y = 0 }
+					max_slots_horizontal = 8
+				}
+				if_scaled_resolution = {
+					min_width = 1920
+					position = { x = -390 y = 0 }
+					max_slots_horizontal = 11
+					max_slots_vertical = 2
+					add_horizontal = no
+				}
+				if_scaled_resolution = {
+					min_width = 2560
+					position = { x = -520 y = 0 }
+					max_slots_horizontal = 15
+					max_slots_vertical = 2
+					add_horizontal = no
+				}
+			}
+		}
+		# Lower right toolbar
+		containerWindowType = {
+			name = "toolbar"
+			position = { x = 10 y = 0 }
+			size = { width = 340 height = 36 }
+			if_scaled_resolution = {
+				min_width = 3440
+				size = { width = 440 height = 36 }
+			}
+			orientation = lower_right
+			origo = lower_right
+			clipping = no
+			background = {
+				name = "bg"
+				quadTextureSprite = "GFX_topbar_background"
+			}
+			iconType = {
+				name = "bottombar_details"
+				spriteType = "GFX_bottombar_details"
+				position = { x = 0 y = -5 }
+			}
+			#iconType = {
+			#	name = "bottombar_mapicons"
+			#	spriteType = "GFX_ui_mapmode_background_static"
+			#	position = { x = -72 y = -36 }
+			#}
+			iconType = {
+				name = "bottombar_mapicons_wide"
+				spriteType = "GFX_ui_mapmode_background_wide_static"
+				position = { x = 0 y = -36 }
+			}
+			@button_1_button_x = -85
+			@button_1_icon_x = -70
+			@button_2_button_x = 189
+			@button_2_icon_x = 204
+			@button_3_button_x = 123
+			@button_3_icon_x = 138
+			@button_4_button_x = 57
+			@button_4_icon_x = 72
+			@button_5_button_x = -9
+			@button_5_icon_x = 6
+			@button_background = 30
+			buttonType = {
+				name = "button_topbar_menu"
+				quadTextureSprite = "GFX_button_60_29"
+				position = { x = @button_1_button_x y = -9 }
+				orientation = upper_right
+				shortcut = "ESCAPE"
+				pdx_tooltip = "TOPBAR_MENU"
+				pdx_tooltip_anchor_offset = { x = 0 y = @tt_offset_y }
+				pdx_tooltip_anchor_orientation = lower_left
+				clicksound = "confirm_click"
+			}
+			iconType = {
+				name = "main_menu_icon"
+				spriteType = "GFX_topbar_menu_button"
+				position = { x = @button_1_icon_x y = 1 }
+				orientation = upper_right
+				alwaysTransparent = yes
+			}
+			buttonType = {
+				name = "button_topbar_chat"
+				quadTextureSprite = "GFX_button_60_29"
+				position = { x = @button_2_button_x y = -9 }
+				shortcut = "l"
+			}
+			iconType = {
+				name = "chat_icon"
+				spriteType = "GFX_chat_icon"
+				position = { x = @button_2_icon_x y = 1 }
+				alwaysTransparent = yes
+			}
+			buttonType = {
+				name = "button_topbar_help" # Help (databank) during normal gameplay.
+				quadTextureSprite = "GFX_button_60_29"
+				position = { x = @button_3_button_x y = -9 }
+				pdx_tooltip_anchor_offset = { x = 0 y = @tt_offset_y }
+				pdx_tooltip_anchor_orientation = lower_left
+				shortcut = "alt+b"
+			}
+			buttonType = {
+				name = "button_topbar_help_menu" # Help for the tutorial!
+				quadTextureSprite = "GFX_button_60_29"
+				position = { x = @button_3_button_x y = -9 }
+			}
+			iconType = {
+				name = "help_icon"
+				spriteType = "GFX_databank_icon"
+				position = { x = @button_3_icon_x y = 1 }
+				alwaysTransparent = yes
+			}
+			buttonType = {
+				name = "toggle_gotobox"
+				quadTextureSprite = "GFX_button_60_29"
+				position = { x = @button_4_button_x y = -9 }
+				shortcut = "f"
+				pdx_tooltip = "GOTOBOX_HEADER"
+				pdx_tooltip_anchor_offset = { x = 0 y = @tt_offset_y }
+				pdx_tooltip_anchor_orientation = lower_left
+				clicksound = "confirm_click"
+			}
+			iconType = {
+				name = "toggle_gotobox_icon"
+				spriteType = "GFX_search_icon"
+				position = { x = @button_4_icon_x y = 1 }
+				alwaysTransparent = yes
+			}
+			buttonType = {
+				name = "home_button"
+				quadTextureSprite = "GFX_button_60_29"
+				position = { x = @button_5_button_x y = -9 }
+				shortcut = "HOME"
+				pdx_tooltip = "GOTO_HOME"
+				pdx_tooltip_anchor_offset = { x = 0 y = @tt_offset_y }
+				pdx_tooltip_anchor_orientation = lower_left
+				shortcut = "BACKSPACE"
+			}
+			iconType = {
+				name = "home_icon"
+				spriteType = "GFX_home_icon"
+				position = { x = @button_5_icon_x y = 1 }
+				alwaysTransparent = yes
+			}
+			#UIOD_WIP
+			## Filters
+			containerWindowType = {
+				name = "map_filters_window"
+				size = { width = 120 height = 36 }
+				position = { x = -9 y = -44 }
+				clipping = no
+				buttonType = {
+					name = "toggle_mapmode_details"
+					quadTextureSprite = "GFX_button_29_animated_survey_dark"
+					position = { x = 0 y = 0 }
+					pdx_tooltip_anchor_offset = { x = 0 y = @tt_offset_y }
+					pdx_tooltip_anchor_orientation = lower_left
+				}
+				iconType = {
+					name = "toggle_mapmode_icon_details"
+					spriteType = "GFX_mapmode_details"
+					position = { x = 12 y = 12 }
+					frame = 1
+					alwaysTransparent = yes
+				}
+				### MAP ICONS
+				buttonType = {
+					name = "toggle_mapmode_ideologies"
+					quadTextureSprite = "GFX_button_29_animated_dark"
+					position = { x = 32 y = 0 }
+					pdx_tooltip_anchor_offset = { x = 0 y = @tt_offset_y }
+					pdx_tooltip_anchor_orientation = lower_left
+				}
+				iconType = {
+					name = "toggle_mapmode_icon_ideologies"
+					spriteType = "GFX_map_mode_ideologies"
+					position = { x = 44 y = 12 }
+					alwaystransparent = yes
+				}
+				buttonType = {
+					name = "toggle_mapmode_sectors"
+					quadTextureSprite = "GFX_button_29_animated_dark"
+					position = { x = 64 y = 0 }
+					pdx_tooltip_anchor_offset = { x = 0 y = @tt_offset_y }
+					pdx_tooltip_anchor_orientation = lower_left
+				}
+				iconType = {
+					name = "toggle_mapmode_icon_sectors"
+					spriteType = "GFX_map_mode_sectors"
+					position = { x = 76 y = 12 }
+					alwaysTransparent = yes
+				}
+				buttonType = {
+					name = "toggle_mapmode_hyperlanes"
+					quadTextureSprite = "GFX_button_29_animated_dark"
+					position = { x = 96 y = 0 }
+					pdx_tooltip_anchor_offset = { x = 0 y = @tt_offset_y }
+					pdx_tooltip_anchor_orientation = lower_left
+				}
+				iconType = {
+					name = "toggle_mapmode_icon_hyperlanes"
+					spriteType = "GFX_map_mode_hyperlanes"
+					position = { x = 108 y = 12 }
+					alwaysTransparent = yes
+				}
+				buttonType = {
+					name = "toggle_mapmode_players"
+					quadTextureSprite = "GFX_button_29_animated_dark"
+					position = { x = 128 y = 0 }
+					pdx_tooltip = "TOGGLE_MAPMODE_PLAYERS_INFO"
+					pdx_tooltip_anchor_offset = { x = 0 y = @tt_offset_y }
+					pdx_tooltip_anchor_orientation = lower_left
+				}
+				iconType = {
+					name = "toggle_mapmode_icon_players"
+					spriteType = "GFX_map_mode_players"
+					position = { x = 140 y = 12 }
+					alwaysTransparent = yes
+				}
+			}
+			## Error Log
+			buttonType = {
+				name = "error_log_button"
+				quadTextureSprite = "GFX_error_log_button"
+				position = { x = 270 y = -32 }
+				text = "ERROR"
+				buttonFont = "font_text_14"
+				orientation = lower_right
+				oversound = "no_sound"
+			}
+		}
+		###################
+		#### SPEEDDIAL ####
+		###################
+		containerWindowType = {
+			name = "speeddial"
+			size = { width = 53 height = 30 }
+			position = { x = 60 y = 140 }
+			moveable = yes
+			clipping = no
+			background = {
+				name = "speeddial_background"
+				spriteType = "GFX_invisible_speedDial"
+				pdx_tooltip = "speeddial_uiod_hover"
+			}
+			effectButtonType = {
+				name = "speeddial_button_thin"
+				quadTextureSprite = "GFX_button_speeddial_thin_animated"
+				position = { x = 0 y = 0 }
+				pdx_tooltip = "speeddial_title_thin"
+				clicksound = "interface"
+				effect = "speeddial_button_open_options_effect"
+			}
+			###########
+			# traders #
+			###########
+			@margin_top = 13
+			effectButtonType = {
+				name = "speeddial_button_trader"
+				quadTextureSprite = "GFX_button_speeddial_trader_animated"
+				position = { x = 0 y = @margin_top }
+				pdx_tooltip = "speeddial_title_trader"
+				clicksound = "interface"
+				effect = "speeddial_button_trader_effect"
+			}
+			effectButtonType = {
+				name = "speeddial_button_extend_trader"
+				quadTextureSprite = "GFX_button_speeddial_extend_animated"
+				position = { x = 32 y = 15 }
+				pdx_tooltip = "speeddial_title_extend_trader"
+				clicksound = "interface"
+				effect = "speeddial_button_extend_trader_effect"
+			}
+			effectButtonType = {
+				name = "speeddial_button_retract_trader"
+				quadTextureSprite = "GFX_button_speeddial_retract_animated"
+				position = { x = 32 y = 15 }
+				pdx_tooltip = "speeddial_title_retract_trader"
+				clicksound = "interface"
+				effect = "speeddial_button_retract_trader_effect"
+			}
+			effectButtonType = {
+				name = "speeddial_button_extend_trader_bg"
+				quadTextureSprite = "GFX_button_speeddial_extend_bg"
+				position = { x = 59 y = 24 }
+				pdx_tooltip = "speeddial_title_sdbg"
+				clicksound = "interface"
+				effect = "speeddial_button_extend_trader_effect_bg"
+			}
+			effectButtonType = {
+				name = "speeddial_button_trader_xc"
+				quadTextureSprite = "GFX_button_speeddial_trader_xc_animated"
+				position = { x = 48 y = @margin_top }
+				pdx_tooltip = "speeddial_title_trader"
+				clicksound = "interface"
+				effect = "speeddial_button_contact_trader_xc_effect"
+			}
+			effectButtonType = {
+				name = "speeddial_button_trader_rce"
+				quadTextureSprite = "GFX_button_speeddial_trader_rce_animated"
+				position = { x = 48 y = 44 }
+				pdx_tooltip = "speeddial_title_trader"
+				clicksound = "interface"
+				effect = "speeddial_button_contact_trader_rce_effect"
+			}
+			effectButtonType = {
+				name = "speeddial_button_trader_mmg"
+				quadTextureSprite = "GFX_button_speeddial_trader_mmg_animated"
+				position = { x = 48 y = 75 }
+				pdx_tooltip = "speeddial_title_trader"
+				clicksound = "interface"
+				effect = "speeddial_button_contact_trader_mmg_effect"
+			}
+			##########
+			# artist #
+			##########
+			effectButtonType = {
+				name = "speeddial_button_artist"
+				quadTextureSprite = "GFX_button_speeddial_artist_animated"
+				position = { x = 0 y = @[ margin_top + 34 * 1 ] } # 47 }
+				pdx_tooltip = "speeddial_title_artist"
+				clicksound = "interface"
+				effect = "speeddial_button_artist_effect"
+			}
+			###########
+			# curator #
+			###########
+			effectButtonType = {
+				name = "speeddial_button_curator"
+				quadTextureSprite = "GFX_button_speeddial_curator_animated"
+				position = { x = 0 y = @[ margin_top + 34 * 2 ] }
+				pdx_tooltip = "speeddial_title_curator"
+				clicksound = "interface"
+				effect = "speeddial_button_curator_effect"
+			}
+			##############
+			# caravaneer #
+			##############
+			effectButtonType = {
+				name = "speeddial_button_caravaneer"
+				quadTextureSprite = "GFX_button_speeddial_caravaneer_animated"
+				position = { x = 0 y = @[ margin_top + 34 * 3 ] }
+				pdx_tooltip = "speeddial_title_caravaneer"
+				clicksound = "interface"
+				effect = "speeddial_button_caravaneer_effect"
+			}
+			############
+			# marauder #
+			############
+			effectButtonType = {
+				name = "speeddial_button_marauder"
+				quadTextureSprite = "GFX_button_speeddial_marauder_animated"
+				position = { x = 0 y = @[ margin_top + 34 * 4 ] }
+				pdx_tooltip = "speeddial_title_trader"
+				clicksound = "interface"
+				effect = "speeddial_button_marauder_effect"
+			}
+			effectButtonType = {
+				name = "speeddial_button_extend_marauder"
+				quadTextureSprite = "GFX_button_speeddial_extend_animated"
+				position = { x = 32 y = 151 }
+				pdx_tooltip = "speeddial_title_extend_marauder"
+				clicksound = "interface"
+				effect = "speeddial_button_extend_marauder_effect"
+			}
+			effectButtonType = {
+				name = "speeddial_button_retract_marauder"
+				quadTextureSprite = "GFX_button_speeddial_retract_animated"
+				position = { x = 32 y = 151 }
+				pdx_tooltip = "speeddial_title_retract_marauder"
+				clicksound = "interface"
+				effect = "speeddial_button_retract_marauder_effect"
+			}
+			effectButtonType = {
+				name = "speeddial_button_extend_marauder_bg"
+				quadTextureSprite = "GFX_button_speeddial_extend_bg"
+				position = { x = 59 y = 160 }
+				pdx_tooltip = "speeddial_title_sdbg"
+				clicksound = "interface"
+				effect = "speeddial_button_extend_marauder_effect_bg"
+			}
+			effectButtonType = {
+				name = "speeddial_button_contact_m1"
+				quadTextureSprite = "GFX_button_speeddial_marauder_1_animated"
+				position = { x = 48 y = 149 }
+				pdx_tooltip = "speeddial_title_trader"
+				clicksound = "interface"
+				effect = "speeddial_button_contact_m1_effect"
+			}
+			effectButtonType = {
+				name = "speeddial_button_contact_m2"
+				quadTextureSprite = "GFX_button_speeddial_marauder_2_animated"
+				position = { x = 48 y = 180 }
+				pdx_tooltip = "speeddial_title_trader"
+				clicksound = "interface"
+				effect = "speeddial_button_contact_m2_effect"
+			}
+			effectButtonType = {
+				name = "speeddial_button_contact_m3"
+				quadTextureSprite = "GFX_button_speeddial_marauder_3_animated"
+				position = { x = 48 y = 211 }
+				pdx_tooltip = "speeddial_title_trader"
+				clicksound = "interface"
+				effect = "speeddial_button_contact_m3_effect"
+			}
+			############
+			# salvager #
+			############
+			effectButtonType = {
+				name = "speeddial_button_salvager"
+				quadTextureSprite = "GFX_button_speeddial_salvager_animated"
+				position = { x = 0 y = @[ margin_top + 34 * 5 ] }
+				pdx_tooltip = "speeddial_title_salvager"
+				clicksound = "interface"
+				effect = "speeddial_button_salvager_effect"
+			}
+			################
+			# shroudwalker #
+			################
+			effectButtonType = {
+				name = "speeddial_button_shroudwalker"
+				quadTextureSprite = "GFX_button_speeddial_shroudwalker_animated"
+				position = { x = 0 y = @[ margin_top + 34 * 6 ] }
+				pdx_tooltip = "speeddial_title_shroudwalker"
+				clicksound = "interface"
+				effect = "speeddial_button_shroudwalker_effect"
+			}
+			##############
+			# mindwarden #
+			##############
+			effectButtonType = {
+				name = "speeddial_button_mindwarden"
+				quadTextureSprite = "GFX_button_speeddial_mindwarden_animated"
+				position = { x = 0 y = @[ margin_top + 34 * 7 ] }
+				pdx_tooltip = "speeddial_title_mindwarden"
+				clicksound = "interface"
+				effect = "speeddial_button_mindwarden_effect"
+			}
+			##########
+			# shroud #
+			##########
+			effectButtonType = {
+				name = "speeddial_button_shroud"
+				quadTextureSprite = "GFX_button_speeddial_shroud_animated"
+				position = { x = 0 y = @[ margin_top + 34 * 8 ] }
+				pdx_tooltip = "speeddial_title_shroud"
+				clicksound = "interface"
+				effect = "speeddial_button_shroud_effect"
+			}
+			#####################
+			# mercenary enclave #
+			#####################
+			effectButtonType = {
+				name = "speeddial_button_mercenary_enclave"
+				quadTextureSprite = "GFX_button_speeddial_mercenary_enclave_animated"
+				position = { x = 0 y = @[ margin_top + 34 * 9 ] }
+				pdx_tooltip = "speeddial_title_mercenary_enclave"
+				clicksound = "interface"
+				effect = "speeddial_button_mercenary_enclave_effect"
+			}
+			########
+			# mods #
+			########
+			# New Enclaves
+			effectButtonType = {
+				name = "speeddial_button_extend_ne"
+				quadTextureSprite = "GFX_button_speeddial_extend_large_animated"
+				position = { x = 0 y = @[ margin_top + 34 * 10 ] }
+				buttonFont = "font_text_14"
+				buttonText = "speeddial_button_ne"
+				text_offset = { x = -9 y = 0 }
+				clicksound = "interface"
+				effect = "speeddial_button_extend_ne_effect"
+			}
+			effectButtonType = {
+				name = "speeddial_button_retract_ne"
+				quadTextureSprite = "GFX_button_speeddial_retract_large_animated"
+				position = { x = 0 y = @[ margin_top + 34 * 10 ] }
+				buttonFont = "font_text_14"
+				buttonText = "speeddial_button_ne"
+				text_offset = { x = -9 y = 0 }
+				clicksound = "interface"
+				effect = "speeddial_button_retract_ne_effect"
+			}
+			effectButtonType = {
+				name = "speeddial_button_ne_hiv"
+				quadTextureSprite = "GFX_button_speeddial_ne_hiv_animated"
+				position = { x = @[ 14 + 34 ] y = @[ margin_top + 34 * 10 ] }
+				pdx_tooltip = "speeddial_title_ne"
+				clicksound = "interface"
+				effect = "speeddial_button_nehive_effect"
+			}
+			effectButtonType = {
+				name = "speeddial_button_ne_mac"
+				quadTextureSprite = "GFX_button_speeddial_ne_mac_animated"
+				position = { x = @[ 14 + 34 * 2 ] y = @[ margin_top + 34 * 10 ] }
+				pdx_tooltip = "speeddial_title_ne"
+				clicksound = "interface"
+				effect = "speeddial_button_nemachine_effect"
+			}
+			effectButtonType = {
+				name = "speeddial_button_ne_shr"
+				quadTextureSprite = "GFX_button_speeddial_ne_shr_animated"
+				position = { x = @[ 14 + 34 * 3 ] y = @[ margin_top + 34 * 10 ] }
+				pdx_tooltip = "speeddial_title_ne"
+				clicksound = "interface"
+				effect = "speeddial_button_neshroud_effect"
+			}
+			effectButtonType = {
+				name = "speeddial_button_ne_drg"
+				quadTextureSprite = "GFX_button_speeddial_ne_drg_animated"
+				position = { x = @[ 14 + 34 * 4 ] y = @[ margin_top + 34 * 10 ] }
+				pdx_tooltip = "speeddial_title_ne"
+				clicksound = "interface"
+				effect = "speeddial_button_ne_drg_effect"
+			}
+			# More Enclaves
+			effectButtonType = {
+				name = "speeddial_button_extend_me"
+				quadTextureSprite = "GFX_button_speeddial_extend_large_animated"
+				position = { x = 0 y = @[ margin_top + 34 * 11 ] }
+				buttonFont = "font_text_14"
+				buttonText = "speeddial_button_me"
+				text_offset = { x = -9 y = 0 }
+				clicksound = "interface"
+				effect = "speeddial_button_extend_me_effect"
+			}
+			effectButtonType = {
+				name = "speeddial_button_retract_me"
+				quadTextureSprite = "GFX_button_speeddial_retract_large_animated"
+				position = { x = 0 y = @[ margin_top + 34 * 11 ] }
+				buttonFont = "font_text_14"
+				buttonText = "speeddial_button_me"
+				text_offset = { x = -9 y = 0 }
+				clicksound = "interface"
+				effect = "speeddial_button_retract_me_effect"
+			}
+			effectButtonType = {
+				name = "speeddial_button_me_garden"
+				quadTextureSprite = "GFX_button_speeddial_me_garden_animated"
+				position = { x = @[ 14 + 34 ] y = @[ margin_top + 34 * 11 ] }
+				pdx_tooltip = "speeddial_title_me"
+				clicksound = "interface"
+				effect = "speeddial_button_me_garden_effect"
+			}
+			effectButtonType = {
+				name = "speeddial_button_me_museum"
+				quadTextureSprite = "GFX_button_speeddial_me_museum_animated"
+				position = { x = @[ 14 + 34 * 2 ] y = @[ margin_top + 34 * 11 ] }
+				pdx_tooltip = "speeddial_title_ne"
+				clicksound = "interface"
+				effect = "speeddial_button_me_museum_effect"
+			}
+			effectButtonType = {
+				name = "speeddial_button_me_lawyer"
+				quadTextureSprite = "GFX_button_speeddial_me_lawyer_animated"
+				position = { x = @[ 14 + 34 * 3 ] y = @[ margin_top + 34 * 11 ] }
+				pdx_tooltip = "speeddial_title_ne"
+				clicksound = "interface"
+				effect = "speeddial_button_me_lawyer_effect"
+			}
+			effectButtonType = {
+				name = "speeddial_button_me_exo"
+				quadTextureSprite = "GFX_button_speeddial_me_exo_animated"
+				position = { x = @[ 14 + 34 * 4 ] y = @[ margin_top + 34 * 11 ] }
+				pdx_tooltip = "speeddial_title_ne"
+				clicksound = "interface"
+				effect = "speeddial_button_me_exo_effect"
+			}
+			# Drukhal's Enclave Additions
+			effectButtonType = {
+				name = "speeddial_button_em_hub"
+				quadTextureSprite = "GFX_button_speeddial_em_hub_animated"
+				position = { x = 0 y = @[ margin_top + 34 * 12 ] }
+				pdx_tooltip = "speeddial_title_em_hub"
+				clicksound = "interface"
+				effect = "speeddial_button_em_hub_effect"
+			}
+		}
+		#######################
+		#### SPEEDDIAL END ####
+		#######################
+	}
+	containerWindowType = {
+		name = "control_group_window"
+		size = { width = 57 height = 32 }
+		clipping = no
+		background = {
+			name = "background"
+			spriteType = "GFX_invisible"
+		}
+		buttonType = {
+			name = "background"
+			quadTextureSprite = "GFX_control_group_window_bg"
+			position = { x = 0 y = 0 }
+			clicksound = "interface"
+		}
+		iconType = {
+			name = "progress"
+			spriteType = "GFX_control_group_progress"
+			position = { x = 0 y = -2 }
+			orientation = center_down
+			centerPosition = yes
+			alwaysTransparent = yes
+		}
+		iconType = {
+			name = "in_combat_flash"
+			spriteType = "GFX_control_group_in_combat_flash"
+			position = { x = 0 y = 0 }
+			orientation = center
+			centerPosition = yes
+			alwaysTransparent = yes
+		}
+		iconType = {
+			name = "icon"
+			spriteType = "GFX_control_group_strip"
+			position = { x = 0 y = 0 }
+			orientation = center
+			centerPosition = yes
+			scale = 0.83
+			alwaysTransparent = yes
+		}
+		instantTextBoxType = {
+			name = "info"
+			font = "font_text_14"
+			position = { x = 2 y = -16 }
+			orientation = lower_left
+			maxWidth = 53
+			maxHeight = 16
+			format = right
+			alwaysTransparent = yes
+		}
+		instantTextBoxType = {
+			name = "number"
+			font = "font_text_14"
+			position = { x = 2 y = 2 }
+			maxWidth = 19
+			maxHeight = 16
+			format = left
+			alwaysTransparent = yes
+		}
+	}
+	#map mode neighbours
+	containerWindowType = {
+		name = "main_gui_map_mode_entry"
+		size = { width = 32 height = 32 }
+		buttonType = {
+			name = "button"
+			quadTextureSprite = "GFX_button_29_animated_dark"
+			position = { x = -12 y = -12 }
+			clicksound = "ui_click_map_mode"
+		}
+		iconType = {
+			name = "icon"
+			spriteType = "GFX_map_mode_neighbours"
+			alwaysTransparent = yes
+		}
+	}
+}

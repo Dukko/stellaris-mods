@@ -1,0 +1,2 @@
+# Placeholder overwritten by Drukhal's Enclave Additions (`em_enclave_vars.txt`) when active.
+@drukhal_enclave_additions = 0
