@@ -1,0 +1,173 @@
+# Space Fauna Overhaul - Ideology Tenets (Force of Will DLC)
+# Ethic-agnostic, high-priority tenets unlocked by mastering pairs of space fauna situations.
+
+# Void Stewardship (unlocked by resolving Tiyanki OR Space Amoebas)
+tenet_sfo_biosphere_stewardship = {
+	priority = high
+	potential = {
+		has_force_of_will_dlc = yes
+		OR = {
+			has_country_flag = sfo_tiyanki_mastered
+			has_country_flag = sfo_amoeba_mastered
+		}
+	}
+	first_tier = 1
+	swappable_data = {
+		swap_type = {
+			trigger = { is_hive_empire = yes }
+			desc = tenet_sfo_biosphere_stewardship_hive_desc
+		}
+		swap_type = {
+			trigger = { is_machine_empire = yes }
+			desc = tenet_sfo_biosphere_stewardship_machine_desc
+		}
+	}
+
+	tier = {
+		triggered_country_modifier = {
+			country_society_research_produces_mult = 0.05
+			country_unity_produces_mult = 0.04
+		}
+		triggered_country_modifier = {
+			potential = { has_grand_archive_dlc = yes }
+			space_fauna_ship_damage_mult = 0.05
+			country_vivarium_max_capacity_add = 5
+		}
+	}
+	tier = {
+		triggered_country_modifier = {
+			country_society_research_produces_mult = 0.10
+			country_unity_produces_mult = 0.08
+		}
+		triggered_country_modifier = {
+			potential = { has_grand_archive_dlc = yes }
+			space_fauna_ship_damage_mult = 0.10
+			country_vivarium_max_capacity_add = 10
+		}
+	}
+	tier = {
+		triggered_country_modifier = {
+			country_society_research_produces_mult = 0.15
+			country_unity_produces_mult = 0.12
+		}
+		triggered_country_modifier = {
+			potential = { has_grand_archive_dlc = yes }
+			space_fauna_ship_damage_mult = 0.15
+			country_vivarium_max_capacity_add = 15
+		}
+	}
+}
+
+# Orbital Provenance (unlocked by resolving Space Automata OR Living Crystals)
+tenet_sfo_void_extraction_doctrine = {
+	priority = high
+	potential = {
+		has_force_of_will_dlc = yes
+		OR = {
+			has_country_flag = sfo_automata_mastered
+			has_country_flag = sfo_crystal_mastered
+		}
+	}
+	first_tier = 1
+	swappable_data = {
+		swap_type = {
+			trigger = { is_hive_empire = yes }
+			desc = tenet_sfo_void_extraction_doctrine_hive_desc
+		}
+		swap_type = {
+			trigger = { is_machine_empire = yes }
+			desc = tenet_sfo_void_extraction_doctrine_machine_desc
+		}
+	}
+
+	tier = {
+		triggered_country_modifier = {
+			country_engineering_research_produces_mult = 0.05
+			country_tenets_rare_crystals_produces_add = 1
+		}
+		triggered_country_modifier = {
+			potential = { is_nomadic = no }
+			station_gatherers_produces_mult = 0.10
+		}
+		triggered_country_modifier = {
+			potential = { is_nomadic = yes }
+			starbase_collected_system_resources_mult = 0.10
+		}
+	}
+	tier = {
+		triggered_country_modifier = {
+			country_engineering_research_produces_mult = 0.10
+			country_tenets_rare_crystals_produces_add = 2
+		}
+		triggered_country_modifier = {
+			potential = { is_nomadic = no }
+			station_gatherers_produces_mult = 0.20
+		}
+		triggered_country_modifier = {
+			potential = { is_nomadic = yes }
+			starbase_collected_system_resources_mult = 0.20
+		}
+	}
+	tier = {
+		triggered_country_modifier = {
+			country_engineering_research_produces_mult = 0.15
+			country_tenets_rare_crystals_produces_add = 3
+		}
+		triggered_country_modifier = {
+			potential = { is_nomadic = no }
+			station_gatherers_produces_mult = 0.30
+		}
+		triggered_country_modifier = {
+			potential = { is_nomadic = yes }
+			starbase_collected_system_resources_mult = 0.30
+		}
+	}
+}
+
+# Deep-Space Ascendancy (unlocked by resolving Cutholoids OR Void Clouds)
+tenet_sfo_deep_void_vanguard = {
+	priority = high
+	potential = {
+		has_force_of_will_dlc = yes
+		OR = {
+			has_country_flag = sfo_cutholoid_mastered
+			has_country_flag = sfo_void_cloud_mastered
+		}
+	}
+	first_tier = 1
+	swappable_data = {
+		swap_type = {
+			trigger = { is_hive_empire = yes }
+			desc = tenet_sfo_deep_void_vanguard_hive_desc
+		}
+		swap_type = {
+			trigger = { is_machine_empire = yes }
+			desc = tenet_sfo_deep_void_vanguard_machine_desc
+		}
+	}
+
+	tier = {
+		triggered_country_modifier = {
+			country_physics_research_produces_mult = 0.05
+			ship_armor_mult = 0.05
+			ship_shield_mult = 0.05
+			ideological_resistance_mult = 0.05
+		}
+	}
+	tier = {
+		triggered_country_modifier = {
+			country_physics_research_produces_mult = 0.10
+			ship_armor_mult = 0.10
+			ship_shield_mult = 0.10
+			ideological_resistance_mult = 0.10
+		}
+	}
+	tier = {
+		triggered_country_modifier = {
+			country_physics_research_produces_mult = 0.15
+			ship_armor_mult = 0.15
+			ship_shield_mult = 0.15
+			ideological_resistance_mult = 0.15
+		}
+	}
+}

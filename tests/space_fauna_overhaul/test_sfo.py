@@ -67,6 +67,7 @@ SCOPE_REFS = {
     "ship",
     "starbase",
     "situation",
+    "ideology",
 }
 
 EFFECT_CONTROL_KEYS = {
@@ -328,6 +329,7 @@ class TestSyntaxAndMetadata(unittest.TestCase):
         files = sorted(
             glob.glob(os.path.join(MOD_DIR, "**", "*.txt"), recursive=True)
             + glob.glob(os.path.join(MOD_DIR, "*.mod"))
+            + glob.glob(os.path.join(MOD_DIR, "interface", "**", "*.gfx"), recursive=True)
         )
         self.assertGreater(len(files), 15)
         for fp in files:
@@ -378,7 +380,11 @@ class TestSyntaxAndMetadata(unittest.TestCase):
                 )
 
     def test_unique_top_level_keys_and_event_ids(self):
-        for fp in sorted(glob.glob(os.path.join(MOD_DIR, "common", "*", "*.txt"))):
+        def_files = sorted(
+            glob.glob(os.path.join(MOD_DIR, "common", "*", "*.txt"))
+            + glob.glob(os.path.join(MOD_DIR, "common", "ideologies", "tenets", "*.txt"))
+        )
+        for fp in def_files:
             subdir = os.path.basename(os.path.dirname(fp))
             if subdir == "on_actions":
                 continue
@@ -486,6 +492,23 @@ class TestLocalizationAndProse(unittest.TestCase):
                             aname = next((av for ak, _, _, av, _ in sval if ak == "name"), None)
                             if aname:
                                 self.assertIn(aname, loc, f"{rel}: missing approach loc {aname}")
+
+        # Tenet definitions
+        for fp in sorted(glob.glob(os.path.join(MOD_DIR, "common", "ideologies", "tenets", "*.txt"))):
+            rel = os.path.relpath(fp, MOD_DIR)
+            items, _ = parse_file_ast(fp)
+            for key, _, kind, body, _ in items:
+                if not key or key.startswith("@") or kind != "block":
+                    continue
+                for req in (key, f"{key}_desc"):
+                    self.assertIn(req, loc, f"{rel}: missing tenet loc {req}")
+                for ik, _, ikind, iv, _ in body:
+                    if ik == "swappable_data" and ikind == "block":
+                        for sk, _, skind, sv, _ in iv:
+                            if sk == "swap_type" and skind == "block":
+                                for tk, _, tkind, tv, _ in sv:
+                                    if tk in ("name", "desc") and tkind == "scalar":
+                                        self.assertIn(tv, loc, f"{rel}: missing tenet swap loc {tv}")
 
         # Tooltips and NAME_SFO_* across all files
         for fp in sorted(glob.glob(os.path.join(MOD_DIR, "**", "*.txt"), recursive=True)):
@@ -664,6 +687,9 @@ class TestVanillaAssets(unittest.TestCase):
         for fp in glob.glob(os.path.join(STELLARIS_DIR, "interface", "**", "*.gfx"), recursive=True):
             with open(fp, "r", encoding="utf-8", errors="ignore") as f:
                 cls.gfx_names.update(re.findall(r'name\s*=\s*"(GFX_[^"]+)"', f.read()))
+        for fp in glob.glob(os.path.join(MOD_DIR, "interface", "**", "*.gfx"), recursive=True):
+            with open(fp, "r", encoding="utf-8", errors="ignore") as f:
+                cls.gfx_names.update(re.findall(r'name\s*=\s*"(GFX_[^"]+)"', f.read()))
 
         cls.vanilla_loc = set()
         for fp in glob.glob(os.path.join(STELLARIS_DIR, "localisation", "english", "*.yml")):
@@ -718,6 +744,24 @@ class TestVanillaAssets(unittest.TestCase):
                             os.path.isfile(dds) or f"GFX_{icon}" in self.gfx_names,
                             f"Decision {k}: missing icon {icon}",
                         )
+
+        for fp in glob.glob(os.path.join(MOD_DIR, "common", "ideologies", "tenets", "*.txt")):
+            rel = os.path.relpath(fp, MOD_DIR)
+            items, _ = parse_file_ast(fp)
+            for k, _, kind, _, _ in items:
+                if k and not k.startswith("@") and kind == "block":
+                    self.assertIn(f"GFX_{k}", self.gfx_names, f"{rel}: missing GFX_{k}")
+
+        for fp in glob.glob(os.path.join(MOD_DIR, "interface", "**", "*.gfx"), recursive=True):
+            rel = os.path.relpath(fp, MOD_DIR)
+            with open(fp, "r", encoding="utf-8") as f:
+                clean = strip_comments(f.read())
+            for tex in re.findall(r'texturefile\s*=\s*"([^"]+)"', clean):
+                self.assertTrue(
+                    os.path.isfile(os.path.join(STELLARIS_DIR, tex))
+                    or os.path.isfile(os.path.join(MOD_DIR, tex)),
+                    f"{rel}: missing texturefile {tex}",
+                )
 
     def test_loc_dollar_macros_and_vanilla_ids(self):
         _, mod_loc, _ = load_mod_loc()
@@ -795,6 +839,9 @@ class TestEngineScriptDocs(unittest.TestCase):
                 for fp in glob.glob(os.path.join(STELLARIS_DIR, "common", sub, "**", "*.txt"), recursive=True):
                     with open(fp, "r", encoding="utf-8", errors="ignore") as f:
                         cls.modifiers.update(mod_assign_re.findall(f.read()))
+            for fp in glob.glob(os.path.join(STELLARIS_DIR, "common", "scripted_modifiers", "**", "*.txt"), recursive=True):
+                with open(fp, "r", encoding="utf-8", errors="ignore") as f:
+                    cls.modifiers.update(top_block_re.findall(f.read()))
 
     def _is_scope_or_param(self, key):
         for raw_seg in key.split("."):
@@ -978,6 +1025,24 @@ class TestEngineScriptDocs(unittest.TestCase):
                                 if sk in mod_block_keys and skind == "block":
                                     self._validate_modifier_block(sv, rel, errs)
 
+        tenet_mod_blocks = {
+            "triggered_country_modifier",
+            "triggered_colony_modifier",
+            "triggered_system_modifier",
+            "triggered_pop_group_modifier",
+        }
+        for fp in sorted(glob.glob(os.path.join(MOD_DIR, "common", "ideologies", "tenets", "*.txt"))):
+            rel = os.path.relpath(fp, MOD_DIR)
+            items, _ = parse_file_ast(fp)
+            for k, _, kind, body, _ in items:
+                if not k or kind != "block":
+                    continue
+                for ik, _, ikind, iv, _ in body:
+                    if ik == "tier" and ikind == "block":
+                        for tk, _, tkind, tv, _ in iv:
+                            if tk in tenet_mod_blocks and tkind == "block":
+                                self._validate_modifier_block(tv, rel, errs)
+
         self.assertEqual(errs, [], "\n".join(errs))
 
     def test_effects_and_triggers_exist_in_engine_logs(self):
@@ -1114,6 +1179,39 @@ class TestEngineScriptDocs(unittest.TestCase):
                     for ik, _, ikind, iv, _ in body:
                         if ik in ("potential", "possible") and ikind == "block":
                             self._validate_trigger_block(iv, rel, errs)
+                        elif ik in (
+                            "triggered_station_modifier",
+                            "triggered_planet_modifier",
+                            "triggered_country_modifier",
+                            "triggered_system_modifier",
+                        ) and ikind == "block":
+                            for mk, _, mkind, mv, _ in iv:
+                                if mk in ("potential", "possible") and mkind == "block":
+                                    self._validate_trigger_block(mv, rel, errs)
+
+        for fp in sorted(glob.glob(os.path.join(MOD_DIR, "common", "ideologies", "tenets", "*.txt"))):
+            rel = os.path.relpath(fp, MOD_DIR)
+            items, _ = parse_file_ast(fp)
+            for k, _, kind, body, _ in items:
+                if not k or kind != "block":
+                    continue
+                for ik, _, ikind, iv, _ in body:
+                    if ik == "potential" and ikind == "block":
+                        self._validate_trigger_block(iv, rel, errs)
+                    elif ik in ("on_unlock", "on_lock") and ikind == "block":
+                        self._validate_effect_block(iv, rel, errs)
+                    elif ik == "swappable_data" and ikind == "block":
+                        for sk, _, skind, sv, _ in iv:
+                            if sk == "swap_type" and skind == "block":
+                                for tk, _, tkind, tv, _ in sv:
+                                    if tk == "trigger" and tkind == "block":
+                                        self._validate_trigger_block(tv, rel, errs)
+                    elif ik == "tier" and ikind == "block":
+                        for tk, _, tkind, tv, _ in iv:
+                            if tk and tk.startswith("triggered_") and tk.endswith("_modifier") and tkind == "block":
+                                for mk, _, mkind, mv, _ in tv:
+                                    if mk in ("potential", "possible") and mkind == "block":
+                                        self._validate_trigger_block(mv, rel, errs)
 
         for fp in sorted(glob.glob(os.path.join(MOD_DIR, "common", "technology", "*.txt"))):
             rel = os.path.relpath(fp, MOD_DIR)

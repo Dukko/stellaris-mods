@@ -47,6 +47,15 @@ sfo_tiyanki_observation_deck = {
 		}
 	}
 
+	triggered_station_modifier = {
+		potential = {
+			hidden_trigger = { exists = this }
+			exists = owner
+			owner = { has_force_of_will_dlc = yes }
+		}
+		ideological_push_mult = 0.10
+	}
+
 	ai_weight = {
 		weight = 100
 	}
@@ -103,6 +112,15 @@ sfo_amoeba_star_seeder = {
 		upkeep = {
 			energy = 2
 		}
+	}
+
+	triggered_station_modifier = {
+		potential = {
+			hidden_trigger = { exists = this }
+			exists = owner
+			owner = { has_force_of_will_dlc = yes }
+		}
+		ideological_push_mult = 0.10
 	}
 
 	ai_weight = {

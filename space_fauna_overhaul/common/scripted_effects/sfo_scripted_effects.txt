@@ -489,6 +489,20 @@ sfo_record_fauna_mastery_effect = {
 	change_variable = { which = sfo_resolved_fauna_count value = 1 }
 	if = {
 		limit = {
+			has_force_of_will_dlc = yes
+			exists = ideology
+		}
+		add_ideological_strength = 35
+	}
+	if = {
+		limit = {
+			has_force_of_will_dlc = yes
+			has_ascension_perk = ap_force_of_will
+		}
+		add_resource = { willpower = 150 }
+	}
+	if = {
+		limit = {
 			check_variable = { which = sfo_resolved_fauna_count value >= 4 }
 			NOT = { has_country_flag = sfo_earned_void_astrolabe }
 		}

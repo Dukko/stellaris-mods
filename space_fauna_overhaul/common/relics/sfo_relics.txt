@@ -30,12 +30,25 @@ r_sfo_void_astrolabe = {
 		space_fauna_ship_damage_mult = 0.10
 	}
 
+	triggered_country_modifier = {
+		potential = { has_force_of_will_dlc = yes }
+		pop_government_ethic_attraction = 0.15
+		ideological_strength_bonus_mult = 0.10
+	}
+
 	score = 2000
 
 	active_effect = {
 		add_modifier = {
 			modifier = "sfo_void_astrolabe_triumph"
 			days = @triumph_duration
+		}
+		if = {
+			limit = {
+				has_force_of_will_dlc = yes
+				exists = ideology
+			}
+			add_ideological_strength = 25
 		}
 		custom_tooltip = relic_triumph_cooldown
 		hidden_effect = {

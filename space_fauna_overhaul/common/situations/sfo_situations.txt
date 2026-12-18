@@ -210,6 +210,28 @@ situation_sfo_tiyanki_blight = {
 				}
 			}
 		}
+		modifier = {
+			add = 0.5
+			desc = sfo_absolute_conviction_tt
+			current_situation_approach = approach_sfo_tiyanki_research
+			owner = {
+				OR = {
+					has_ethic = ethic_absolute_xenophile
+					has_ethic = ethic_absolute_pacifist
+				}
+			}
+		}
+		modifier = {
+			add = 0.5
+			desc = sfo_absolute_conviction_tt
+			current_situation_approach = approach_sfo_tiyanki_contain
+			owner = {
+				OR = {
+					has_ethic = ethic_absolute_xenophobe
+					has_ethic = ethic_absolute_militarist
+				}
+			}
+		}
 	}
 
 	on_monthly = {
@@ -403,6 +425,23 @@ situation_sfo_space_automata = {
 			current_situation_approach = approach_sfo_automata_research
 			owner = { is_machine_empire = yes }
 		}
+		modifier = {
+			add = 0.5
+			desc = sfo_absolute_conviction_tt
+			current_situation_approach = approach_sfo_automata_research
+			owner = {
+				OR = {
+					has_ethic = ethic_absolute_materialist
+					has_ethic = ethic_absolute_authoritarian
+				}
+			}
+		}
+		modifier = {
+			add = 0.5
+			desc = sfo_absolute_conviction_tt
+			current_situation_approach = approach_sfo_automata_contain
+			owner = { has_ethic = ethic_absolute_militarist }
+		}
 	}
 
 	on_monthly = {
@@ -589,6 +628,28 @@ situation_sfo_cutholoid_bloom = {
 			add = 1.5
 			desc = approach_sfo_cutholoid_contain
 			current_situation_approach = approach_sfo_cutholoid_contain
+		}
+		modifier = {
+			add = 0.5
+			desc = sfo_absolute_conviction_tt
+			current_situation_approach = approach_sfo_cutholoid_research
+			owner = {
+				OR = {
+					has_ethic = ethic_absolute_materialist
+					has_ethic = ethic_absolute_egalitarian
+				}
+			}
+		}
+		modifier = {
+			add = 0.5
+			desc = sfo_absolute_conviction_tt
+			current_situation_approach = approach_sfo_cutholoid_contain
+			owner = {
+				OR = {
+					has_ethic = ethic_absolute_militarist
+					has_ethic = ethic_absolute_xenophobe
+				}
+			}
 		}
 	}
 
@@ -777,6 +838,29 @@ situation_sfo_amoeba_dimming = {
 			desc = approach_sfo_amoeba_contain
 			current_situation_approach = approach_sfo_amoeba_contain
 		}
+		modifier = {
+			add = 0.5
+			desc = sfo_absolute_conviction_tt
+			current_situation_approach = approach_sfo_amoeba_research
+			owner = {
+				OR = {
+					has_ethic = ethic_absolute_spiritualist
+					has_ethic = ethic_absolute_materialist
+					has_ethic = ethic_absolute_pacifist
+				}
+			}
+		}
+		modifier = {
+			add = 0.5
+			desc = sfo_absolute_conviction_tt
+			current_situation_approach = approach_sfo_amoeba_contain
+			owner = {
+				OR = {
+					has_ethic = ethic_absolute_militarist
+					has_ethic = ethic_absolute_xenophobe
+				}
+			}
+		}
 	}
 
 	on_monthly = {
@@ -964,6 +1048,24 @@ situation_sfo_crystal_clumps = {
 			desc = approach_sfo_crystal_contain
 			current_situation_approach = approach_sfo_crystal_contain
 		}
+		modifier = {
+			add = 0.5
+			desc = sfo_absolute_conviction_tt
+			current_situation_approach = approach_sfo_crystal_research
+			owner = {
+				OR = {
+					has_ethic = ethic_absolute_materialist
+					has_ethic = ethic_absolute_authoritarian
+					has_ethic = ethic_absolute_egalitarian
+				}
+			}
+		}
+		modifier = {
+			add = 0.5
+			desc = sfo_absolute_conviction_tt
+			current_situation_approach = approach_sfo_crystal_contain
+			owner = { has_ethic = ethic_absolute_militarist }
+		}
 	}
 
 	on_monthly = {
@@ -1150,6 +1252,23 @@ situation_sfo_void_cloud_surge = {
 			add = 1.5
 			desc = approach_sfo_void_cloud_contain
 			current_situation_approach = approach_sfo_void_cloud_contain
+		}
+		modifier = {
+			add = 0.5
+			desc = sfo_absolute_conviction_tt
+			current_situation_approach = approach_sfo_void_cloud_research
+			owner = {
+				OR = {
+					has_ethic = ethic_absolute_spiritualist
+					has_ethic = ethic_absolute_materialist
+				}
+			}
+		}
+		modifier = {
+			add = 0.5
+			desc = sfo_absolute_conviction_tt
+			current_situation_approach = approach_sfo_void_cloud_contain
+			owner = { has_ethic = ethic_absolute_militarist }
 		}
 	}
 

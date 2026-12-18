@@ -1,0 +1,19 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_tenet_sfo_biosphere_stewardship"
+		texturefile = "gfx/interface/icons/tenets/tenet_life_reverence.dds"
+		effectFile = "gfx/FX/buttonstate_onlydisable.shader"
+	}
+
+	spriteType = {
+		name = "GFX_tenet_sfo_void_extraction_doctrine"
+		texturefile = "gfx/interface/icons/tenets/tenet_engineering.dds"
+		effectFile = "gfx/FX/buttonstate_onlydisable.shader"
+	}
+
+	spriteType = {
+		name = "GFX_tenet_sfo_deep_void_vanguard"
+		texturefile = "gfx/interface/icons/tenets/tenet_dimensionalism.dds"
+		effectFile = "gfx/FX/buttonstate_onlydisable.shader"
+	}
+}

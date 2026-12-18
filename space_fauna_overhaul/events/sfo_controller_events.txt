@@ -189,6 +189,13 @@ country_event = {
 		}
 		custom_tooltip = sfo_neighbor_share_free_tt
 		hidden_effect = {
+			if = {
+				limit = {
+					has_force_of_will_dlc = yes
+					exists = ideology
+				}
+				add_ideological_strength = 15
+			}
 			from = {
 				set_country_flag = sfo_received_neighbor_aid
 				add_opinion_modifier = {
@@ -210,6 +217,14 @@ country_event = {
 					is_xenophile = yes
 					is_pacifist = yes
 					is_in_federation_with = from
+				}
+			}
+			modifier = {
+				factor = 2
+				has_force_of_will_dlc = yes
+				exists = ideology
+				from = {
+					ideology? = { is_same_value = root.ideology }
 				}
 			}
 		}

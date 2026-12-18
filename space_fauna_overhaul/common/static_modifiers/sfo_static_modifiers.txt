@@ -96,3 +96,8 @@ sfo_void_cloud_vluur_echo = {
 	ship_speed_mult = 0.10
 	country_physics_research_produces_mult = 0.10
 }
+
+sfo_void_cloud_ideological_broadcast = {
+	pop_government_ethic_attraction = 0.25
+	ideological_faction_attraction_mult = 0.15
+}

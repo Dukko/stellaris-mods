@@ -421,6 +421,30 @@ situation_event = {
 		owner = { add_resource = { physics_research = 350 } }
 		ai_chance = { base = 5 }
 	}
+
+	option = {
+		name = sfo_cutholoid.26.c
+		trigger = {
+			owner = {
+				OR = {
+					has_ethic = ethic_absolute_militarist
+					has_ethic = ethic_absolute_xenophobe
+				}
+			}
+		}
+		add_situation_progress = 50
+		owner = {
+			add_resource = { alloys = 400 }
+			if = {
+				limit = {
+					has_force_of_will_dlc = yes
+					exists = ideology
+				}
+				add_ideological_strength = 25
+			}
+		}
+		ai_chance = { base = 12 }
+	}
 }
 
 # Stage 3 (Breakthrough): Enable Gravimetric Tracking Special Project
@@ -528,6 +552,13 @@ country_event = {
 		}
 		custom_tooltip = sfo_cutholoid_rewards_and_reanimate_tt
 		sfo_spawn_reanimated_cutholoid_fleet = yes
+	}
+
+	after = {
+		if = {
+			limit = { has_force_of_will_dlc = yes }
+			custom_tooltip = sfo_tenet_vanguard_unlock_tt
+		}
 	}
 }
 

@@ -36,6 +36,13 @@ sfo_arkship_tiyanki_deck = {
 		pop_happiness = 0.05
 	}
 
+	triggered_planet_modifier = {
+		potential = {
+			owner? = { has_force_of_will_dlc = yes }
+		}
+		colony_ideological_reach_mult = 0.10
+	}
+
 	ai_weight = {
 		weight = 100
 	}

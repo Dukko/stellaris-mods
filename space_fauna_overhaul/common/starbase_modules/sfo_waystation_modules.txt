@@ -46,6 +46,15 @@ sfo_waystation_tiyanki_beacon = {
 		station_researchers_society_research_produces_mult = 0.05
 	}
 
+	triggered_station_modifier = {
+		potential = {
+			hidden_trigger = { exists = this }
+			exists = owner
+			owner = { has_force_of_will_dlc = yes }
+		}
+		ideological_push_mult = 0.10
+	}
+
 	ai_weight = {
 		weight = 100
 	}
@@ -111,6 +120,15 @@ sfo_waystation_amoeba_seeder = {
 
 	waystation_network_system_modifier = {
 		station_researchers_physics_research_produces_mult = 0.05
+	}
+
+	triggered_station_modifier = {
+		potential = {
+			hidden_trigger = { exists = this }
+			exists = owner
+			owner = { has_force_of_will_dlc = yes }
+		}
+		ideological_push_mult = 0.10
 	}
 
 	ai_weight = {
