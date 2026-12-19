@@ -28,7 +28,7 @@ sfo_tiyanki_crazed = {
 		auto_delete = no
 	}
 	modules = {
-		exclusive_diplomacy_module = {}
+		exclusive_diplomacy_module = { contact_rule = always }
 		basic_technology_module = {}
 		standard_event_module = {}
 	}
@@ -62,7 +62,7 @@ sfo_automata_raiders = {
 		auto_delete = no
 	}
 	modules = {
-		exclusive_diplomacy_module = {}
+		exclusive_diplomacy_module = { contact_rule = always }
 		basic_technology_module = {}
 		standard_event_module = {}
 	}
@@ -95,7 +95,7 @@ sfo_cutholoid_swarm = {
 		auto_delete = no
 	}
 	modules = {
-		exclusive_diplomacy_module = {}
+		exclusive_diplomacy_module = { contact_rule = always }
 		basic_technology_module = {}
 		standard_event_module = {}
 	}
@@ -128,7 +128,7 @@ sfo_amoeba_swarm = {
 		auto_delete = no
 	}
 	modules = {
-		exclusive_diplomacy_module = {}
+		exclusive_diplomacy_module = { contact_rule = always }
 		basic_technology_module = {}
 		standard_event_module = {}
 	}
@@ -161,7 +161,7 @@ sfo_crystal_brood = {
 		auto_delete = no
 	}
 	modules = {
-		exclusive_diplomacy_module = {}
+		exclusive_diplomacy_module = { contact_rule = always }
 		basic_technology_module = {}
 		standard_event_module = {}
 	}
@@ -194,7 +194,7 @@ sfo_void_cloud_surge = {
 		auto_delete = no
 	}
 	modules = {
-		exclusive_diplomacy_module = {}
+		exclusive_diplomacy_module = { contact_rule = always }
 		basic_technology_module = {}
 		standard_event_module = {}
 	}

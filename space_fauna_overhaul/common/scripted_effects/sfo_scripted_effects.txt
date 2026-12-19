@@ -26,6 +26,9 @@ sfo_ensure_fauna_country = {
 			}
 			effect = {
 				save_global_event_target_as = $TARGET$
+				every_playable_country = {
+					establish_communications_no_message = prev
+				}
 			}
 		}
 	}

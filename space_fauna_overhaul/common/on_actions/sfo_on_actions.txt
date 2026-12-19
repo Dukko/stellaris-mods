@@ -8,10 +8,23 @@ on_yearly_pulse_country = {
 
 on_yearly_pulse = {
 	events = {
+		sfo.5
 		sfo_amoeba.90
 		sfo_crystal.90
 		sfo_cutholoid.90
 		sfo_void_cloud.90
+	}
+}
+
+on_single_player_save_game_load = {
+	events = {
+		sfo.5
+	}
+}
+
+on_first_contact_started = {
+	events = {
+		sfo.6
 	}
 }
 

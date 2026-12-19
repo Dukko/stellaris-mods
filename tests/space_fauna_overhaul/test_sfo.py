@@ -413,6 +413,29 @@ class TestSyntaxAndMetadata(unittest.TestCase):
                     self.assertNotIn(eid, seen_events, f"Duplicate event id {eid} in {rel}")
                     seen_events[eid] = rel
 
+    def test_country_types_disable_first_contact_sites(self):
+        fp = os.path.join(MOD_DIR, "common", "country_types", "sfo_country_types.txt")
+        items, _ = parse_file_ast(fp)
+        checked = 0
+        for key, _, kind, body, _ in items:
+            if not key or kind != "block":
+                continue
+            checked += 1
+            modules = next((iv for ik, _, ikind, iv, _ in body if ik == "modules" and ikind == "block"), None)
+            self.assertIsNotNone(modules, f"Country type {key} missing modules block")
+            diplo = next(
+                (mv for mk, _, mkind, mv, _ in modules if mk == "exclusive_diplomacy_module" and mkind == "block"),
+                None,
+            )
+            self.assertIsNotNone(diplo, f"Country type {key} missing exclusive_diplomacy_module")
+            rule = next((dv for dk, _, dkind, dv, _ in diplo if dk == "contact_rule" and dkind == "scalar"), None)
+            self.assertIn(
+                rule,
+                ("always", "on_action_only", "never"),
+                f"Country type {key} must set contact_rule to always/on_action_only/never to prevent stuck First Contact sites (got {rule!r})",
+            )
+        self.assertEqual(checked, 6)
+
 
 class TestLocalizationAndProse(unittest.TestCase):
     def test_yml_bom_header_and_format(self):

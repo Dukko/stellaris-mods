@@ -2,6 +2,67 @@
 
 namespace = sfo
 
+# Self-heal existing saves: close any stuck active First Contact sites on SFO fauna countries
+# and establish silent communications with all playable empires.
+event = {
+	id = sfo.5
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		every_playable_country = {
+			save_event_target_as = sfo_fc_empire
+			every_active_first_contact = {
+				limit = {
+					exists = contact_country
+					contact_country = { sfo_is_fauna_event_country = yes }
+				}
+				contact_country = { save_event_target_as = sfo_fc_fauna }
+				finish_first_contact = yes
+				event_target:sfo_fc_empire = {
+					if = {
+						limit = { NOT = { has_communications = event_target:sfo_fc_fauna } }
+						establish_communications_no_message = event_target:sfo_fc_fauna
+					}
+				}
+			}
+			every_country = {
+				limit = {
+					sfo_is_fauna_event_country = yes
+					NOT = { has_communications = event_target:sfo_fc_empire }
+				}
+				event_target:sfo_fc_empire = {
+					establish_communications_no_message = prev
+				}
+			}
+		}
+	}
+}
+
+# Safety net: immediately close any First Contact site opened against an SFO fauna country
+first_contact_event = {
+	id = sfo.6
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		exists = contact_country
+		contact_country = { sfo_is_fauna_event_country = yes }
+	}
+
+	immediate = {
+		contact_country = { save_event_target_as = sfo_fc_fauna }
+		owner = { save_event_target_as = sfo_fc_owner }
+		finish_first_contact = yes
+		event_target:sfo_fc_owner = {
+			if = {
+				limit = { NOT = { has_communications = event_target:sfo_fc_fauna } }
+				establish_communications_no_message = event_target:sfo_fc_fauna
+			}
+		}
+	}
+}
+
 # Mid-game yearly country dispatcher (on_yearly_pulse_country)
 country_event = {
 	id = sfo.1

@@ -1,5 +1,16 @@
 # Space Fauna Overhaul - Scripted Triggers
 
+sfo_is_fauna_event_country = {
+	OR = {
+		is_country_type = sfo_tiyanki_crazed
+		is_country_type = sfo_automata_raiders
+		is_country_type = sfo_cutholoid_swarm
+		is_country_type = sfo_amoeba_swarm
+		is_country_type = sfo_crystal_brood
+		is_country_type = sfo_void_cloud_surge
+	}
+}
+
 sfo_has_any_active_situation = {
 	OR = {
 		any_situation = { is_situation_type = situation_sfo_tiyanki_blight }
